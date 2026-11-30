@@ -20743,17 +20743,25 @@ function ctlDock() {
   }
   $('ctlbar').classList.toggle('on', ctlOn);
 }
-// Text: which of InDesign's modes the bar is in. A or ¶ is remembered per
-// editor (InDesign keeps it too); ▭ Frame is for the selection it was
-// pressed on, and a new selection goes back to the words.
-let ctlTextMode = 'char', ctlFrameFor = null;
-try { if (localStorage.getItem('ds-ctlmode') === 'para') ctlTextMode = 'para'; } catch (e) { /* file: */ }
+// Text: which of InDesign's modes the bar is in. The tab the person picked
+// (▭ Frame, A or ¶) is remembered per editor and stays put as the selection
+// moves from one element to the next, so a run of edits does not have to
+// pick it again each time. Frame falls back to the remembered A or ¶ only
+// while there is no object to be the frame (open words, nothing selected)
+// and comes back with the next selection that has one.
+let ctlTextMode = 'char', ctlFrame = false;
+try {
+  const m = localStorage.getItem('ds-ctlmode');
+  if (m === 'para') ctlTextMode = 'para';
+  ctlFrame = localStorage.getItem('ds-ctlframe') === '1';
+} catch (e) { /* file: */ }
 function setCtlMode(m) {
-  if (m === 'frame') ctlFrameFor = [...selIds].join(' ') || null;
-  else {
-    ctlFrameFor = null; ctlTextMode = m === 'para' ? 'para' : 'char';
-    try { localStorage.setItem('ds-ctlmode', ctlTextMode); } catch (e) { /* file: */ }
-  }
+  ctlFrame = m === 'frame';
+  if (!ctlFrame) ctlTextMode = m === 'para' ? 'para' : 'char';
+  try {
+    localStorage.setItem('ds-ctlmode', ctlTextMode);
+    localStorage.setItem('ds-ctlframe', ctlFrame ? '1' : '0');
+  } catch (e) { /* file: */ }
   const d = $('out').contentDocument;
   if (d && d.body) arrangeBar(d); else ctlPaint(d);
   return $('ctl').dataset.mode;
@@ -21541,10 +21549,7 @@ function ctlPaint(d) {
   // there is an object to be the frame — open words with nothing selected
   // have none.
   const text = !$('type').hidden;
-  const key = [...selIds].join(' ') || null;
-  const mode = !text ? (any ? 'obj' : 'empty')
-    : any && ctlFrameFor && ctlFrameFor === key ? 'frame' : ctlTextMode;
-  if (ctlFrameFor && ctlFrameFor !== key) ctlFrameFor = null;
+  const mode = !text ? (any ? 'obj' : 'empty') : any && ctlFrame ? 'frame' : ctlTextMode;
   const ctl = $('ctl');
   ctl.dataset.mode = mode;
   $('cb-mode').hidden = !text;
