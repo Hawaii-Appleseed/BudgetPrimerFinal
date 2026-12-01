@@ -4740,6 +4740,14 @@ from docsync.layout import resolve_swatches as _rsw
 check_eq("92: a page's and a placed element's fill (the fill map, keyed by id) wears a swatch, a tint, a gradient",
          _rsw({"swatches": {"Topic": "#52796F", "Blue": "#1E6194", "Sky": _GR}, "fill": {"page.2": "@Topic", "x": "@Topic 60%", "y": "@Sky"}})["fill"],
          {"page.2": "#52796F", "x": "#97AFA9", "y": _rsw({"swatches": {"Blue": "#1E6194", "Sky": _GR}, "boxes": [{"fill": "@Sky"}]})["boxes"][0]["fill"]})
+_ct = _rsw({"swatches": {"Topic": "#52796F"},
+            "shapes": [{"chart": {"labelColor": "@Topic", "colors": ["@Topic", "@Topic 60%", None],
+                                  "series": [{"color": "@Topic 30%"}]}}],
+            "chartStyles": {"A": {"seriesColors": ["@Topic"]}}})
+check_eq("93: a chart wears swatches: its look, its slice colours, a series, a chart style",
+         (_ct["shapes"][0]["chart"]["labelColor"], _ct["shapes"][0]["chart"]["colors"],
+          _ct["shapes"][0]["chart"]["series"][0]["color"], _ct["chartStyles"]["A"]["seriesColors"]),
+         ("#52796F", ["#52796F", "#97AFA9", None], "#CBD7D4", ["#52796F"]))
 _nt = _rsw({"swatches": {"Ash Grey": "#CAD2C5", "Ash Card": "@Ash Grey 40%"},
             "boxes": [{"fill": "@Ash Card"}, {"fill": "@Ash Card 50%"}], "fill": {"page.1": "@Ash Card"}})
 check_eq("92: a named tint is its parent at that strength, and takes a tint of its own",

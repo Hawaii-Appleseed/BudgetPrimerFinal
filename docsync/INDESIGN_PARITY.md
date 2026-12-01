@@ -1811,6 +1811,17 @@ points for type, typed units accepted.
     colour list. On the bar, the Border button shows its colour as Fill
     does, and a text box's Frame tab has Fill and Text colour side by side
     (`#ty-fillbtn`, `#ty-colorbtn`): the fill/stroke proxy without the
-    container/text switch. Left: a chart's own colours stay hex (its panel
-    reads hex), named tints are not swatches of their own, and no `.ase`.
+    container/text switch. Left: no `.ase`.
     `tests/editor/swatches-picker.spec.js`.
+93. **Charts follow the topic colour. — CLOSED 2026-12-01.** A chart's colours
+    may be swatches: `resolve_swatches` reads its look keys (`titleColor`,
+    `labelColor`, `axisColor`, `gridColor`, `trackColor`) and each item of a
+    colour list (`colors`, a style's `seriesColors`, `bandCols`;
+    `COLOR_LIST_KEYS`). The Chart panel's ramp leads with the report's
+    swatches, Topic first, and a swatch's ramp is the swatch and its tints
+    (`@Topic`, `@Topic 38%`: `rampStep`), so the bars move with a scheme
+    switch; a new chart in a report with a Topic starts in it
+    (`dressNewChart`); the panel's colour inputs show a swatch's colour. Name
+    all and Replace link chart colours now (`linkablePath`). `onColor` reads a
+    swatch, so a box filled with `@Topic` gets readable words. chart_parity
+    and build_parity: 0 moved. `tests/editor/swatches-picker.spec.js`.

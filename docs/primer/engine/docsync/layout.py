@@ -5053,7 +5053,13 @@ def shape_shadow_css(sh: dict) -> str:
 # may name it; "@Name 40%" tints every stop.
 SWATCH_RE = re.compile(r"^@([A-Za-z0-9 _-]{1,30}?)(?:\s+(\d{1,3})%)?$")
 COLOR_KEYS = {"fill", "stroke", "color", "shade", "headerFill", "headerColor", "footerFill", "bandCols",
-              "band", "bg"}
+              "band", "bg",
+              # a chart's own look, so a chart can wear the report's Topic too
+              "titleColor", "labelColor", "axisColor", "gridColor", "trackColor"}
+# Keys whose value is a LIST of colours, each of which may name a swatch: a
+# pie's slice colours (and a series' per-point ones), a style's series colours,
+# a table's banded columns.
+COLOR_LIST_KEYS = {"colors", "seriesColors", "bandCols"}
 
 
 def tint_hex(hx: str, pct: float) -> str:
@@ -5149,6 +5155,8 @@ def resolve_swatches(raw: dict) -> dict:
     def walk(o, where, key=None):
         if isinstance(o, dict):
             return {k: (one(v, f"{where}.{k}") if isinstance(v, str) and k in COLOR_KEYS
+                        else [one(x, f"{where}.{k}[{i}]") if isinstance(x, str) else x
+                              for i, x in enumerate(v)] if isinstance(v, list) and k in COLOR_LIST_KEYS
                         else walk(v, f"{where}.{k}", k)) for k, v in o.items()}
         if isinstance(o, list):
             return [walk(v, f"{where}[{i}]", key) for i, v in enumerate(o)]

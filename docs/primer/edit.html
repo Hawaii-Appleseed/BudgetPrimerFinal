@@ -5247,16 +5247,32 @@ function deleteSwatchCore(name, replacement) {
 
 // --- what may wear a swatch --------------------------------------------------
 // layout.py resolves "@Name" only in a colour key it knows (resolve_swatches'
-// COLOR_KEYS) holding ONE colour, and in the fill map ({"page.2": …}); a list (a chart's colors, bandCols) and a
-// chart's own looks are read as written. Linking anything else would leave
-// "@Name" where the engine wants a colour.
-const LINKABLE_KEYS = new Set(['fill', 'stroke', 'color', 'shade', 'headerFill', 'headerColor', 'footerFill', 'band', 'bg']);
+// COLOR_KEYS, a chart's look included) holding one colour, in each item of a
+// colour list (COLOR_LIST_KEYS: a pie's slices, a style's series colours,
+// banded columns), and in the fill map ({"page.2": …}). Linking anything else
+// would leave "@Name" where the engine wants a colour.
+const LINKABLE_KEYS = new Set(['fill', 'stroke', 'color', 'shade', 'headerFill', 'headerColor', 'footerFill', 'band', 'bg',
+  'titleColor', 'labelColor', 'axisColor', 'gridColor', 'trackColor']);
+const LINKABLE_LISTS = new Set(['colors', 'seriesColors', 'bandCols']);
 const linkablePath = path => {
   if (path.length === 2 && path[0] === 'fill') return true;   // a page's or placed element's fill
+  if (path.some(p => p === 'swatches')) return false;
   const k = path[path.length - 1];
-  return typeof k === 'string' && LINKABLE_KEYS.has(k)
-    && !path.some(p => p === 'chart' || p === 'charts' || p === 'swatches');
+  if (typeof k === 'number') return LINKABLE_LISTS.has(path[path.length - 2]);
+  return typeof k === 'string' && LINKABLE_KEYS.has(k);
 };
+
+/** One step of a chart's colour ramp: `amount` (0–1) of the way to white. A
+ *  swatch steps to its own tint ("@Topic 69%"), so the chart keeps following
+ *  it; a plain colour is mixed as before. */
+function rampStep(base, amount) {
+  if (typeof base === 'string' && base.startsWith('@')) {
+    const m = /^@(.+?)(?:\s+(\d{1,3})%)?$/.exec(base.trim());
+    const pct = Math.round((m && m[2] ? +m[2] : 100) * (1 - amount));
+    return swatchRef(m ? m[1].trim() : base.slice(1), Math.max(1, pct));
+  }
+  return tint(base, amount);
+}
 
 // --- the topic colour ----------------------------------------------------------
 // A report's topic colour is the swatch called Topic: the accent that says
@@ -12371,6 +12387,8 @@ const tint = (hex, amount) => {
 /** Readable text on a solid band: the usual luminance split, so a pale header
  *  keeps dark type instead of going white-on-white. */
 const onColor = hex => {
+  // a swatch ("@Topic", "@Ash Grey 40%") is read as the colour it stands for
+  if (typeof hex === 'string' && hex.startsWith('@')) hex = colourHex(hex) || hex;
   const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
   if (!m) return '#2F3E46';
   const n = parseInt(m[1], 16);
@@ -12894,7 +12912,7 @@ function renderChartData(pop, s, c, isPie, mk) {
       : (c.series[0].color || CHART_FALLBACK[0]);
     if (perPoint) {
       const dot = document.createElement('input');
-      dot.type = 'color'; dot.className = 'ch-dotsw'; dot.value = cur;
+      dot.type = 'color'; dot.className = 'ch-dotsw'; dot.value = colourHex(cur) || '#52796F';
       dot.title = isPie ? 'Colour of this slice' : 'Colour of this bar';
       dot.addEventListener('change', () => chartWrite(ch => {
         ch.colors = (ch.colors || []).slice();
@@ -13103,7 +13121,8 @@ function renderChartCustomize(pop, s, c, isPie, mk) {
     rst.disabled = !c[key];
     rst.addEventListener('click', () => chartWrite(ch => { delete ch[key]; }));
     const sw = document.createElement('input');
-    sw.type = 'color'; sw.className = 'ch-colsw'; sw.value = c[key] || dflt;
+    sw.type = 'color'; sw.className = 'ch-colsw'; sw.value = colourHex(c[key] || dflt) || dflt;
+    if (typeof c[key] === 'string' && c[key].startsWith('@')) sw.title = colourLabel(c[key]) + ' (swatch)';
     sw.addEventListener('change', () => chartWrite(ch => { ch[key] = sw.value.toUpperCase(); }));
     row.append(lab, rst, sw);
     host.appendChild(row);
@@ -13323,7 +13342,7 @@ function renderChartCustomize(pop, s, c, isPie, mk) {
         }));
         const sw = document.createElement('input');
         sw.type = 'color'; sw.className = 'ch-colsw';
-        sw.value = r.color || '#2F3E46';
+        sw.value = colourHex(r.color || '#2F3E46') || '#2F3E46';
         sw.addEventListener('change', () =>
           chartWrite(ch => { ch.rules[i].color = sw.value.toUpperCase(); }));
         const del = document.createElement('button');
@@ -13451,15 +13470,21 @@ function renderChartCustomize(pop, s, c, isPie, mk) {
     const ramp = document.createElement('div');
     ramp.className = 'tp-sw';
     body.appendChild(ramp);
-    (M.palette || []).forEach(base => {
+    // A swatch's ramp is the swatch and its tints ("@Topic", "@Topic 69%"…),
+    // so the chart follows when the swatch changes: Topic leads.
+    const named = solidSwatchNames().sort((a, b) => (b === TOPIC) - (a === TOPIC));
+    const namedHex = new Set(named.map(n => colourHex('@' + n)));
+    [...named.map(n => '@' + n),
+     ...(M.palette || []).filter(c => !namedHex.has(normHex(c).slice(0, 7)))].forEach(base => {
       const b = document.createElement('button');
       b.className = 'tp-swatch';
-      b.style.background = base;
-      b.title = 'Colour the whole chart from ' + base;
+      b.dataset.value = base;
+      b.style.background = cssFill(base);
+      b.title = 'Colour the whole chart from ' + colourLabel(base);
       b.addEventListener('click', () => chartWrite(ch => {
         const n = isPie ? (ch.labels || []).length : ch.series.length;
         const set = Array.from({ length: Math.max(1, n) },
-          (_, i) => n < 2 ? base : tint(base, (i / (n - 1)) * 0.62));
+          (_, i) => n < 2 ? base : rampStep(base, (i / (n - 1)) * 0.62));
         if (isPie) ch.colors = set;
         else ch.series.forEach((se, i) => { se.color = set[i]; });
       }));
@@ -13475,7 +13500,8 @@ function renderChartCustomize(pop, s, c, isPie, mk) {
       const cur = isPie ? ((c.colors || [])[i] || CHART_FALLBACK[i % CHART_FALLBACK.length])
                         : (c.series[i].color || CHART_FALLBACK[i % CHART_FALLBACK.length]);
       const sw = document.createElement('input');
-      sw.type = 'color'; sw.className = 'ch-colsw'; sw.value = cur;
+      sw.type = 'color'; sw.className = 'ch-colsw'; sw.value = colourHex(cur) || '#52796F';
+      if (typeof cur === 'string' && cur.startsWith('@')) sw.title = colourLabel(cur) + ' (swatch)';
       sw.addEventListener('change', () => chartWrite(ch => {
         if (isPie) { ch.colors = ch.colors || []; ch.colors[i] = sw.value.toUpperCase(); }
         else ch.series[i].color = sw.value.toUpperCase();
@@ -13504,7 +13530,7 @@ function renderChartCustomize(pop, s, c, isPie, mk) {
     const bgSw = document.createElement('input');
     bgSw.type = 'color'; bgSw.className = 'ch-colsw';
     const bgSet = typeof shp.fill === 'string' && shp.fill !== 'none';
-    bgSw.value = bgSet ? shp.fill : '#FFFFFF';
+    bgSw.value = bgSet ? (colourHex(shp.fill) || '#FFFFFF') : '#FFFFFF';
     // "No background" and "white background" are different states that looked
     // identical: an unset chart showed a white chip on a white panel, which
     // read as a white fill — or as nothing at all. Mark the unset one.
@@ -13647,13 +13673,16 @@ function editChartText(d, node) {
  *  white bar on a white page). A palette shorter than the chart repeats as
  *  tints, so neighbours never share a colour. No palette: the engine's. */
 function dressNewChart(ch) {
-  const pal = (M.palette || []).filter(c => {
-    if (!/^#[0-9a-f]{6}$/i.test(c)) return false;
+  // A report with a Topic swatch starts its charts in it, so they follow it.
+  const topic = typeof swatches()[TOPIC] === 'string' ? '@' + TOPIC : null;
+  const topicHex = topic && colourHex(topic);
+  const pal = [...(topic ? [topic] : []), ...(M.palette || []).filter(c => {
+    if (!/^#[0-9a-f]{6}$/i.test(c) || normHex(c) === topicHex) return false;
     const n = parseInt(c.slice(1), 16);
     return (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255 < 0.9;
-  });
+  })];
   if (!pal.length) return ch;
-  const pick = i => i < pal.length ? pal[i] : tint(pal[i % pal.length], 0.45);
+  const pick = i => i < pal.length ? pal[i] : rampStep(pal[i % pal.length], 0.45);
   if (CHART_BY_ITEM.includes(ch.type)) {
     const n = Math.max((ch.labels || []).length, ((ch.series || [])[0] || {}).data?.length || 0);
     if (!ch.colors && n) ch.colors = Array.from({ length: n }, (_, i) => pick(i));
@@ -23940,7 +23969,7 @@ function typeKeyObjects(d, e) {
 // one, or replace one colour with another everywhere. Colours a renderer
 // draws in its own CSS are the renderer's, not listed.
 const HEX_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
-const COLOUR_KEY_RE = /^(fill|stroke|color|colour|shade|bg|band|bandCols|headerFill|headerColor|footerFill|colors|stops)$/;
+const COLOUR_KEY_RE = /^(fill|stroke|color|colour|shade|bg|band|bandCols|headerFill|headerColor|footerFill|colors|seriesColors|stops|titleColor|labelColor|axisColor|gridColor|trackColor)$/;
 const normHex = h => { h = h.trim().toUpperCase(); return h.length === 4 ? '#' + [...h.slice(1)].map(c => c + c).join('') : h; };
 function colourOwner(path) {
   const [top, i] = path;
