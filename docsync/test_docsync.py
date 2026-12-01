@@ -4736,6 +4736,16 @@ check_eq("64: so is one on a table's fill",
 check_eq("64: a broken gradient swatch is refused at load",
          "two or more stops" in _layout_error({"swatches": {"G": {"type": "linear", "stops": [{"color": "#000", "at": 0}]}}}),
          True)
+from docsync.layout import resolve_swatches as _rsw
+check_eq("92: a page's and a placed element's fill (the fill map, keyed by id) wears a swatch, a tint, a gradient",
+         _rsw({"swatches": {"Topic": "#52796F", "Blue": "#1E6194", "Sky": _GR}, "fill": {"page.2": "@Topic", "x": "@Topic 60%", "y": "@Sky"}})["fill"],
+         {"page.2": "#52796F", "x": "#97AFA9", "y": _rsw({"swatches": {"Blue": "#1E6194", "Sky": _GR}, "boxes": [{"fill": "@Sky"}]})["boxes"][0]["fill"]})
+_nt = _rsw({"swatches": {"Ash Grey": "#CAD2C5", "Ash Card": "@Ash Grey 40%"},
+            "boxes": [{"fill": "@Ash Card"}, {"fill": "@Ash Card 50%"}], "fill": {"page.1": "@Ash Card"}})
+check_eq("92: a named tint is its parent at that strength, and takes a tint of its own",
+         (_nt["boxes"][0]["fill"], _nt["boxes"][1]["fill"], _nt["fill"]["page.1"]), ("#EAEDE8", "#F4F6F4", "#EAEDE8"))
+check_eq("92: a named tint of a named tint is refused (one level)",
+         "a named tint names a plain colour" in _layout_error({"swatches": {"A": "#000000", "B": "@A 50%", "C": "@B 50%"}}), True)
 _fd = _layout({"boxes": [_tf(id="f", md="x", fade={"angle": 180, "from": 0.3, "to": 0.9})]}).text_boxes(1)
 check_eq("64: a fade is a mask from opaque to clear along its angle",
          "mask-image:linear-gradient(180deg,#000 30%,transparent 90%)" in _fd, True)

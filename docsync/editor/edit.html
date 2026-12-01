@@ -336,7 +336,7 @@
       ><path d="M7 1.5a5.5 5.5 0 1 0 0 11c.9 0 1.2-.7.9-1.3-.4-.8.1-1.7 1-1.7H10a2.5 2.5 0 0 0 2.5-2.5C12.5 3.9 10.1 1.5 7 1.5z"/><circle
         cx="4.5" cy="6" r=".8" fill="currentColor"/><circle cx="7" cy="4.2" r=".8" fill="currentColor"/><circle
         cx="9.5" cy="6" r=".8" fill="currentColor"/></svg
-      ><span class="shp-t">Colours in use</span></button>
+      ><span class="shp-t">Swatches</span></button>
     <button class="shp" id="notes"><svg class="shp-i" viewBox="0 0 14 14"
       ><path d="M2.5 2h9v6.5L8.5 11.5h-6z"/><path d="M8.5 11.5V8.5h3"/></svg
       ><span class="shp-t">Notes</span><span id="notes-count" hidden></span></button>
@@ -467,9 +467,10 @@
     <div class="gl-list" id="gl-list"></div>
   </div>
   <div class="pop" id="colourspop" hidden>
-    <p class="pop-h">Colours in use</p>
-    <div id="cl-tools"></div>
+    <p class="pop-h">Swatches</p>
+    <div id="cl-topic"></div>
     <div id="cl-list"></div>
+    <div id="cl-tools"></div>
   </div>
   <div class="pop" id="notespop" hidden>
     <p class="pop-h">Notes</p>
@@ -842,6 +843,10 @@
     <option value="lower">aa</option><option value="title">Aa Bb</option>
   </select>
   <span class="ty-sep"></span>
+  <!-- The Frame tab's fill for a text box (its background), beside its text
+       colour: InDesign's fill/stroke proxy, without the container/text switch. -->
+  <button id="ty-fillbtn" class="cb-only" aria-label="Fill — the box's background" hidden><span class="A">◆</span><span
+    class="Abar" id="ty-fillbar"></span></button>
   <button id="ty-colorbtn" class="cb-char" aria-label="Text colour"><span class="A">A</span><span
     class="Abar" id="ty-Abar"></span></button>
   <button id="ty-spacebtn" class="cb-char" aria-label="Letter spacing and line height"><svg width="14"
@@ -855,7 +860,6 @@
   <button id="ty-reset" aria-label="Put this text back the way the report designed it">Reset</button>
   <div class="pop" id="ty-colorpop" hidden>
     <p class="pop-h">Text colour</p>
-    <div class="swgrid" id="ty-swgrid"></div>
     <div id="ty-color-extras"></div>
     <button class="sw-default" id="ty-colordefault">Report's own colour</button>
   </div>
@@ -1002,7 +1006,8 @@
       <rect x="9.4" y="1.8" width="2.4" height="9.4"/></svg>Chart</button>
   <button id="ar-border" aria-label="Border — colour, weight, dash" hidden>
     <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor"
-      stroke-width="1.5"><rect x="2" y="2" width="10" height="10" rx="2" stroke-dasharray="3 2"/></svg></button>
+      stroke-width="1.5"><rect x="2" y="2" width="10" height="10" rx="2" stroke-dasharray="3 2"/></svg><span
+    class="Abar" id="ar-borderbar"></span></button>
   <div class="pop" id="ar-borderpop" hidden>
     <p class="pop-h">Border</p>
     <div class="swgrid" id="ar-bswgrid"></div>
@@ -1196,7 +1201,7 @@
     <!-- What the person has pinned from the palette (railPins). -->
     <div id="rail-pins"></div>
     <div class="rsep"></div>
-    <button id="colors" aria-label="The report's palette and the published colour schemes">
+    <button id="colors" aria-label="Swatches — the report's colours and its topic colour">
       <svg viewBox="0 0 14 14"><path
         d="M7 1.8a5.2 5.2 0 1 0 0 10.4c.9 0 1.2-.6.9-1.2-.4-.8-.1-1.7.9-1.7h1.4c1.1 0 2-.9 2-2A5.6 5.6 0 0 0 7 1.8z"/>
         <circle class="fl" cx="4.6" cy="5" r=".9"/><circle class="fl" cx="8.4" cy="4.2" r=".9"/>
@@ -1508,6 +1513,7 @@ function dragUnlisten(d, move, up) {
 
 //@include parts/dialogs.js
 //@include parts/facts.js
+//@include parts/swatches.js
 // --- the engine's files, speculated from the manifest last seen --------------
 // The manifest names the engine's files, and the manifest arrives behind the
 // registry and, on the hub, behind Pyodide's ~300-500ms instantiate block:
@@ -4083,8 +4089,6 @@ function boxReadable(b, fill) {
   if (lightText === lightFill) b.style = { ...(b.style || {}), color: want };
 }
 
-// The screen already holds colours worth reusing — every fill, stroke, box and
-// text colour in layout.json. Offering them saves eyedropping your own work.
 // --- the Colors rail panel ---------------------------------------------------
 // The palette and the published colour schemes, one click from the rail —
 // not buried behind a selection's Fill control. Swatches fill whatever is
@@ -4129,11 +4133,23 @@ function schemeColorWalk(hex, swapTo) {
  *  topic colour has nothing to swap, and guessing would repaint the wrong
  *  thing. One history entry; the palette swatch follows for this session. */
 async function applySchemeColor(to) {
-  const info = await templatesInfo();
-  const schemes = (info.style && info.style.schemes) || [];
-  if (!schemes.length) return { ok: false, error: 'no schemes — the server has no /__templates' };
   const TO = ('#' + String(to).replace('#', '')).toUpperCase();
   if (!/^#[0-9A-F]{6}$/.test(TO)) return { ok: false, error: `'${to}' is not a hex colour` };
+  // A report with a Topic swatch says which colour IS its topic: the scheme
+  // is that swatch's value, and everything wearing "@Topic" (its tints too)
+  // follows. Exact, where the guess below repaints whichever scheme colour
+  // happens to be used most (on the branded bases that was the slate, not
+  // the teal accent: half a recolour).
+  if (typeof swatches()[TOPIC] === 'string') {
+    const from = colourHex('@' + TOPIC);
+    if (from === TO) return { ok: false, error: 'the topic colour is already that' };
+    await changeDoc(() => { layout.swatches[TOPIC] = TO; });
+    paintSel($('out').contentDocument);
+    return { ok: true, from, to: TO, swapped: swatchUses(TOPIC), topic: true };
+  }
+  const info = await templatesInfo();
+  const schemes = (info.style && info.style.schemes) || [];
+  if (!schemes.length) return { ok: false, error: 'no schemes — the server has no /__templates, and this report has no Topic swatch' };
   let from = null, best = 0;
   for (const s of schemes) {
     const c = s.color.toUpperCase();
@@ -4157,109 +4173,19 @@ async function applySchemeColor(to) {
   return { ok: true, from, to: TO, swapped };
 }
 
-async function openColorsPanel() {
-  // The rail button toggles, like every other tool.
-  if (!$('side').hidden && $('side-title').textContent === 'Colors') { closeSide(); return; }
-  undockPanel();
-  sideFillId = null;
-  document.querySelectorAll('.pop:not(.rdock)').forEach(p => { p.hidden = true; });
-  $('side').hidden = false;
-  unfoldSide();
-  $('side-title').textContent = 'Colors';
-  sideColorsPanel = true;
-  $('colors').classList.add('on');
-  const body = $('side-body');
-  body.innerHTML = '';
-  const h4 = text => { const h = document.createElement('h4'); h.textContent = text; body.appendChild(h); return h; };
-  const note = text => { const p = document.createElement('p'); p.className = 'side-note'; p.textContent = text; body.appendChild(p); return p; };
-  const dot = (host, bg, title, onClick) => {
-    const b = document.createElement('button');
-    b.className = 'cdot';
-    b.style.background = bg;
-    b.title = title;
-    b.addEventListener('click', onClick);
-    host.appendChild(b);
-    return b;
-  };
-  // A swatch fills the selection — the panel is reachable with nothing
-  // selected, so say what a click will do rather than silently no-opping.
-  const fillSel = async c => {
-    const ids = [...selIds].filter(id => !isLocked(id));
-    if (!ids.length) {
-      tell('select something on the page, then click a swatch to fill it');
-      return;
-    }
-    await changeDoc(() => {
-      ids.forEach(id => fillTargets(id).set(c));
-    });
-    paintSel($('out').contentDocument);
-  };
+// The rail's Colors button opens the Swatches panel (coloursRender: the
+// topic colour, the swatches and the colours not named yet) in the left tray,
+// as every rail tool opens its panel. It used to open a second panel of its
+// own with the palette and the schemes. The same panel is the toolbar's
+// Swatches popover and the dock's Swatches tab; it can be in one place at a
+// time, so the dock lets go of it first.
+$('colors').onclick = () => {
+  if (dockTab === 'swatches' && !$('dock-panel').hidden) dockClose();
+  const was = sidePanelTool === 'colours';
+  dockPanel('colours', 'Swatches');
+  if (!was) { coloursRender(); $('colors').classList.add('on'); }
+};
 
-  h4('Report palette');
-  note('Click a swatch to fill the selection.');
-  const own = document.createElement('div'); own.className = 'cgrid'; body.appendChild(own);
-  (M.palette || []).forEach(c => dot(own, c, c, () => fillSel(c)));
-
-  const info = await templatesInfo();
-  // The panel may have been closed, or repurposed, while the fetch ran.
-  if ($('side').hidden || $('side-title').textContent !== 'Colors') return;
-  const schemes = (info.style && info.style.schemes) || [];
-  if (schemes.length) {
-    h4('Colour schemes');
-    note('The published topic colours. Apply retints the whole report — one undo step.');
-    schemes.forEach(s => {
-      const row = document.createElement('div'); row.className = 'scheme-row';
-      const sw = document.createElement('button');
-      sw.className = 'scheme-sw'; sw.style.background = s.color; sw.title = s.color;
-      sw.addEventListener('click', () => fillSel(s.color));
-      const nm = document.createElement('span'); nm.className = 'scheme-name'; nm.textContent = s.name;
-      const go = document.createElement('button');
-      go.className = 'scheme-apply'; go.textContent = 'Apply';
-      go.title = 'Recolour every use of the current topic colour to ' + s.name;
-      go.addEventListener('click', async () => {
-        const r = await applySchemeColor(s.color);
-        tell(r.ok
-          ? `${s.name}: ${r.swapped} element${r.swapped === 1 ? '' : 's'} retinted — ⌘Z undoes`
-          : r.error);
-        if (r.ok) openColorsPanel_refresh();
-      });
-      row.append(sw, nm, go);
-      body.appendChild(row);
-    });
-  }
-  const withPalettes = (info.templates || []).filter(t => (t.palette || []).length);
-  if (withPalettes.length) {
-    h4('Published palettes');
-    note('Digested from the 2025–26 Hawaiʻi Appleseed reports.');
-    withPalettes.forEach(t => {
-      const nm = document.createElement('p'); nm.className = 'pal-name'; nm.textContent = t.name;
-      body.appendChild(nm);
-      const g = document.createElement('div'); g.className = 'cgrid'; body.appendChild(g);
-      t.palette.forEach(c => dot(g, c, c, () => fillSel(c)));
-    });
-  }
-}
-// Rebuild in place after Apply, so the report-palette swatches show the new
-// topic colour — the title check inside makes this a no-op if the panel went.
-function openColorsPanel_refresh() {
-  if ($('side').hidden || $('side-title').textContent !== 'Colors') return;
-  $('side-title').textContent = '';           // defeat the toggle check
-  openColorsPanel();
-}
-$('colors').onclick = () => openColorsPanel();
-
-function colorsInUse() {
-  const set = new Set();
-  const add = c => {
-    if (typeof c === 'string' && /^#[0-9a-f]{3,8}$/i.test(c)) set.add(c.toUpperCase());
-    else if (c && typeof c === 'object' && Array.isArray(c.stops)) c.stops.forEach(s => add(s.color));
-  };
-  Object.values(layout.fill || {}).forEach(add);
-  (layout.shapes || []).forEach(s => { add(s.fill); add(s.stroke); });
-  (layout.boxes || []).forEach(b => add(b.fill));
-  Object.values(layout.text || {}).forEach(t => { add(t.color); if (t.effect) { add(t.effect.color); add(t.effect.shadow); } });
-  return [...set].slice(0, 12);
-}
 
 const hasEyeDropper = () => typeof window.EyeDropper === 'function';
 async function eyedrop(onPick) {
@@ -4268,8 +4194,6 @@ async function eyedrop(onPick) {
   catch (e) { /* the user pressed Esc */ }
 }
 
-/** An eyedropper button and the current in-use colours, shared by every colour
- *  surface. `onPick(hex)` applies a chosen colour. */
 // Named swatches (INDESIGN_PARITY.md 40): layout.swatches, referenced as
 // "@Name" or "@Name 40%" (a tint) in any colour field; layout.py resolves them
 // when it reads the layout, so redefining a swatch recolours everything. This
@@ -4292,8 +4216,15 @@ function tintHex(hx, pct) {
 function swatchHex(v) {
   const m = /^@([A-Za-z0-9 _-]{1,30}?)(?:\s+(\d{1,3})%)?$/.exec(typeof v === 'string' ? v.trim() : '');
   if (!m) return v;
-  const hx = swatches()[m[1].trim()];
+  let hx = swatches()[m[1].trim()];
   if (!hx) return v;
+  // a named tint ("Ash Card": "@Ash Grey 40%") is its parent at that strength
+  if (typeof hx === 'string' && hx.trim().startsWith('@')) {
+    const base = /^@([A-Za-z0-9 _-]{1,30}?)(?:\s+(\d{1,3})%)?$/.exec(hx.trim());
+    const bh = base && swatches()[base[1].trim()];
+    if (typeof bh !== 'string' || bh.startsWith('@')) return v;
+    hx = base[2] ? tintHex(bh, base[2]) : bh;
+  }
   if (typeof hx === 'object') {
     const g = clone(hx);
     (g.stops || []).forEach(st => {
@@ -4320,73 +4251,16 @@ function swatchUnlink(name) {
     });
   };
   Object.keys(layout).forEach(k => { if (k !== 'swatches') walk(layout[k]); });
-  // and the stops of a gradient swatch that names it
-  Object.keys(swatches()).forEach(n => { if (n !== name && isGradSwatch(n)) walk(swatches()[n]); });
-}
-function swatchRow(d, host, current, onPick, opts = {}) {
-  const names = Object.keys(swatches()).filter(n => !isGradSwatch(n));
-  const row = d.createElement('div');
-  row.className = 'ds-swatches ds-named';
-  // A fill that can be a gradient lists the gradient swatches first, one chip
-  // each: a tint of a gradient is a thing the engine draws, but three chips
-  // of nearly the same rainbow are noise.
-  if (opts.gradients) Object.keys(swatches()).filter(isGradSwatch).forEach(n => {
-    const b = d.createElement('button');
-    b.className = 'ds-sw ds-sw-grad' + (current === `@${n}` ? ' on' : '');
-    b.style.background = cssFill(swatchHex(`@${n}`));
-    b.title = `${n} (gradient swatch)`;
-    b.addEventListener('click', () => onPick(`@${n}`));
-    row.appendChild(b);
-  });
-  names.forEach(n => [100, 60, 30].forEach(t => {
-    const ref = t === 100 ? `@${n}` : `@${n} ${t}%`;
-    const b = d.createElement('button');
-    b.className = 'ds-sw' + (current === ref ? ' on' : '');
-    b.style.background = swatchHex(ref);
-    b.title = t === 100 ? `${n} (swatch)` : `${n} at ${t}%`;
-    b.addEventListener('click', () => onPick(ref));
-    row.appendChild(b);
-  }));
-  if (current && /^#[0-9a-f]{6}$/i.test(current)) {
-    const add = d.createElement('button');
-    add.className = 'ds-sw ds-sw-eye'; add.textContent = '+'; add.title = 'Save this colour as a named swatch';
-    add.addEventListener('click', async () => {
-      const got = await dsForm('New swatch', [{ name: 'name', type: 'text', label: `Name for ${current}`, value: '' }],
-        { okLabel: 'Save', validate: v => /^[A-Za-z0-9 _-]{1,30}$/.test(asciiName(v.name)) ? '' : 'letters, digits, spaces, - and _' });
-      if (got == null) return;
-      await changeDoc(() => {
-        (layout.swatches = layout.swatches || {})[asciiName(got.name)] = current.toUpperCase();
-      });
-      tell(`swatch "${asciiName(got.name)}" saved — it is in every colour menu now`);
-    });
-    row.appendChild(add);
-  }
-  if (row.children.length) host.appendChild(row);
-}
-function colorExtras(d, host, current, onPick, opts = {}) {
-  swatchRow(d, host, current, onPick, opts);
-  const inUse = colorsInUse().filter(c => c.slice(0, 7) !== (current || '').slice(0, 7));
-  if (hasEyeDropper() || inUse.length) {
-    const row = d.createElement('div');
-    row.className = 'ds-swatches';
-    if (hasEyeDropper()) {
-      const eye = d.createElement('button');
-      eye.className = 'ds-sw ds-sw-eye';
-      eye.title = 'Pick a colour from anywhere on screen';
-      eye.textContent = '⦿';
-      eye.addEventListener('click', () => eyedrop(onPick));
-      row.appendChild(eye);
+  // and the stops of a gradient swatch that names it, and a named tint of it
+  Object.keys(swatches()).forEach(n => {
+    if (n === name) return;
+    if (isGradSwatch(n)) walk(swatches()[n]);
+    else {
+      const v = swatches()[n];
+      const m = typeof v === 'string' && /^@([A-Za-z0-9 _-]{1,30}?)(?:\s+(\d{1,3})%)?$/.exec(v.trim());
+      if (m && m[1].trim() === name) swatches()[n] = swatchHex(v);
     }
-    inUse.forEach(c => {
-      const b = d.createElement('button');
-      b.className = 'ds-sw';
-      b.style.background = c;
-      b.title = c + ' — in use';
-      b.addEventListener('click', () => onPick(c));
-      row.appendChild(b);
-    });
-    host.appendChild(row);
-  }
+  });
 }
 
 // A fill value -> a CSS background, for the gradient editor's PREVIEW bar only.
@@ -4462,23 +4336,12 @@ function fillRow(d, m, id) {
     let alpha = current.length >= 9 ? parseInt(current.slice(7, 9), 16) / 255 : 1;
     const alphaHex = () => alpha >= 0.999 ? '' :
       Math.round(alpha * 255).toString(16).padStart(2, '0').toUpperCase();
-    const row = d.createElement('div');
-    row.className = 'ds-swatches';
-    (M.palette || []).forEach(c => {
-      const b = d.createElement('button');
-      b.className = 'ds-sw' + (c.toUpperCase() === rgb6 ? ' on' : '');
-      b.style.background = c; b.title = c;
-      b.addEventListener('click', () => commit(c));
-      row.appendChild(b);
+    // The one picker (parts/swatches.js); a plain colour keeps this fill's
+    // opacity, a swatch is worn as it is.
+    colourPicker(d, body, {
+      current: typeof val === 'string' ? val : '', gradients: !isLine, compact: true,
+      onPick: c => commit(c == null ? null : c.startsWith('@') ? c : c + alphaHex()),
     });
-    const custom = d.createElement('input');
-    custom.type = 'color'; custom.className = 'ds-sw-custom'; custom.title = 'Custom colour';
-    custom.value = /^#[0-9A-F]{6}/.test(current) ? rgb6 : '#6b9e78';
-    custom.addEventListener('change', () => commit(custom.value + alphaHex()));
-    row.appendChild(custom);
-    body.appendChild(row);
-    colorExtras(d, body, (typeof val === 'string' ? val : ''),
-      c => commit(c.startsWith('@') ? c : c + alphaHex()), { gradients: !isLine });
     const arow = d.createElement('label');
     arow.className = 'ds-menu-slider'; arow.textContent = 'opacity';
     const ain = d.createElement('input');
@@ -5434,20 +5297,8 @@ function layerMenu(d, el, e) {
           closeMenu(d);
         });
       };
-      const none = d.createElement('button');
-      none.className = 'ds-sw';
-      none.style.cssText = 'background:#fff url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath d=%27M1 9L9 1%27 stroke=%27%23C0392B%27/%3E%3C/svg%3E")';
-      none.title = 'No border';
-      none.addEventListener('click', () => strokePaint('none'));
-      row.appendChild(none);
-      (M.palette || []).forEach(c => {
-        const b = d.createElement('button');
-        b.className = 'ds-sw' + (c.toUpperCase() === (shp.stroke || '').toUpperCase() ? ' on' : '');
-        b.style.background = c;
-        b.title = c;
-        b.addEventListener('click', () => strokePaint(c));
-        row.appendChild(b);
-      });
+      colourPicker(d, row, { current: shp.stroke && shp.stroke !== 'none' ? shp.stroke : '',
+        none: 'No border', compact: true, onPick: c => strokePaint(c == null ? 'none' : c) });
       m.appendChild(row);
     }
     const presets = { solid: null, dashed: [0.08, 0.05], dotted: [0.02, 0.04] };
@@ -5635,6 +5486,10 @@ function layerMenu(d, el, e) {
     tell('caption added — it shows the image\'s description (right-click the image ▸ Description to change it)');
     void r;
   });
+  // Colours from this picture (InDesign's Color Theme tool, the raw sample
+  // only): about five colours clustered from a placed picture, as swatches.
+  const pic = el.tagName === 'IMG' ? el : el.querySelector('img');
+  if (pic && pic.complete && pic.naturalWidth) item('Colours from this picture…', () => { closeMenu(d); coloursFromPicture(pic); });
   if (fitKind(id)) {
     const cur = fitNow(id);
     submenuRow(d, m, 'Fitting ▸', sub => {
@@ -7002,6 +6857,7 @@ function undockPanel() {
   // ⌘F, because it inserts nothing and the rail is the insert rail.
   const btn = $(sidePanelTool);
   if (btn) btn.classList.remove('on');
+  if (sidePanelTool === 'colours') $('colors').classList.remove('on');   // the rail's Colors
   sidePanelTool = null;
 }
 
@@ -7015,8 +6871,6 @@ function dockPanel(tool, title, opts = {}) {
   }
   undockPanel();
   sideFillId = null;                   // #side is about a tool now, not a colour
-  sideColorsPanel = false;
-  $('colors').classList.remove('on'); // the Colors panel is not pop-based
   document.querySelectorAll('.pop:not(.rdock)').forEach(p => { p.hidden = true; });
   const body = $('side-body');
   body.innerHTML = '';
@@ -9739,36 +9593,18 @@ function balanceSwatches(host, maxCols = 7) {
   host.style.gridTemplateColumns = `repeat(${Math.ceil(n / rows)}, 1fr)`;
 }
 
-/** The report's palette as a swatch row, plus a "none" and a custom picker. */
+/** A table's colour control: the one picker (parts/swatches.js), with a
+ *  "none" chip unless opts.noneLabel is null. A table's colours take swatches
+ *  ("@Deep Teal", tints too) like any fill; only a gradient is refused, so
+ *  none is offered. */
 function tpSwatches(host, current, onPick, opts = {}) {
-  const wrap = document.createElement('div');
-  wrap.className = 'tp-sw';
-  const add = (bg, title, cls, val) => {
-    const b = document.createElement('button');
-    b.className = 'tp-swatch' + (cls ? ' ' + cls : '')
-      + (current && val && current.toLowerCase() === val.toLowerCase() ? ' on' : '');
-    if (bg) b.style.background = bg;
-    b.title = title;
-    b.addEventListener('click', () => onPick(val));
-    wrap.appendChild(b);
-  };
-  if (opts.noneLabel !== null) {
-    const b = document.createElement('button');
-    b.className = 'tp-swatch none' + (current ? '' : ' on');
-    b.title = opts.noneLabel || 'None';
-    b.addEventListener('click', () => onPick(null));
-    wrap.appendChild(b);
-  }
-  (M.palette || []).forEach(c => add(c, c, '', c));
-  const custom = document.createElement('input');
-  custom.type = 'color';
-  custom.className = 'tp-custom';
-  custom.value = /^#[0-9a-f]{6}$/i.test(current || '') ? current : '#6B9E78';
-  custom.title = 'Custom colour';
-  custom.addEventListener('change', () => onPick(custom.value.toUpperCase()));
-  wrap.appendChild(custom);
-  balanceSwatches(wrap);
-  host.appendChild(wrap);
+  const w = colourPicker(document, host, {
+    current: typeof current === 'string' ? current : '',
+    none: opts.noneLabel === null ? null : (opts.noneLabel || 'None'),
+    chipClass: 'tp-swatch', onPick,
+  });
+  w.classList.add('tp-sw');
+  return w;
 }
 
 /** Editing a box's words. Its text is in layout.json, not content.md, so it
@@ -11130,16 +10966,7 @@ function fillParaPop(key) {
   $('ty-lcont').value = lst.continue || '';
   const col = $('ty-lcol');
   col.textContent = '';
-  const opts = [['', "text's own"], ...(M.palette || []).map(c => [c.toUpperCase(), c.toUpperCase()])];
-  const have = (lst.color || '').toUpperCase();
-  if (have && !opts.some(o => o[0] === have)) opts.push([have, have]);
-  opts.forEach(([v, t]) => {
-    const o = document.createElement('option');
-    o.value = v; o.textContent = t;
-    if (v) o.style.color = v;
-    col.appendChild(o);
-  });
-  col.value = have;
+  fillColourSelect(col, lst.color, "text's own");
   $('ty-lind').value = lst.indent ?? '';
   // Rules, border, shading (INDESIGN_PARITY.md 28).
   const weights = sel => {
@@ -11148,16 +10975,7 @@ function fillParaPop(key) {
       .forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); });
   };
   const colours = (sel, cur, none) => {
-    sel.textContent = '';
-    const opts = [['', none], ...(M.palette || []).map(c => [c.toUpperCase(), c.toUpperCase()])];
-    const have = (cur || '').toUpperCase();
-    if (have && !opts.some(o => o[0] === have)) opts.push([have, have]);
-    opts.forEach(([v, t]) => {
-      const o = document.createElement('option');
-      o.value = v; o.textContent = t; if (v) o.style.color = v;
-      sel.appendChild(o);
-    });
-    sel.value = have;
+    fillColourSelect(sel, cur, none);
   };
   const ra = eff.ruleAbove || {}, rb = eff.ruleBelow || {}, pb = eff.paraBorder || {};
   [['ty-raw', ra], ['ty-rbw', rb], ['ty-pbw', pb]].forEach(([id, r]) => {
@@ -11254,12 +11072,14 @@ function showType(key) {
   $('ty-lead').placeholder = real.leading;
   $('ty-lead-r').value = eff.leading ?? real.leading;
   $('ty-case').value = eff.case || 'none';
-  $('ty-color').value = /^#[0-9a-f]{6}$/i.test(eff.color || '') ? eff.color : '#2f3e46';
-  const cur = (eff.color || '').toUpperCase();
-  document.querySelectorAll('#ty-swgrid .sw[data-c]').forEach(s =>
-    s.classList.toggle('on', s.dataset.c === cur));
+  $('ty-color').value = colourHex(eff.color || '') || '#2f3e46';
+  // A swatch ("@Deep Teal") is painted as the colour it stands for.
   $('ty-Abar').style.background =
-    eff.color || 'linear-gradient(90deg,#e66,#6b9e78,#66e)';
+    colourHex(eff.color || '') || 'linear-gradient(90deg,#e66,#6b9e78,#66e)';
+  // A text box's own fill, beside its text colour on the Frame tab.
+  const fbx = boxOf(key);
+  $('ty-fillbtn').hidden = !fbx;
+  if (fbx) $('ty-fillbar').style.background = fillPreview(dressedObj(fbx).fill);
   runShown = null;                      // the pickers show the box again (ctlRunShow)
   $('ty-fx').value = (eff.effect && eff.effect.kind) || '';
   showFxParams(key);
@@ -12379,16 +12199,9 @@ function renderBoxPanel() {
     });
     refresh();
   }));
-  const grid = document.createElement('div');
-  grid.className = 'swgrid';
-  (M.palette || []).filter(c => !/^#f{3,6}$/i.test(c)).slice(0, 9).forEach(c => {
-    const b = document.createElement('button');
-    b.className = 'sw' + (cur && (cur.color || '').toUpperCase() === c.toUpperCase() ? ' on' : '');
-    b.style.background = c; b.title = c;
-    b.addEventListener('click', () => setBorder({ color: c, style: 'solid' }));
-    grid.appendChild(b);
-  });
-  br.appendChild(grid);
+  // The one picker (parts/swatches.js): a border may wear a swatch too.
+  colourPicker(document, br, { current: cur ? cur.color || '' : '',
+    onPick: c => { if (c) setBorder({ color: c, style: 'solid' }); } });
   if (cur) {
     const bw = row('Weight');
     slide(bw, { id: 'bx-bw', min: 0.5, max: 6, step: 0.5, value: cur.w ?? 1, unit: 'px',
@@ -12542,14 +12355,27 @@ function wireType() {
   slider('ty-track-r', 'ty-track', 'tracking');
   slider('ty-lead-r', 'ty-lead', 'leading');
 
+  $('ty-fillbtn').addEventListener('click', () => {
+    const id = [...selIds].find(i => boxOf(i)) || selected;
+    if (boxOf(id)) openColorPanel(id);
+  });
   $('ty-colorbtn').addEventListener('click', () => {
     // Rebuild the eyedropper + in-use row each open: the colours in play change.
     const host = $('ty-color-extras');
     host.innerHTML = '';
-    colorExtras(document, host, (styleOf(selected).color || ''), async c => {
-      if (ctlRunColour(c)) return;          // the selected words, not the box
-      $('ty-colorpop').hidden = true;
-      await typeSet(() => setStyle(selected, { color: c }));
+    // What the words sit on, so each swatch says whether it would read there.
+    const pd = $('out').contentDocument;
+    const k = String(selected || '');
+    const wel = pd && (pd.querySelector(`[data-slot="${CSS.escape(k)}"]`)
+      || pd.querySelector(`[data-el="${CSS.escape(k)}"]`) || pd.querySelector(`[data-el="text.${CSS.escape(k)}"]`));
+    colourPicker(document, host, {
+      current: styleOf(selected).color || '', against: wel ? backdropHex(pd, wel) : null,
+      onPick: async c => {
+        if (c == null) return;
+        if (ctlRunColour(c)) return;        // the selected words, not the box
+        $('ty-colorpop').hidden = true;
+        await typeSet(() => setStyle(selected, { color: c }));
+      },
     });
     togglePop($('ty-colorpop'), $('ty-colorbtn'));
   });
@@ -13376,7 +13202,7 @@ function arrangeStrip(d) {
   // nothing single-selected left for it to be about. A docked TOOL panel does
   // not: placing a shape selects it, and the picker you placed it from must
   // still be there to place the next one.
-  if (!$('side').hidden && !sidePanelTool && !sideColorsPanel) {
+  if (!$('side').hidden && !sidePanelTool) {
     if (canFill) { if (sideFillId !== fillId) openColorPanel(fillId); }
     else if (!selIds.size) closeSide();
   }
@@ -13405,6 +13231,13 @@ function arrangeStrip(d) {
     tablePanelId = tblId; renderTablePanel();
   }
   $('ar-border').hidden = !oneSh || ['line', 'icon'].includes(oneSh.kind);
+  // Fill, border and (a text frame's) text colour sit side by side on the
+  // bar, each showing the colour it holds: InDesign's fill/stroke proxy,
+  // without its "formatting affects container or text" switch.
+  if (oneSh) {
+    const st = dressedObj(oneSh).stroke;
+    $('ar-borderbar').style.background = st && st !== 'none' ? (colourHex(st) || 'transparent') : 'transparent';
+  }
   // A table has an alpha (and a blend) of its own too; it was left out only
   // because it is not in storeOf(), which is about geometry.
   $('ar-alpha').hidden = !fillId || !(storeOf(fillId) || tableOf(fillId) || (layout.positions || {})[fillId]);
@@ -17536,6 +17369,8 @@ const CTL_COLS = {
     [['label:has(#cb-cols)', '#cb-gapwrap'], ['label:has(#cb-pad)']],
     [['.ty-seg:has([data-va])'], ['#cb-align']],
     [['#ty-box', '#ty-anchor', '#ty-comment'], ['#ty-key']],
+    // a text box's fill over its text colour (#ty-fillbtn / #ty-colorbtn)
+    [['#ty-fillbtn'], ['#ty-colorbtn']],
     [['#ar-style', '#ar-style-more', '#ar-fill', '#ar-border', '#ar-alpha', '#ar-fxbtn'],
      ['#ar-pos', '#arrange > .ty-seg', '#ar-dup', '#ar-lock', '#ar-del', '#ar-more', '#ar-comment', '#ar-anchor', '#ar-count']],
   ],
@@ -17892,6 +17727,8 @@ function dockLayout() {
 function dockShow(key, opts = {}) {
   const p = DOCK_BY[key];
   if (!p) return { ok: false, error: `no panel '${key}' in the dock` };
+  // The Swatches panel may be in the left tray (the rail's Colors): one place at a time.
+  if (key === 'swatches' && sidePanelTool === 'colours') closeSide();
   if (!dockOn) toggleDock(true);
   const open = !$('dock-panel').hidden;
   if (opts.toggle && open && dockTab === key) { dockClose(); return { ok: true, open: false }; }
@@ -18779,7 +18616,13 @@ $('ty-colorbtn').addEventListener('mousedown', () => {
 function ctlRunColour(c) {
   if (!runCtx || !runCtx.colour || runCtx.range.collapsed) return false;
   $('ty-colorpop').hidden = true;
-  ctlRunApply({ color: c ? String(c).toUpperCase() : null }, 'colour');
+  // A run of words carries `color=#hex` in the text itself (content.py's
+  // CHAR_RUN_RE takes nothing else), so a swatch is written as the colour it
+  // stands for. Upper-casing "@Deep Teal" made "@DEEP TEAL", which the run
+  // grammar does not read: the pick landed in the report as visible words.
+  const hx = c && String(c).startsWith('@') ? colourHex(String(c)) : c;
+  if (c && !hx) { tell('that swatch is a gradient — words take one colour'); return true; }
+  ctlRunApply({ color: hx ? String(hx).toUpperCase() : null }, 'colour');
   ctlRunLetGo();
   return true;
 }
@@ -20040,13 +19883,13 @@ function coloursInUse() {
       const m = v.match(/^@(.+?)(?:\s+(\d{1,3})%)?$/);
       if (!m || !sw[m[1].trim()]) return;
       swatch = m[1].trim() + (m[2] ? ` ${m[2]}%` : '');
-      hex = m[2] || typeof sw[m[1].trim()] !== 'string' ? null : normHex(sw[m[1].trim()]);
+      hex = m[2] || typeof sw[m[1].trim()] !== 'string' ? null : colourHex('@' + m[1].trim());
       if (!hex) hex = '@' + swatch;
     } else hex = normHex(v);
     const e = by.get(hex) || { hex, swatch: null, uses: [] };
     e.uses.push(colourOwner(path));
     if (swatch) e.swatch = swatch;
-    else if (!e.swatch) e.swatch = Object.keys(sw).find(n => typeof sw[n] === 'string' && normHex(sw[n]) === hex) || null;
+    else if (!e.swatch) e.swatch = Object.keys(sw).find(n => typeof sw[n] === 'string' && !sw[n].startsWith('@') && normHex(sw[n]) === hex) || null;
     by.set(hex, e);
   });
   return [...by.values()].map(e => ({ ...e, named: !!e.swatch, raw: !e.hex.startsWith('@') }))
@@ -20059,8 +19902,12 @@ function replaceColour(from, to) {
   const sw = layout.swatches || {};
   const fromNames = Object.keys(sw).filter(n => typeof sw[n] === 'string' && normHex(sw[n]) === f);
   let n = 0;
-  walkColours(v => {
-    if ((HEX_RE.test(v) && normHex(v) === f) || fromNames.some(nm => v === '@' + nm)) { n++; return to; }
+  walkColours((v, path) => {
+    if ((HEX_RE.test(v) && normHex(v) === f) || fromNames.some(nm => v === '@' + nm)) {
+      n++;
+      // a swatch only where the engine reads one; elsewhere its colour
+      return to.startsWith('@') && !linkablePath(path) ? (colourHex(to) || v) : to;
+    }
   });
   return n;
 }
@@ -20070,8 +19917,10 @@ function nameAllColours() {
   layout.swatches = layout.swatches || {};
   const sw = layout.swatches;
   let made = 0, linked = 0;
-  walkColours(v => {
-    if (!HEX_RE.test(v)) return;
+  walkColours((v, path) => {
+    // Only where the engine reads a swatch (linkablePath): a chart's colour
+    // list linked to "@Name" stopped drawing.
+    if (!HEX_RE.test(v) || !linkablePath(path)) return;
     const hx = normHex(v);
     let name = Object.keys(sw).find(nm => typeof sw[nm] === 'string' && normHex(sw[nm]) === hx);
     if (!name) { name = hx.slice(1); sw[name] = hx; made++; }
@@ -20081,67 +19930,15 @@ function nameAllColours() {
   if (!Object.keys(sw).length) delete layout.swatches;
   return { made, linked };
 }
-function coloursRender() {
-  const tools = $('cl-tools'), list = $('cl-list');
-  tools.textContent = ''; list.textContent = '';
-  const cs = coloursInUse();
-  const unnamed = cs.filter(c => c.raw && !c.named).length;
-  const b = document.createElement('button');
-  b.textContent = `Name ${unnamed} unnamed as swatches`;
-  b.disabled = !cs.some(c => c.raw);
-  b.addEventListener('click', async () => {
-    const r = await uiVerb('nameAllColours'); coloursRender();
-    if (r) tell(`${r.made} swatch${r.made === 1 ? '' : 'es'} made, ${r.linked} use${r.linked === 1 ? '' : 's'} linked`);
-  });
-  tools.appendChild(b);
-  const du = document.createElement('button');
-  du.textContent = 'Delete unused…';
-  du.title = 'Swatches, and styles, nothing in this report uses';
-  du.disabled = !unusedStyles().swatches.length && !Object.keys(layout.swatches || {}).length;
-  du.addEventListener('click', () => deleteUnusedDialog().then(coloursRender));
-  tools.appendChild(du);
-  if (!cs.length) { list.textContent = 'This report sets no colours of its own yet.'; return; }
-  cs.forEach(c => {
-    const row = document.createElement('div'); row.className = 'cl-row'; row.dataset.hex = c.hex;
-    const chip = document.createElement('div'); chip.className = 'cl-chip';
-    chip.style.background = c.hex.startsWith('@') ? tintOfRef(c.hex) : c.hex;
-    const mid = document.createElement('div');
-    const t = document.createElement('div'); t.textContent = c.swatch ? `${c.swatch}${c.raw ? ' · ' + c.hex : ''}` : c.hex;
-    const meta = document.createElement('div'); meta.className = 'cl-meta';
-    const u = [...new Set(c.uses)];
-    meta.textContent = `${c.uses.length} use${c.uses.length === 1 ? '' : 's'}: ${u.slice(0, 4).join(', ')}${u.length > 4 ? '…' : ''}`;
-    mid.append(t, meta);
-    const acts = document.createElement('div'); acts.className = 'cl-acts';
-    const sel = document.createElement('button'); sel.textContent = 'Select';
-    sel.addEventListener('click', () => {
-      const d = $('out').contentDocument;
-      const ids = u.filter(i => d.querySelector(`[data-el="${CSS.escape(i)}"], [data-shape="${CSS.escape(i)}"]`));
-      if (ids.length) setSel(d, ids);
-      tell(ids.length ? `${ids.length} selected` : 'nothing on the page to select — it is a style or a page colour');
-    });
-    const rp = document.createElement('button'); rp.textContent = 'Replace…'; rp.disabled = !c.raw;
-    rp.addEventListener('click', async () => {
-      const got = await dsForm(`Replace ${c.hex} everywhere`, [{ name: 'to', label: 'With (a #hex, or @Swatch)', value: c.hex }], {
-        okLabel: 'Replace', validate: v => (HEX_RE.test(v.to.trim()) || (/^@/.test(v.to.trim()) && (layout.swatches || {})[v.to.trim().slice(1)])) ? '' : 'a colour like #1E6194, or @ and a swatch name' });
-      if (got == null) return;
-      const r = await uiVerb('replaceColour', c.hex, got.to.trim()); coloursRender();
-      if (!r) return;
-      const n = r.replaced;
-      tell(`replaced in ${n} place${n === 1 ? '' : 's'}`);
-    });
-    acts.append(sel, rp);
-    row.append(chip, mid, acts);
-    list.appendChild(row);
-  });
-}
-const tintOfRef = ref => { const m = ref.match(/^@(.+?)(?:\s+(\d{1,3})%)?$/); const hx = m && (layout.swatches || {})[m[1].trim()];
-  if (!hx) return '#ccc'; if (typeof hx === 'object') return cssFill(ref); if (!m[2]) return hx; const p = +m[2] / 100, v = [1, 3, 5].map(i => parseInt(normHex(hx).slice(i, i + 2), 16));
-  return '#' + v.map(x => Math.round(255 - (255 - x) * p).toString(16).padStart(2, '0')).join(''); };
+// coloursRender (the Swatches panel) is in parts/swatches.js.
 $('file-loadstyles').addEventListener('click', () => {
   document.querySelectorAll('.pop:not(.docked)').forEach(p => { p.hidden = true; });
   loadStylesDialog();
 });
-$('colours').addEventListener('click', () => { const pop = $('colourspop'); if (pop.hidden) coloursRender(); togglePop(pop, $('colours')); });
+$('colours').addEventListener('click', () => {
+  if (sidePanelTool === 'colours') closeSide();     // in the left tray: bring it home first
+  const pop = $('colourspop'); if (pop.hidden) coloursRender(); togglePop(pop, $('colours'));
+});
 
 // ---------------------------------------------- styles from another report
 // InDesign's Load Styles (INDESIGN_PARITY.md 75): take text styles, object
@@ -21078,19 +20875,10 @@ $('ar-border').addEventListener('click', () => {
     }, { render: false });
     await commit();
   };
-  const none = document.createElement('button');
-  none.className = 'sw';
-  none.style.cssText = 'background:#fff url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath d=%27M1 9L9 1%27 stroke=%27%23C0392B%27/%3E%3C/svg%3E")';
-  none.title = 'No border';
-  none.addEventListener('click', () => strokePaint('none'));
-  grid.appendChild(none);
-  (M.palette || []).forEach(c => {
-    const b = document.createElement('button');
-    b.className = 'sw' + (c.toUpperCase() === (dsh.stroke || '').toUpperCase() ? ' on' : '');
-    b.style.background = c; b.title = c;
-    b.addEventListener('click', () => strokePaint(c));
-    grid.appendChild(b);
-  });
+  // The one picker (parts/swatches.js); a stroke takes a swatch, never a
+  // gradient. None is "none", which the engine reads as no stroke.
+  colourPicker(document, grid, { current: dsh.stroke && dsh.stroke !== 'none' ? dsh.stroke : '',
+    none: 'No border', onPick: c => strokePaint(c == null ? 'none' : c) });
   const bw = $('ar-bw');
   bw.value = dsh.sw ?? 0.02;
   const bwKnob = slideStep();
@@ -21387,7 +21175,6 @@ const gradOf = (stops, angle) => ({
 });
 
 let sideFillId = null;          // whose colour the panel is editing
-let sideColorsPanel = false;    // #side is the rail's Colors panel
 
 function closeSide() {
   // A docked picker has to go home to #bar BEFORE the panel is emptied — it is
@@ -21396,14 +21183,10 @@ function closeSide() {
   $('side-body').innerHTML = '';
   $('side').hidden = true;
   sideFillId = null;
-  sideColorsPanel = false;
-  $('colors').classList.remove('on');
 }
 
 function openColorPanel(id) {
   undockPanel();
-  $('colors').classList.remove('on');
-  sideColorsPanel = false;
   sideFillId = id;
   $('side').hidden = false;
   unfoldSide();
@@ -21465,6 +21248,11 @@ function openColorPanel(id) {
       results.insertBefore(head, host);
       const g = document.createElement('div'); g.className = 'cgrid'; results.appendChild(g);
       if (hexHit) dot(g, hexHit, hexHit, '', () => apply(hexHit));
+      // the report's own swatches first: "teal" finds Deep Teal before a default
+      Object.keys(swatches()).filter(n => n.toLowerCase().includes(t)
+        || (colourHex('@' + n) || '').toLowerCase().includes(t))
+        .forEach(n => dot(g, cssFill('@' + n), n + (isGradSwatch(n) ? ' (gradient)' : ` ${colourHex('@' + n)}`),
+          cur === '@' + n ? 'on' : '', () => apply('@' + n)));
       SOLID_DEFAULTS.filter(([n, c]) => n.includes(t) || c.toLowerCase().includes(t))
         .forEach(([n, c]) => dot(g, c, `${n} ${c}`, c.toUpperCase() === curHex ? 'on' : '', () => apply(c)));
       GRAD_DEFAULTS.filter(([n]) => n.includes(t)).forEach(([n, st, a]) =>
@@ -21491,35 +21279,33 @@ function openColorPanel(id) {
     if (ft.resettable) dot(own, '', ft.resetLabel || 'None', 'none', () => apply(null));
     if (cur) dot(own, cssFill(cur), 'Current', 'on', () => {});
 
-    // --- what the design already uses -------------------------------------
-    const inUse = colorsInUse();
-    if (inUse.length) {
-      const uh = document.createElement('h4');
-      uh.textContent = 'Colors in this design';
-      results.appendChild(uh);
-      const ug = document.createElement('div'); ug.className = 'cgrid'; results.appendChild(ug);
-      inUse.forEach(c => dot(ug, c, c, c === curHex ? 'on' : '', () => apply(c)));
-    }
+    // --- the report's swatches, palette, recent and other colours ---------
+    // (the one picker every colour control draws; parts/swatches.js). No
+    // contrast marks here: a box's words change to a readable colour with
+    // its fill (boxReadable), so they are the text colour picker's to give.
+    colourPicker(document, results, {
+      current: typeof cur === 'string' ? cur : '', onPick: apply, tools: false,
+      gradients: ft.label !== 'Colour',
+    });
 
-    // --- the report's own palette, then the generic defaults ---------------
-    if ((M.palette || []).length) {
-      const ph = document.createElement('h4');
-      ph.textContent = 'Report palette';
-      results.appendChild(ph);
-      const pg = document.createElement('div'); pg.className = 'cgrid'; results.appendChild(pg);
-      M.palette.forEach(c => dot(pg, c, c, c.toUpperCase() === curHex ? 'on' : '', () => apply(c)));
-    }
+    // --- generic colours, folded away: not the report's, so not first -----
+    const more = document.createElement('details');
+    more.className = 'side-more';
+    const sm = document.createElement('summary');
+    sm.textContent = 'More colours';
+    more.appendChild(sm);
+    results.appendChild(more);
     const dh = document.createElement('h4');
     dh.textContent = 'Default solid colors';
-    results.appendChild(dh);
-    const dg = document.createElement('div'); dg.className = 'cgrid'; results.appendChild(dg);
+    more.appendChild(dh);
+    const dg = document.createElement('div'); dg.className = 'cgrid'; more.appendChild(dg);
     SOLID_DEFAULTS.forEach(([n, c]) =>
       dot(dg, c, `${n} ${c}`, c.toUpperCase() === curHex ? 'on' : '', () => apply(c)));
 
     const gh = document.createElement('h4');
     gh.textContent = 'Default gradient colors';
-    results.appendChild(gh);
-    const gg = document.createElement('div'); gg.className = 'cgrid'; results.appendChild(gg);
+    more.appendChild(gh);
+    const gg = document.createElement('div'); gg.className = 'cgrid'; more.appendChild(gg);
     GRAD_DEFAULTS.forEach(([n, st, a]) =>
       dot(gg, cssFill(gradOf(st, a)), `${n} gradient`, '', () => apply(gradOf(st, a))));
   };
@@ -24868,26 +24654,8 @@ async function boot() {
     'import json\nfrom docsync.layout import HUB_FONTS\njson.dumps(HUB_FONTS)'));
   fxParams = JSON.parse(py.runPython(
     'import json\nfrom docsync.layout import EFFECT_PARAMS\njson.dumps(EFFECT_PARAMS)'));
-  // The text-colour popover: the report's own palette first, then the wheel.
-  const grid = $('ty-swgrid');
-  (M.palette || []).forEach(c => {
-    const b = document.createElement('button');
-    b.className = 'sw';
-    b.dataset.c = c.toUpperCase();
-    b.style.background = c;
-    b.title = c;
-    b.addEventListener('click', async () => {
-      if (ctlRunColour(c)) return;          // the selected words, not the box
-      setStyle(selected, { color: c });
-      markDirty(); await render(); showType(selected);
-    });
-    grid.appendChild(b);
-  });
-  const cust = document.createElement('button');
-  cust.className = 'sw custom';
-  cust.title = 'Custom colour…';
-  cust.addEventListener('click', () => $('ty-color').click());
-  grid.appendChild(cust);
+  // The text-colour popover is drawn each time it opens (colourPicker, in
+  // ty-colorbtn's click), so the swatches it offers are the report's now.
   $('ty-fx').innerHTML = '<option value="">no effect</option>'
     + Object.keys(fxParams).map(k => `<option value="${k}">${k}</option>`).join('');
   $('ty-font').innerHTML = '<option value="">font</option>'

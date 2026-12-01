@@ -1771,3 +1771,46 @@ points for type, typed units accepted.
     run keys yet; the type card's px stepper and the Spacing panel still set
     the box. `tests/editor/char-runs.spec.js`,
     `tests/editor/pilot-control-bar.spec.js`.
+92. **One colour picker, the Swatches panel, the topic colour. — CLOSED
+    2026-11-30.** Every colour control drew its own row before: the Fill
+    panel offered the palette and generic defaults but never a swatch, a
+    table cell the palette and a wheel, the type card the palette plus
+    swatches. Now one picker (`colourPicker`, `docsync/editor/parts/swatches.js`)
+    serves the Fill panel, the right-click fill and stroke, text colour,
+    table fill / text / border, a text box's border and a shape's border:
+    None, eyedropper, custom and save-as-swatch, then the swatches as a
+    ladder (each colour over its 60% and 30% tints), the binding's palette
+    colours no swatch names, Recent (the last eight picks per report, in
+    this browser), and colours the report sets that are not swatches yet.
+    A pick writes the swatch (`@Deep Teal 60%`), not its hex. Each chip is
+    named for a screen reader and the arrow keys move between chips (a
+    `keymap` row). In the text colour picker, a chip that would read under
+    4.5:1 on what the words sit on (`backdropOf`, Preflight's reading) is
+    marked and the ratio is said on hover; a fill gets no marks, since a
+    box's words change to a readable colour with its fill (`boxReadable`). The generic
+    default colours fold under More colours; list-marker and paragraph-rule
+    colour menus list the swatches by name (`fillColourSelect`).
+    A swatch picked for SELECTED words is written as its colour: a run
+    carries `color=#hex` (content.py's `CHAR_RUN_RE`), and `ctlRunColour`
+    used to upper-case `@Deep Teal` into `@DEEP TEAL`, which the run grammar
+    does not read, so the pick landed in the report as visible words.
+    The rail's Colors button and the toolbar's Colours in use are one
+    **Swatches** panel (`coloursRender`, also the dock's Swatches tab): the
+    topic colour and what it can become; every swatch with its uses (click
+    fills the selection, Edit… recolours or renames, Delete… hands its uses
+    to another swatch at the same tint or writes its colour in); the
+    colours not yet swatches (Select, Name…, Replace…, Name all); Delete
+    unused; the published palettes, folded. **The topic colour** is the
+    swatch called `Topic`: `applySchemeColor` (pilot `applyScheme`) sets
+    its value when a report has one, so everything wearing `@Topic` follows,
+    exactly, in one undo step; without one it still guesses as before. A
+    report with none is offered its colours to make one of
+    (`makeTopicCore`). Name all and Replace link only where the engine
+    reads a swatch (`linkablePath`: a one-colour key of resolve_swatches'
+    COLOR_KEYS, outside a chart); they used to write `@Name` into a chart's
+    colour list. On the bar, the Border button shows its colour as Fill
+    does, and a text box's Frame tab has Fill and Text colour side by side
+    (`#ty-fillbtn`, `#ty-colorbtn`): the fill/stroke proxy without the
+    container/text switch. Left: a chart's own colours stay hex (its panel
+    reads hex), named tints are not swatches of their own, and no `.ase`.
+    `tests/editor/swatches-picker.spec.js`.

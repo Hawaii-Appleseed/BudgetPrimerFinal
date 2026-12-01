@@ -5089,11 +5089,23 @@ def resolve_swatches(raw: dict) -> dict:
     for n, v in sw.items():
         if not re.fullmatch(r"[A-Za-z0-9 _-]{1,30}", str(n)):
             raise LayoutError(f"swatch {n!r}: a name of letters, digits, spaces, - and _")
-        if not isinstance(v, dict):
+        if not isinstance(v, dict) and not (isinstance(v, str) and v.strip().startswith("@")):
             _hex(v, f"swatch '{n}'")
     if not sw and "@" not in json.dumps(raw):
         return raw
-    solid = {n: v for n, v in sw.items() if not isinstance(v, dict)}
+    # A NAMED TINT (InDesign's tint swatch): a solid swatch whose value is
+    # another solid swatch at a strength, "Ash Card": "@Ash Grey 40%". One
+    # level: it names a plain colour, so redefining the parent moves the tint.
+    plain = {n: v for n, v in sw.items() if isinstance(v, str) and not v.strip().startswith("@")}
+    solid = dict(plain)
+    for n, v in sw.items():
+        if isinstance(v, str) and v.strip().startswith("@"):
+            m = SWATCH_RE.match(v.strip())
+            if not m or m.group(1).strip() not in plain:
+                raise LayoutError(f"swatch '{n}': {v!r} — a named tint names a plain colour swatch, "
+                                  f"as \"@Name 40%\" ({', '.join(sorted(plain)) or 'none are defined'})")
+            base = plain[m.group(1).strip()]
+            solid[n] = tint_hex(base, float(m.group(2))) if m.group(2) else _hex(base, f"swatch '{n}'")
 
     def ref(v, where, table):
         m = SWATCH_RE.match(v.strip())
@@ -5142,6 +5154,14 @@ def resolve_swatches(raw: dict) -> dict:
             return [walk(v, f"{where}[{i}]", key) for i, v in enumerate(o)]
         return o
     out = {k: (v if k == "swatches" else walk(v, k)) for k, v in raw.items()}
+    # The page / placed-element fill map ({"page.2": "#hex", "cover.logo": …})
+    # is keyed by element id, not by a colour key, so the walk above passed
+    # over it and "@Name" there reached the renderer unresolved — though a
+    # page's fill is one the editor offers swatches for (and may be a
+    # gradient swatch: _gradient_fill_path's "fill." case).
+    if isinstance(raw.get("fill"), dict):
+        out["fill"] = {k: (one(v, f"fill.{k}") if isinstance(v, str) else v)
+                       for k, v in raw["fill"].items()}
     return out
 
 
