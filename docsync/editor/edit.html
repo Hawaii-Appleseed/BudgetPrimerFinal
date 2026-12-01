@@ -3269,7 +3269,7 @@ function endnoteMenu(d, host, e) {
     m.appendChild(b);
   };
   buildEndnoteRows(d, m, host, range);
-  d.body.appendChild(m); menuUp(true);
+  d.body.appendChild(m); menuUp(true, d, m);
   // Nudge back on-screen if it would spill off the right/bottom edge.
   const r = m.getBoundingClientRect(), vw = (d.defaultView || window).innerWidth, vh = (d.defaultView || window).innerHeight;
   if (r.right > vw) m.style.left = (e.clientX + (d.defaultView || window).scrollX - r.width) + 'px';
@@ -3393,7 +3393,7 @@ function textMenu(d, host, e) {
     sep();
     item('Delete text box', () => deleteOpenBox(d, 'text.' + openBox.id));
   }
-  d.body.appendChild(m); menuUp(true);
+  d.body.appendChild(m); menuUp(true, d, m);
   const r = m.getBoundingClientRect(), vw = (d.defaultView || window).innerWidth, vh = (d.defaultView || window).innerHeight;
   if (r.right > vw) m.style.left = (e.clientX + (d.defaultView || window).scrollX - r.width) + 'px';
   if (r.bottom > vh) m.style.top = (e.clientY + (d.defaultView || window).scrollY - r.height) + 'px';
@@ -4502,7 +4502,56 @@ function closeMenu(d) {
  *  and could land over the menu opened beside it (the Animate submenu's speed
  *  slider sat under the type bar). While a menu is open the card stands
  *  aside; closeMenu, and a fresh document, bring it back. */
-const menuUp = on => document.body.classList.toggle('ds-menu-up', on);
+const menuUp = (on, d, m) => {
+  document.body.classList.toggle('ds-menu-up', on);
+  if (on && d && m) menuFit(d, m);
+};
+/** A menu in the report's page keeps its SCREEN size and stays in view.
+ *  The page is drawn scaled (applyZoom's scale(curScale) on the frame), and
+ *  a menu inside it scaled with it: at 50% its swatches were 7px. So it is
+ *  scaled back by 1/curScale, from its top-left corner, before its opener
+ *  measures it; its height is capped at the view's and it scrolls; and once
+ *  its opener has placed it, it is moved back inside the view: a tall menu
+ *  (a table cell's is 835px) was pushed above the visible frame, its Copy,
+ *  Paste and Delete out of reach. */
+function menuFit(d, m) {
+  const s = curScale || 1, v = menuView(d);
+  m.style.transformOrigin = '0 0';
+  m.style.transform = s === 1 ? '' : `scale(${1 / s})`;
+  // A cap of the menu's own (the endnote list's) stands when it is tighter.
+  const cap = Math.max(160, (v.bottom - v.top - 16) * s);
+  const own = parseFloat((d.defaultView || window).getComputedStyle(m).maxHeight);
+  if (!(own <= cap)) m.style.maxHeight = cap + 'px';
+  m.style.overflowY = 'auto';
+  (d.defaultView || window).requestAnimationFrame(() => menuKeepInView(d, m));
+}
+/** The part of the report's frame a person can see and click, in the frame's
+ *  own coordinates: the stage clips it, and the page strip (#rail) lies over
+ *  its foot, so an item placed there could not be clicked. */
+function menuView(d) {
+  const w = d.defaultView || window, s = curScale || 1;
+  const out = $('out').getBoundingClientRect(), st = $('stage').getBoundingClientRect();
+  let top = Math.max(0, (st.top - out.top) / s), bottom = Math.min(w.innerHeight, (st.bottom - out.top) / s);
+  const left = Math.max(0, (st.left - out.left) / s), right = Math.min(w.innerWidth, (st.right - out.left) / s);
+  const rail = $('rail');
+  if (rail && !rail.hidden) {
+    const r = rail.getBoundingClientRect();
+    if (r.height && r.top < out.bottom && r.bottom > out.top) bottom = Math.min(bottom, (r.top - out.top) / s);
+  }
+  return { top, bottom, left, right };
+}
+function menuKeepInView(d, m) {
+  if (!m.isConnected) return;
+  const v = menuView(d), pad = 8;
+  const r = m.getBoundingClientRect();
+  let dx = 0, dy = 0;
+  if (r.right > v.right - pad) dx = v.right - pad - r.right;
+  if (r.left + dx < v.left + pad) dx = v.left + pad - r.left;
+  if (r.bottom > v.bottom - pad) dy = v.bottom - pad - r.bottom;
+  if (r.top + dy < v.top + pad) dy = v.top + pad - r.top;
+  if (dx) m.style.left = ((parseFloat(m.style.left) || 0) + dx) + 'px';
+  if (dy) m.style.top = ((parseFloat(m.style.top) || 0) + dy) + 'px';
+}
 
 /** Every menu cancels mousedown to keep the editor focused: without it the
  *  click blurs the text being edited, commits it, and the caret the menu was
@@ -4542,6 +4591,7 @@ function submenuRow(d, parent, label, build) {
     child.addEventListener('mousedown', menuKeepFocus);
     build(child);
     d.body.appendChild(child);
+    menuFit(d, child);                 // screen size whatever the zoom, kept in view
     const r = b.getBoundingClientRect();
     const sx = (d.defaultView || window).scrollX, sy = (d.defaultView || window).scrollY;
     child.style.left = (r.right + sx - 2) + 'px';
@@ -4634,7 +4684,7 @@ function pageMenu(d, pg, e) {
   }
   sep();
   submenuRow(d, m, 'Page colour ▸', sub => fillRow(d, sub, pageFillId(pid)));
-  d.body.appendChild(m); menuUp(true);
+  d.body.appendChild(m); menuUp(true, d, m);
   const r = m.getBoundingClientRect(), vw = (d.defaultView || window).innerWidth, vh = (d.defaultView || window).innerHeight;
   if (r.right > vw) m.style.left = (e.clientX + (d.defaultView || window).scrollX - r.width) + 'px';
   if (r.bottom > vh) m.style.top = (e.clientY + (d.defaultView || window).scrollY - r.height) + 'px';
@@ -4961,7 +5011,7 @@ function layerMenu(d, el, e) {
       }, { render: false });
       paintSel(d);
     });
-    d.body.appendChild(m); menuUp(true);
+    d.body.appendChild(m); menuUp(true, d, m);
     return;
   }
 
@@ -5598,7 +5648,7 @@ function layerMenu(d, el, e) {
       });
     });
   }
-  d.body.appendChild(m); menuUp(true);
+  d.body.appendChild(m); menuUp(true, d, m);
 }
 
 function contextify(d, roots) {
@@ -7065,7 +7115,7 @@ function openTglSpeedPopover(d, anchorBtn, tb) {
   });
   w.appendChild(r);
   m.appendChild(w);
-  d.body.appendChild(m); menuUp(true);
+  d.body.appendChild(m); menuUp(true, d, m);
   const rect = anchorBtn.getBoundingClientRect();
   const sx = (d.defaultView || window).scrollX, sy = (d.defaultView || window).scrollY;
   m.style.left = (rect.left + sx) + 'px';
@@ -7622,7 +7672,7 @@ function tableMenu(d, td, e) {
   }, !t.flow, true);
   item('sliders', 'Table styles…', '', () => openTablePanel(idOf(tableEl)), true, true);
 
-  d.body.appendChild(m); menuUp(true);
+  d.body.appendChild(m); menuUp(true, d, m);
   const r = m.getBoundingClientRect(), vw = (d.defaultView || window).innerWidth, vh = (d.defaultView || window).innerHeight;
   if (r.right > vw) m.style.left = (e.clientX + (d.defaultView || window).scrollX - r.width) + 'px';
   if (r.bottom > vh) m.style.top = Math.max(4,
@@ -9942,7 +9992,7 @@ function citeMarkerPopover(d, a) {
     const where = citeWhere(a, num);
     item('Remove this citation', () => removeCitationAt(where, sid, num));
   }
-  d.body.appendChild(m); menuUp(true);
+  d.body.appendChild(m); menuUp(true, d, m);
   const win = d.defaultView || window;
   const r = a.getBoundingClientRect();
   m.style.left = (r.left + win.scrollX - 8) + 'px';
@@ -13217,7 +13267,11 @@ function arrangeStrip(d) {
   // still be there to place the next one.
   if (!$('side').hidden && !sidePanelTool) {
     if (canFill) { if (sideFillId !== fillId) openColorPanel(fillId); }
-    else if (!selIds.size) closeSide();
+    // Selected something it cannot fill (words, a group of several): it is
+    // no longer about anything selected, so it goes. It used to stay open on
+    // the last object, and a swatch picked "for" the new selection
+    // recoloured the old one.
+    else if (!(selIds.size === 1 && selIds.has(sideFillId))) closeSide();
   }
   if (canFill) {
     const ft = fillTargets(fillId);
@@ -16474,7 +16528,7 @@ function guideMenu(d, pg, axis, idx, e) {
   item(guidesLocked ? 'Unlock guides' : 'Lock guides', () => $('guidelock').click());
   item('Hide guides', () => $('guideshow').click());
   item('Clear all guides', () => clearAllGuides());
-  d.body.appendChild(m); menuUp(true);
+  d.body.appendChild(m); menuUp(true, d, m);
   const r = m.getBoundingClientRect();
   if (r.right > win.innerWidth) m.style.left = (e.clientX + win.scrollX - r.width) + 'px';
   if (r.bottom > win.innerHeight) m.style.top = (e.clientY + win.scrollY - r.height) + 'px';
@@ -20215,14 +20269,21 @@ function styleHousekeeping(host, scope, name, after) {
   }, !name);
   btn('Delete unused…', 'Styles and swatches nothing in this report uses', () => deleteUnusedDialog().then(after));
 }
-async function deleteUnusedDialog() {
+/** opts.focus: 'swatches' (the Swatches panel's own button) deletes the
+ *  unused swatches by default and leaves the styles at Keep: a report's
+ *  house text styles are often unused in a new report and are not what that
+ *  button is about. With no focus every kind defaults to Delete, as before. */
+async function deleteUnusedDialog(opts = {}) {
   const un = unusedStyles();
   const LAB = { text: 'Text styles', object: 'Object styles', cell: 'Cell styles', swatches: 'Swatches' };
-  const fields = Object.keys(LAB).filter(k => un[k].length).map(k => ({ name: k, type: 'select', value: 'delete',
+  const fields = Object.keys(LAB).filter(k => un[k].length).map(k => ({ name: k, type: 'select',
+    value: !opts.focus || opts.focus === k ? 'delete' : 'keep',
     label: `${LAB[k]}: ${un[k].slice(0, 5).join(', ')}${un[k].length > 5 ? ` and ${un[k].length - 5} more` : ''}`,
     options: [{ value: 'delete', label: `Delete these ${un[k].length}` }, { value: 'keep', label: 'Keep them' }] }));
   if (!fields.length) { tell('every style and swatch is in use'); return; }
-  const how = await dsForm('Delete unused styles', fields, { okLabel: 'Delete', danger: true });
+  if (opts.focus) fields.sort((a, b) => (b.name === opts.focus) - (a.name === opts.focus));
+  const how = await dsForm(opts.focus === 'swatches' ? 'Delete unused swatches' : 'Delete unused styles', fields,
+    { okLabel: 'Delete', danger: true });
   if (!how) return;
   const kinds = Object.keys(how).filter(k => how[k] === 'delete');
   if (!kinds.length) return;
@@ -21212,6 +21273,12 @@ function openColorPanel(id) {
   // moment a colour exists to clear, instead of staying stuck on whatever
   // was true when the panel opened.
   const apply = async v => {
+    // The panel is about `id`; if that is no longer what is selected (the
+    // selection moved without the panel hearing it), a pick must not land
+    // on it.
+    const live = selIds.size ? (selIds.size === 1 ? [...selIds][0] : null)
+      : selPage != null ? pageFillId(selPage) : null;
+    if (live !== id) { closeSide(); tell('the selection changed — open Fill again for what is selected now'); return; }
     await changeDoc(() => { fillTargets(id).set(v); });
     paintSel($('out').contentDocument);
     // Refresh which swatch reads as current — but NOT by rebuilding the
