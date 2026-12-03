@@ -46,9 +46,10 @@
   anywhere until you press it.
 -->
 <style>
-  :root { --ink:#2F3E46; --sage:#6B9E78; --deep:#52796F; --chrome:#334049;
-          --chrome2:#3B4A54; --line:#4B5C66; --ctl:#455460; --ctl-line:#57686F;
-          --txt:#EDF2EF; --dim:#A9BCB4;
+  :root { --ink:#2F3E46; --sage:#6B9E78; --deep:#52796F; --chrome:#FBFCFA;
+          --chrome2:#FBFCFA; --line:#DCE2DA; --ctl:#fff; --ctl-line:#CFD8CF;
+          --txt:#2F3E46; --dim:#64746F;
+          --on-dark:#EDF2EF; --on-dark-dim:#A9BCB4;   /* words on the few surfaces that stay dark: tooltips, the focus pill */
           /* One number for the tool rail's width: #leftrail is that wide, and
              the floating panel starts exactly where it ends. */
           --rail-w:48px;
@@ -90,9 +91,9 @@
           --hover:#E6EFE9;          /* under the pointer */
           --pressed:#D9E7DE;        /* under a press */
           --focus:rgba(107,158,120,.6);   /* the focus ring, 2px */
-          /* Dark chrome (the menu bar, the rail, the dock's icons). */
-          --chrome-hover:rgba(255,255,255,.14);
-          --ctl-hover:#4B5B68;      /* a bar button under the pointer */
+          /* The chrome (the menu bar, the rail, the dock's icons): light since 2026-12, one surface with the Control bar. */
+          --chrome-hover:rgba(47,62,70,.09);
+          --ctl-hover:#E9EFE8;      /* a bar button under the pointer */
           /* Motion: two durations and one curve. Only opacity and transform
              (scale, translate) move; colours cross-fade. Nothing here lays out. */
           --dur-1:120ms;            /* hover, press, a control changing state */
@@ -162,7 +163,7 @@
          background:var(--canvas); }
 
   /* -- hover tooltips ------------------------------------------------------ */
-  #tt { position:fixed; z-index:var(--z-tip); background:var(--ink); color:var(--txt);
+  #tt { position:fixed; z-index:var(--z-tip); background:var(--ink); color:var(--on-dark);
         font:12px/1.3 system-ui, sans-serif; padding:4px 8px; border-radius:5px;
         pointer-events:none; white-space:nowrap; box-shadow:var(--shadow-card); }
   #tt::after { content:""; position:absolute; left:50%; margin-left:-4px;
@@ -185,7 +186,7 @@
      number below is a few pixels taken back from padding and gaps rather
      than a control removed. */
   #bar { position:relative; display:flex; gap:5px; align-items:center; padding:8px 10px;
-         background:var(--chrome); color:var(--txt); flex-wrap:nowrap;
+         background:var(--chrome); color:var(--txt); flex-wrap:nowrap; border-bottom:1px solid var(--line);
          /* Last resort, for a window narrow enough that even the tightened
             row runs long: the overflow SCROLLS instead of being clipped, so
             Publish is reachable rather than simply gone. No visible bar (it
@@ -404,7 +405,7 @@
   #ctl #ty-reset { margin-left:0; }
   #ctl .ty-sep, #ctl .bar-sep { width:1px; height:16px; margin:0 3px; background:var(--hairline); }
   #ctl .ty-key, #ctl .ar-count { background:#EEF3EF; color:#6B7C74; border-radius:var(--r-ctl);
-         padding:3px 8px; font:500 12px ui-monospace, monospace; }
+         padding:3px 8px; font:500 12px system-ui; }
   #ctl #ar-del { color:#C0603F; }
   #ctl #ar-del:hover { background:#F8E7E2; }
   /* Pop-ups that hang out of the bar (text styles, box options …): the bar's own button
@@ -448,8 +449,8 @@
   #stat.live-idle:not(.err) { font-size:0; opacity:.9; padding-left:4px;
         flex:0 0 auto; margin-right:auto; }
   #stat.live-idle:not(.err)::before { content:''; display:inline-block; width:7px; height:7px;
-        border-radius:50%; background:#5FC27E; margin-right:6px; vertical-align:1px; }
-  #stat.live-idle:not(.err)::after { content:'Live'; font-size:12px; color:#CFE0D8; }
+        border-radius:50%; background:#3FA463; margin-right:6px; vertical-align:1px; }
+  #stat.live-idle:not(.err)::after { content:'Live'; font-size:12px; color:var(--dim); }
   #bar > button, #bar > span:not(#stat) { flex:none; }
   /* Zoom (Fit / 100 / 125 / 150) hidden for now — kept in the DOM so wiring
      stays intact. !important beats the later #zoom{display:inline-flex} rule;
@@ -541,9 +542,9 @@
   body.ds-focus { --rail-w:0px; --dock-w:0px; --strip-h:0px; }
   #focus-pill { position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:var(--z-float); display:none;
                 align-items:center; gap:10px; padding:7px 8px 7px 16px; border:0; border-radius:999px; cursor:pointer;
-                background:rgba(47,62,70,.92); color:var(--txt); font:13px system-ui;
+                background:rgba(47,62,70,.92); color:var(--on-dark); font:13px system-ui;
                 box-shadow:var(--shadow-pop); }
-  #focus-pill kbd { font:12px system-ui; color:var(--dim); }
+  #focus-pill kbd { font:12px system-ui; color:var(--on-dark-dim); }
   #focus-pill b { font:600 13px system-ui; padding:5px 12px; border-radius:999px; background:var(--sage); color:#fff; }
   #focus-pill:hover b { background:#7DB08A; }
   body.ds-focus #focus-pill { display:flex; }
@@ -618,7 +619,7 @@
                  Its pop-ups are position:fixed, so not cut. */
               overflow-y:auto; overflow-x:hidden; scrollbar-width:none; }
   #leftrail::-webkit-scrollbar { display:none; }
-  #leftrail .rsep { width:22px; height:1px; margin:4px 0; background:rgba(255,255,255,.12); flex:none; }
+  #leftrail .rsep { width:22px; height:1px; margin:4px 0; background:var(--line); flex:none; }
   #rail-pins { display:flex; flex-direction:column; align-items:center; gap:3px; }
   #rail-pins > .fit-off { display:none !important; }   /* a pin that does not fit the window's height (railFit); the + reaches it */
   #rail-cmds { display:none; }
@@ -654,11 +655,11 @@
      pinned from it ADD something. And the control that puts the rail away sits
      at its foot, where the right dock keeps its own. Every button is still
      34px; the tools only close the 3px between them. */
-  #leftrail > .tool { background:rgba(255,255,255,.07); border-radius:0; }
+  #leftrail > .tool { background:rgba(47,62,70,.06); border-radius:0; }
   #leftrail > .tool + .tool { margin-top:-3px; }
   #leftrail > #tool-select { border-radius:var(--r-ctl) var(--r-ctl) 0 0; }
   #leftrail > #tool-hand { border-radius:0 0 var(--r-ctl) var(--r-ctl); }
-  #leftrail > .tool:hover { background:rgba(255,255,255,.16); }
+  #leftrail > .tool:hover { background:rgba(47,62,70,.13); }
   #leftrail > .tool.on, #leftrail > .tool.on:hover { background:var(--sage); border-radius:var(--r-ctl); }
   #leftrail > .rail-end { margin-top:auto; }
   /* + : the way into everything else. Filled, so it reads as the one action. */
@@ -729,9 +730,9 @@
   #pal-foot kbd { padding:2px 6px; margin-right:4px; color:#3E5159; background:#fff; }
   /* A boot failure is the one status the row must not quietly ellipsis away:
      it is the only thing on screen telling you why nothing works. */
-  #stat.err { opacity:1; color:#FFD9D4; font-weight:600; cursor:help; }
-  .ds-id { font:11.5px ui-monospace,monospace; color:var(--dim);
-           background:rgba(255,255,255,.07); padding:2px 8px; border-radius:99px; }
+  #stat.err { opacity:1; color:#B3412F; font-weight:600; cursor:help; }
+  .ds-id { font:500 12px system-ui; color:var(--dim);
+           background:rgba(47,62,70,.06); padding:2px 8px; border-radius:99px; }
   /* Was a filled #C0392B pill: the most saturated thing in the window, held
      there permanently by a condition you fix when you get to it. A standing
      alarm stops being read — the same argument docsync/check.py makes about
@@ -934,7 +935,7 @@
   #srcpanel header .src-spacer { flex:1; }
   .src-x { background:none; border:0; color:#C7D5CD; font-size:15px; cursor:pointer;
     padding:5px 7px; border-radius:50%; line-height:1; }
-  .src-x:hover { background:var(--chrome-hover); color:#fff; }
+  .src-x:hover { background:var(--chrome-hover); color:var(--txt); }
   .src-new { background:var(--sage); color:#fff; border:0; border-radius:var(--r-ctl);
     padding:6px 13px; cursor:pointer; font:600 12.5px system-ui; }
   .src-new:hover { background:#7FB08B; }
@@ -944,7 +945,7 @@
   .src-endnotes { background:transparent; color:#E8EDE6; border:1px solid rgba(255,255,255,.34);
     border-radius:var(--r-ctl); padding:6px 11px; cursor:pointer; font:600 12.5px system-ui;
     margin-right:6px; white-space:nowrap; }
-  .src-endnotes:hover:not(:disabled) { background:var(--chrome-hover); color:#fff; }
+  .src-endnotes:hover:not(:disabled) { background:var(--chrome-hover); color:var(--txt); }
   .src-endnotes:disabled { opacity:.5; cursor:default; border-style:dashed; }
   /* Filter bar: 21 sources is a scroll, so finding one is the primary act. */
   .src-tools { display:flex; align-items:center; gap:8px; padding:10px 14px;
@@ -1065,8 +1066,8 @@
      never deep, never even bold. Exactly the trap the #bar > button rule
      above warns about, and the one #agentnote and the [hidden] rule already
      fell into. Two ids fixes it the same way they were fixed. */
-  #bar > #publish { background:rgba(82,121,111,.24); border-color:var(--deep);
-             color:#D3E4DC; font-weight:600; }
+  #bar > #publish { background:rgba(82,121,111,.12); border-color:var(--deep);
+             color:#35594F; font-weight:600; }
   #bar > #publish:hover:not(:disabled) { background:var(--deep); border-color:var(--deep); color:#fff; }
   /* …and filled once autosave has taken Save off the bar (hubSaveLabel), where
      Publish IS the primary thing left in the group. :has() on the parent
@@ -1168,8 +1169,8 @@
              at .6, two fifths of the page came through unblurred, so a cover's headline could be
              read behind the thumbnails, one thing drawn on another. The strip is still
              translucent and still dimmed at rest; what is under it is now only colour. */
-          background:rgba(51,64,73,.82);
-          border-top:1px solid rgba(255,255,255,.09);
+          background:rgba(251,252,250,.88);
+          border-top:1px solid var(--line);
           opacity:.79;
           transition:opacity var(--dur-2) var(--ease), background-color var(--dur-2) var(--ease);
           /* The band passes clicks; only the CONTROLS in it take them. Floating
@@ -1183,7 +1184,7 @@
   /* :focus-within as well as :hover — reaching the strip by keyboard has to
      bring it up too, or Tab lands you on a control you cannot see. */
   #rail:hover, #rail:focus-within, #rail.dragging {
-          opacity:1; background:rgba(51,64,73,.92); }
+          opacity:1; background:rgba(251,252,250,.96); }
   /* The strip's frost: the band of canvas under the open strip, blurred until nothing in it
      can be read, and nothing else (no fill, no clicks). Just under the strip in the same
      layer (it comes first in the body, as the strip is the body's own child), as wide as the strip is in every arrangement. */
@@ -1887,7 +1888,7 @@
   .ty-seg button.on { position:relative; z-index:var(--z-raise); }
   #ty-reset { margin-left:auto; color:var(--dim); }
   #ty-reset:hover { color:#fff; }
-  .ty-key { font:11.5px ui-monospace,monospace; color:var(--dim); max-width:170px;
+  .ty-key { font:500 12px system-ui; color:var(--dim); max-width:170px;
             overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
             background:rgba(255,255,255,.07); padding:3px 9px; border-radius:99px; }
   .ty-sep { width:1px; height:20px; background:var(--line); margin:0 4px; }
@@ -1924,7 +1925,7 @@
   #ty-colorbtn .A, #ar-fill .A { color:#2F3E46; }
   /* effect parameter chips */
   .ty-num { display:inline-flex; align-items:center; gap:4px; font:11.5px system-ui;
-            color:var(--dim); background:rgba(255,255,255,.05); border-radius:var(--r-ctl);
+            color:var(--dim); background:rgba(47,62,70,.05); border-radius:var(--r-ctl);
             padding:0 0 0 7px; }
   .ty-num input[type=number] { border:0; background:none; width:48px; }
   #ty-fxp { display:inline-flex; gap:5px; align-items:center; }
@@ -2193,7 +2194,7 @@
   #zoom button:last-child { border-radius:0 var(--r-ctl) var(--r-ctl) 0; }
   #zoom button.on { background:var(--sage); border-color:var(--sage); color:#fff;
         position:relative; z-index:var(--z-raise); }
-  .ar-count { font:11.5px ui-monospace,monospace; color:var(--dim);
+  .ar-count { font:500 12px system-ui; color:var(--dim);
         background:rgba(255,255,255,.07); padding:3px 9px; border-radius:99px;
         max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .ar-lab { font:11px system-ui; color:var(--dim); margin-left:2px; }
@@ -2617,8 +2618,8 @@
   #bar > :is(#file, #view, #check, #zoombtn, #mode):hover { background:var(--chrome-hover); border-color:transparent; }
   #bar:has(#filepop:not([hidden]), #openpop:not([hidden]), #resizepop:not([hidden]), #downloadpop:not([hidden])) > #file,
   #bar:has(#viewpop:not([hidden])) > #view, #bar:has(#checkpop:not([hidden])) > #check,
-  #bar:has(#zoompop:not([hidden])) > #zoombtn { background:var(--ctl-hover); border-color:var(--ctl-line); color:#fff; }
-  #bar > button:focus-visible { outline:2px solid #BFE0C7; outline-offset:1px; }
+  #bar:has(#zoompop:not([hidden])) > #zoombtn { background:var(--ctl-hover); border-color:var(--ctl-line); color:var(--txt); }
+  #bar > button:focus-visible { outline:2px solid var(--focus); outline-offset:1px; }
   /* Undo and redo: drawn arrows. The two characters they were (U+21B6, U+21B7)
      come from whatever font has them, and here that was a thin hook a third
      the size of its button. The characters stay in the markup for a reader
