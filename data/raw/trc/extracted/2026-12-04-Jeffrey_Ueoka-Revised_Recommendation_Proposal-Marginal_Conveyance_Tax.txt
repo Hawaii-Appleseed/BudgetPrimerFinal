@@ -1,0 +1,245 @@
+
+===== page 1 =====
+Objective:
+Provide conveyance tax relief to Hawai‘i homeowners by eliminating the “cliff” in the current
+conveyance tax rate structure, lowering the tax on the sale of a home to an owner-occupant at the
+prices most local families pay, keeping total conveyance tax collections roughly revenue neutral, and
+preventing inflation from pushing ordinary home sales into higher brackets. The recommended
+adjustment is a rate-structure change only and does not dedicate conveyance tax revenue to any
+special fund.
+Recommendation:
+Restructure the conveyance tax on the sale of residential property to a marginal rate system, under
+which each rate applies only to the portion of value within that rate’s bracket. Adopt the rate schedule
+the Department of Taxation presented to the Commission as “Revenue Neutral Marginal Rates 2,”
+under which the tax on the sale of a home to an owner-occupant is lower than or equal to the tax
+under current law at every price below approximately $8.8 million, and which the Department
+estimates would change total collections by about +$1 million a year. Index the bracket thresholds
+to inflation. Make no change to the disposition of conveyance tax revenues.
+Narrative:
+Currently, Hawai‘i’s conveyance tax is imposed on the actual and full consideration paid for a transfer
+of real property at a rate per $100 that increases with the value of the property.1 Once the
+consideration crosses a bracket threshold, the higher rate applies to the entire consideration, not
+just the portion above the threshold. A separate, higher schedule applies to the sale of a
+condominium or single-family residence when the purchaser is ineligible for a county homeowner’s
+exemption on property tax.2 These rates have not been updated since 2009.3 The relevant distinction
+is eligibility for the homeowner’s exemption, not residency, and the tax is generally owed by the
+seller.4 In fiscal year 2025, the conveyance tax raised $96.0 million, about 0.8 percent of all tax
+collections tracked by the Department of Taxation.5
+The flat-rate structure produces sharp jumps in tax at each threshold. The conveyance tax on the sale
+of a home to an owner-occupant for $999,999 is $2,000; at $1,000,000 it is $3,000, so the increase
+in tax exceeds the increase in price. At $1,100,000, the tax is $3,300.6 These cliffs fall most heavily in
+1 HAW. REV. STAT. § 247-2(1).
+2 Id. § 247-2(2).
+3 2009 HAW. SESS. LAWS Act 59; see also H.B. 1410, H.D. 2, 33d Leg., Reg. Sess. § 1 (Haw. 2025).
+4 DYLAN T. MOORE & NICHOLAS LACOSTE, UNIVERSITY OF HAWAI‘I ECONOMIC RESEARCH ORGANIZATION, ON HAWAI‘I’S TAX
+SYSTEM 129 & n.70 (2026) (final report prepared for the Hawai‘i Tax Review Commission, Nov. 21, 2026) (citing
+HAW. REV. STAT. § 247-2(1)–(2) and Form P-64A Instructions).
+5 Id. at 12 tbl. 1.1, 107–08.
+6 HAW. REV. STAT. § 247-2(1); see MOORE & LACOSTE, supra note 4, at 129–30 & fig. 5.3; see also Arjuna Heim,
+Marginal Conveyance Tax Rates Advantage Hawai‘i Local Homeowners, HAWAI‘I APPLESEED CTR. FOR L. & ECON.
+
+===== page 2 =====
+the $600,000 to $2 million range, where most local owner-occupant purchases occur. The University
+of Hawai‘i Economic Research Organization (UHERO), in its report to this Commission, explains that
+a buyer and seller can avoid the jump by agreeing on a price below the threshold, and that some sales
+will not happen at all when the jump exceeds the gain from the sale.7 Studies of the $1 million
+“mansion tax” in New York and New Jersey found sales clustered just below the threshold and fewer
+sales above it than expected.8 UHERO reports that Hawai‘i sales data likewise show prices shifting
+below the bracket thresholds.9 Because the thresholds are not indexed, ordinary appreciation also
+moves moderately priced homes into higher brackets over time, raising the tax without any legislative
+action.10
+The tax also bears on homeowners when they sell. Because it is collected only when property
+changes hands, a transfer tax creates an incentive to delay a sale, and studies elsewhere find that
+transfer taxes reduce how often households move; in the United Kingdom, a rate increase from 1 to
+3 percent lowered the share of households moving in a year by about 37 percent.11 Much of a transfer
+tax appears to fall on sellers, including where the law makes the buyer pay it.12 Lower and smoother
+rates on sales to owner-occupants therefore benefit both local buyers and the homeowners who sell
+to them, including families trading up or down within Hawai‘i.
+A marginal rate system eliminates the cliffs in the same way Hawai‘i’s income tax brackets do: each
+rate applies only to the portion of value within its bracket.13 UHERO identifies this approach as an
+option that “removes the jump in tax at each threshold,” and notes that Washington State has taxed
+real estate sales this way since 2020.14 The recommended schedule, which the Department of
+Taxation presented to the Commission on November 30, 2026 as “Revenue Neutral Marginal Rates
+2,” retains the existing seven value brackets, which are familiar to the Department, escrow
+companies, and practitioners, but applies the rates marginally.15 For sales to owner-occupants, the
+recommended schedule is:
+JUST. (Feb. 19, 2025), https://hiappleseed.org/blog/marginal-conveyance-tax-rates-advantage-hawaii-local-
+homeowners.
+7 MOORE & LACOSTE, supra note 4, at 130.
+8 Id. (discussing Wojciech Kopczuk & David Munroe, Mansion Tax: The Effect of Transfer Taxes on the
+Residential Real Estate Market, 7 Am. Econ. J.: Econ. Pol’y 214 (2015)).
+9 Id. at 13 n.35.
+10 H.B. 1410, H.D. 2, 33d Leg., Reg. Sess. § 1 (Haw. 2025).
+11 MOORE & LACOSTE, supra note 4, at 13, 129, 131 (discussing Christian A.L. Hilber & Teemu Lyytikäinen,
+Transfer Taxes and Household Mobility: Distortion on the Housing or Labor Market?, 101 J. Urb. Econ. 57
+(2017)).
+12 Id. at 131.
+13 HAW. REV. STAT. § 235-51.
+14 MOORE & LACOSTE, supra note 4, at 132 & n.79, 134 tbl. 5.2. UHERO presents this as an option and makes no
+recommendation; it notes that a marginal schedule would still leave an incentive to delay a sale. Id. at 1, 132.
+15 BAYBARS KARACAOVALI, HAW. DEP’T OF TAXATION, REVENUE ESTIMATES: MARGINAL RATE STRUCTURE FOR CONVEYANCE
+TAX 4 (presentation to the Hawai‘i Tax Review Commission, Nineteenth Meeting, Nov. 30, 2026).
+
+===== page 3 =====
+Value of property Marginal rate per Tax computation
+$100
+Less than $600,000 $0.10 $0.10 per $100
+$600,000 – $999,999 $0.20 $600 + $0.20 per $100 over $600,000
+$1,000,000 – $1,999,999 $0.40 $1,400 + $0.40 per $100 over $1,000,000
+$2,000,000 – $3,999,999 $0.70 $5,400 + $0.70 per $100 over $2,000,000
+$4,000,000 – $5,999,999 $0.90 $19,400 + $0.90 per $100 over $4,000,000
+$6,000,000 – $9,999,999 $1.50 $37,400 + $1.50 per $100 over $6,000,000
+$10,000,000 or more $2.00 $97,400 + $2.00 per $100 over $10,000,000
+Revenue Neutral Marginal Rates 2: owner-occupant schedule (purchaser eligible for a county homeowner’s exemption).
+Through $6 million, each base amount is set at or below the current flat tax just below the next
+threshold. As a result, the tax on the sale of a home to an owner-occupant is lower than or equal to
+the tax under current law at every price below approximately $8.8 million, and the largest percentage
+savings fall between $600,000 and $2 million. At a sale price of $1 million, the conveyance tax on
+a sale to an owner-occupant would fall from $3,000 to $1,400, a savings of $1,600, or about 53
+percent. Above $6 million, the rates of 1.50 and 2.00 percent recover part of the revenue from the
+small number of luxury owner-occupant sales, so that sales above approximately $8.8 million would
+be taxed somewhat more than today. The first-bracket rate of $0.10 per $100 is unchanged, so entry-
+level sales are unaffected. Owner-occupant status would continue to turn on eligibility for the county
+homeowner’s exemption, a test the Department, escrow companies, and the counties already
+administer.
+Marginal conveyance tax rates have been proposed before. House Bill 1410 (2025) and Senate Bill
+3028 (2026) each would have restructured the conveyance tax to a marginal rate system,16 and a
+marginal structure was a core recommendation of the 2025 Act 279 Working Group’s interim report.17
+Neither bill was enacted. Both bills, however, also raised the tax on some sales to owner-occupants,
+because they were designed in part to generate new revenue for designated funds.18 The comparison
+below shows the conveyance tax on the sale of a home to an owner-occupant under each approach:
+Sale price Current law Recommended H.B. 1410 H.D. 2 S.B. 3028 H.D. 2
+$750,000 $1,500 $900 $1,125 $1,050
+$1,000,000 $3,000 $1,400 $2,000 $1,800
+$1,100,000 $3,300 $1,800 $2,600 $2,250
+$1,500,000 $4,500 $3,400 $5,000 $4,050
+$1,900,000 $5,700 $5,000 $7,400 $5,850
+$2,500,000 $12,500 $8,900 $12,250 $16,300
+$3,500,000 $17,500 $15,900 $20,750 $46,300
+$5,000,000 $35,000 $28,400 $37,000 $106,300
+16 H.B. 1410, H.D. 2, 33d Leg., Reg. Sess. (Haw. 2025); S.B. 3028, S.D. 2, H.D. 2, 33d Leg., Reg. Sess. § 3 (Haw.
+2026).
+17 S.B. 3028, S.D. 2, H.D. 2, 33d Leg., Reg. Sess. § 1 (Haw. 2026).
+18 See H.B. 1410, H.D. 2, 33d Leg., Reg. Sess. § 1 (Haw. 2025) (stating the purpose of increasing conveyance
+tax revenue by approximately thirty per cent, an estimated $35,000,000 annually).
+
+--- page 3 table 1 ---
+Value of property |  | Marginal rate per |  | Tax computation
+ |  | $100 |  | 
+Less than $600,000 | $0.10 |  |  | $0.10 per $100
+$600,000 – $999,999 | $0.20 |  |  | $600 + $0.20 per $100 over $600,000
+$1,000,000 – $1,999,999 | $0.40 |  |  | $1,400 + $0.40 per $100 over $1,000,000
+$2,000,000 – $3,999,999 | $0.70 |  |  | $5,400 + $0.70 per $100 over $2,000,000
+$4,000,000 – $5,999,999 | $0.90 |  |  | $19,400 + $0.90 per $100 over $4,000,000
+$6,000,000 – $9,999,999 | $1.50 |  |  | $37,400 + $1.50 per $100 over $6,000,000
+$10,000,000 or more | $2.00 |  |  | $97,400 + $2.00 per $100 over $10,000,000
+
+--- page 3 table 2 ---
+ | Sale price |  |  | Current law |  |  | Recommended |  |  | H.B. 1410 H.D. 2 |  |  | S.B. 3028 H.D. 2 | 
+$750,000 |  |  | $1,500 |  |  |  | $900 |  | $1,125 |  |  | $1,050 |  | 
+$1,000,000 |  |  | $3,000 |  |  |  | $1,400 |  | $2,000 |  |  | $1,800 |  | 
+$1,100,000 |  |  | $3,300 |  |  |  | $1,800 |  | $2,600 |  |  | $2,250 |  | 
+$1,500,000 |  |  | $4,500 |  |  |  | $3,400 |  | $5,000 |  |  | $4,050 |  | 
+$1,900,000 |  |  | $5,700 |  |  |  | $5,000 |  | $7,400 |  |  | $5,850 |  | 
+$2,500,000 |  |  | $12,500 |  |  |  | $8,900 |  | $12,250 |  |  | $16,300 |  | 
+$3,500,000 |  |  | $17,500 |  |  |  | $15,900 |  | $20,750 |  |  | $46,300 |  | 
+$5,000,000 |  |  | $35,000 |  |  |  | $28,400 |  | $37,000 |  |  | $106,300 |  | 
+
+===== page 4 =====
+Sale price Current law Recommended H.B. 1410 H.D. 2 S.B. 3028 H.D. 2
+$8,000,000 $72,000 $67,400 $84,000 $246,300
+$12,000,000 $120,000 $137,400 $179,000 $466,300
+Owner-occupant conveyance tax, computed from each measure’s rate schedule and rounded to the nearest dollar.
+Under House Bill 1410, House Draft 2, sales to owner-occupants would be taxed more than under
+current law above approximately $1.35 million; under Senate Bill 3028, House Draft 2, above
+approximately $1.8 million, and substantially more above $2 million. The recommended schedule
+does not increase the tax on any sale to an owner-occupant below approximately $8.8 million.
+The non-owner-occupant schedule should also be converted to a marginal system to remove the
+cliffs for local purchasers who do not qualify for the homeowner’s exemption. Under Revenue Neutral
+Marginal Rates 2, the non-owner-occupant marginal rates are $0.15, $0.40, $0.65, $0.90, $1.50,
+$2.00, and $2.50 per $100 across the existing seven brackets, with base amounts of $900, $2,500,
+$9,000, $27,000, $57,000, and $137,000 at the successive thresholds.19 Non-owner-occupant sales
+below approximately $1.6 million would be taxed the same as or less than today; at $1 million, for
+example, the tax would fall from $4,000 to $2,500. Higher-value non-owner-occupant sales would
+generally be taxed more, which offsets the owner-occupant relief. The higher rates are deliberately
+restrained. UHERO estimates that the cost to taxpayers of each net dollar raised by the conveyance
+tax is about $1.10 at the average rate, $1.20 to $1.40 in the current top brackets, and about $1.40 to
+$1.80 at a 2 percent rate, rising quickly at higher rates.20 Under the recommended schedule, the
+effective rate on a $12 million non-owner-occupant sale would be about 1.6 percent, well below the
+4 and 5.5 percent rates of Los Angeles’s Measure ULA, which UHERO reports cut the rate of sale of
+affected properties by about half and yielded about half the revenue projected for its first year.21 If
+the Legislature preferred to retain the current non-owner-occupant flat rates, the measure would no
+longer be revenue neutral; based on the Department’s estimate of the owner-occupant effect,
+collections would fall by roughly $5 million a year. Conveyances of property without a residential
+dwelling unit, such as commercial property, vacant land, and qualifying leases, would remain
+subject to the current flat rates.
+To prevent bracket creep, the dollar thresholds and base amounts should be adjusted annually by
+the change in the Consumer Price Index for Urban Hawai‘i, with no adjustment in a year of zero or
+negative change. Both prior bills included a similar adjustment.22
+19 KARACAOVALI, supra note 15, at 4.
+20 MOORE & LACOSTE, supra note 4, at 13 & n.35, 132. The estimates rest on responses measured in Toronto, the
+United Kingdom, and Los Angeles, and UHERO cautions that none of these studies establishes how sales in
+Hawai‘i would respond. Id. at 132.
+21 Id. at 132 & n.78. UHERO notes that part of the Los Angeles shortfall may reflect rising interest rates, and
+that a property tax offset found there would not be expected in Hawai‘i, where counties assess property at
+market value every year. Id.
+22 H.B. 1410, H.D. 2, 33d Leg., Reg. Sess. (Haw. 2025) (proposed HAW. REV. STAT. § 247-2(b)); S.B. 3028, S.D. 2,
+H.D. 2, 33d Leg., Reg. Sess. § 3 (Haw. 2026) (same).
+
+--- page 4 table 1 ---
+ | Sale price |  |  | Current law |  |  | Recommended |  |  | H.B. 1410 H.D. 2 |  |  | S.B. 3028 H.D. 2 | 
+$8,000,000 |  |  | $72,000 |  |  |  | $67,400 |  | $84,000 |  |  | $246,300 |  | 
+$12,000,000 |  |  | $120,000 |  |  |  | $137,400 |  | $179,000 |  |  | $466,300 |  | 
+
+===== page 5 =====
+Unlike the prior bills, this recommendation does not amend the disposition of conveyance tax
+revenues. Conveyance tax collections would continue to be distributed under existing law, with the
+balance deposited into the general fund.23 House Bill 1410 would have created a new allocation to a
+supportive housing special fund and the dwelling unit revolving fund, and Senate Bill 3028 would
+have created allocations to a Hawaiian home lands infrastructure and housing special fund and a
+transit-oriented development infrastructure subaccount while reducing existing allocations.24
+Keeping the measure free of allocation provisions has several advantages. It allows the change to be
+evaluated on its merits as homeowner relief, rather than as a funding source for competing programs,
+consistent with UHERO’s observation that, apart from user or benefit charges, the source of tax
+revenue does not ordinarily determine how it is spent.25 Any net change in revenue flows through the
+regular appropriations process, a concern raised in testimony on Senate Bill 3028.26 Conveyance tax
+collections rise and fall with the real estate market and are poorly suited to fund programs that need
+stable annual support. A measure limited to section 247-2 also fits comfortably within the
+constitutional single-subject requirement.27
+The Department of Taxation estimates that Revenue Neutral Marginal Rates 2 would change
+conveyance tax collections by about +$1 million a year: about −$5 million from sales to owner-
+occupants and about +$6 million from sales to non-owner-occupants.28 The Department also
+estimated two alternatives. The marginal schedule first presented, which used owner-occupant rates
+of $1.00 and $1.10 per $100 above $6 million and lower non-owner-occupant rates between
+$600,000 and $2 million, would reduce collections by about $6 million. Revenue Neutral Marginal
+Rates 1 would raise about $2.8 million, but it would do so in part by raising owner-occupant rates
+between $600,000 and $6 million, increasing collections from sales to owner-occupants by about
+$1.8 million.29 Revenue Neutral Marginal Rates 2 is recommended because it achieves revenue
+neutrality while preserving the full owner-occupant relief at the prices most local families pay,
+recovering revenue instead from luxury and non-owner-occupant sales.
+UHERO notes that a marginal schedule at unchanged rates would raise less revenue, because the
+higher rates would no longer apply to the part of the price below each threshold; the recommended
+schedule addresses this by adjusting the upper-bracket rates.30 Because the change is
+approximately revenue neutral, it would not affect the existing allocations under section 247-7:
+UHERO observes that the land conservation fund and rental housing revolving fund limits were both
+23 HAW. REV. STAT. § 247-7.
+24 H.B. 1410, H.D. 2, 33d Leg., Reg. Sess. (Haw. 2025) (proposed amendments to HAW. REV. STAT. § 247-7); S.B.
+3028, S.D. 2, H.D. 2, 33d Leg., Reg. Sess. § 4 (Haw. 2026) (same).
+25 MOORE & LACOSTE, supra note 4, at 1.
+26 See Testimony on S.B. 3028, S.D. 1, Before the S. Comm. on Ways & Means, 33d Leg., Reg. Sess. (Haw. Feb.
+25, 2026).
+27 HAW. CONST. art. III, § 14.
+28 KARACAOVALI, supra note 15, at 4.
+29 Id. at 2–3.
+30 MOORE & LACOSTE, supra note 4, at 132, 134 tbl. 5.2.
+
+===== page 6 =====
+reached at fiscal year 2025 collections of $96.0 million.31 Because conveyance tax returns report the
+price of each transfer, the Department could also use its own records to measure how many Hawai‘i
+sales cluster below the current thresholds, as UHERO suggests, which would help estimate the
+benefit of removing them.32 An effective date that gives the Department time to revise Form P-64A
+and its systems is recommended.33
+31 HAW. REV. STAT. § 247-7; MOORE & LACOSTE, supra note 4, at 132 n.80.
+32 MOORE & LACOSTE, supra note 4, at 132–33.
+33 See Testimony of the Dep’t of Taxation on H.B. 1410 Before the H. Comm. on Hous., 33d Leg., Reg. Sess.
+(Haw. Jan. 29, 2025) (requesting a later effective date to implement conveyance tax rate changes).

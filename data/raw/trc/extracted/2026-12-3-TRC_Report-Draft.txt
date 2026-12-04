@@ -1,0 +1,2272 @@
+
+===== page 1 =====
+TABLE OF CONTENTS
+EXECUTIVE SUMMARY .............................................................................................................................. 3
+INTRODUCTION ......................................................................................................................................... 4
+The Role and Authorization of the Tax Review Commission .......................................................... 4
+Themes .................................................................................................................................................... 5
+Macroeconomic Context ...................................................................................................................... 5
+PRINCIPLES OF SOUND TAX POLICY ...................................................................................................... 6
+Good Reason to Violate Principles of Sound Tax Policy ................................................................. 7
+Regressivity and Hawai‘i’s General Excise Tax ................................................................................ 8
+Discussion of the 2024 and 2026 Tax Reforms – Act 46, SLH 2024; Act 24, SLH 2026 ................ 9
+THE TAX REVIEW COMMISSION’S RECOMMENDATIONS ................................................................... 9
+A SERIES ON COMPETITIVENESS ...................................................................................................... 10
+Framing the Competitiveness Issue ................................................................................................ 10
+Potential Competitiveness Bundles ................................................................................................ 12
+Proposed Housing Mix .................................................................................................................... 13
+Proposed Business Mix ................................................................................................................... 14
+Proposed Tax Export Mix ................................................................................................................ 15
+Should the Competitiveness Agenda be Accompanied by Department Resources? ............. 16
+STANDALONE RECOMMENDATIONS................................................................................................ 16
+Transition Hawai‘i’s Corporate Income Tax to Single-sales Factor Apportionment ........... 16
+Enact a Clawback Provision to apply to Section 1031 Exchanges .......................................... 21
+Develop and Utilize a Framework for Analyzing Credits and Exemptions ............................. 21
+Transition the Conveyance Tax to a Marginal Rate Structure .................................................. 23
+Enact a Controlling Interest Provision for Hawai‘i’s Conveyance Tax ................................... 28
+Improve Compliance with, and Collect Data for, Hawai‘i’s Pension Income Exemption .. 37
+Tax Administration Modernization, Revenue Recovery, and Voluntary Compliance .......... 37
+AREAS FOR FURTHER STUDY ............................................................................................................. 38
+Placeholder for wealth attraction topic....................................................................................... 38
+Worldwide Combined Reporting, or, Net CFC-tested Income ................................................ 38
+CONCLUSION ........................................................................................................................................... 42
+1
+
+===== page 2 =====
+LIST OF TABLES
+Table 1: To Demonstrate Macroeconomic Context, to be developed if appropriate ......................... 6
+Table 2: Revenue Neutral Marginal Rates 2: Owner-occupant Schedule ....................................... 25
+Table 3: Owner-occupant Conveyance Tax.................................................................................. 26
+LIST OF FIGURES
+Figure 1: Adjusted real per capita income against per capita GDP growth ..................................... 10
+Figure 2: Real Tourism Spending: 1964-2025 (constant 2024 dollars) ........................................... 11
+LIST OF APPENDICES
+Note to members: I’m happy to share this draft for your review. It’s incomplete,
+but it’s time to start reviewing the language we have. I’ve tried to note the areas
+where language is being developed. Ignore the highlighting in the footnotes,
+that’s for formatting footnotes when the time comes.
+Please edit in track changes and send to Baybars. If you have new sections to
+submit, for example, the narrative about bonus depreciation or a writeup of a
+recommendation, submit that as a separate document through Baybars and I’ll
+combine it with the draft.
+2
+
+--- page 2 table 1 ---
+
+--- page 2 table 2 ---
+Note to members: I’m happy to share this draft for your review. It’s incomplete,
+but it’s time to start reviewing the language we have. I’ve tried to note the areas
+where language is being developed. Ignore the highlighting in the footnotes,
+that’s for formatting footnotes when the time comes.
+
+--- page 2 table 3 ---
+Please edit in track changes and send to Baybars. If you have new sections to
+submit, for example, the narrative about bonus depreciation or a writeup of a
+recommendation, submit that as a separate document through Baybars and I’ll
+combine it with the draft.
+
+===== page 3 =====
+EXECUTIVE SUMMARY
+to be developed
+3
+
+--- page 3 table 1 ---
+
+--- page 3 table 2 ---
+
+===== page 4 =====
+REPORT OF THE 2025-2027 TAX REVIEW COMMISSION
+INTRODUCTION
+The Role and Authorization of the Tax Review Commission
+The Tax Review Commission’s role is clear. Evaluate the State’s tax structure and recommend
+revenue and tax policy to the Legislature. The Tax Review Commission is then dissolved and
+reconstituted after five years’ time.1 The Hawaii Revised Statutes, Chapter 232E, provides further
+guidance and directs the Tax Review Commission to systematically review Hawai‘i’s tax structure
+using standards such as equity and efficiency.2 This Tax Review Commission (the Commission)
+received further guidance directly from the Legislature. The Senate adopted Resolution 193 and the
+Legislature adopted House Concurrent Resolution 182.4
+Senate Resolution 19 requested the Commission to “identify possible means by which the Hawaii
+Long-Term Care Financing Program can be implemented.” While the Commission was deliberating,
+Act 2495 was signed into law July 14, 2026. Act 249 directs the Executive Office on Aging to develop
+a framework and scope of work for a proposed study to examine public and private financing options
+for long-term care services. The Act appropriates funds to the Executive Office on Aging for this
+purpose. The Commission considers its role in developing recommendations for long-term care
+financing to be superseded by Act 249. The Commission has chosen to leave further consideration
+of this topic to the Executive Office on Aging.
+House Concurrent Resolution 182 requested the Commission to consider a number of goals and
+topics, including considering the provisions of the Internal Revenue Code and other federal policies
+and activities; ensuring non-residents and visitors contribute appropriately to our tax system;
+studying the appropriateness and effectiveness of tax credits and exemptions; evaluating the
+features and impacts of one-time versus recurring tax revenue sources; and the general factors that
+drive revenue generation and enforcement.
+The Commission took House Concurrent Resolution 182 into consideration and believes its efforts
+address the Resolution’s requests adequately, though in some cases, not directly.
+1 HAW. CONST., art. VII, § 3.
+2 HAW. REV. STAT. Ch. 232E (the Commission remains a going concern until adjournment of the legislature to
+which it submits its recommendations).
+3 S.R. 19, 33rd Leg., Reg. Sess. (Haw. 2025).
+4 H.C.R. 182, 33rd Leg., Reg. Sess. (Haw. 2025).
+5 Act 249, H.B. 1804, 33rd Leg., Reg. Sess. (Haw. 2026).
+4
+
+--- page 4 table 1 ---
+REPORT OF THE 2025-2027 TAX REVIEW COMMISSION
+
+--- page 4 table 2 ---
+The Tax Review Commission’s role is clear. Evaluate the State’s tax structure and recommend
+revenue and tax policy to the Legislature. The Tax Review Commission is then dissolved and
+reconstituted after five years’ time.1 The Hawaii Revised Statutes, Chapter 232E, provides further
+guidance and directs the Tax Review Commission to systematically review Hawai‘i’s tax structure
+using standards such as equity and efficiency.2 This Tax Review Commission (the Commission)
+received further guidance directly from the Legislature. The Senate adopted Resolution 193 and the
+Legislature adopted House Concurrent Resolution 182.4
+Senate Resolution 19 requested the Commission to “identify possible means by which the Hawaii
+Long-Term Care Financing Program can be implemented.” While the Commission was deliberating,
+Act 2495 was signed into law July 14, 2026. Act 249 directs the Executive Office on Aging to develop
+a framework and scope of work for a proposed study to examine public and private financing options
+for long-term care services. The Act appropriates funds to the Executive Office on Aging for this
+purpose. The Commission considers its role in developing recommendations for long-term care
+financing to be superseded by Act 249. The Commission has chosen to leave further consideration
+of this topic to the Executive Office on Aging.
+House Concurrent Resolution 182 requested the Commission to consider a number of goals and
+topics, including considering the provisions of the Internal Revenue Code and other federal policies
+and activities; ensuring non-residents and visitors contribute appropriately to our tax system;
+studying the appropriateness and effectiveness of tax credits and exemptions; evaluating the
+features and impacts of one-time versus recurring tax revenue sources; and the general factors that
+drive revenue generation and enforcement.
+The Commission took House Concurrent Resolution 182 into consideration and believes its efforts
+address the Resolution’s requests adequately, though in some cases, not directly.
+
+===== page 5 =====
+Themes
+The Commission’s vision for its overall package is the competitiveness of Hawai‘i’s greater
+economy. Within this vision, the Commission has been guided by the principle of tax adequacy. The
+Commission has tried to design its package to avoid creating revenue losses that will add to the
+already difficult decisions the Legislature must make. The Commission acknowledges the annual
+duty of the Legislature to provide for the State’s residents while balancing the State’s budget.
+More granularly, the Commission’s recommendations are guided by the principles of tax equity and
+efficiency. Guidance from these two principles can lead to discovery of some tax policy changes that
+may not seem like much, but in aggregate, can add up over time.
+Accompanying the Commission’s package on competitiveness is a set of standalone
+recommendations addressing specific issues within Hawai‘i’s tax structure. Following that, the
+Commission describes some less granular, but more grand, ideas that may be worthwhile but
+ultimately require research and study beyond the Commission’s scope.
+Macroeconomic Context
+The Commission began its work in early 2026. Notably, this is after the passage of Public Law 119-
+21. This federal law, also known as the One Big Beautiful Bill Act, made numerous changes to federal
+income tax law but also made drastic cuts to the federal funding offered to the states.6
+Contrasting with the cuts enacted by Public Law 119-21, the American Rescue Plan Act (ARPA),7
+passed in 2021, transferred significant funds to the states, including approximately $1.6 billion of
+direct assistance to Hawai‘i.8 The allowed use of the funds was limited,9 but general enough to allow
+use for states’ immediate budget shortfalls.10 However, the ARPA funding has run its course.11
+6 See generally, RANDY A. AUSSENBERG, CONG. RSCH. SERV., R48552, SUPPLEMENTAL NUTRITION ASSISTANCE
+PROGRAM (SNAP) AND RELATED NUTRITION PROGRAMS IN P.L. 119-21 (2025); GEORGETOWN UNIVERSITY, MCCOURT
+SCHOOL OF PUBLIC POLICY, MEDICAID, CHIP, AND AFFORDABLE CARE ACT MARKETPLACE CUTS AND OTHER HEALTH
+PROVISIONS IN THE BUDGET RECONCILIATION LAW, EXPLAINED 1 (2025); PREETHI RAO, ET AL., RAND, STATE-LEVEL IMPACTS
+OF KEY MEDICAID PROVISIONS IN THE ONE BIG BEAUTIFUL BILL ACT 10-12 (2026).
+7 Public Law No. 117-2 (“ARPA”).
+8 STATE OF HAW., EXEC. OFF. OF THE GOVERNOR, EXECUTIVE CHAMBERS, EXECUTIVE MEMORANDUM NO. 23-04 (2023);
+see also State of Hawaii Recovery Plan, State and Local Fiscal Recovery Funds, 2025 Report, at 5 (undated),
+https://home.treasury.gov/system/files/136/State-of-Hawaii-2025-Recovery-Plan-SLT-0637.pdf.
+9 U.S. DEP’T OF THE TREAS., COMPLIANCE AND REPORTING REQUIREMENTS: STATE AND LOCAL FISCAL RECOVERY FUNDS, 4-5
+(2025) https://home.treasury.gov/system/files/136/SLFRF-Compliance-and-Reporting-Guidance.pdf.
+10 Lisa Murayama & Melissa Unemori Hampe, The American Rescue Plan is a Boon to Hawaii’s People and
+Nonprofits, Civil Beat (September 15, 2021), https://www.civilbeat.org/2021/09/the-american-rescue-plan-
+is-a-boon-to-hawaiis-people-and-nonprofits/.
+11 NATIONAL CONFERENCE OF STATE LEGISLATURES, ARPA STAT FISCAL RECOVERY FUND ALLOCATIONS DATABASE (January
+2, 2025), https://www.ncsl.org/fiscal/arpa-state-fiscal-recovery-fund-allocations (funds must be obligated
+by December 31, 2024 and spent by December 31, 2026).
+5
+
+--- page 5 table 1 ---
+The Commission’s vision for its overall package is the competitiveness of Hawai‘i’s greater
+economy. Within this vision, the Commission has been guided by the principle of tax adequacy. The
+Commission has tried to design its package to avoid creating revenue losses that will add to the
+already difficult decisions the Legislature must make. The Commission acknowledges the annual
+duty of the Legislature to provide for the State’s residents while balancing the State’s budget.
+
+--- page 5 table 2 ---
+The Commission began its work in early 2026. Notably, this is after the passage of Public Law 119-
+21. This federal law, also known as the One Big Beautiful Bill Act, made numerous changes to federal
+income tax law but also made drastic cuts to the federal funding offered to the states.6
+Contrasting with the cuts enacted by Public Law 119-21, the American Rescue Plan Act (ARPA),7
+passed in 2021, transferred significant funds to the states, including approximately $1.6 billion of
+direct assistance to Hawai‘i.8 The allowed use of the funds was limited,9 but general enough to allow
+use for states’ immediate budget shortfalls.10 However, the ARPA funding has run its course.11
+
+===== page 6 =====
+The influx and drawdown of ARPA funds, accompanied by the reduction of funds under Public Law
+119-21, justifies the Commission’s insistence on revenue adequacy and stability within its umbrella
+vision of competitiveness. At times, these two things pull in opposite directions. The Commission
+believes this report and its recommendations provide a balance.
+Table 1: To Demonstrate Macroeconomic Context, to be developed if appropriate
+This table below is just a placeholder from the 2021 report. We can work with Baybars on
+something to demonstrate our intro points, whatever they end up being.
+FY 2020 FY 2021 FY 2022 FY 2023 FY 2024 FY 2025 FY 2026 FY 20-26
+1/9/2020 Forecast $7,434,603 $7,731,987 $7,963,947 $8,202,865 $8,530,980 $8,872,219 $9,227,108 $57,963,709
+4.1% 4.0% 3.0% 3.0% 4.0% 4.0% 4.0%
+FY 2020 FY 2021 FY 2022 FY 2023 FY 2024 FY 2025 FY 2026 FY 20-26
+9/09/2021 Forecast $ 6 ,694,808 $ 7 ,250,477 $ 7 ,707,257 $ 8 ,477,982.8 $ 8 ,817,102 $ 9 ,169,786 $ 9 ,536,578 $57,653,991
+-6.3% 8.3% 6.3% 10.0% 4.0% 4.0% 4.0% -1%
+Difference $ (739,795) $ (481,510) $ (256,690) $ 275,118 $ 286,122 $ 297,567 $ 309,470 $ (309,718)
+PRINCIPLES OF SOUND TAX POLICY
+Nearly every prior Tax Review Commission has expounded on principles of sound tax policy. The
+Commission is influenced by their guidance and chooses to join the fray. Below is a brief and partial
+survey of the principles that the Commission has relied upon.
+Adequacy
+Adequacy is the ability of the tax system to produce enough revenue to fund government services.
+The tax system must raise enough revenue, whatever enough is.12 This is particularly important for
+states, as they operate under balanced budget requirements and cannot utilize deficit financing.13
+Related to the principle of tax adequacy is how robust the tax system is. This concern is over whether
+the tax system will break down over time due to changes to the economy. This is always possible,
+but in some situations it is foreseeable. For example, the tax base of a typical sales tax has been
+reduced as a share of the economy by transition to a service-based economy.14 This may not have
+been foreseeable in the 1930s when sales taxes were being enacted, but its continuance is
+foreseeable today.
+Additionally, adequacy and robustness are particularly important at this time due to the reduction in
+federal funding provided to the states, described earlier.15
+12 TAX REV. COMM’N, REPORT OF THE 2015-2017 TAX REV. COMM’N, App. E at 12 (2018).
+13 DAVID BRUNORI, STATE TAX POLICY: A PRIMER 13 (5th ed. 2022).
+14 STAFF OF THE JOINT COMM. ON TAX’N, 114TH CONG., BACKGROUND ON CASH-FLOW AND CONSUMPTION-BASED
+APPROACHES TO TAXATION 37 (2016); see also, Annette Nellen, Now is a Good Time to Start Fixing the Sales Tax
+Base, 97 TAX NOTES STATE 987, 989-993 (2020)(discussing the tax base flaws of the typical sales tax); and
+DAVID BRUNORI, STATE TAX POLICY: A PRIMER 15 (5th ed. 2022). Further cite for the sale tax base reduction point.
+15 Cite to notes supra covering the federal cuts
+6
+
+--- page 6 table 1 ---
+The influx and drawdown of ARPA funds, accompanied by the reduction of funds under Public Law
+119-21, justifies the Commission’s insistence on revenue adequacy and stability within its umbrella
+vision of competitiveness. At times, these two things pull in opposite directions. The Commission
+believes this report and its recommendations provide a balance.
+
+--- page 6 table 2 ---
+This table below is just a placeholder from the 2021 report. We can work with Baybars on |  |  |  |  |  |  |  | 
+something to demonstrate our intro points, whatever they end up being. |  |  |  |  |  |  |  | 
+ | FY 2020 | FY 2021 | FY 2022 | FY 2023 | FY 2024 | FY 2025 | FY 2026 | FY 20-26
+1/9/2020 Forecast | $7,434,603 | $7,731,987 | $7,963,947 | $8,202,865 | $8,530,980 | $8,872,219 | $9,227,108 | $57,963,709
+ | 4.1% | 4.0% | 3.0% | 3.0% | 4.0% | 4.0% | 4.0% | 
+ | FY 2020 | FY 2021 | FY 2022 | FY 2023 | FY 2024 | FY 2025 | FY 2026 | FY 20-26
+9/09/2021 Forecast | $ 6 ,694,808 | $ 7 ,250,477 | $ 7 ,707,257 | $ 8 ,477,982.8 | $ 8 ,817,102 | $ 9 ,169,786 | $ 9 ,536,578 | $57,653,991
+ | -6.3% | 8.3% | 6.3% | 10.0% | 4.0% | 4.0% | 4.0% | -1%
+Difference | $ (739,795) | $ (481,510) | $ (256,690) | $ 275,118 | $ 286,122 | $ 297,567 | $ 309,470 | $ (309,718)
+
+--- page 6 table 3 ---
+Nearly every prior Tax Review Commission has expounded on principles of sound tax policy. The
+Commission is influenced by their guidance and chooses to join the fray. Below is a brief and partial
+survey of the principles that the Commission has relied upon.
+Adequacy
+Adequacy is the ability of the tax system to produce enough revenue to fund government services.
+The tax system must raise enough revenue, whatever enough is.12 This is particularly important for
+states, as they operate under balanced budget requirements and cannot utilize deficit financing.13
+Related to the principle of tax adequacy is how robust the tax system is. This concern is over whether
+the tax system will break down over time due to changes to the economy. This is always possible,
+but in some situations it is foreseeable. For example, the tax base of a typical sales tax has been
+reduced as a share of the economy by transition to a service-based economy.14 This may not have
+been foreseeable in the 1930s when sales taxes were being enacted, but its continuance is
+foreseeable today.
+Additionally, adequacy and robustness are particularly important at this time due to the reduction in
+federal funding provided to the states, described earlier.15
+
+===== page 7 =====
+Horizontal and Vertical Equity
+Horizontal and vertical equity are alternative words for “fairness.”16 The concept of horizontal equity
+holds that similarly situated taxpayers should be treated equally. The concept of vertical equity holds
+that tax burdens should increase as ability to pay increases.17 Vertical equity measures how the tax
+burden is distributed along the income spectrum.18
+Horizontal equity is more economically measurable and definable than vertical equity. Economic
+theory provides little guidance when it comes to vertical equity19 and is often left to politics.20
+Regressivity and progressivity of the tax system are related topics and are covered in more detail
+below.
+Good Reason to Violate Principles of Sound Tax Policy
+While we are guided by the above principles, we recognize that sound tax policy does not exist in a
+vacuum. The principles of sound tax policy are a guiding light, but that light often must be refracted
+by reality. There are reasons to violate the principles of sound tax policy. The simplest is to provide a
+benefit to society other than the raising of revenue.
+For example, sin taxes obviously violate horizontal equity. By definition, they apply to a subset of
+businesses or to individuals engaging in a subset of activities. However, sin taxes also provide the
+benefit of discouraging the use of undesirable activities, often, liquor and tobacco consumption.
+Given the widespread usage of sin taxes, their violation of the principle of horizontal equity is
+apparently worth it.
+Tax exporting is another potential reason to violate the principles of sound tax policy. Tax exporting
+occurs when part of a tax is borne outside of the jurisdiction imposing it.21 Places with unique tourist
+attractions or natural resources have increased opportunities to do so.22 Tax exporting is politically
+popular and common, suggesting this too is worth the violation of one or more of the principles of
+sound tax policy.
+16TAX REV. COMM’N, REPORT OF THE 2015-2017 TAX REV. COMM’N, App. E, at 3 (2018).
+17 TAX REV. COMM’N, REPORT OF THE 2015-2017 TAX REV. COMM’N, App. E, at 4 (2018); DAVID BRUNORI, STATE TAX
+POLICY: A PRIMER 17-18 (5th ed. 2022).
+18 TAX REV. COMM’N, REP. OF THE 2020-2022 TAX REV. COMM’N 5 (2021).
+19 TAX REV. COMM’N, REP. OF THE 2020-2022 TAX REV. COMM’N 5 (2021).
+20 DAVID BRUNORI, STATE TAX POLICY: A PRIMER 18 (5th ed. 2022).
+21 DYLAN T. MOORE & NICHOLAS LACOSTE, UNIVERSITY OF HAWAI‘I ECONOMIC RESEARCH ORGANIZATION, ON HAWAI‘I’S TAX
+SYSTEM 11 (2026); see also, David E. Wildasin, Tax Exporting and the Marginal Cost of Public Spending, 24
+ECONOMICS LETTERS 353 (1987) (describing tax exporting as the ability of a jurisdiction to shift the burden of a
+tax from residents to nonresidents).
+22 INST. ON TAX. AND ECON. POLICY, WHY DOES TAX INCIDENCE MATTER AND HOW DO WE MEASURE IT?,
+https://itep.org/why-does-tax-incidence-matter-and-how-do-we-measure-it/.
+7
+
+--- page 7 table 1 ---
+Horizontal and Vertical Equity
+Horizontal and vertical equity are alternative words for “fairness.”16 The concept of horizontal equity
+holds that similarly situated taxpayers should be treated equally. The concept of vertical equity holds
+that tax burdens should increase as ability to pay increases.17 Vertical equity measures how the tax
+burden is distributed along the income spectrum.18
+Horizontal equity is more economically measurable and definable than vertical equity. Economic
+theory provides little guidance when it comes to vertical equity19 and is often left to politics.20
+Regressivity and progressivity of the tax system are related topics and are covered in more detail
+below.
+
+--- page 7 table 2 ---
+While we are guided by the above principles, we recognize that sound tax policy does not exist in a
+vacuum. The principles of sound tax policy are a guiding light, but that light often must be refracted
+by reality. There are reasons to violate the principles of sound tax policy. The simplest is to provide a
+benefit to society other than the raising of revenue.
+For example, sin taxes obviously violate horizontal equity. By definition, they apply to a subset of
+businesses or to individuals engaging in a subset of activities. However, sin taxes also provide the
+benefit of discouraging the use of undesirable activities, often, liquor and tobacco consumption.
+Given the widespread usage of sin taxes, their violation of the principle of horizontal equity is
+apparently worth it.
+Tax exporting is another potential reason to violate the principles of sound tax policy. Tax exporting
+occurs when part of a tax is borne outside of the jurisdiction imposing it.21 Places with unique tourist
+attractions or natural resources have increased opportunities to do so.22 Tax exporting is politically
+popular and common, suggesting this too is worth the violation of one or more of the principles of
+sound tax policy.
+
+===== page 8 =====
+Regressivity and Hawai‘i’s General Excise Tax
+Regressivity and progressivity are perennial tax policy topics.23 A progressive tax system is one in
+which higher income taxpayers pay a larger percentage of their income in taxes than do lower income
+taxpayers. A regressive tax system is one in which lower income taxpayers pay a larger percentage
+of their income in taxes than do lower income taxpayers. Regressivity and progressivity are simple to
+measure on a tax-type-by-tax-type basis. However, the regressivity and progressivity of an entire tax
+system is much more complex.24
+The General Excise Tax (GET) is a regressive tax type when viewed in isolation.25 It is also the State’s
+most important tax type.26 The reason for this is the breadth of the GET’s base, but, this is also the
+source of its greatest weakness and threat, its regressivity.
+A side effect of a broad consumption tax like the GET is regressivity. But the breadth of the tax is also
+its greatest strength. The run-of-the-mill sales taxes, typical in mainland states, have steadily
+decreased in importance over the last few decades, finally being surpassed in nationwide state-level
+importance by the individual income tax.27 Hawai‘i’s GET, on the other hand, remains Hawai‘i’s
+single most important tax type,28 due to the breadth of its base.29 One reason for the declining
+importance of sales taxes is their limited bases consisting of tangible personal property30 and limited
+services.31 Another reason is the steady shift of the economy from analog and physical to digital and
+virtual.32 Unlike typical sales taxes, the GET’s tax base is not limited to tangible personal property, it
+includes nearly all services, and its design maintains itself even as the economy becomes
+increasingly digital.
+The Commission endorses the view that the regressivity of the entire tax system should be
+measured. Hawai‘i’s individual income tax is progressive, with rates increasing as income increases,
+23 See generally, TAX REV. COMM’N, REPORT OF THE 2020-2022 TAX REV. COMM’N 6-8 (2021); TAX REV. COMM’N,
+REPORT OF THE 2015-2017 TAX REV. COMM’N 18-19 (2018); TAX REV. COMM’N, REPORT OF THE 2005-2007 TAX REV.
+COMM’N 2-3 (2006).
+24 The Department's Tax Research and Planning Office and the Institution on Taxation and Economic Policy
+(ITEP) come to different conclusions regarding the overall progressivity of Hawai‘i’s tax system.
+25 Nick Johnson, Institute on Taxation and Economic Policy, Presentation to the 2025-2027 Tax Review
+Commission: Regressive Taxation in Hawai‘i (June 16, 2026).
+26 HAW. DEP’T OF TAXATION ANN. REP. 2024-2025, at 2.
+27 DAVID BRUNORI, STATE TAX POLICY: A PRIMER 55 (5th ed. 2022).
+28 HAW. DEP’T OF TAXATION ANN. REP. 2024-2025, at 2.
+29 DYLAN T. MOORE & NICHOLAS LACOSTE, UNIVERSITY OF HAWAI‘I ECONOMIC RESEARCH ORGANIZATION, ON HAWAI‘I’S TAX SYSTEM
+57 (2026).
+30 HELLERSTEIN, HELLERSTEIN & APPLEBY, STATE TAXATION, § 12.04(1) (3d ed. 2026).
+31 DAVID BRUNORI, STATE TAX POLICY: A PRIMER 64-66 (5th ed. 2022).
+32 Jackson Brainerd, What Happens When States Ditch Income Tax for Sales Tax?, National Conference of
+State Legislatures (February 14, 2023), https://www.ncsl.org/state-legislatures-news/details/what-happens-
+when-states-ditch-income-tax-for-sales-tax.
+8
+
+--- page 8 table 1 ---
+Regressivity and progressivity are perennial tax policy topics.23 A progressive tax system is one in
+which higher income taxpayers pay a larger percentage of their income in taxes than do lower income
+taxpayers. A regressive tax system is one in which lower income taxpayers pay a larger percentage
+of their income in taxes than do lower income taxpayers. Regressivity and progressivity are simple to
+measure on a tax-type-by-tax-type basis. However, the regressivity and progressivity of an entire tax
+system is much more complex.24
+The General Excise Tax (GET) is a regressive tax type when viewed in isolation.25 It is also the State’s
+most important tax type.26 The reason for this is the breadth of the GET’s base, but, this is also the
+source of its greatest weakness and threat, its regressivity.
+A side effect of a broad consumption tax like the GET is regressivity. But the breadth of the tax is also
+its greatest strength. The run-of-the-mill sales taxes, typical in mainland states, have steadily
+decreased in importance over the last few decades, finally being surpassed in nationwide state-level
+importance by the individual income tax.27 Hawai‘i’s GET, on the other hand, remains Hawai‘i’s
+single most important tax type,28 due to the breadth of its base.29 One reason for the declining
+importance of sales taxes is their limited bases consisting of tangible personal property30 and limited
+services.31 Another reason is the steady shift of the economy from analog and physical to digital and
+virtual.32 Unlike typical sales taxes, the GET’s tax base is not limited to tangible personal property, it
+includes nearly all services, and its design maintains itself even as the economy becomes
+increasingly digital.
+The Commission endorses the view that the regressivity of the entire tax system should be
+measured. Hawai‘i’s individual income tax is progressive, with rates increasing as income increases,
+
+===== page 9 =====
+and softens the regressivity of the GET.33 The adoption of a refundable earned income tax credit34
+and the tax reforms of 2024 and 2026, discussed below, furthered that progressivity.
+The Commission acknowledges the regressivity of the GET as a standalone tax type. The
+Commission also accepts that there is nothing the Commission can recommend to change this
+aspect of the GET that would not also hinder its ability to provide revenue stability and adequacy to
+Hawai‘i’s tax system.
+The GET is too important of a revenue raiser for the State to introduce broad exemptions into it. The
+Commission recommends against drastic change to the GET in the name of reducing regressivity.
+Discussion of the 2024 and 2026 Tax Reforms – Act 46, SLH 2024; Act 24, SLH 2026
+Under development by JWW
+THE TAX REVIEW COMMISSION’S RECOMMENDATIONS
+The Commission appreciates the comprehensive work of previous Tax Review Commissions. The
+Commission has relied on that work in some areas and has broken new ground in others. As stated
+previously, the Commission’s focus has been competitiveness and revenue adequacy. Sometimes
+these two things pull in opposite directions. The Commission believes this report and its
+recommendations provide a balance.
+The Tax Review Commission’s recommendations are provided in three distinct sets. First is a series
+of recommendations aimed at improving Hawai‘i’s competitiveness and encouraging economic
+growth. Next, the Commission recommends several standalone recommendations, some of which
+are also incorporated into the competitiveness recommendations. Finally, the Commission
+presents ideas it believes are appropriate for further study but beyond what the Commission can
+develop a mature recommendation for.
+33 Nick Johnson, Institute on Taxation and Economic Policy, Presentation to the 2025-2027 Tax Review
+Commission: Regressive Taxation in Hawai‘i (June 16, 2026). Nick Johnson, Institute on Taxation and Economic
+Policy, Presentation to the 2025-2027 Tax Review Commission: Regressive Taxation in Hawai‘i (June 16, 2026).
+34 HAW. REV. STAT. § 235-55.75.
+9
+
+--- page 9 table 1 ---
+and softens the regressivity of the GET.33 The adoption of a refundable earned income tax credit34
+and the tax reforms of 2024 and 2026, discussed below, furthered that progressivity.
+The Commission acknowledges the regressivity of the GET as a standalone tax type. The
+Commission also accepts that there is nothing the Commission can recommend to change this
+aspect of the GET that would not also hinder its ability to provide revenue stability and adequacy to
+Hawai‘i’s tax system.
+The GET is too important of a revenue raiser for the State to introduce broad exemptions into it. The
+Commission recommends against drastic change to the GET in the name of reducing regressivity.
+
+--- page 9 table 2 ---
+The Commission appreciates the comprehensive work of previous Tax Review Commissions. The
+Commission has relied on that work in some areas and has broken new ground in others. As stated
+previously, the Commission’s focus has been competitiveness and revenue adequacy. Sometimes
+these two things pull in opposite directions. The Commission believes this report and its
+recommendations provide a balance.
+The Tax Review Commission’s recommendations are provided in three distinct sets. First is a series
+of recommendations aimed at improving Hawai‘i’s competitiveness and encouraging economic
+growth. Next, the Commission recommends several standalone recommendations, some of which
+are also incorporated into the competitiveness recommendations. Finally, the Commission
+presents ideas it believes are appropriate for further study but beyond what the Commission can
+develop a mature recommendation for.
+
+===== page 10 =====
+A SERIES ON COMPETITIVENESS
+Framing the Competitiveness Issue
+Hawai’i’s economy has not done well over the past 35 years. Over that time, its real per capita Gross
+Domestic Product (GDP) growth has been roughly half of the national average.35 Adjusting for
+Hawai’i’s cost-of-living, Hawai’i’s GDP per capita has grown at a compounded annual growth rate
+(CAGR) of approximately 0.7% since 1990. From 1964 to 1990, the same measure had a CAGR of
+about 2.6%.36 Hawai’i, because of its geographic isolation and small size, has always been
+expensive, but it is today not relatively more expensive than the national average than in the 1960s.
+Before 1990, the cost of living was manageable as real GDP and personal incomes grew and kept
+pace with it. After 1990, real GDP and personal incomes flattened while the cost of living continued
+to grow as before.37 When local GDP and incomes are adjusted for the local cost of living, Hawai’i
+ranks near the bottom of the 50 states alongside West Virginia.38
+Figure 1: Adjusted real per capita income against per capita GDP growth
+35 STEVEN BOND-SMITH, UNIVERSITY OF HAWAI‘I ECONOMIC RESEARCH ORGANIZATION, BEYOND THE PRICE OF PARADISE: IS HAWAI’I
+BEING LEFT BEHIND? 39 (2026).
+36 Id. at 40.
+37 Id. at 11-12.
+38 Id. at 37.
+10
+
+===== page 11 =====
+The clearest visualization of Hawai’i’s economic stagnation is shown in real tourism spending over
+the past 60 years. As in the 1960s, tourism remains, by far, Hawai’i’s biggest industry. The second
+biggest contributor to GDP, government spending (primarily military) continues to grow but not
+enough to compensate for the flattening of tourism.
+Figure 2: Real Tourism Spending: 1964-2025 (constant 2024 dollars)
+Not surprisingly, this economic stagnation has led to outmigration. Looking at net domestic
+migration (between Hawai’i and the rest of the United States), Hawai’i has had more people leaving
+than moving here for 23 of the last 25 years.39 That pace has accelerated over the past 7 years to
+where we now have net annual domestic outmigration of almost 1 percent of Hawai’i’s population.40
+Analysis from the University of Hawai’i Economic Research Organization (UHERO) indicates that
+more people are leaving to find better opportunities on the U.S. continent than those fleeing high
+prices.41
+Perhaps exacerbating the stagnation is the media’s portrayal of Hawai’i as unfriendly to business
+and investment. CNBC ranked Hawai’i dead last among states in 2026.42 Hawai’i was 49th in 2025
+and 2024 and 47th in 2023.43 The national Tax Foundation’s 2027 State Tax Competitiveness Index,
+released in November 2026, assessed Hawai’i’s state tax structure as significantly less competitive
+39 Id. at 3.
+40 Id. at 19.
+41 DYLAN T. MOORE & NICHOLAS LACOSTE, UNIVERSITY OF HAWAI‘I ECONOMIC RESEARCH ORGANIZATION, ON HAWAI‘I’S TAX SYSTEM
+11 (2026).
+42 Scott Cohn, America’s Top States for Business 2026, CNBC (July 9, 2026),
+https://www.cnbc.com/2026/07/09/americas-top-states-for-business-full-rankings.html.
+43 For past-year rankings visit https://www.cnbc.com/top-states-past-year-rankings/.
+11
+
+===== page 12 =====
+in attracting capital and talent than other states and ranked the State 43rd.44 While one may quibble
+with their methodologies, those rankings clearly indicate that Hawai’i has a problem.
+From the State tax standpoint, the implications of an economy where GDP and personal income
+growth consistently fall behind the cost-of-living growth are alarming. Tax revenues will fail to keep
+pace with the rising expenses of government services, and lawmakers will be forced to raise
+revenues with more taxes and fees on a shrinking tax base. That, in turn, will likely further discourage
+economic growth and exacerbate the shortfall until government has no choice but to make drastic
+cuts in social services.
+So, the challenge for Hawai’i is to change its current trajectory and boost real GDP growth by about
+$2.5 billion in economic activity annually (based on its 2025 GDP of $125 billion). Tourism and
+military spending continue to be the State’s main economic drivers, but both are challenged for
+different reasons currently. Efforts to significantly diversity the economy over the last 50 years have
+largely failed, though there are some promising longer-term initiatives around advanced
+manufacturing, defense tech, and entrepreneurship.
+The possible good news is that we may have a third major driver in housing development. For various
+reasons, over recent decades, the stock of housing in Hawai’i has not kept pace with its growing
+population, and it is estimated that Hawai’i has a current shortage of 60,000 housing units, which is
+projected to grow to 100,000 units over the next decade if nothing is done.45 Building needed housing
+conveniently addresses three issues: providing a third major driver of the economy, alleviating some
+of the affordability challenges of local residents, and helping to grow a stable workforce.
+Accordingly, the Commission looked at three major themes in its work on competitiveness. First,
+assuming that we keep tax revenues neutral, are there ways to adjust the tax structure to help
+Hawai’i become more competitive in boosting local economic activity and in attracting capital and
+talent from outside Hawai’i? Second, are there ways to collect more tax revenues from those outside
+Hawai’i, such as visitors or companies, in a way that does not deter them from visiting or doing
+business in Hawai’i, thereby reducing the need to raise additional taxes on local residents and
+companies? Third, as housing development may be a critical driver of Hawai’i’s economy, how can
+the State’s tax structure better support this initiative?
+Potential Competitiveness Bundles
+The following mixes of policies toward competitiveness are followed by narratives of each of the
+different parts. However, some of the parts are recommended not only as part of a mix toward
+competitiveness but also as a potential standalone recommendation. In these cases, the narratives
+appear further down in the report.
+44 JANELLE FRITTS ET AL., 2027 STATE TAX COMPETITIVENESS INDEX 71 (2027).
+45 HAWAI’I HOUSING FINANCE & DEVELOPMENT CORPORATION, HAWAI’I HOUSING PLANNING STUDY 114 (2024).
+12
+
+===== page 13 =====
+Proposed Housing Mix
+• Corporate Income Tax:
+Transition the corporate income tax to single sales factor.
+o
+Conform to federal allowances of bonus depreciation for rental real property,
+o
+potentially through a multiple year phase-in.
+• General Excise Tax:
+Create an exemption for construction of residential units.
+o
+Create an exemption for residential rents.
+o
+• Individual Income Tax:
+Match a portion of the federal mortgage credit certificate system.46
+o
+• Conveyance Tax:
+Convert the Conveyance Tax to a marginal rate structure.
+o
+• Real Property Tax:
+Encourage adoption of a vacant homes tax.
+o
+Encourage higher real property taxes along with higher homestead exemptions.
+o
+Narrative for Housing Mix:
+I’m struggling with how to write, and how much to write as, the narratives for each mix, any help
+welcomed
+Narrative for bonus depreciation under development Stacey and Mark
+The combination of single sales factor and bonus depreciation will lower the tax hit of new
+investment in Hawai‘i.47 The two proposed GET exemptions targeted at the construction of
+residential units and the residential rents themselves will make that industry relatively more
+attractive. Taxing residential rents discourages renting properties as residences.48 Converting the
+conveyance tax to a marginal rate structure will lower one inhibition on transfers of existing homes.49
+Matching or mimicking the federal credit for first-time homebuyers will improve the prospects of
+potential buyers, supporting the demand side of the housing market.
+This bundle is not revenue neutral. One potential complementary amendment is increasing the
+corporate income tax rate. Transitioning to single sales factor apportionment would raise revenue
+while also measuring the corporate income tax on sales alone rather than a mix of property, sales,
+and payroll.50 Increasing the corporate income tax rate will raise revenue and serve to make the
+46 I.R.C. § 25; 26 C.F.R. § 1.25-3.
+47 DYLAN T. MOORE & NICHOLAS LACOSTE, UNIVERSITY OF HAWAI‘I ECONOMIC RESEARCH ORGANIZATION, ON HAWAI‘I’S TAX
+SYSTEM 137 (2026).
+48 DYLAN T. MOORE & NICHOLAS LACOSTE, UNIVERSITY OF HAWAI‘I ECONOMIC RESEARCH ORGANIZATION, ON HAWAI‘I’S TAX SYSTEM
+61 (2026).
+49 For more on a marginal rate structure for the Conveyance Tax, see the Commission’s standalone
+recommendation below.
+50 For more on single sales factor apportionment, see the Commission’s standalone recommendation below.
+13
+
+--- page 13 table 1 ---
+I’m struggling with how to write, and how much to write as, the narratives for each mix, any help
+welcomed
+
+===== page 14 =====
+bonus depreciation more valuable, as the bonus depreciation deductions are only as valuable as the
+tax rate. One additional possibility for raising revenue to match this bundle of cuts is raising the GET
+rate by one-half of a percentage point.51 Such an increase is estimated to raise between $500 and
+$600 million in 2027 and visitors would pay roughly 23 percent of this.52
+The UHERO report models county real property increases.53 The Commission acknowledges that
+real property tax is the prerogative of the Counties54 and thus only mentions the potential role of real
+property tax changes as a complement to the Commission’s other recommendations.
+Proposed Business Mix
+• Corporate Income Tax:
+Conform to federal bonus depreciation allowances, potentially through a multiple
+o
+year phase-in.
+• General Excise Tax:
+Liberalize the wholesale rules.
+o
+• Conveyance Tax:
+Convert the conveyance tax to a marginal rate structure.
+o
+Narrative for Business Mix:
+I’m struggling with how to write and how much to write as narrative for each mix
+Conforming to bonus depreciation will support new investment in Hawai‘i. Liberalizing the GET
+wholesale rules will reduce businesses’ costs and reduce pyramiding, potentially lowering prices
+and costs. Converting the conveyance tax to a marginal rate structure will remove the cliffs in the
+current structure, eliminating a potential impediment to the movement of capital.55
+This bundle is not revenue neutral. Potential complementary amendments are transitioning the
+corporate income tax to single sales factor apportionment,56 increasing the corporate income tax
+rate, and increasing the GET rate. Increasing the corporate income tax rate will raise revenue and
+serve to make the bonus depreciation more valuable, as the bonus depreciation deductions are only
+as valuable as the tax rate. Increasing the GET rate was briefly discussed under the Housing Mix
+above.
+51 The Commission acknowledges the regressivity of the GET and the effect this will have, however, given the
+housing affordability focus of this potential mix of policies, the Commission has chosen not to recommend a
+corresponding increase to the earned income tax credit for this mix.
+52 DYLAN T. MOORE & NICHOLAS LACOSTE, UNIVERSITY OF HAWAI‘I ECONOMIC RESEARCH ORGANIZATION, ON HAWAI‘I’S TAX SYSTEM
+227 (2026).
+53 DYLAN T. MOORE & NICHOLAS LACOSTE, UNIVERSITY OF HAWAI‘I ECONOMIC RESEARCH ORGANIZATION, ON HAWAI‘I’S TAX
+SYSTEM 231-232 (2026).
+54 HAW. CONST. art. VIII, § 3.
+55 For more on a marginal rate structure for the Conveyance Tax, see the Commission’s standalone
+recommendation below.
+56 For more on single sales factor apportionment, see the Commission’s standalone recommendation below.
+14
+
+===== page 15 =====
+The Commission strongly recommends that any increase to the GET rate be accompanied by an
+increase to the earned income tax credit.
+Narrative for liberalizing wholesale GET rules: under development by JWW
+Proposed Tax Export Mix
+• General Excise Tax:
+Increase the rate by one half of one percent to 4.5 percent.
+o
+Increase the earned income tax credit to offset the effects on low-income residents.
+o
+• Income Tax:
+Transition the corporate income tax to single sales factor.
+o
+Enact a § 1031 clawback provision.
+o
+• Real property Tax:
+Encourage higher real property taxes along with higher homestead exemptions.
+o
+Narrative for Tax Export Mix:
+This narrative is the most complete I guess
+In total, nonresidents pay approximately 30 percent of GET, visitors alone pay approximately 23
+percent of GET.57 Increasing the GET and compensating low-income residents for the effect will
+export more tax. Transitioning to single sales factor apportionment would raise revenue while also
+measuring the corporate income tax on sales alone rather than a mix of property, sales, and payroll.
+By excluding a taxpayer’s property and payroll from the apportionment method, the corporate
+income tax would remain steady even as a taxpayer increased investment in property or employees
+in Hawai‘i.58
+A “clawback” provision applying to property exchanges under Internal Revenue Code section 1031
+would apply to property owners that have become nonresidents after their property was
+exchanged.59 Though this may not be the textbook economic definition of tax exporting, it is still
+reclaiming deferred gain on Hawai‘i property from nonresidents.
+The consultant’s report models county real property increases.60 The Commission acknowledges
+that real property tax is the prerogative of the Counties61 and thus only mentions the potential role of
+real property tax changes as a complement to the Commission’s other recommendations.
+57 DYLAN T. MOORE & NICHOLAS LACOSTE, UNIVERSITY OF HAWAI‘I ECONOMIC RESEARCH ORGANIZATION, ON HAWAI‘I’S TAX
+SYSTEM 73 (2026).
+58 For more on single sales factor apportionment, see the Commission’s standalone recommendation below.
+59 For more on § 1031 clawback, see the Commission’s standalone recommendation below.
+60 DYLAN T. MOORE & NICHOLAS LACOSTE, UNIVERSITY OF HAWAI‘I ECONOMIC RESEARCH ORGANIZATION, ON HAWAI‘I’S TAX
+SYSTEM 231-232 (2026).
+61 HAW. CONST. art. VIII, § 3.
+15
+
+===== page 16 =====
+Another idea not included in the proposed mix above is the creation of a visitor district or districts in
+which an elevated GET rate is applied.62 There are many examples of these around the country, some
+are called entertainment districts, revitalization zones, others resort areas. One example is Utah’s
+Capital City Revitalization Zone.63 The general idea is the same: to apply a higher consumption tax
+rate in areas where travel, entertainment, sports, or other targeted activity is taking place.
+Unlike a general increase to the GET, it will be much more difficult to compensate for the effects of
+an elevated GET rate within a visitor district. The earned income tax credit cannot practicably be
+targeted to residents of a visitor district. One way to limit the effects is to limit the scope of activities
+subject to the elevated tax rate. Some visitor districts target specific sales within the district, for
+example, lodging, restaurants, bars, and certain recreation.64
+Despite the above focus on exporting taxes, the Commission has not recommended an increase to
+the transient accommodations tax (TAT). The UHERO report cautioned against increasing the TAT
+further and the Commission believes that with nonresidents paying 30 percent of GET (23 percent
+by visitors), increasing the GET may be an appropriate, but less salient, way of increasing tax
+exporting.
+Should the Competitiveness Agenda be Accompanied by Department Resources?
+The Commission has recommended a series of changes towards increasing Hawai‘i’s
+competitiveness and encouraging economic growth. Commensurately, Hawai‘i’s Department of
+Taxation (Department) should be competitive. Economic growth is good for its own sake, but it will
+not contribute to tax adequacy if the tax system cannot keep up.
+Maintaining a competitive Department is not easy. Periods of growth are often periods of innovation.
+Ensuring tax collection paces economic growth will require the Department to keep up with the
+economy’s innovation. Investment in the Department's personnel as well as its technology is critical.
+Though this is not a formal part of the Commission’s recommendations on competitiveness, the
+Commission believes the Department must be properly funded if it is to keep pace with a
+competitive, growing, and innovating economy. See the Commission’s general administration
+recommendation for more.
+STANDALONE RECOMMENDATIONS
+Transition Hawai‘i’s Corporate Income Tax to Single-sales Factor Apportionment
+Objective:
+62 DYLAN T. MOORE & NICHOLAS LACOSTE, UNIVERSITY OF HAWAI‘I ECONOMIC RESEARCH ORGANIZATION, ON HAWAI‘I’S TAX
+SYSTEM 79 (2026).
+63 UTAH CODE ANN. § 63N-3-301 et seq.
+64 MONT. CODE ANN. § 7-6-1503(2).
+16
+
+--- page 16 table 1 ---
+Despite the above focus on exporting taxes, the Commission has not recommended an increase to
+the transient accommodations tax (TAT). The UHERO report cautioned against increasing the TAT
+further and the Commission believes that with nonresidents paying 30 percent of GET (23 percent
+by visitors), increasing the GET may be an appropriate, but less salient, way of increasing tax
+exporting.
+
+--- page 16 table 2 ---
+The Commission has recommended a series of changes towards increasing Hawai‘i’s
+competitiveness and encouraging economic growth. Commensurately, Hawai‘i’s Department of
+Taxation (Department) should be competitive. Economic growth is good for its own sake, but it will
+not contribute to tax adequacy if the tax system cannot keep up.
+Maintaining a competitive Department is not easy. Periods of growth are often periods of innovation.
+Ensuring tax collection paces economic growth will require the Department to keep up with the
+economy’s innovation. Investment in the Department's personnel as well as its technology is critical.
+Though this is not a formal part of the Commission’s recommendations on competitiveness, the
+Commission believes the Department must be properly funded if it is to keep pace with a
+competitive, growing, and innovating economy. See the Commission’s general administration
+recommendation for more.
+
+===== page 17 =====
+Simplify Hawai‘i’s corporate income tax by amending the apportionment formula. Align Hawai‘i’s
+corporate income tax system with that of other states.
+Recommendation:
+Adopt a corporate income tax apportionment formula based on a single factor reflecting sales in
+Hawai‘i. Make a conforming amendment to the alternative apportionment provision.
+Narrative:
+Currently, Hawai‘i’s corporate income tax system uses an equally weighted three-factor
+apportionment formula to apportion taxpayer income between the states.65 The three factors are
+sales, property, and payroll. This method was the original method under the Uniform Division of
+Income for Tax Purposes Act66 but has been replaced by a single factor reflecting sales (single sales
+factor) in most states.67 The single sales factor was ruled constitutional by the United States
+Supreme Court in 1978.68
+The current three-factor formula takes a combination of sales, property, and payroll into account
+when apportioning net income to Hawai‘i. As a result, a taxpayer that increases its employees and
+assets in Hawai‘i will face an increasing tax liability. Another way to say this is that the three-factor
+formula places a tax on jobs and buildings in the state.69 Under a single sales factor system, the
+share of a taxpayer’s income that Hawai‘i taxes will only increase as a result of an increase in a
+taxpayer’s sales sourced to Hawai‘i relative to nationwide sales. The share will not increase due to
+an increase in employees or property in the State. Thus, one potential impediment to local expansion
+is removed. The corollary to this is that multistate and multinational taxpayers will not be able to
+dodge Hawai‘i’s corporate income tax by reducing their workforce, or their plant or equipment,
+within Hawai‘i.70
+Apportioning corporate net income using single sales factor apportionment is more efficient and
+competitive. The single sales factor encourages investment in employees and plant and equipment
+in the State compared to the current three-factor formula.71
+Adopting single sales factor apportionment will also align Hawai‘i’s corporate income tax with that
+of most other states. Thirty-six states use single sales factor apportionment currently, several more
+65 HAW. REV. STAT. § 235-29.
+66 UNIF. DIV. INCOME FOR TAX PURPOSES ACT § 9 (Unif. L. Comm. 1957).
+67 HELLERSTEIN, HELLERSTEIN & APPLEBY, STATE TAXATION § 8.15 (3d ed.)
+68 Moorman Mfg. v. Bair, 437 U.S. 267 (1978).
+69 DYLAN T. MOORE & NICHOLAS LACOSTE, UNIVERSITY OF HAWAI‘I ECONOMIC RESEARCH ORGANIZATION, ON HAWAI‘I’S TAX
+SYSTEM 147-148 (2026).
+70 KURT WISE, MASS. BUDGET & POLICY CENTER, DUE TO SINGLE SALES FACTOR APPORTIONMENT, MULTINATIONAL CORPORATIONS
+CANNOT DODGE STATE TAXES BY REDUCING WORKFORCE OF CAPITAL INVESTMENTS IN MASSACHUSETTS 2 (2025).
+71 JOEL MICHAEL, HOUSE RESEARCH, SINGLE SALES APPORTIONMENT OF CORPORATE FRANCHISE TAX (2015).
+17
+
+--- page 17 table 1 ---
+Simplify Hawai‘i’s corporate income tax by amending the apportionment formula. Align Hawai‘i’s
+corporate income tax system with that of other states.
+Recommendation:
+Adopt a corporate income tax apportionment formula based on a single factor reflecting sales in
+Hawai‘i. Make a conforming amendment to the alternative apportionment provision.
+Narrative:
+Currently, Hawai‘i’s corporate income tax system uses an equally weighted three-factor
+apportionment formula to apportion taxpayer income between the states.65 The three factors are
+sales, property, and payroll. This method was the original method under the Uniform Division of
+Income for Tax Purposes Act66 but has been replaced by a single factor reflecting sales (single sales
+factor) in most states.67 The single sales factor was ruled constitutional by the United States
+Supreme Court in 1978.68
+The current three-factor formula takes a combination of sales, property, and payroll into account
+when apportioning net income to Hawai‘i. As a result, a taxpayer that increases its employees and
+assets in Hawai‘i will face an increasing tax liability. Another way to say this is that the three-factor
+formula places a tax on jobs and buildings in the state.69 Under a single sales factor system, the
+share of a taxpayer’s income that Hawai‘i taxes will only increase as a result of an increase in a
+taxpayer’s sales sourced to Hawai‘i relative to nationwide sales. The share will not increase due to
+an increase in employees or property in the State. Thus, one potential impediment to local expansion
+is removed. The corollary to this is that multistate and multinational taxpayers will not be able to
+dodge Hawai‘i’s corporate income tax by reducing their workforce, or their plant or equipment,
+within Hawai‘i.70
+Apportioning corporate net income using single sales factor apportionment is more efficient and
+competitive. The single sales factor encourages investment in employees and plant and equipment
+in the State compared to the current three-factor formula.71
+Adopting single sales factor apportionment will also align Hawai‘i’s corporate income tax with that
+of most other states. Thirty-six states use single sales factor apportionment currently, several more
+
+===== page 18 =====
+use a three-factor formula with a double-weighted sales factor, and only six, including Hawai‘i, still
+use an equally weighted three-factor formula.72
+Single sales factor apportionment also has the potential to export taxes. This is because the single
+sales factor formula will not increase based on property or payroll in Hawai‘i, but instead with sales
+into Hawai‘i. The UHERO report discusses the relative effects on two businesses, one with half of its
+payroll and property in Hawai‘i and another with only one-tenth of its payroll and property in Hawai‘i.
+The second business, with less brick and mortar and employees in Hawai‘i, is the more apt target for
+tax exporting. Under singles sales factor apportionment, the business with less brick and mortar and
+employees in Hawai‘i will see an increase in its share of income reported to Hawai‘i for corporate
+income tax purposes.73
+One argument against single sales factor apportionment is that a taxpayer’s sales reflect only one
+aspect of a business’s activities.74 A system apportioning income using only the sales factor ignores
+the factors of production: land, capital, and labor. Many argue, including the developers of the
+Uniform Division of Income for Tax Purposes Act, that these factors should be considered.75 Other
+arguments are that the competitiveness gains are not significant enough to justify a one-dimensional
+formula.76 The argument goes that business tax policy, though important, is only one variable in
+determining a business’s location decisions, and often, tax policy is one of the least significant of
+those variables.77 These are legitimate arguments.
+Other arguments against single sales factor are outdated. For example, one argument is that
+adoption of single sales factor apportionment will lead to double taxation for some corporations.
+The reasoning is that any non-uniformity among the states in their apportionment factors creates the
+potential for double taxation.78 This is a good argument, but it is outdated. It is outdated because
+most state corporate income taxes now use the single sales factor apportionment method. It is the
+three-factor formulas that are now the outliers and the source of non-uniformity.
+Finally, this recommendation will not affect purely Hawai‘i businesses. This is because the three-
+factor formula of apportioning income among the states is only for those businesses that have
+72 DYLAN T. MOORE & NICHOLAS LACOSTE, UNIVERSITY OF HAWAI‘I ECONOMIC RESEARCH ORGANIZATION, ON HAWAI‘I’S TAX
+SYSTEM 141-142 (2026).
+73 DYLAN T. MOORE & NICHOLAS LACOSTE, UNIVERSITY OF HAWAI‘I ECONOMIC RESEARCH ORGANIZATION, ON HAWAI‘I’S TAX
+SYSTEM 147-148 (2026).
+74 MICHAEL MAZEROV, CENTER ON BUDGET AND POLICY PRIORITIES, THE “SINGLE SALES FACTOR” FORMULA FOR STATE CORPORATE
+TAXES: A BOON TO ECONOMIC DEVELOPMENT OR A COSTLY GIVEAWAY? 16 (2005).
+75 Cite forthcoming
+76 MICHAEL MAZEROV, CENTER ON BUDGET AND POLICY PRIORITIES, THE “SINGLE SALES FACTOR” FORMULA FOR STATE CORPORATE
+TAXES: A BOON TO ECONOMIC DEVELOPMENT OR A COSTLY GIVEAWAY? 4 and 58 (2005).
+77 See MICHAEL MAZEROV, CENTER ON BUDGET AND POLICY PRIORITIES, THE “SINGLE SALES FACTOR” FORMULA FOR STATE
+CORPORATE TAXES: A BOON TO ECONOMIC DEVELOPMENT OR A COSTLY GIVEAWAY? 4 (2001).
+78 MICHAEL MAZEROV, CENTER ON BUDGET AND POLICY PRIORITIES, THE “SINGLE SALES FACTOR” FORMULA FOR STATE CORPORATE
+TAXES: A BOON TO ECONOMIC DEVELOPMENT OR A COSTLY GIVEAWAY? 58 (2005) (this paper itself acknowledges this point,
+we are just repeating it here).
+18
+
+--- page 18 table 1 ---
+use a three-factor formula with a double-weighted sales factor, and only six, including Hawai‘i, still
+use an equally weighted three-factor formula.72
+Single sales factor apportionment also has the potential to export taxes. This is because the single
+sales factor formula will not increase based on property or payroll in Hawai‘i, but instead with sales
+into Hawai‘i. The UHERO report discusses the relative effects on two businesses, one with half of its
+payroll and property in Hawai‘i and another with only one-tenth of its payroll and property in Hawai‘i.
+The second business, with less brick and mortar and employees in Hawai‘i, is the more apt target for
+tax exporting. Under singles sales factor apportionment, the business with less brick and mortar and
+employees in Hawai‘i will see an increase in its share of income reported to Hawai‘i for corporate
+income tax purposes.73
+One argument against single sales factor apportionment is that a taxpayer’s sales reflect only one
+aspect of a business’s activities.74 A system apportioning income using only the sales factor ignores
+the factors of production: land, capital, and labor. Many argue, including the developers of the
+Uniform Division of Income for Tax Purposes Act, that these factors should be considered.75 Other
+arguments are that the competitiveness gains are not significant enough to justify a one-dimensional
+formula.76 The argument goes that business tax policy, though important, is only one variable in
+determining a business’s location decisions, and often, tax policy is one of the least significant of
+those variables.77 These are legitimate arguments.
+Other arguments against single sales factor are outdated. For example, one argument is that
+adoption of single sales factor apportionment will lead to double taxation for some corporations.
+The reasoning is that any non-uniformity among the states in their apportionment factors creates the
+potential for double taxation.78 This is a good argument, but it is outdated. It is outdated because
+most state corporate income taxes now use the single sales factor apportionment method. It is the
+three-factor formulas that are now the outliers and the source of non-uniformity.
+Finally, this recommendation will not affect purely Hawai‘i businesses. This is because the three-
+factor formula of apportioning income among the states is only for those businesses that have
+
+===== page 19 =====
+business in multiple states.79 Purely Hawai‘i businesses do not apportion their income, instead, they
+report their income solely to Hawai‘i.80 These businesses will be unaffected by this
+recommendation.
+Distributional and Revenue Effects
+Transitioning to single sales factor will raise more revenue from businesses that are selling products
+or services into Hawai‘i from outside the state. Thus, if the economy consists of corporations with
+small footprints in Hawai‘i but relatively large sales into Hawai‘i, single sales factor apportionment
+will raise revenue compared to the equally-weighted three-factor formula. Conversely, single sales
+factor apportionment will lose revenue compared to the three-factor formula when the corporate tax
+base consists of taxpayers with large property and payroll footprints in Hawai‘i.81
+Overall, the transition to single sales factor apportionment is expected to raise revenue for the state.
+The Department estimates the change to raise an additional $35 million in revenue. This estimate is
+based on tax year 2024 C-corporation data from Forms N-30 and Schedules P. The estimate is of the
+net impact. The tax liability increase for a subset of companies is $60 million, whereas the tax liability
+of another subset of companies decreases by $25 million.
+Options
+The Commission’s recommendation is to adopt single sales factor apportionment. However, there
+are several options that do not involve full or immediate adoption of single sales factor
+apportionment. We describe several here.
+Gradual transition
+One option is to gradually transition into single sales factor apportionment over time. This can be
+done by maintaining the property and payroll factors temporarily while increasing the weighting of
+the sales factor in the formula each year. Once a target year is reached, the property and payroll
+factors are removed completely. For an example of effective language, see Tennessee’s statute,
+which now requires single sales factor, but retains the transition language from past years.82
+Election only
+Another option is to allow taxpayers to elect into single sales factor apportionment. An example of
+this is Arizona’s current method, which allows a choice between a three-factor formula with a
+79 HAW. REV. STAT. § 235-22.
+80 HAW. REV. STAT. § 235-5.
+81 DYLAN T. MOORE & NICHOLAS LACOSTE, UNIVERSITY OF HAWAI‘I ECONOMIC RESEARCH ORGANIZATION, ON HAWAI‘I’S TAX
+SYSTEM 149-150 (2026).
+82 TENN. CODE. ANN. § 67-4-2012; see also, ARIZ. REV. STAT. ANN. § 43-1139(A)(7).
+19
+
+--- page 19 table 1 ---
+business in multiple states.79 Purely Hawai‘i businesses do not apportion their income, instead, they
+report their income solely to Hawai‘i.80 These businesses will be unaffected by this
+recommendation.
+Distributional and Revenue Effects
+Transitioning to single sales factor will raise more revenue from businesses that are selling products
+or services into Hawai‘i from outside the state. Thus, if the economy consists of corporations with
+small footprints in Hawai‘i but relatively large sales into Hawai‘i, single sales factor apportionment
+will raise revenue compared to the equally-weighted three-factor formula. Conversely, single sales
+factor apportionment will lose revenue compared to the three-factor formula when the corporate tax
+base consists of taxpayers with large property and payroll footprints in Hawai‘i.81
+Overall, the transition to single sales factor apportionment is expected to raise revenue for the state.
+The Department estimates the change to raise an additional $35 million in revenue. This estimate is
+based on tax year 2024 C-corporation data from Forms N-30 and Schedules P. The estimate is of the
+net impact. The tax liability increase for a subset of companies is $60 million, whereas the tax liability
+of another subset of companies decreases by $25 million.
+Options
+The Commission’s recommendation is to adopt single sales factor apportionment. However, there
+are several options that do not involve full or immediate adoption of single sales factor
+apportionment. We describe several here.
+Gradual transition
+One option is to gradually transition into single sales factor apportionment over time. This can be
+done by maintaining the property and payroll factors temporarily while increasing the weighting of
+the sales factor in the formula each year. Once a target year is reached, the property and payroll
+factors are removed completely. For an example of effective language, see Tennessee’s statute,
+which now requires single sales factor, but retains the transition language from past years.82
+Election only
+Another option is to allow taxpayers to elect into single sales factor apportionment. An example of
+this is Arizona’s current method, which allows a choice between a three-factor formula with a
+
+===== page 20 =====
+double-weighted sales factor and the single sales factor method.83 Typically, once such an election
+is made, it cannot be revoked for a number of years.
+Certain industries
+Another option is to require or allow single sales factor apportionment to select industries. Some
+statutes or proposals allow the method only for certain industries84 while some require single sales
+factor to be used but then provide exceptions to certain industries.85 However, these exceptions are
+likely based on local conditions and local lobbying, so we will not provide a list of commonly
+excepted industries here.
+Double weighted sales factor
+Finally, a three-factor formula with a double-weighted sales factor can be adopted. This method
+retains the property and payroll factors but doubles the representation of the sales factor. This
+increases the role of sales in the apportionment factor from 33 percent to 50 percent. This option
+will increase the emphasis on the sales factor while maintaining a reflection of the payroll and
+property in the state. For an example of a three-factor formula with a double-weighted sales factor,
+see Florida’s apportionment factor.86
+The Conforming Amendment
+The adoption of single sales factor apportionment requires a conforming amendment to the state’s
+alternative apportionment statute.87
+Alternative apportionment is a relief valve for formulary apportionment. It is necessary because of
+the obvious truth that a fixed formula will not be adequate for all taxpayers in all years.88 Alternative
+apportionment allows the Department to impose, or a taxpayer to request, an adjustment of the
+standard apportionment formula if the results of that formula “do not fairly represent the extent of
+the taxpayer’s the business activity in this State.”89 It is possible that courts may find that “business
+activity” refers to more than just a taxpayer’s market, as reflected by its sales, even though the state
+83 ARIZ. REV. STAT. ANN. § 43-1139(A)(7); see also, H.B. 551, 2024 Reg. session (Virginia 2024).
+84 Massachusetts and Maryland, among others, offer single sales factor apportionment for manufacturing;
+see also, H.B. 2110, 2023 Reg. Sess. (Kansas 2023) (election available to taxpayers engaged in
+manufacturing, production or storage of electricity, certain agricultural activities, scientific and technical
+consulting services for the biofuel industry, wholesale distribution of petroleum and other wholesale trades,
+and wireless communication carriers).
+85 CAL. REV. & TAX. CODE § 25128(b) and (c) (businesses with more than 50 percent of their gross income from
+agricultural or extractive activities must apportion using an equally-weighted three-factor formula).
+86 FLA. STAT. § 220.15(1).
+87 This conforming amendment is not required for the election or double weighted sales factor options. For
+the gradual transition option, the conforming amendment could be made effective at the time the transition
+to single sales factor is complete.
+88 William J. Pierce, The Uniform Division of Income for State Tax Purposes, 35 TAXES 747, 781 (1957).
+89 HAW. REV. STAT. §235-38 (emphasis added).
+20
+
+--- page 20 table 1 ---
+double-weighted sales factor and the single sales factor method.83 Typically, once such an election
+is made, it cannot be revoked for a number of years.
+Certain industries
+Another option is to require or allow single sales factor apportionment to select industries. Some
+statutes or proposals allow the method only for certain industries84 while some require single sales
+factor to be used but then provide exceptions to certain industries.85 However, these exceptions are
+likely based on local conditions and local lobbying, so we will not provide a list of commonly
+excepted industries here.
+Double weighted sales factor
+Finally, a three-factor formula with a double-weighted sales factor can be adopted. This method
+retains the property and payroll factors but doubles the representation of the sales factor. This
+increases the role of sales in the apportionment factor from 33 percent to 50 percent. This option
+will increase the emphasis on the sales factor while maintaining a reflection of the payroll and
+property in the state. For an example of a three-factor formula with a double-weighted sales factor,
+see Florida’s apportionment factor.86
+The Conforming Amendment
+The adoption of single sales factor apportionment requires a conforming amendment to the state’s
+alternative apportionment statute.87
+Alternative apportionment is a relief valve for formulary apportionment. It is necessary because of
+the obvious truth that a fixed formula will not be adequate for all taxpayers in all years.88 Alternative
+apportionment allows the Department to impose, or a taxpayer to request, an adjustment of the
+standard apportionment formula if the results of that formula “do not fairly represent the extent of
+the taxpayer’s the business activity in this State.”89 It is possible that courts may find that “business
+activity” refers to more than just a taxpayer’s market, as reflected by its sales, even though the state
+
+===== page 21 =====
+has changed the apportionment formula to only reflect sales. If the Legislature opts to adopt singles
+sales factor apportionment, it is recommended to amend this language.
+Illinois is the only state that has made the recommended conforming amendment. Illinois changed
+its alternative apportionment to refer to “market” rather than “business activity.” After amendment,
+Illinois’s language reads “[i]f the allocation and apportionment provisions of subsections (a) through
+(e) and of subsection (h) do not […] fairly represent the market for the person's goods, services, or
+other sources of business income, the person may petition for, or the Director may, without a
+petition, permit or require” an alternative method of apportionment.90
+Enact a Clawback Provision to apply to Section 1031 Exchanges
+Objective:
+Recommendation:
+Create a clawback mechanism to apply to 1031 like-kind exchanges. Require a payment of tax on
+the deferred gain upon execution of the exchange on a property in another state.
+Narrative:
+Develop and Utilize a Framework for Analyzing Credits and Exemptions
+Under development by Mark
+Objective:
+Recommendation:
+Develop a framework or frameworks to analyze tax expenditures, including existing and proposed
+tax credits and exemptions.
+Narrative:
+The efficacy of existing credits and exemptions is an evergreen topic for Tax Review Commissions.
+Targeted tax incentives have been called the scourge of state tax policy.91 Targeted tax incentives are
+available to only a small number of taxpayers despite their typical language suggesting they are
+generally available.92 This is often accomplished through use of investment-size thresholds, jobs-
+creation minimums, or the use of other criteria that appears general but is designed to benefit
+90 35 ILL. COMP. STAT. 5/304(f).
+91 DAVID BRUNORI, STATE TAX POLICY: A PRIMER 30 (5th ed. 2022).
+92 DAVID BRUNORI, STATE TAX POLICY: A PRIMER 30 (5th ed. 2022).
+21
+
+--- page 21 table 1 ---
+has changed the apportionment formula to only reflect sales. If the Legislature opts to adopt singles
+sales factor apportionment, it is recommended to amend this language.
+Illinois is the only state that has made the recommended conforming amendment. Illinois changed
+its alternative apportionment to refer to “market” rather than “business activity.” After amendment,
+Illinois’s language reads “[i]f the allocation and apportionment provisions of subsections (a) through
+(e) and of subsection (h) do not […] fairly represent the market for the person's goods, services, or
+other sources of business income, the person may petition for, or the Director may, without a
+petition, permit or require” an alternative method of apportionment.90
+
+--- page 21 table 2 ---
+Objective:
+Recommendation:
+Create a clawback mechanism to apply to 1031 like-kind exchanges. Require a payment of tax on
+the deferred gain upon execution of the exchange on a property in another state.
+Narrative:
+
+--- page 21 table 3 ---
+Objective:
+Recommendation:
+Develop a framework or frameworks to analyze tax expenditures, including existing and proposed
+tax credits and exemptions.
+
+===== page 22 =====
+specific taxpayers.93 On top of violating various principles of sound tax policy, many of which were
+highlighted earlier in this report, the literature suggests that businesses do not respond to state tax
+incentives anyway.94
+It is important to note what has already been done. In 2016, a pair of Acts were passed requiring the
+State Auditor to look at all credits and exemptions. These are referred to as Act 24595 and Act 261,96
+or, the 2016 Acts.
+• Act 245 (2016) for Income Tax and Financial Institution Tax
+• Act 261 (2016) for GET, Use, Public Service Company, and Insurance Premium Tax
+The 2016 Acts require the State Auditor to do seven things:
+1) determine the amount of tax expenditure for the exemptions, exclusions, and credits for
+each of the previous three fiscal years;
+2) estimate the amount of tax expenditure for the exemptions, exclusions, and credits for the
+current fiscal year and the next two fiscal years;
+3) determine whether the exemptions, exclusions, and credits have achieved and continue to
+achieve the purpose for which they were enacted by the Legislature;
+4) determine whether the exemptions, exclusions, and credits are necessary to promote or
+preserve tax equity or efficiency;
+5) determine whether an economic benefit has resulted, and if so, quantify the estimated
+benefit directly attributable to the exemptions, exclusions, and credits;
+6) estimate the annual cost of the exemptions, exclusions, and credits per low-income resident
+of the State; and
+7) recommend whether a provision should be retained, modified, or repealed.
+The 2016 Acts require review of the various credits, exemption, and exclusions on a 5-year rolling
+basis or a 10-year rolling basis, depending on tax type. The reports are provided on the State Auditor’s
+webpage.97
+In 2026, Act 16098 became law. Act 160 requires the Department of Business, Economic
+Development & Tourism (DBEDT) to study and evaluate the effectiveness of income tax credits and
+GET and use tax exemptions, in collaboration with the Department of Taxation. DBEDT must report
+their evaluation to the legislature by September 1 of each year. Act 160 applies to taxable years
+beginning after December 31, 2026, so, the first report will be due September 1, 2027.
+93 DAVID BRUNORI, STATE TAX POLICY: A PRIMER 30 (5th ed. 2022).
+94 DAVID BRUNORI, STATE TAX POLICY: A PRIMER 31-36 (5th ed. 2022).
+95 Act 245, H.B. 1527, 28th Leg., Reg. Sess. (Haw. 2016).
+96 Act 261, S.B. 2547, 28th Leg., Reg. Sess. (Haw. 2016).
+97 Office of the Auditor, State of Hawai‘i, https://auditor.hawaii.gov/tax-reviews/; archived reports available
+here: https://auditor.hawaii.gov/archived-reports/.
+98 Act 160, H.B. 2429, 33rd Leg., Reg. Sess. (Haw. 2026).
+22
+
+===== page 23 =====
+There have also been single-credit analyses done along the way. One recent analysis was of the
+Motion Picture, Digital Media, and Film Production Income Tax Credit.99
+Additionally, prior Tax Review Commissions have considered this topic at length…to be developed
+or maybe not needed based on what Mark produces
+The Tax Review Commission recognizes that credits, exemptions, and other forms of targeted tax
+incentives are inevitable. Given this, the Commission recommends utilizing a framework to guide
+the adoption of all tax incentives. The Commission has developed the following framework.
+Transition the Conveyance Tax to a Marginal Rate Structure
+Objective:
+Provide conveyance tax relief to Hawai‘i homeowners by eliminating the “cliff” in the current
+conveyance tax rate structure, lowering the tax on the sale of a home to an owner-occupant at the
+prices most local families pay, keeping total conveyance tax collections roughly revenue neutral,
+and preventing inflation from pushing ordinary home sales into higher brackets. The recommended
+adjustment is a rate-structure change only and does not dedicate conveyance tax revenue to any
+special fund.
+Recommendation:
+Restructure the conveyance tax on the sale of residential property to a marginal rate system, under
+which each rate applies only to the portion of value within that rate’s bracket. Adopt the rate
+schedule presented to the Commission as “Revenue Neutral Marginal Rates 2” (see Table 2), under
+which the tax on the sale of a home to an owner-occupant is lower than or equal to the tax under
+current law at every price below approximately $8.8 million, and which the Department estimates
+would change total collections by about +$1 million a year. Index the bracket thresholds to inflation.
+Make no change to the disposition of conveyance tax revenues.
+Narrative:
+Currently, Hawai‘i’s conveyance tax is imposed on the actual and full consideration paid for a
+transfer of real property at a rate per $100 that increases with the value of the property.100 Once the
+consideration crosses a bracket threshold, the higher rate applies to the entire consideration, not
+just the portion above the threshold. A separate, higher schedule applies to the sale of a
+condominium or single-family residence when the purchaser is ineligible for a county homeowner’s
+exemption on real property tax.101 These rates have not been updated since 2009.102 The relevant
+distinction is eligibility for the homeowner’s exemption, not residency, and the tax is generally owed
+99 SETH COLBY, DEPARTMENT OF BUSINESS, ECONOMIC DEVELOPMENT AND TOURISM, ASSESSING THE IMPACTS OF HAWAI‘I’S FILM TAX
+CREDIT IN 2024 (2025).
+100 HAW. REV. STAT. § 247-2(1).
+101 Id. § 247-2(2).
+102 2009 HAW. SESS. LAWS Act 59; see also H.B. 1410, H.D. 2, 33d Leg., Reg. Sess. § 1 (Haw. 2025).
+23
+
+--- page 23 table 1 ---
+Objective:
+Provide conveyance tax relief to Hawai‘i homeowners by eliminating the “cliff” in the current
+conveyance tax rate structure, lowering the tax on the sale of a home to an owner-occupant at the
+prices most local families pay, keeping total conveyance tax collections roughly revenue neutral,
+and preventing inflation from pushing ordinary home sales into higher brackets. The recommended
+adjustment is a rate-structure change only and does not dedicate conveyance tax revenue to any
+special fund.
+Recommendation:
+Restructure the conveyance tax on the sale of residential property to a marginal rate system, under
+which each rate applies only to the portion of value within that rate’s bracket. Adopt the rate
+schedule presented to the Commission as “Revenue Neutral Marginal Rates 2” (see Table 2), under
+which the tax on the sale of a home to an owner-occupant is lower than or equal to the tax under
+current law at every price below approximately $8.8 million, and which the Department estimates
+would change total collections by about +$1 million a year. Index the bracket thresholds to inflation.
+Make no change to the disposition of conveyance tax revenues.
+Narrative:
+
+===== page 24 =====
+by the seller.103 In fiscal year 2025, the conveyance tax raised $96.0 million, about 0.8 percent of all
+tax collections tracked by the Department.104
+The flat-rate structure produces sharp jumps in tax at each threshold. The conveyance tax on the
+sale of a home to an owner-occupant for $999,999 is $2,000; at $1,000,000 it is $3,000, so the
+increase in tax exceeds the increase in price. At $1,100,000, the tax is $3,300.105 These cliffs fall most
+heavily in the $600,000 to $2 million range, where most local owner-occupant purchases occur. The
+University of Hawai‘i Economic Research Organization (UHERO), in its report to this Commission,
+explains that a buyer and seller can avoid the jump by agreeing on a price below the threshold, and
+that some sales will not happen at all when the jump exceeds the gain from the sale.106 Studies of
+the $1 million “mansion tax” in New York and New Jersey found sales clustered just below the
+threshold and fewer sales above it than expected.107 Hawai‘i sales data likewise show prices shifting
+below the bracket thresholds.108 Because the thresholds are not indexed, ordinary appreciation also
+moves moderately priced homes into higher brackets over time, raising the tax without any
+legislative action.109
+The tax also bears on homeowners when they sell. Because it is collected only when property
+changes hands, a transfer tax creates an incentive to delay a sale, and studies elsewhere find that
+transfer taxes reduce how often households move; in the United Kingdom, a rate increase from 1 to
+3 percent lowered the share of households moving in a year by about 37 percent.110 Much of a
+transfer tax appears to fall on sellers, including where the law makes the buyer pay it.111 Lower and
+smoother rates on sales to owner-occupants therefore benefit both local buyers and the
+homeowners who sell to them, including families trading up or down within Hawai‘i.
+A marginal rate system eliminates the cliffs in the same way Hawai‘i’s income tax brackets do: each
+rate applies only to the portion of value within its bracket.112 UHERO identifies this approach as an
+option that “removes the jump in tax at each threshold,” and notes that Washington State has taxed
+103 DYLAN T. MOORE & NICHOLAS LACOSTE, UNIVERSITY OF HAWAI‘I ECONOMIC RESEARCH ORGANIZATION, ON HAWAI‘I’S TAX SYSTEM
+129 & n.70 (2026) (final report prepared for the Hawai‘i Tax Review Commission, Nov. 21, 2026) (citing HAW. REV.
+STAT. § 247-2(1)–(2) and Form P-64A Instructions).
+104 Id. at 12 tbl. 1.1, 107–08.
+105 HAW. REV. STAT. § 247-2(1); see MOORE & LACOSTE, supra note 4, at 129–30 & fig. 5.3; see also Arjuna Heim,
+Marginal Conveyance Tax Rates Advantage Hawai‘i Local Homeowners, HAWAI‘I APPLESEED CTR. FOR L. & ECON. JUST.
+(Feb. 19, 2025), https://hiappleseed.org/blog/marginal-conveyance-tax-rates-advantage-hawaii-local-
+homeowners.
+106 MOORE & LACOSTE, supra note 4, at 130.
+107 Id. (discussing Wojciech Kopczuk & David Munroe, Mansion Tax: The Effect of Transfer Taxes on the Residential
+Real Estate Market, 7 Am. Econ. J.: Econ. Pol’y 214 (2015)).
+108 Id. at 13 n.35.
+109 H.B. 1410, H.D. 2, 33d Leg., Reg. Sess. § 1 (Haw. 2025).
+110 MOORE & LACOSTE, supra note 4, at 13, 129, 131 (discussing Christian A.L. Hilber & Teemu Lyytikäinen, Transfer
+Taxes and Household Mobility: Distortion on the Housing or Labor Market?, 101 J. Urb. Econ. 57 (2017)).
+111 Id. at 131.
+112 HAW. REV. STAT. § 235-51.
+24
+
+--- page 24 table 1 ---
+A marginal rate system eliminates the cliffs in the same way Hawai‘i’s income tax brackets do: each
+rate applies only to the portion of value within its bracket.112 UHERO identifies this approach as an
+option that “removes the jump in tax at each threshold,” and notes that Washington State has taxed
+
+===== page 25 =====
+real estate sales this way since 2020.113 The recommended schedule, presented to the Commission
+on November 30, 2026 as “Revenue Neutral Marginal Rates 2,” retains the existing seven value
+brackets, which are familiar to the Department, escrow companies, and practitioners, but applies
+the rates marginally.114 For sales to owner-occupants, the recommended schedule is:
+Table 2: Revenue Neutral Marginal Rates 2: Owner-occupant Schedule
+Value of property Marginal rate per Tax computation
+$100
+Less than $600,000 $0.10 $0.10 per $100
+$600,000 – $999,999 $0.20 $600 + $0.20 per $100 over $600,000
+$1,000,000 – $1,999,999 $0.40 $1,400 + $0.40 per $100 over $1,000,000
+$2,000,000 – $3,999,999 $0.70 $5,400 + $0.70 per $100 over $2,000,000
+$4,000,000 – $5,999,999 $0.90 $19,400 + $0.90 per $100 over $4,000,000
+$6,000,000 – $9,999,999 $1.50 $37,400 + $1.50 per $100 over $6,000,000
+$10,000,000 or more $2.00 $97,400 + $2.00 per $100 over $10,000,000
+Owner-occupant schedule (purchaser eligible for a county homeowner’s exemption).
+Through $6 million, each base amount is set at or below the current flat tax just below the next
+threshold. As a result, the tax on the sale of a home to an owner-occupant is lower than or equal to
+the tax under current law at every price below approximately $8.8 million, and the largest percentage
+savings fall between $600,000 and $2 million. At a sale price of $1 million, the conveyance tax on
+a sale to an owner-occupant would fall from $3,000 to $1,400, a savings of $1,600, or about 53
+percent. Above $6 million, the rates of 1.50 and 2.00 percent recover part of the revenue from the
+small number of luxury owner-occupant sales, so that sales above approximately $8.8 million would
+be taxed somewhat more than today. The first-bracket rate of $0.10 per $100 is unchanged, so entry-
+level sales are unaffected. Owner-occupant status would continue to turn on eligibility for the county
+homeowner’s exemption, a test the Department, escrow companies, and the counties already
+administer.
+Marginal conveyance tax rates have been proposed before. House Bill 1410 (2025) and Senate Bill
+3028 (2026) each would have restructured the conveyance tax to a marginal rate system,115 and a
+marginal structure was a core recommendation of the 2025 Act 279 Working Group’s interim
+report.116 Neither bill was enacted. Both bills, however, also raised the tax on some sales to owner-
+occupants, because they were designed in part to generate new revenue for designated funds.117 The
+113 MOORE & LACOSTE, supra note 4, at 132 & n.79, 134 tbl. 5.2. UHERO presents this as an option and makes no
+recommendation; it notes that a marginal schedule would still leave an incentive to delay a sale. Id. at 1, 132.
+114 BAYBARS KARACAOVALI, HAW. DEP’T OF TAXATION, REVENUE ESTIMATES: MARGINAL RATE STRUCTURE FOR CONVEYANCE TAX 4
+(presentation to the Hawai‘i Tax Review Commission, Nineteenth Meeting, Nov. 30, 2026).
+115 H.B. 1410, H.D. 2, 33d Leg., Reg. Sess. (Haw. 2025); S.B. 3028, S.D. 2, H.D. 2, 33d Leg., Reg. Sess. § 3 (Haw. 2026).
+116 S.B. 3028, S.D. 2, H.D. 2, 33d Leg., Reg. Sess. § 1 (Haw. 2026).
+117 See H.B. 1410, H.D. 2, 33d Leg., Reg. Sess. § 1 (Haw. 2025) (stating the purpose of increasing conveyance tax
+revenue by approximately thirty per cent, an estimated $35,000,000 annually).
+25
+
+--- page 25 table 1 ---
+real estate sales this way since 2020.113 The recommended schedule, presented to the Commission
+on November 30, 2026 as “Revenue Neutral Marginal Rates 2,” retains the existing seven value
+brackets, which are familiar to the Department, escrow companies, and practitioners, but applies
+the rates marginally.114 For sales to owner-occupants, the recommended schedule is:
+
+--- page 25 table 2 ---
+Value of property |  | Marginal rate per |  | Tax computation
+ |  | $100 |  | 
+Less than $600,000 | $0.10 |  |  | $0.10 per $100
+$600,000 – $999,999 | $0.20 |  |  | $600 + $0.20 per $100 over $600,000
+$1,000,000 – $1,999,999 | $0.40 |  |  | $1,400 + $0.40 per $100 over $1,000,000
+$2,000,000 – $3,999,999 | $0.70 |  |  | $5,400 + $0.70 per $100 over $2,000,000
+$4,000,000 – $5,999,999 | $0.90 |  |  | $19,400 + $0.90 per $100 over $4,000,000
+$6,000,000 – $9,999,999 | $1.50 |  |  | $37,400 + $1.50 per $100 over $6,000,000
+$10,000,000 or more | $2.00 |  |  | $97,400 + $2.00 per $100 over $10,000,000
+Owner-occupant schedule (purchaser eligible for a county homeowner’s exemption). |  |  |  | 
+
+--- page 25 table 3 ---
+Marginal conveyance tax rates have been proposed before. House Bill 1410 (2025) and Senate Bill
+3028 (2026) each would have restructured the conveyance tax to a marginal rate system,115 and a
+marginal structure was a core recommendation of the 2025 Act 279 Working Group’s interim
+report.116 Neither bill was enacted. Both bills, however, also raised the tax on some sales to owner-
+occupants, because they were designed in part to generate new revenue for designated funds.117 The
+
+===== page 26 =====
+comparison below shows the conveyance tax on the sale of a home to an owner-occupant under
+each approach:
+Table 3: Owner-occupant Conveyance Tax
+Sale price Current law Recommended H.B. 1410 H.D. 2 S.B. 3028 H.D. 2
+$750,000 $1,500 $900 $1,125 $1,050
+$1,000,000 $3,000 $1,400 $2,000 $1,800
+$1,100,000 $3,300 $1,800 $2,600 $2,250
+$1,500,000 $4,500 $3,400 $5,000 $4,050
+$1,900,000 $5,700 $5,000 $7,400 $5,850
+$2,500,000 $12,500 $8,900 $12,250 $16,300
+$3,500,000 $17,500 $15,900 $20,750 $46,300
+$5,000,000 $35,000 $28,400 $37,000 $106,300
+$8,000,000 $72,000 $67,400 $84,000 $246,300
+$12,000,000 $120,000 $137,400 $179,000 $466,300
+Computed from each measure’s rate schedule and rounded to the nearest dollar.
+Under House Bill 1410, House Draft 2, sales to owner-occupants would be taxed more than under
+current law above approximately $1.35 million; under Senate Bill 3028, House Draft 2, above
+approximately $1.8 million, and substantially more above $2 million. The recommended schedule
+does not increase the tax on any sale to an owner-occupant below approximately $8.8 million.
+The non-owner-occupant schedule should also be converted to a marginal system to remove the
+cliffs for local purchasers who do not qualify for the homeowner’s exemption. Under Revenue
+Neutral Marginal Rates 2, the non-owner-occupant marginal rates are $0.15, $0.40, $0.65, $0.90,
+$1.50, $2.00, and $2.50 per $100 across the existing seven brackets, with base amounts of $900,
+$2,500, $9,000, $27,000, $57,000, and $137,000 at the successive thresholds.118 Non-owner-
+occupant sales below approximately $1.6 million would be taxed the same as or less than today; at
+$1 million, for example, the tax would fall from $4,000 to $2,500. Higher-value non-owner-occupant
+sales would generally be taxed more, which offsets the owner-occupant relief. The higher rates are
+deliberately restrained. UHERO estimates that the cost to taxpayers of each net dollar raised by the
+conveyance tax is about $1.10 at the average rate, $1.20 to $1.40 in the current top brackets, and
+about $1.40 to $1.80 at a 2 percent rate, rising quickly at higher rates.119 Under the recommended
+schedule, the effective rate on a $12 million non-owner-occupant sale would be about 1.6 percent,
+well below the 4 and 5.5 percent rates of Los Angeles’s Measure ULA, which cut the rate of sale of
+affected properties by about half and yielded about half the revenue projected for its first year.120 If
+118 KARACAOVALI, supra note 15, at 4.
+119 MOORE & LACOSTE, supra note 4, at 13 & n.35, 132. The estimates rest on responses measured in Toronto, the
+United Kingdom, and Los Angeles, and UHERO cautions that none of these studies establishes how sales in Hawai‘i
+would respond. Id. at 132.
+120 Id. at 132 & n.78. UHERO notes that part of the Los Angeles shortfall may reflect rising interest rates, and that a
+property tax offset found there would not be expected in Hawai‘i, where counties assess property at market value
+every year. Id.
+26
+
+--- page 26 table 1 ---
+comparison below shows the conveyance tax on the sale of a home to an owner-occupant under
+each approach:
+
+--- page 26 table 2 ---
+ | Sale price |  |  | Current law |  |  | Recommended |  |  | H.B. 1410 H.D. 2 |  |  | S.B. 3028 H.D. 2 | 
+$750,000 |  |  | $1,500 |  |  |  | $900 |  | $1,125 |  |  | $1,050 |  | 
+$1,000,000 |  |  | $3,000 |  |  |  | $1,400 |  | $2,000 |  |  | $1,800 |  | 
+$1,100,000 |  |  | $3,300 |  |  |  | $1,800 |  | $2,600 |  |  | $2,250 |  | 
+$1,500,000 |  |  | $4,500 |  |  |  | $3,400 |  | $5,000 |  |  | $4,050 |  | 
+$1,900,000 |  |  | $5,700 |  |  |  | $5,000 |  | $7,400 |  |  | $5,850 |  | 
+$2,500,000 |  |  | $12,500 |  |  |  | $8,900 |  | $12,250 |  |  | $16,300 |  | 
+$3,500,000 |  |  | $17,500 |  |  |  | $15,900 |  | $20,750 |  |  | $46,300 |  | 
+$5,000,000 |  |  | $35,000 |  |  |  | $28,400 |  | $37,000 |  |  | $106,300 |  | 
+$8,000,000 |  |  | $72,000 |  |  |  | $67,400 |  | $84,000 |  |  | $246,300 |  | 
+$12,000,000 |  |  | $120,000 |  |  |  | $137,400 |  | $179,000 |  |  | $466,300 |  | 
+
+--- page 26 table 3 ---
+The non-owner-occupant schedule should also be converted to a marginal system to remove the
+cliffs for local purchasers who do not qualify for the homeowner’s exemption. Under Revenue
+Neutral Marginal Rates 2, the non-owner-occupant marginal rates are $0.15, $0.40, $0.65, $0.90,
+$1.50, $2.00, and $2.50 per $100 across the existing seven brackets, with base amounts of $900,
+$2,500, $9,000, $27,000, $57,000, and $137,000 at the successive thresholds.118 Non-owner-
+occupant sales below approximately $1.6 million would be taxed the same as or less than today; at
+$1 million, for example, the tax would fall from $4,000 to $2,500. Higher-value non-owner-occupant
+sales would generally be taxed more, which offsets the owner-occupant relief. The higher rates are
+deliberately restrained. UHERO estimates that the cost to taxpayers of each net dollar raised by the
+conveyance tax is about $1.10 at the average rate, $1.20 to $1.40 in the current top brackets, and
+about $1.40 to $1.80 at a 2 percent rate, rising quickly at higher rates.119 Under the recommended
+schedule, the effective rate on a $12 million non-owner-occupant sale would be about 1.6 percent,
+well below the 4 and 5.5 percent rates of Los Angeles’s Measure ULA, which cut the rate of sale of
+affected properties by about half and yielded about half the revenue projected for its first year.120 If
+
+--- page 26 table 4 ---
+supra note | 15
+
+===== page 27 =====
+the Legislature preferred to retain the current non-owner-occupant flat rates, the measure would no
+longer be revenue neutral; based on the Department’s estimate of the owner-occupant effect,
+collections would fall by roughly $5 million a year. Conveyances of property without a residential
+dwelling unit, such as commercial property, vacant land, and qualifying leases, would remain
+subject to the current flat rates.
+To prevent bracket creep, the dollar thresholds and base amounts should be adjusted annually by
+the change in the Consumer Price Index for Urban Hawai‘i, with no adjustment in a year of zero or
+negative change. Both prior bills included a similar adjustment.121
+Unlike the prior bills, this recommendation does not amend the disposition of conveyance tax
+revenues. Conveyance tax collections would continue to be distributed under existing law, with the
+balance deposited into the general fund.122 House Bill 1410 would have created a new allocation to
+a supportive housing special fund and the dwelling unit revolving fund, and Senate Bill 3028 would
+have created allocations to a Hawaiian home lands infrastructure and housing special fund and a
+transit-oriented development infrastructure subaccount while reducing existing allocations.123
+Keeping the measure free of allocation provisions has several advantages. It allows the change to be
+evaluated on its merits as homeowner relief, rather than as a funding source for competing
+programs, consistent with UHERO’s observation that, apart from user or benefit charges, the source
+of tax revenue does not ordinarily determine how it is spent.124 Any net change in revenue flows
+through the regular appropriations process, a concern raised in testimony on Senate Bill 3028.125
+Conveyance tax collections rise and fall with the real estate market and are poorly suited to fund
+programs that need stable annual support. A measure limited to section 247-2 also fits comfortably
+within the constitutional single-subject requirement.126
+The Department estimates that Revenue Neutral Marginal Rates 2 would change conveyance tax
+collections by about +$1 million a year: about −$5 million from sales to owner-occupants and about
++$6 million from sales to non-owner-occupants.127 The Department also estimated two alternatives.
+The marginal schedule first presented, which used owner-occupant rates of $1.00 and $1.10 per
+$100 above $6 million and lower non-owner-occupant rates between $600,000 and $2 million, would
+reduce collections by about $6 million. Revenue Neutral Marginal Rates 1 would raise about $2.8
+million, but it would do so in part by raising owner-occupant rates between $600,000 and $6 million,
+121 H.B. 1410, H.D. 2, 33d Leg., Reg. Sess. (Haw. 2025) (proposed HAW. REV. STAT. § 247-2(b)); S.B. 3028, S.D. 2, H.D.
+2, 33d Leg., Reg. Sess. § 3 (Haw. 2026) (same).
+122 HAW. REV. STAT. § 247-7.
+123 H.B. 1410, H.D. 2, 33d Leg., Reg. Sess. (Haw. 2025) (proposed amendments to HAW. REV. STAT. § 247-7); S.B.
+3028, S.D. 2, H.D. 2, 33d Leg., Reg. Sess. § 4 (Haw. 2026) (same).
+124 MOORE & LACOSTE, supra note 4, at 1.
+125 See Testimony on S.B. 3028, S.D. 1, Before the S. Comm. on Ways & Means, 33d Leg., Reg. Sess. (Haw. Feb. 25,
+2026).
+126 HAW. CONST. art. III, § 14.
+127 KARACAOVALI, supra note 15, at 4.
+27
+
+--- page 27 table 1 ---
+the Legislature preferred to retain the current non-owner-occupant flat rates, the measure would no
+longer be revenue neutral; based on the Department’s estimate of the owner-occupant effect,
+collections would fall by roughly $5 million a year. Conveyances of property without a residential
+dwelling unit, such as commercial property, vacant land, and qualifying leases, would remain
+subject to the current flat rates.
+
+--- page 27 table 2 ---
+The Department estimates that Revenue Neutral Marginal Rates 2 would change conveyance tax
+collections by about +$1 million a year: about −$5 million from sales to owner-occupants and about
++$6 million from sales to non-owner-occupants.127 The Department also estimated two alternatives.
+The marginal schedule first presented, which used owner-occupant rates of $1.00 and $1.10 per
+$100 above $6 million and lower non-owner-occupant rates between $600,000 and $2 million, would
+reduce collections by about $6 million. Revenue Neutral Marginal Rates 1 would raise about $2.8
+million, but it would do so in part by raising owner-occupant rates between $600,000 and $6 million,
+
+===== page 28 =====
+increasing collections from sales to owner-occupants by about $1.8 million.128 Revenue Neutral
+Marginal Rates 2 is recommended because it achieves revenue neutrality while preserving the full
+owner-occupant relief at the prices most local families pay, recovering revenue instead from luxury
+and non-owner-occupant sales.
+UHERO notes that a marginal schedule at unchanged rates would raise less revenue, because the
+higher rates would no longer apply to the part of the price below each threshold; the recommended
+schedule addresses this by adjusting the upper-bracket rates.129 Because the change is
+approximately revenue neutral, it would not affect the existing allocations under section 247-7:
+UHERO observes that the land conservation fund and rental housing revolving fund limits were both
+reached at fiscal year 2025 collections of $96.0 million.130 Because conveyance tax returns report
+the price of each transfer, the Department could also use its own records to measure how many
+Hawai‘i sales cluster below the current thresholds, as UHERO suggests, which would help estimate
+the benefit of removing them.131 An effective date that gives the Department time to revise Form P-
+64A and its systems is recommended.132
+Enact a Controlling Interest Provision for Hawai‘i’s Conveyance Tax
+Objective:
+To increase the equity and efficiency of Hawai‘i’s Conveyance Tax.
+Recommendation:
+Add a provision that would trigger the conveyance tax if a buyer purchases a controlling share of a
+company or trust that owns real estate in Hawai‘i.
+Narrative:
+Hawai‘i’s conveyance tax applies to the transfer of real property interests.133 However, the tax does
+not apply to the transfer of an interest in an entity that itself owns a real property interest. This is a
+violation of horizontal equity. The Commission believes the conveyance tax should apply to all
+transfers of real property whether the interest is held by an individual or a legal entity.
+128 Id. at 2–3.
+129 MOORE & LACOSTE, supra note 4, at 132, 134 tbl. 5.2.
+130 HAW. REV. STAT. § 247-7; MOORE & LACOSTE, supra note 4, at 132 n.80.
+131 MOORE & LACOSTE, supra note 4, at 132–33.
+132 See Testimony of the Dep’t of Taxation on H.B. 1410 Before the H. Comm. on Hous., 33d Leg., Reg. Sess. (Haw.
+Jan. 29, 2025) (requesting a later effective date to implement conveyance tax rate changes).
+133 HAW. REV. STAT. § 247-1.
+28
+
+--- page 28 table 1 ---
+increasing collections from sales to owner-occupants by about $1.8 million.128 Revenue Neutral
+Marginal Rates 2 is recommended because it achieves revenue neutrality while preserving the full
+owner-occupant relief at the prices most local families pay, recovering revenue instead from luxury
+and non-owner-occupant sales.
+UHERO notes that a marginal schedule at unchanged rates would raise less revenue, because the
+higher rates would no longer apply to the part of the price below each threshold; the recommended
+schedule addresses this by adjusting the upper-bracket rates.129 Because the change is
+approximately revenue neutral, it would not affect the existing allocations under section 247-7:
+UHERO observes that the land conservation fund and rental housing revolving fund limits were both
+reached at fiscal year 2025 collections of $96.0 million.130 Because conveyance tax returns report
+the price of each transfer, the Department could also use its own records to measure how many
+Hawai‘i sales cluster below the current thresholds, as UHERO suggests, which would help estimate
+the benefit of removing them.131 An effective date that gives the Department time to revise Form P-
+64A and its systems is recommended.132
+
+--- page 28 table 2 ---
+Objective:
+To increase the equity and efficiency of Hawai‘i’s Conveyance Tax.
+Recommendation:
+Add a provision that would trigger the conveyance tax if a buyer purchases a controlling share of a
+company or trust that owns real estate in Hawai‘i.
+Narrative:
+Hawai‘i’s conveyance tax applies to the transfer of real property interests.133 However, the tax does
+not apply to the transfer of an interest in an entity that itself owns a real property interest. This is a
+violation of horizontal equity. The Commission believes the conveyance tax should apply to all
+transfers of real property whether the interest is held by an individual or a legal entity.
+
+===== page 29 =====
+Seventeen jurisdictions agree and apply a controlling interest provision within their conveyance
+taxes,134 while fifteen jurisdictions do not impose a real estate conveyance tax at all.135 Thus, slightly
+less than a majority of the jurisdictions that impose conveyance taxes apply those taxes to the
+transfer of a controlling interest in an entity that holds a real estate interest.
+There are two distinct approaches to taxation of a controlling interest. One approach is to trigger the
+conveyance tax on any transfer of a controlling interest in an entity holding real estate. The
+jurisdictions using this approach include Connecticut, New Jersey, New York, Minnesota, Maine,
+and Washington. The various bills considered in Hawai‘i all proposed this type of imposition. For this
+reason, the Commission has chosen to focus on this approach.136 A survey of states’ controlling
+interest laws and a recent Hawai‘i proposal follows.
+New Jersey
+New Jersey’s controlling interest transfer provisions are considered among the best and most
+straightforward of any state.137 New Jersey’s law contains less than 1,200 words in total.
+The law contains the standard and near universal definition of a “controlling interest.” Under the
+definition, a controlling interest is, for a corporation, more than 50 percent of the total combined
+voting power of all classes of stock, and for a partnership, association, trust, or other organization,
+more than 50 percent of the beneficial ownership of classified real property of that partnership,
+association, trust, or other organization.138 All of the laws surveyed below contain similar definitions
+of a “controlling interest.”
+New Jersey’s law contains language to include a “direct or indirect” transfer.139 The inclusion of both
+direct and indirect transfers ensures taxation of the transfer of an upper tier entity that owns no
+property itself but instead owns a lower tier entity that owns the interest in real property.140
+New Jersey’s tax base depends on the classification of the property. The tax base is the sales price if
+the entity holds only “classified real property” but the tax base is the property’s equalized assessed
+134 Miriam Soong, Insight: Controlling Interest Transfer Taxes-16 Going on 17, BLOOMBERG TAX (February 5,
+2020), https://news.bloombergtax.com/daily-tax-report-state/insight-32.
+135 State Tax Rates and Rules that Impact Real Estate Investing and 1031 Exchanges, First American Exchange
+Company (April 17, 2026), https://www.firstexchange.com/learn/articles/state-tax-rates-rules-real-estate-
+investing-1031-exchanges.
+136 The other approach is to apply the controlling interest provision only to entities that engage in the real
+estate business or hold significant real estate assets. The jurisdictions using this approach include
+Delaware, the District of Columbia, Illinois, Maryland, Michigan, New Hampshire, and Pennsylvania.
+137 Clark Calhoun & Kathleen Cornett, Controlling Interest Transfer Taxes: A (Mostly Critical) Review, 26-JAN J.
+MULTISTATE TAX’N 16, 16 (2017).
+138 N.J. REV. STAT. § 54:15C-1(g).
+139 N.J. REV. STAT. § 54:15C-1(a)(1).
+140 N.J. ADMIN. CODE § 18:16A-1.5(a); see also, Clark Calhoun & Kathleen Cornett, Controlling Interest Transfer
+Taxes: A (Mostly Critical) Review, 26-JAN J. MULTISTATE TAX’N 16, 16 (2017).
+29
+
+--- page 29 table 1 ---
+Seventeen jurisdictions agree and apply a controlling interest provision within their conveyance
+taxes,134 while fifteen jurisdictions do not impose a real estate conveyance tax at all.135 Thus, slightly
+less than a majority of the jurisdictions that impose conveyance taxes apply those taxes to the
+transfer of a controlling interest in an entity that holds a real estate interest.
+There are two distinct approaches to taxation of a controlling interest. One approach is to trigger the
+conveyance tax on any transfer of a controlling interest in an entity holding real estate. The
+jurisdictions using this approach include Connecticut, New Jersey, New York, Minnesota, Maine,
+and Washington. The various bills considered in Hawai‘i all proposed this type of imposition. For this
+reason, the Commission has chosen to focus on this approach.136 A survey of states’ controlling
+interest laws and a recent Hawai‘i proposal follows.
+New Jersey
+New Jersey’s controlling interest transfer provisions are considered among the best and most
+straightforward of any state.137 New Jersey’s law contains less than 1,200 words in total.
+The law contains the standard and near universal definition of a “controlling interest.” Under the
+definition, a controlling interest is, for a corporation, more than 50 percent of the total combined
+voting power of all classes of stock, and for a partnership, association, trust, or other organization,
+more than 50 percent of the beneficial ownership of classified real property of that partnership,
+association, trust, or other organization.138 All of the laws surveyed below contain similar definitions
+of a “controlling interest.”
+New Jersey’s law contains language to include a “direct or indirect” transfer.139 The inclusion of both
+direct and indirect transfers ensures taxation of the transfer of an upper tier entity that owns no
+property itself but instead owns a lower tier entity that owns the interest in real property.140
+New Jersey’s tax base depends on the classification of the property. The tax base is the sales price if
+the entity holds only “classified real property” but the tax base is the property’s equalized assessed
+
+===== page 30 =====
+value (for real property tax) if the entity owns other property in addition to “classified real property.141
+“Classified real property” is a defined term and, in general, includes “commercial properties.”142
+The use of a property tax assessment value avoids administrative issues that can arise when both
+real property and other property types are involved. In stock sale or membership interest
+transactions, there may be disagreement and disparate incentives over how much of a sales price
+should be assigned to the real property assets versus the other assets.143 New Jersey’s use of an
+option between sales price and assessed value controls this. If the entity being transferred owns any
+type of property other than “classified real property,” then the tax must be calculated on the
+equalized assessed value.144
+New Jersey presumes that transactions occurring within six months of each other are part of a series
+of transactions comprising a single transfer.145 In addition, purchasers that are related146 to one
+another are presumed to be acting in concert.147
+The New Jersey law contains two noteworthy exemptions. The first is for transfers that are incidental
+to a corporate merger or acquisition if the equalized assessed value of the real property transferred
+is less than 20 percent of the total value of all assets exchanged in the merger or acquisition.148 The
+second is for transfers that are intercompany transfers within a combined group that constitutes a
+unitary business.149
+Additionally, commentators consider New Jersey’s controlling interest transfer tax form150 to be well-
+designed and comprehensive.151
+New York
+141 Clark Calhoun & Kathleen Cornett, Controlling Interest Transfer Taxes: A (Mostly Critical) Review, 26-JAN J.
+MULTISTATE TAX’N 16, 16 (2017).
+142 N.J. REV. STAT. § 54:15C-1(g).
+143 Clark Calhoun & Kathleen Cornett, Controlling Interest Transfer Taxes: A (Mostly Critical) Review, 26-JAN J.
+MULTISTATE TAX’N 16, 16-17 (2017).
+144 Clark Calhoun & Kathleen Cornett, Controlling Interest Transfer Taxes: A (Mostly Critical) Review, 26-JAN J.
+MULTISTATE TAX’N 16, 16-17 (2017).
+145 N.J. REV. STAT. § 54:15C-1(a)(2).
+146 New Jersey law defines “related parties” in reference to Internal Revenue Code sections 318, 1504, and 1563;
+see N.J. REV. STAT. § 54:15C-1(g).
+147 N.J. REV. STAT. § 54:15C-1(a)(2).
+148 N.J. REV. STAT. § 54:15C-1(c)(5).
+149 N.J. REV. STAT. § 54:15C-1(c)(6).
+150 See Form CITT-1, “Controlling Interest Transfer Tax, Form CITT-1,
+https://www.nj.gov/treasury/taxation/pdf/current/cbt/citt_1.pdf.
+151 Clark Calhoun & Kathleen Cornett, Controlling Interest Transfer Taxes: A (Mostly Critical) Review, 26-JAN J.
+MULTISTATE TAX’N 16, 16 (2017).
+30
+
+--- page 30 table 1 ---
+value (for real property tax) if the entity owns other property in addition to “classified real property.141
+“Classified real property” is a defined term and, in general, includes “commercial properties.”142
+The use of a property tax assessment value avoids administrative issues that can arise when both
+real property and other property types are involved. In stock sale or membership interest
+transactions, there may be disagreement and disparate incentives over how much of a sales price
+should be assigned to the real property assets versus the other assets.143 New Jersey’s use of an
+option between sales price and assessed value controls this. If the entity being transferred owns any
+type of property other than “classified real property,” then the tax must be calculated on the
+equalized assessed value.144
+New Jersey presumes that transactions occurring within six months of each other are part of a series
+of transactions comprising a single transfer.145 In addition, purchasers that are related146 to one
+another are presumed to be acting in concert.147
+The New Jersey law contains two noteworthy exemptions. The first is for transfers that are incidental
+to a corporate merger or acquisition if the equalized assessed value of the real property transferred
+is less than 20 percent of the total value of all assets exchanged in the merger or acquisition.148 The
+second is for transfers that are intercompany transfers within a combined group that constitutes a
+unitary business.149
+Additionally, commentators consider New Jersey’s controlling interest transfer tax form150 to be well-
+designed and comprehensive.151
+New York
+
+===== page 31 =====
+New York imposes tax on each conveyance of real property or interest therein when the
+consideration exceeds $500.152 Like New Jersey’s, New York’s law has been described as one of the
+best and most straightforward in the nation.153
+New York’s law defines a “controlling interest” in the common way. In the case of a corporation, a
+controlling interest is either 50 percent or more of the total combined voting power of all classes of
+stock of such corporation, or 50 percent or more of the capital, profits, or beneficial interest in such
+voting stock of such corporation. In the case of a partnership, association, trust, or other entity, a
+controlling interest is 50 percent or more of the capital, profits, or beneficial interest in such
+partnership, association, trust or other entity.154
+New York’s administrative rules provide that a transfer of a controlling interest includes a transfer by
+parties acting in concert. The rules provide that persons are acting in concert when there is a
+relationship between them such that one person influences or controls the actions of another.155 The
+language of this rule suggests this only occurs when there is a relationship through common
+ownership. In the absence of common control or ownership, persons are acting in concert when the
+way in which the transfer is negotiated and consummated supports that they are acting in concert.156
+New York’s law contains the direct or indirect application language that New Jersey’s law contains,
+to the same effect.157
+New York’s tax is based on the “consideration,” which for a controlling interest transfer is the fair
+market value of the real property or interest that the entity holds, apportioned based on the
+percentage of the ownership interest transferred or acquired in the entity.158 The use of a single
+measure complicates the tax’s application to multi-property transactions.159 New York’s law
+contains a provision allowing for the use of fair market value if consideration other than money is
+involved.160
+New York has provided substantial administrative rules and other administrative guidance.161
+Washington
+152 N.Y. TAX LAW § 1402(a); see also N.Y. State Dep’t of Tax. & Fin., Pub. 576, at 3-5.
+153 Clark Calhoun & Kathleen Cornett, Controlling Interest Transfer Taxes: A (Mostly Critical) Review, 26-JAN J.
+MULTISTATE TAX’N 16, 17 (2017).
+154 N.Y. TAX LAW § 1401(b).
+155 N.Y. Comp. Codes R. & Regs. tit. 20, § 575.6(b)(1).
+156 N.Y. Comp. Codes R. & Regs. tit. 20, § 575.6(b)(2).
+157 N.Y. TAX LAW § 1402(a).
+158 N.Y. TAX LAW § 1401(d)(iii).
+159 Clark Calhoun & Kathleen Cornett, Controlling Interest Transfer Taxes: A (Mostly Critical) Review, 26-JAN J.
+MULTISTATE TAX’N 16, 17 (2017).
+160 N.Y. TAX LAW § 1404(b).
+161 See N.Y. Comp. Codes R. & Regs. tit. 20, § 575; N.Y. State Dep’t of Tax. & Fin., Pub. 576; N.Y. Dep’t of Tax. & Fin.,
+Tax Bulletin RE-885 (Nov. 7, 2011),
+https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/rett/controlling_interest.htm.
+31
+
+--- page 31 table 1 ---
+New York imposes tax on each conveyance of real property or interest therein when the
+consideration exceeds $500.152 Like New Jersey’s, New York’s law has been described as one of the
+best and most straightforward in the nation.153
+New York’s law defines a “controlling interest” in the common way. In the case of a corporation, a
+controlling interest is either 50 percent or more of the total combined voting power of all classes of
+stock of such corporation, or 50 percent or more of the capital, profits, or beneficial interest in such
+voting stock of such corporation. In the case of a partnership, association, trust, or other entity, a
+controlling interest is 50 percent or more of the capital, profits, or beneficial interest in such
+partnership, association, trust or other entity.154
+New York’s administrative rules provide that a transfer of a controlling interest includes a transfer by
+parties acting in concert. The rules provide that persons are acting in concert when there is a
+relationship between them such that one person influences or controls the actions of another.155 The
+language of this rule suggests this only occurs when there is a relationship through common
+ownership. In the absence of common control or ownership, persons are acting in concert when the
+way in which the transfer is negotiated and consummated supports that they are acting in concert.156
+New York’s law contains the direct or indirect application language that New Jersey’s law contains,
+to the same effect.157
+New York’s tax is based on the “consideration,” which for a controlling interest transfer is the fair
+market value of the real property or interest that the entity holds, apportioned based on the
+percentage of the ownership interest transferred or acquired in the entity.158 The use of a single
+measure complicates the tax’s application to multi-property transactions.159 New York’s law
+contains a provision allowing for the use of fair market value if consideration other than money is
+involved.160
+New York has provided substantial administrative rules and other administrative guidance.161
+Washington
+
+===== page 32 =====
+Washington imposes a real estate excise tax that applies to the transfer of a controlling interest of
+50 percent or more.162 The definition of controlling interest is similar to that of other states. For “profit
+corporations,” the measure is 50 percent or more of the total combined voting power of all classes
+of stock entitled to vote, or, 50 percent of the capital, profits, or beneficial interest in the voting stock
+of the corporation. For any other corporation, or a partnership, association, trust or other entity, it is
+50 percent or more of the capital, profits, or beneficial interest in such entity.163
+The Washington law provides for different methods of calculating the tax base, similar to New
+Jersey’s law. The tax base is the “true and fair value” of the real property owned by the entity and
+located in Washington.164 However, if total consideration for the sale, or the value of the property,
+cannot be reasonably determined, the “market value assessment” from county property tax records
+must be used.165 Similar to New Jersey’s method, this method will provide ease of compliance and
+administration.166
+Washington’s law provides that the transfer of a controlling interest includes the transfer or
+acquisition, within any 36-month period, of a controlling interest in any entity with an interest in real
+property in Washington.167
+Washington’s law also provides for the aggregation of transfers made in concert. The language
+determining whether parties have acted in concert is similar to the language used by New York. When
+there is common ownership, the question is whether there is a relationship such that one person
+influences or controls the actions of another through that common ownership. When there is no
+common control or ownership, the question is whether the way in which the transfer is negotiated
+and consummated supports that the parties are acting as a single entity.168
+Washington’s law provides the common exemption for a transfer that is a mere change of identify or
+form of ownership.169 Washington’s law also provides an exemption for a transfer that does not
+involve the recognition of gain or loss for entity formation, liquidation or dissolution, and
+reorganization.170 However, this exemption is backed up by a limiting provision that denies the
+exemption where a transfer precedes the exempt transfer, or follows the exempt transfer, by 36
+months if the other transfers result in the transfer of a controlling interest for valuable consideration,
+162 WASH. REV. CODE § 82.45.033.
+163 WASH. REV. CODE § 82.45.033.
+164 WASH. REV. CODE § 82.45.030(2).
+165 WASH. REV. CODE § 82.45.030(4).
+166 Clark Calhoun & Kathleen Cornett, Controlling Interest Transfer Taxes: A (Mostly Critical) Review, 26-JAN J.
+MULTISTATE TAX’N 16, 16-17 (2017). To be converted to See supra notes ## and accompanying text later.
+167 WASH. REV. CODE § 82.45.010(2).
+168 WASH. REV. CODE § 82.45.010(2)(c).
+169 WASH. REV. CODE § 82.45.010(3)(p) (Washington’s law, because it is a standalone tax on controlling interest
+transfers, restates all the general exemptions from Washington’s conveyance tax, other states, like New York,
+integrated their controlling interest provisions into the existing conveyance tax statute and thus do not restate the
+exemptions).
+170 WASH. REV. CODE § 82.45.010(3)(q)(i).
+32
+
+--- page 32 table 1 ---
+Washington imposes a real estate excise tax that applies to the transfer of a controlling interest of
+50 percent or more.162 The definition of controlling interest is similar to that of other states. For “profit
+corporations,” the measure is 50 percent or more of the total combined voting power of all classes
+of stock entitled to vote, or, 50 percent of the capital, profits, or beneficial interest in the voting stock
+of the corporation. For any other corporation, or a partnership, association, trust or other entity, it is
+50 percent or more of the capital, profits, or beneficial interest in such entity.163
+The Washington law provides for different methods of calculating the tax base, similar to New
+Jersey’s law. The tax base is the “true and fair value” of the real property owned by the entity and
+located in Washington.164 However, if total consideration for the sale, or the value of the property,
+cannot be reasonably determined, the “market value assessment” from county property tax records
+must be used.165 Similar to New Jersey’s method, this method will provide ease of compliance and
+administration.166
+Washington’s law provides that the transfer of a controlling interest includes the transfer or
+acquisition, within any 36-month period, of a controlling interest in any entity with an interest in real
+property in Washington.167
+Washington’s law also provides for the aggregation of transfers made in concert. The language
+determining whether parties have acted in concert is similar to the language used by New York. When
+there is common ownership, the question is whether there is a relationship such that one person
+influences or controls the actions of another through that common ownership. When there is no
+common control or ownership, the question is whether the way in which the transfer is negotiated
+and consummated supports that the parties are acting as a single entity.168
+Washington’s law provides the common exemption for a transfer that is a mere change of identify or
+form of ownership.169 Washington’s law also provides an exemption for a transfer that does not
+involve the recognition of gain or loss for entity formation, liquidation or dissolution, and
+reorganization.170 However, this exemption is backed up by a limiting provision that denies the
+exemption where a transfer precedes the exempt transfer, or follows the exempt transfer, by 36
+months if the other transfers result in the transfer of a controlling interest for valuable consideration,
+
+===== page 33 =====
+and in which one or more persons previously holding a controlling interest receive cash or
+property.171
+Washington’s law requires reporting of transfers of controlling interests172 and specifically provides
+for the application of existing penalties for failure to report a transfer of a controlling interest.173
+Connecticut
+Connecticut also imposes tax on the transfer of a controlling interest.174 The definition of “controlling
+interest” is based on the common definition. In the case of a corporation, a controlling interest is
+more than 50 per cent of the total combined voting power of all classes of stock. In the case of a
+partnership, association, trust, or other entity, a controlling interest is more than 50 per cent of the
+capital, profits, or beneficial interest in such entity.175 The tax base is the “true and actual value of
+the property.176
+Connecticut’s law provides that transactions within six months of one another are presumed to be
+part of a series of transactions.177 The law provides that a taxable transfer includes a sale made by a
+group of sellers acting in concert and that parties related to each other by blood or marriage are
+presumed to be acting in concert.178 These provisions are not as detailed as those in New York’s
+administrative rules, discussed above, or those in the proposed bill from Hawai‘i, discussed below.
+Connecticut’s law contains an exemption for the sale or transfer of a controlling interest in any entity
+that only causes a change of identity, or form of ownership or organization, and that makes no
+change in beneficial ownership.179
+A Previous Hawai‘i Proposal and Specific Commission Recommendations:
+In 2026, the Legislature considered H.B. 1918.180 H.B. 1918 proposed to impose tax on transfers of
+controlling interests generally, as did all of the Hawai‘i bills the Commission surveyed. The
+Commission considers this bill a great starting point and suggests a few amendments below.
+H.B. 1918 defined “controlling interest” for corporations, and separately, for partnerships,
+associations, trusts, and other entities. For corporations, a controlling interest is 50 percent or more
+of the total combined voting power of all classes of the corporation’s stock, or, 50 percent or more
+of the capital, profits, or beneficial interest in the voting stock of the corporation. For partnerships,
+171 WASH. REV. CODE § 82.45.010(3)(q)(ii).
+172 WASH. REV. CODE § 82.45.030(2).
+173 WASH. REV. CODE § 43.07.390.
+174 CONN. GEN. STAT. § 12-638a et seq.
+175 CONN. GEN. STAT. § 12-638a.
+176 CONN. GEN. STAT. § 12-638b(a)(1).
+177 CONN. GEN. STAT. § 12-638b(a)(2).
+178 CONN. GEN. STAT. § 12-638b(a)(3).
+179 CONN. GEN. STAT. § 12-638b(b)(2).
+180 H.B. 1918, H.D. 1, S.D.1 33rd Leg., Reg. Sess. (Haw. 2026).
+33
+
+--- page 33 table 1 ---
+and in which one or more persons previously holding a controlling interest receive cash or
+property.171
+Washington’s law requires reporting of transfers of controlling interests172 and specifically provides
+for the application of existing penalties for failure to report a transfer of a controlling interest.173
+Connecticut
+Connecticut also imposes tax on the transfer of a controlling interest.174 The definition of “controlling
+interest” is based on the common definition. In the case of a corporation, a controlling interest is
+more than 50 per cent of the total combined voting power of all classes of stock. In the case of a
+partnership, association, trust, or other entity, a controlling interest is more than 50 per cent of the
+capital, profits, or beneficial interest in such entity.175 The tax base is the “true and actual value of
+the property.176
+Connecticut’s law provides that transactions within six months of one another are presumed to be
+part of a series of transactions.177 The law provides that a taxable transfer includes a sale made by a
+group of sellers acting in concert and that parties related to each other by blood or marriage are
+presumed to be acting in concert.178 These provisions are not as detailed as those in New York’s
+administrative rules, discussed above, or those in the proposed bill from Hawai‘i, discussed below.
+Connecticut’s law contains an exemption for the sale or transfer of a controlling interest in any entity
+that only causes a change of identity, or form of ownership or organization, and that makes no
+change in beneficial ownership.179
+A Previous Hawai‘i Proposal and Specific Commission Recommendations:
+In 2026, the Legislature considered H.B. 1918.180 H.B. 1918 proposed to impose tax on transfers of
+controlling interests generally, as did all of the Hawai‘i bills the Commission surveyed. The
+Commission considers this bill a great starting point and suggests a few amendments below.
+H.B. 1918 defined “controlling interest” for corporations, and separately, for partnerships,
+associations, trusts, and other entities. For corporations, a controlling interest is 50 percent or more
+of the total combined voting power of all classes of the corporation’s stock, or, 50 percent or more
+of the capital, profits, or beneficial interest in the voting stock of the corporation. For partnerships,
+
+===== page 34 =====
+associations, trusts, and other entities, a controlling interest is 50 percent or more of the capital,
+profits, or beneficial interest in the partnership, association, trust, or other entity. This language is
+standard language and shared across many jurisdictions’ controlling interest provisions.181 The
+Commission recommends this language be maintained.
+H.B. 1918 would have applied the conveyance tax to transfers that result in (1) the transfer of a
+controlling interest in an entity with an interest in real property located in the Hawai‘i for valuable
+consideration; and (2) the transfer of control or ownership of the real property located in Hawai‘i.
+The proposed imposition would have applied to a transfer or series of transfers “by any person or
+entity acting alone or in concert, within any twelve-month period.” The bill provided that persons are
+acting in concert when there is a relationship between them such that one person influences or
+controls the actions of another through common ownership. The bill further provides that persons
+are only considered to be acting in concert when the way in which the transfer is negotiated and
+consummated supports that they are acting in concert.182
+These words are very similar to language used in other states’ laws, for example New York, but the
+meaning is different. In other states, these two clauses provide two independent ways in which
+persons can be found to be acting in concert. In H.B. 1918, the conjunctive “and” is used between
+these two clauses. This means the second clause would restrict the application of the first. This
+means that to be acting in concert the parties would have to have a relationship such that one
+influences the other through common ownership and the way in which the transfer is negotiated and
+consummated would have to support that they are acting in concert.
+The Commission recommends using this language in the way other states use it. This will make
+Hawai‘i’s law more consistent with other states’.
+H.B. 1918 contained another provision different from other states’ laws. The bill contained a direct
+statement that if the acquisitions are completely independent and each purchaser purchases
+without regard to the identity of the other purchasers, then the acquisitions would be considered
+separate. The Commission recommends maintaining this language.
+H.B. 1918 defined the tax base as the fair market value of the real property owned by the entity at the
+time the controlling interest was transferred or acquired. Fair market value was defined as the value
+of real property as stated on the most recent real property assessment. For the reasons discussed
+above, the Commission recommends using the tax base determination used by New Jersey and
+Washington. This method provides that the tax base is either the price paid for the property, or, if that
+cannot be reasonably be determined, the most recent assessed value used for property tax.
+181 See N.Y. TAX LAW § 1401(b); N.J. REV. STAT. § 54:15C-1(g); WASH. REV. CODE § 82.45.033; CONN. GEN. STAT. § 12-
+638a.
+182 Another bill from 2013 provides a set of factors for determining whether parties are acting in concert, see H.B.
+680, S.D. 1, 27th Leg., Reg. Sess. (Haw. 2013).
+34
+
+--- page 34 table 1 ---
+associations, trusts, and other entities, a controlling interest is 50 percent or more of the capital,
+profits, or beneficial interest in the partnership, association, trust, or other entity. This language is
+standard language and shared across many jurisdictions’ controlling interest provisions.181 The
+Commission recommends this language be maintained.
+H.B. 1918 would have applied the conveyance tax to transfers that result in (1) the transfer of a
+controlling interest in an entity with an interest in real property located in the Hawai‘i for valuable
+consideration; and (2) the transfer of control or ownership of the real property located in Hawai‘i.
+The proposed imposition would have applied to a transfer or series of transfers “by any person or
+entity acting alone or in concert, within any twelve-month period.” The bill provided that persons are
+acting in concert when there is a relationship between them such that one person influences or
+controls the actions of another through common ownership. The bill further provides that persons
+are only considered to be acting in concert when the way in which the transfer is negotiated and
+consummated supports that they are acting in concert.182
+These words are very similar to language used in other states’ laws, for example New York, but the
+meaning is different. In other states, these two clauses provide two independent ways in which
+persons can be found to be acting in concert. In H.B. 1918, the conjunctive “and” is used between
+these two clauses. This means the second clause would restrict the application of the first. This
+means that to be acting in concert the parties would have to have a relationship such that one
+influences the other through common ownership and the way in which the transfer is negotiated and
+consummated would have to support that they are acting in concert.
+The Commission recommends using this language in the way other states use it. This will make
+Hawai‘i’s law more consistent with other states’.
+H.B. 1918 contained another provision different from other states’ laws. The bill contained a direct
+statement that if the acquisitions are completely independent and each purchaser purchases
+without regard to the identity of the other purchasers, then the acquisitions would be considered
+separate. The Commission recommends maintaining this language.
+H.B. 1918 defined the tax base as the fair market value of the real property owned by the entity at the
+time the controlling interest was transferred or acquired. Fair market value was defined as the value
+of real property as stated on the most recent real property assessment. For the reasons discussed
+above, the Commission recommends using the tax base determination used by New Jersey and
+Washington. This method provides that the tax base is either the price paid for the property, or, if that
+cannot be reasonably be determined, the most recent assessed value used for property tax.
+
+===== page 35 =====
+The bill excluded from taxation any transfer consisting of only a change in identity or form of
+ownership of an entity where there is no change in the beneficial ownership. This includes transfers
+to an entity wholly owned, directly or indirectly, by the same common ownership as the transferor.
+This is a common exemption.183 The Commission recommends this exemption be maintained.
+The Commission recommends considering two exemptions provided in New Jersey’s law. The first
+is for transfers that are incidental to a corporate merger or acquisition if the equalized assessed
+value of the real property transferred is less than 20 percent of the total value of all assets exchanged
+in the merger or acquisition.184 The second is for transfers that are intercompany transfers within a
+combined group that constitutes a unitary business.185
+H.B. 1918 does not contain an exemption for transfers that are solely a change in controlling interest
+if the people that the transfer is between have held their interests for three years or more immediately
+before the transfer. Such an exemption was suggested in testimony.186 The Commission
+recommends considering an exemption for a conveyance for certain transfers involving projects for
+which a low-income housing tax credit has been issued. Such an exemption was considered in prior
+bills.187
+H.B. 1918 provides for taxation of the transfer of a controlling interest at the lowest rate of
+conveyance tax in certain circumstances. These items are removed from the current list of
+exemptions and are unrelated to the controlling interest provisions. However, the language of these
+impositions at the lowest rate mirrors that of some of the exemptions in other states’ laws.188 The
+Commission recommends considering converting these to outright exemptions.
+For administration, the Commission recommends including reporting requirements in any
+legislation to impose conveyance tax on transfers of controlling interests. Testimony submitted on a
+prior Hawai‘i proposal recommended requiring a certificate of conveyance with transfer of a
+controlling interest.189 The Commission recommends requiring this, or something similar, to ensure
+a paper trail is created to track taxable transfers. As an example, Washington’s law addresses this
+by requiring all transfers of controlling interests to be reported to the state,190 and specifically
+providing for the application of existing penalties for failure to report.191
+183 See CONN. GEN. STAT. § 12-638b(b)(2); N.Y. TAX LAW § 1405(b)(6) and N.Y. Comp. Codes R. & Regs. tit. 20, §
+575.10; WASH. REV. CODE § 82.45.010(2).
+184 N.J. REV. STAT. § 54:15C-1(c)(5).
+185 N.J. REV. STAT. § 54:15C-1(c)(6).
+186 S.B. 97, 27th Leg., Reg. Sess. (Haw. 2013) (testimony of Alexander & Baldwin, Inc.); this exemption was included
+in H.B. 680, S.D. 1, 27th Leg., Reg. Sess. (Haw. 2013).
+187 H.B. 680, S.D. 1, 27th Leg., Reg. Sess. (Haw. 2013).
+188 See N.J. REV. STAT. § 54:15C-1(c)(2)-(6).
+189 S.B. 97, 27th Leg., Reg. Sess. (Haw. 2013) (testimony of The Nature Conservancy) (the language was
+subsequently added to the S.D. 2 version of S.B. 97).
+190 WASH. REV. CODE § 82.45.030(2).
+191 WASH. REV. CODE § 43.07.390.
+35
+
+--- page 35 table 1 ---
+The bill excluded from taxation any transfer consisting of only a change in identity or form of
+ownership of an entity where there is no change in the beneficial ownership. This includes transfers
+to an entity wholly owned, directly or indirectly, by the same common ownership as the transferor.
+This is a common exemption.183 The Commission recommends this exemption be maintained.
+The Commission recommends considering two exemptions provided in New Jersey’s law. The first
+is for transfers that are incidental to a corporate merger or acquisition if the equalized assessed
+value of the real property transferred is less than 20 percent of the total value of all assets exchanged
+in the merger or acquisition.184 The second is for transfers that are intercompany transfers within a
+combined group that constitutes a unitary business.185
+H.B. 1918 does not contain an exemption for transfers that are solely a change in controlling interest
+if the people that the transfer is between have held their interests for three years or more immediately
+before the transfer. Such an exemption was suggested in testimony.186 The Commission
+recommends considering an exemption for a conveyance for certain transfers involving projects for
+which a low-income housing tax credit has been issued. Such an exemption was considered in prior
+bills.187
+H.B. 1918 provides for taxation of the transfer of a controlling interest at the lowest rate of
+conveyance tax in certain circumstances. These items are removed from the current list of
+exemptions and are unrelated to the controlling interest provisions. However, the language of these
+impositions at the lowest rate mirrors that of some of the exemptions in other states’ laws.188 The
+Commission recommends considering converting these to outright exemptions.
+For administration, the Commission recommends including reporting requirements in any
+legislation to impose conveyance tax on transfers of controlling interests. Testimony submitted on a
+prior Hawai‘i proposal recommended requiring a certificate of conveyance with transfer of a
+controlling interest.189 The Commission recommends requiring this, or something similar, to ensure
+a paper trail is created to track taxable transfers. As an example, Washington’s law addresses this
+by requiring all transfers of controlling interests to be reported to the state,190 and specifically
+providing for the application of existing penalties for failure to report.191
+
+===== page 36 =====
+The Commission recommends relying on New Jersey’s forms and administrative rules as well as
+New York’s administrative rules and guidance. New Jersey’s forms are considered the leading
+examples192 and New York’s guidance is extensive.
+The Commission recommends imposing the tax on transfers taking place on or after January 1 of the
+year following the year after the change is made. For example, if the Legislature amends the law in
+2027, the recommended imposition date would be January 1, 2029. This will give the Department,
+Bureau of Conveyances, landowners, and planners ample opportunity to adjust and prepare.
+The Commission recommends considering transition language providing safe-harbors for
+agreements entered into before the effective date of the bill. This would be the effective date of the
+bill, not the imposition date of the tax. Presumably, this would be the date the bill was signed by the
+Governor, the date it became law without the Governor’s signature, or, some other date chosen and
+assigned by the Legislature. The intent is to avoid disrupting any deals entered into before the
+controlling interest provision was enacted.
+On Effectiveness:
+One issue considered by the Commission was the possibility that a conveyance tax applied to
+controlling interests would be only marginally more difficult to avoid than the current conveyance
+tax. This is a valid concern. Every law creates a way around itself. However, it is difficult to believe
+that the other seventeen states with controlling interest provisions are being walked all over. The
+Commission’s recommendation below is built from the practices of several states’ taxes and should
+ensure broad but imperfect application.
+Nonetheless, the effectiveness of states’ controlling interest provisions is difficult to judge. A 2018
+proposal from New York proposed to expand the state’s controlling interest provision. The expansion
+would have applied the conveyance tax to all transfers of an interest in an entity that held New York
+real estate if real estate comprised 50 percent or more of the entity’s total value after the transfer. In
+other words, for these entities, the requirement of a transfer of 50 percent or more of the voting
+shares would be repealed. The change was estimated to produce an additional $5 million per year.193
+The point of highlighting this is not to recommend it for Hawai‘i. The point is only to highlight that the
+controlling interest provision must be capturing at least some transfers of controlling interests if
+there is a proposal to expand that is also estimated to raise revenue.
+192 Clark Calhoun & Kathleen Cornett, Controlling Interest Transfer Taxes: A (Mostly Critical) Review, 26-JAN J.
+MULTISTATE TAX’N 16, 16 (2017); see Form CITT-1, “Controlling Interest Transfer Tax, Form CITT-1,
+https://www.nj.gov/treasury/taxation/pdf/current/cbt/citt_1.pdf
+193 EY, New York State Governor proposes significant changes to the New York State Real Estate Transfer Tax Rules,
+(Feb. 9, 2017) https://taxnews.ey.com/news/2017-0287-new-york-state-governor-proposes-significant-changes-
+to-the-new-york-state-real-estate-transfer-tax-rules.
+36
+
+--- page 36 table 1 ---
+The Commission recommends relying on New Jersey’s forms and administrative rules as well as
+New York’s administrative rules and guidance. New Jersey’s forms are considered the leading
+examples192 and New York’s guidance is extensive.
+The Commission recommends imposing the tax on transfers taking place on or after January 1 of the
+year following the year after the change is made. For example, if the Legislature amends the law in
+2027, the recommended imposition date would be January 1, 2029. This will give the Department,
+Bureau of Conveyances, landowners, and planners ample opportunity to adjust and prepare.
+The Commission recommends considering transition language providing safe-harbors for
+agreements entered into before the effective date of the bill. This would be the effective date of the
+bill, not the imposition date of the tax. Presumably, this would be the date the bill was signed by the
+Governor, the date it became law without the Governor’s signature, or, some other date chosen and
+assigned by the Legislature. The intent is to avoid disrupting any deals entered into before the
+controlling interest provision was enacted.
+On Effectiveness:
+One issue considered by the Commission was the possibility that a conveyance tax applied to
+controlling interests would be only marginally more difficult to avoid than the current conveyance
+tax. This is a valid concern. Every law creates a way around itself. However, it is difficult to believe
+that the other seventeen states with controlling interest provisions are being walked all over. The
+Commission’s recommendation below is built from the practices of several states’ taxes and should
+ensure broad but imperfect application.
+Nonetheless, the effectiveness of states’ controlling interest provisions is difficult to judge. A 2018
+proposal from New York proposed to expand the state’s controlling interest provision. The expansion
+would have applied the conveyance tax to all transfers of an interest in an entity that held New York
+real estate if real estate comprised 50 percent or more of the entity’s total value after the transfer. In
+other words, for these entities, the requirement of a transfer of 50 percent or more of the voting
+shares would be repealed. The change was estimated to produce an additional $5 million per year.193
+The point of highlighting this is not to recommend it for Hawai‘i. The point is only to highlight that the
+controlling interest provision must be capturing at least some transfers of controlling interests if
+there is a proposal to expand that is also estimated to raise revenue.
+
+===== page 37 =====
+There will be tax planning; some of it successful.194 The exact amount is impossible to predict.
+Regardless, the Commission believes improvement of horizontal equity justifies imposing a tax on
+the transfer of a controlling interest in real property.
+Improve Compliance with, and Collect Data for, Hawai‘i’s Pension Income Exemption
+Under development by Jon
+Objective:
+Recommendation:
+The Department of Taxation should address the forms governing the claim for the exemption to make
+compliance more robust and to enable collection of data on the size and makeup of the exemption.
+Narrative:
+Hawai‘i’s exemption of pension income from the income tax creates compliance failures. There is a
+lack of data regarding the size and cost of the exemption.
+Placeholder text for pension recommendation, if we pursue one.
+Tax Administration Modernization, Revenue Recovery, and Voluntary Compliance
+Under development by Judy I made some insertions here just as an outline, based on the current
+version.
+Objective:
+Improve the collection of outstanding delinquent tax liabilities, prevent future delinquency, expand
+voluntary compliance, and enhance the administrative efficiency of Hawai‘i’s tax system.
+The Commission recognizes the concerns expressed by members of the Legislature regarding
+delinquent tax collections and the substantial progress made by the Department through Hawai‘i’s
+Tax Online (HTO), existing collection procedures, installment payment agreements, electronic
+payments, offers in compromise, and voluntary disclosure programs. The following
+recommendations build upon existing capabilities rather than duplicate established programs.
+Recommendation 1:
+Improve the Recovery of Delinquent Tax Liabilities.
+194 See e.g., Robert Willens, Transfer of Noncontrolling Economic Interest Not Subject to RPTT, 114 TAX NOTES STATE
+259 (2024).
+37
+
+--- page 37 table 1 ---
+There will be tax planning; some of it successful.194 The exact amount is impossible to predict.
+Regardless, the Commission believes improvement of horizontal equity justifies imposing a tax on
+the transfer of a controlling interest in real property.
+
+--- page 37 table 2 ---
+Objective:
+Recommendation:
+The Department of Taxation should address the forms governing the claim for the exemption to make
+compliance more robust and to enable collection of data on the size and makeup of the exemption.
+Narrative:
+Hawai‘i’s exemption of pension income from the income tax creates compliance failures. There is a
+lack of data regarding the size and cost of the exemption.
+Placeholder text for pension recommendation, if we pursue one.
+
+--- page 37 table 3 ---
+Under development by Judy | I made some insertions here just as an outline, based on the current
+version. | 
+Objective: | 
+Improve the collection of outstanding delinquent tax liabilities, prevent future delinquency, expand | 
+voluntary compliance, and enhance the administrative efficiency of Hawai‘i’s tax system. | 
+The Commission recognizes the concerns expressed by members of the Legislature regarding | 
+delinquent tax collections and the substantial progress made by the Department through Hawai‘i’s | 
+Tax Online (HTO), existing collection procedures, installment payment agreements, electronic | 
+payments, offers in compromise, and voluntary disclosure programs. The following | 
+recommendations build upon existing capabilities rather than duplicate established programs. | 
+Recommendation 1: | 
+Improve the Recovery of Delinquent Tax Liabilities. | 
+
+===== page 38 =====
+Narrative:
+Recommendation 2:
+Prevent Future Tax Delinquency through Hawai‘i Tax Online
+Narrative:
+Recommendation 3:
+Modernize the Existing Voluntary Disclosure Agreement Program.
+Narrative:
+Recommendation 4:
+Strengthen Administrative Efficiency and Legislative Accountability
+Narrative:
+AREAS FOR FURTHER STUDY
+Placeholder for wealth attraction topic
+Objective:
+Recommendation:
+Narrative:
+placeholder
+Worldwide Combined Reporting, or, Net CFC-tested Income
+Objective:
+Modernize Hawai‘i’s corporate income tax to better address the modern global economy and
+ensure its robustness in the face of federal changes.
+Recommendation:
+Further study and consider options for modernizing and bolstering Hawai‘i’s corporate income tax,
+including a transition to mandatory worldwide combined reporting as well as the alternatives
+described below.
+Narrative:
+38
+
+--- page 38 table 1 ---
+Narrative:
+Recommendation 2:
+Prevent Future Tax Delinquency through Hawai‘i Tax Online
+Narrative:
+Recommendation 3:
+Modernize the Existing Voluntary Disclosure Agreement Program.
+Narrative:
+Recommendation 4:
+Strengthen Administrative Efficiency and Legislative Accountability
+Narrative:
+
+--- page 38 table 2 ---
+Narrative:
+placeholder
+
+--- page 38 table 3 ---
+Objective:
+Modernize Hawai‘i’s corporate income tax to better address the modern global economy and
+ensure its robustness in the face of federal changes.
+
+===== page 39 =====
+The legislature is aware of this topic and has requested the Department to study the issue further
+and develop a revenue estimate for it.195 The Commission believes its research and description of
+the issues will add to discourse. This narrative does not represent a complete or comprehensive
+recommendation. Rather, this is a recommendation for further study of the topic.
+As described above (note: this refers to the report’s single sales factor writeup), state corporate
+income taxes, including Hawai‘i’s, use apportionment formulas to apportion (split up) taxpayers’
+taxable income among the states.196 This calculation involves two things, the first is the
+apportionment formula itself and the second is the taxable income that is split up by the
+apportionment formula. The Commission’s earlier recommendation, to transition to single sales
+factor apportionment, concerned the actual apportionment formula. This recommendation, on the
+other hand, considers the universe of taxable income that is exposed to the apportionment formula.
+To determine this pot of income, Hawai‘i’s corporate income tax utilizes water’s edge combined
+reporting.197 This means that only the income of domestic entities is included and exposed to
+Hawai‘i’s apportionment factor to determine Hawai‘i’s share. Transitioning to a worldwide combined
+reporting method would change that, and the income of foreign affiliates would go into the pot of
+income. Additionally, the attributes of those foreign affiliates would be included in the Hawai‘i
+apportionment formula. So, not only would the income from foreign affiliates be included in the pot
+of income, but the attributes of those foreign affiliates, their sales, payroll, and property, would be
+included in the three factors of the Hawai‘i apportionment formula. Under current law, the factors
+only include the attributes of the domestic affiliates, similar to how the pot of taxable income only
+includes the income of the domestic affiliates.
+Mandatory worldwide combined reporting is constitutional. However, it is not fully used by any states
+currently.198 The cases holding mandatory worldwide combined reporting constitutional are
+Container Corporation,199 and Barclays Bank.200 At the time Container was decided, more than 10
+states required worldwide combined reporting.201 Despite this, there was much consternation about
+mandatory worldwide combined reporting, and a grand bargain was reached where the states
+agreed to back away from worldwide combined reporting and the federal government agreed to help
+the states enforce their system.202
+195 H.R. 179, 33rd Leg., Reg. Sess. (Haw. 2026).
+196 See supra notes XX and accompanying text.
+197 HAW. REV. STAT. § 235-38.5.
+198 Alaska mandates worldwide combined reporting but only for oil and gas companies.
+199 Container Corporation of America v. Franchise Tax Board, 463 U.S. 159 (1983).
+200 Barclays Bank PLC v. Franchise Tax Board of California, 512 U.S. 298 (1994).
+201 U.S. GENERAL ACCOUNTING OFF., GAO/GGD-82-38, KEY ISSUES AFFECTING STATE TAXATION OF MULTINATIONAL
+CORPORATE INCOME NEED RESOLVING 31 (1982).
+202 Final Report of the Worldwide Unitary Taxation Working Group: Chairman’s Report and Supplemental
+Views,” https://lawcat.berkeley.edu/record/191585?ln=en (August 1984).
+39
+
+===== page 40 =====
+An important part of the federal government’s role was enforcement of transfer pricing.203 Transfer
+pricing is important to the federal system, but less important to the states’ systems due to the
+widespread use of combined reporting. Transfer pricing refers to terms of transactions (the prices)
+between related parties not dealing at arm’s length. Prices set by parties dealing at arm’s length
+reflect market conditions and competitive forces. Conversely, prices created by related parties
+reflect the interest of those related parties.204 Multinational entities based in the United States can
+transfer intangible assets to foreign affiliates and then pay for the use of those intangibles at prices
+they control. In this way, the multinational entity controls how much taxable income appears in each
+jurisdiction.205
+This is primarily an international concern for the federal government, however, transfer pricing is still
+important to the states. This is because if states’ combined reporting systems are limited to the
+water’s edge, as they are, foreign affiliates will be excluded from the combined report and the
+advantages of combined reporting will disappear when multinational entities are involved. Thus,
+even with combined reporting, the only thing preventing multinational entities from taking full
+advantage of this and transferring income to excluded foreign affiliates, at will, is transfer pricing
+enforcement. The federal government’s enforcement of its transfer pricing regime serves as a
+backstop to the state-level system.206 However, the federal government has not succeeded in
+enforcing transfer pricing.207
+Furthermore, changes to the federal tax system made in 2017 and 2025 have made transfer pricing
+less important to the federal system.208 Given this, states can expect even less enforcement of
+federal transfer pricing rules. The changes included the adoption of a 100 percent dividends received
+deduction, which represents a move away from a worldwide system toward a territorial system,209
+as well as the adoption of NCTI, and before it, GILTI, which represents additional taxation of the
+income of controlled foreign corporations.210 GILTI, and its successor, NCTI, ensure that domestic
+corporations that place intangible assets overseas, and thus engage transfer pricing, are still taxed
+on a minimum of those earnings.211 These changes decrease the federal government’s reliance on
+transfer pricing and its incentive to enforce its regulation.
+203 MULTISTATE TAX COMMISSION, CHANGES IN FEDERAL TAXATION OF MULTINATIONAL CORPORATE GROUPS 20 (2026).
+204 JOSEPH ISENBERGH & BRET WELLS, INTERNATIONAL TAXATION 87 (4th ed. 2020).
+205 JOSEPH ISENBERGH & BRET WELLS, INTERNATIONAL TAXATION 88-89 (4th ed. 2020).
+206 Reuven Avi-Yonah, Should the States Return to Worldwide Combined Reporting?, 118 TAX NOTES INT’L 245, 246
+(2025).
+207 See generally, Reuven Avi-Yonah, et al., Commensurate With Income: IRS Nonenforcement Has Cost $1 Trillion,
+179 TAX NOTES FEDERAL 1297 (2023) (discussing the shortcomings of the Internal Revenue Service’s enforcement of
+the commensurate with income standard, just one aspect of transfer pricing).
+208 MULTISTATE TAX COMMISSION, CHANGES IN FEDERAL TAXATION OF MULTINATIONAL CORPORATE GROUPS 16-17 (2026).
+209 TAX POLICY CENTER, THE TAX POLICY BRIEFING BOOK, Key Elements of the U.S. Tax System,
+https://taxpolicycenter.org/briefing-book (January 2024).
+210 TAX POLICY CENTER, THE TAX POLICY BRIEFING BOOK, Key Elements of the U.S. Tax System,
+https://taxpolicycenter.org/briefing-book (January 2024).
+211 FREDERICK HERNANDEZ, BIPARTISAN POLICY CENTER, HOW DOES THE GOP TAX LAW CHANGE INTERNATIONAL TAX RULES? (2025).
+40
+
+===== page 41 =====
+Model Law:
+There is a model statute available for mandatory worldwide combined reporting.212 The model is
+based on the Multistate Tax Commission’s combined reporting model, which Hawai‘i’s corporate
+income tax is based on.213 The Commission recommends the model statute as a starting point.
+Options:
+Adopting mandatory worldwide combined reporting will be a heavy lift, especially politically. It is a
+step no state has taken since the 1980s. Thus, the Commission provides the following options that
+may be less onerous but still serve to modernize the Hawai‘i’s corporate income tax.
+Elective worldwide combined reporting
+Several states require worldwide combined reporting but allow taxpayer’s to elect into water’s edge
+combined reporting, these include California,214 North Dakota,215 Montana,216 and, most recently,
+Colorado.217 Other states require water’s edge combined reporting as the default but allow an
+election into worldwide combined, including Utah,218 Massachusetts,219 and West Virginia.220 In
+total, approximately 12 states allow elective worldwide combined reporting.
+An obvious issue with this option is that a taxpayer will only elect into worldwide combined reporting
+if doing so reduces its tax liability. Thus, the revenue estimate for this option would be negative. The
+Commission still considers this a viable option, both as a modernization of the corporate income tax
+and as a potential stepping stone toward mandatory worldwide combined reporting.
+Another issue is the duration of the election. Colorado and West Virginia both require a 10-year
+election, meaning that once a taxpayer elects into water’s edge, that taxpayer is bound to that
+election for 10 tax years.221 Utah requires the consent of the Commissioner to reverse an election to
+file using the worldwide combined method.222
+Net CFC-tested Income
+Net CFC-tested income, or, NCTI, is another option. The source of NCTI is Internal Revenue Code
+section 951A. States can conform to NCTI as a substitute to mandating worldwide combined
+212 Model Statute for Worldwide Combined Reporting,
+https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5167213.
+213 HAW. CODE R. § 18-235-22-03; see also, HAW. REV. STAT. Chapter 255.
+214 CAL. REV. & TAX. CODE § 25110(a).
+215 N.D. CENT. CODE § 57-38.4-02.
+216 MONT. CODE ANN. § 15-31-324.
+217 COLO. REV. STAT. § 39-22-303-8.5; H.B. 26-1289, 75th Gen. Assemb., 2d Reg. Sess. (Col. 2026).
+218 UTAH CODE ANN. § 59-7-403.
+219 MASS. GEN. LAWS ch. 63, § 32B(c)(3).
+220 W. VA. CODE § 11-24-13f(b)(1).
+221 COLO. REV. STAT. § 39-22-303-8.5(c)(II)(A); W. VA. CODE § 11-24-13f(b)(5).
+222 UTAH CODE ANN. § 59-7-403.
+41
+
+===== page 42 =====
+reporting. Taxpayers are required to report the amount of NCTI on their federal returns, so it is a
+readily available figure that will not require additional filing or disclosure from taxpayers. However,
+the attributes of the CFCs generating the NCTI would ideally be included in the taxpayer’s
+apportionment factor. This will require additional effort from taxpayers, but no more than the effort
+under mandatory worldwide combined reporting. In 2026, New Mexico conformed to IRC section
+951A along with full factor representation. If this option is chosen, the Commission recommends
+their bill and law as a guide.223
+CONCLUSION
+223 S.B. 151, 57th Leg., 2d Reg. Sess. (N.M. 2026)
+42

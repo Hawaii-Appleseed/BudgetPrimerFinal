@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-27T00:56:42+00:00",
+  "checked_at": "2026-12-04T09:06:56+00:00",
   "documents": {
     "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-01-15-TRC_Presentation-DOTAX-TRP.pdf": {
       "doc_type": "presentation",
@@ -133,6 +133,20 @@
       "text": "data/raw/trc/extracted/2026-11-24_TRC_Report.txt",
       "title": "TRC Report Template \u2013 11-20-26"
     },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-04-Jeffrey_Ueoka-Revised_Recommendation_Proposal-Marginal_Conveyance_Tax.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": "2026-12-04",
+      "pdf": "data/raw/trc/pdfs/2026-12-04-Jeffrey_Ueoka-Revised_Recommendation_Proposal-Marginal_Conveyance_Tax.pdf",
+      "text": "data/raw/trc/extracted/2026-12-04-Jeffrey_Ueoka-Revised_Recommendation_Proposal-Marginal_Conveyance_Tax.txt",
+      "title": "Jeffrey Ueoka-Revised Recommendation Proposal-Marginal Conveyance Tax"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-3-TRC_Report-Draft.pdf": {
+      "doc_type": "minutes_draft",
+      "meeting_date": null,
+      "pdf": "data/raw/trc/pdfs/2026-12-3-TRC_Report-Draft.pdf",
+      "text": "data/raw/trc/extracted/2026-12-3-TRC_Report-Draft.txt",
+      "title": "TRC Report Draft-2026-12-3"
+    },
     "https://files.hawaii.gov/tax/stats/trc/docs2025/HCR _82.pdf": {
       "doc_type": "presentation",
       "meeting_date": null,
@@ -186,7 +200,7 @@
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc01-15_min.pdf": {
       "doc_type": "minutes_final",
       "meeting_date": "2026-01-15",
-      "title": "January 15, 2026"
+      "title": "January 15, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc02-17.pdf": {
       "doc_type": "notice",
@@ -196,7 +210,7 @@
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc02-17_min.pdf": {
       "doc_type": "minutes_final",
       "meeting_date": "2026-02-17",
-      "title": "February 17, 2026"
+      "title": "February 17, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc03-17.pdf": {
       "doc_type": "notice",
@@ -206,7 +220,7 @@
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc03-17_min.pdf": {
       "doc_type": "minutes_final",
       "meeting_date": "2026-03-17",
-      "title": "March 17, 2026"
+      "title": "March 17, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc04-01.pdf": {
       "doc_type": "notice",
@@ -216,7 +230,7 @@
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc04-01_min.pdf": {
       "doc_type": "minutes_final",
       "meeting_date": "2026-04-01",
-      "title": "April 1, 2026"
+      "title": "April 1, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc04-20.pdf": {
       "doc_type": "notice",
@@ -226,7 +240,7 @@
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc04-20_min_final.pdf": {
       "doc_type": "minutes_final",
       "meeting_date": "2026-04-20",
-      "title": "April 20, 2026"
+      "title": "April 20, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc05-26.pdf": {
       "doc_type": "notice",
@@ -236,7 +250,7 @@
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc05-26_min.pdf": {
       "doc_type": "minutes_final",
       "meeting_date": "2026-05-26",
-      "title": "May 26, 2026"
+      "title": "May 26, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc06-16.pdf": {
       "doc_type": "notice",
@@ -246,7 +260,7 @@
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc06-16_min.pdf": {
       "doc_type": "minutes_final",
       "meeting_date": "2026-06-16",
-      "title": "June 16, 2026"
+      "title": "June 16, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc07-14.pdf": {
       "doc_type": "notice",
@@ -256,7 +270,7 @@
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc07-14_min.pdf": {
       "doc_type": "minutes_final",
       "meeting_date": "2026-07-14",
-      "title": "July 14, 2026"
+      "title": "July 14, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc08-11.pdf": {
       "doc_type": "notice",
@@ -268,7 +282,7 @@
       "meeting_date": "2026-08-11",
       "pdf": "data/raw/trc/pdfs/2026trc08-11_min.pdf",
       "text": "data/raw/trc/extracted/2026trc08-11_min.txt",
-      "title": "August 11, 2026"
+      "title": "August 11, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc09-01.pdf": {
       "doc_type": "notice",
@@ -280,7 +294,7 @@
       "meeting_date": "2026-09-01",
       "pdf": "data/raw/trc/pdfs/2026trc09-01_min.pdf",
       "text": "data/raw/trc/extracted/2026trc09-01_min.txt",
-      "title": "September 1, 2026"
+      "title": "September 1, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc09-18.pdf": {
       "doc_type": "notice",
@@ -292,7 +306,7 @@
       "meeting_date": "2026-09-18",
       "pdf": "data/raw/trc/pdfs/2026trc09-18_min.pdf",
       "text": "data/raw/trc/extracted/2026trc09-18_min.txt",
-      "title": "September 18, 2026"
+      "title": "September 18, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc09-29.pdf": {
       "doc_type": "notice",
@@ -304,7 +318,7 @@
       "meeting_date": "2026-09-29",
       "pdf": "data/raw/trc/pdfs/2026trc09-29_min.pdf",
       "text": "data/raw/trc/extracted/2026trc09-29_min.txt",
-      "title": "September 29, 2026"
+      "title": "September 29, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc10-08.pdf": {
       "doc_type": "notice",
@@ -316,7 +330,7 @@
       "meeting_date": "2026-10-08",
       "pdf": "data/raw/trc/pdfs/2026trc10-08_min.pdf",
       "text": "data/raw/trc/extracted/2026trc10-08_min.txt",
-      "title": "October 8, 2026"
+      "title": "October 8, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc10-20.pdf": {
       "doc_type": "notice",
@@ -328,7 +342,7 @@
       "meeting_date": "2026-10-20",
       "pdf": "data/raw/trc/pdfs/2026trc10-20_min.pdf",
       "text": "data/raw/trc/extracted/2026trc10-20_min.txt",
-      "title": "October 20, 2026"
+      "title": "October 20, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc10-28.pdf": {
       "doc_type": "notice",
@@ -340,7 +354,7 @@
       "meeting_date": "2026-10-28",
       "pdf": "data/raw/trc/pdfs/2026trc10-28_min.pdf",
       "text": "data/raw/trc/extracted/2026trc10-28_min.txt",
-      "title": "October 28, 2026"
+      "title": "October 28, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc11-09.pdf": {
       "doc_type": "notice",
@@ -352,7 +366,7 @@
       "meeting_date": "2026-11-09",
       "pdf": "data/raw/trc/pdfs/2026trc11-09_min.pdf",
       "text": "data/raw/trc/extracted/2026trc11-09_min.txt",
-      "title": "November 9, 2026"
+      "title": "November 9, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc11-18.pdf": {
       "doc_type": "notice",
@@ -364,29 +378,29 @@
       "meeting_date": "2026-11-18",
       "pdf": "data/raw/trc/pdfs/2026trc11-18_min.pdf",
       "text": "data/raw/trc/extracted/2026trc11-18_min.txt",
-      "title": "November 18, 2026"
+      "title": "November 18, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc11-24.pdf": {
       "doc_type": "notice",
       "meeting_date": "2026-11-24",
       "title": "November 24, 2026 at 2:00 P.M."
     },
-    "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc11-24_min_draft.pdf": {
+    "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc11-24_min.pdf": {
       "doc_type": "minutes_final",
       "meeting_date": "2026-11-24",
-      "pdf": "data/raw/trc/pdfs/2026trc11-24_min_draft.pdf",
-      "text": "data/raw/trc/extracted/2026trc11-24_min_draft.txt",
+      "pdf": "data/raw/trc/pdfs/2026trc11-24_min.pdf",
+      "text": "data/raw/trc/extracted/2026trc11-24_min.txt",
       "title": "November 24, 2026 Minutes"
-    },
-    "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc11-30.pdf": {
-      "doc_type": "notice",
-      "meeting_date": "2026-11-30",
-      "title": "November 30, 2026 at 2:00 P.M."
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-04.pdf": {
       "doc_type": "notice",
       "meeting_date": "2026-12-04",
       "title": "December 4, 2026 at 2:00 P.M."
+    },
+    "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-11.pdf": {
+      "doc_type": "notice",
+      "meeting_date": "2026-12-11",
+      "title": "December 11, 2026 at 2:00 P.M."
     },
     "https://www.youtube.com/watch?v=-YIVfkYDMSE": {
       "doc_type": "video",
@@ -479,5 +493,5 @@
       "title": "September 1, 2026 VIDEO"
     }
   },
-  "page_last_updated": "November 25, 2026"
+  "page_last_updated": "December 3, 2026"
 }
