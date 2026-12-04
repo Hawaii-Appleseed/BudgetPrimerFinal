@@ -55,7 +55,7 @@
           --rail-w:48px;
           /* the Control bar's height: two rows, the same in every mode. Everything that
              hangs under the bar reads this (or --ctl-bottom, which ctlMetrics measures). */
-          --ctl-h:58px;
+          --ctl-h:68px;
           --ruler-w:0px;   /* the left ruler's width while rulers are on (body.ds-rulers): a tray starts clear of it */
           /* The right-hand panel dock's width (dockLayout keeps it): 0 with
              the dock off, its icon strip folded, strip + panel pinned open.
@@ -93,6 +93,8 @@
           --focus:rgba(107,158,120,.6);   /* the focus ring, 2px */
           /* The chrome (the menu bar, the rail, the dock's icons): light since 2026-12, one surface with the Control bar. */
           --chrome-hover:rgba(47,62,70,.09);
+          --ctl-card:#FAFBF9;        /* a group's card in the Control bar */
+          --ctl-field:#ECF0EB;       /* a field on that card */
           --ctl-hover:#D6DED5;      /* a bar button under the pointer */
           /* Motion: two durations and one curve. Only opacity and transform
              (scale, translate) move; colours cross-fade. Nothing here lays out. */
@@ -208,12 +210,12 @@
      or the rail, and nothing is hidden behind a menu. */
   #ctl { flex:none; display:block; height:var(--ctl-h); box-sizing:border-box; position:relative;
          z-index:var(--z-bar);   /* above the rulers, the rail, the tray and the page strip: a pop-up hung from the bar is never cut by them */
-         background:#F3F5F1; color:var(--ink); border-bottom:1px solid var(--line); overflow:hidden; }
+         background:#DDE3DC; color:var(--ink); border-bottom:1px solid var(--line); overflow:hidden; }
   /* The content is a column of at most --ctl-max (1500px), centred in a bar whose own surface stays
      full width: the side padding is whatever the window has beyond it (never under 6px). Fields keep
      their own widths; what is left over goes between the groups, never into a field. */
-  #ctl-cols { --ctl-max:1500px; display:flex; justify-content:space-between; align-items:stretch; gap:4px; height:100%; box-sizing:border-box;
-         padding:3px max(6px, calc((100% - var(--ctl-max)) / 2)); overflow-x:auto; overflow-y:hidden; white-space:nowrap; scrollbar-width:none; }
+  #ctl-cols { --ctl-max:1500px; display:flex; justify-content:space-between; align-items:stretch; gap:6px; height:100%; box-sizing:border-box;
+         padding:6px max(6px, calc((100% - var(--ctl-max)) / 2)); overflow-x:auto; overflow-y:hidden; white-space:nowrap; scrollbar-width:none; }
   #ctl-cols::-webkit-scrollbar { display:none; }
   /* a bar with more to the left or right says so (a soft edge, not a mask: a mask would clip the
      pop-ups its controls open, which are fixed descendants of the cells) */
@@ -223,16 +225,16 @@
   /* a column: two cells, one over the other (or one cell across both); it grows with the bar up to
      its own ceiling (--cmax), and the room left over becomes the gaps between columns */
   .ctl-col { display:grid; grid-template-rows:minmax(0,1fr) minmax(0,1fr); grid-template-columns:minmax(min-content,1fr);
-         flex:var(--cg, 0) 1 auto; max-width:var(--cmax, none); min-width:min-content; padding:0 7px; align-items:center;
-         border-left:1px solid var(--hairline); }
+         flex:var(--cg, 0) 1 auto; max-width:var(--cmax, none); min-width:min-content; padding:0 6px; align-items:center;
+         /* each column is a soft card on the bar: the group reads as one thing, with no rule between */
+         background:var(--ctl-card); border-radius:10px; box-shadow:0 1px 2px rgba(47,62,70,.14), 0 0 0 1px rgba(47,62,70,.06); }
   /* nothing selected, or a page: a few columns, centred in the bar rather than left in a clump */
   #ctl-cols[data-mode=empty] { justify-content:safe center; gap:28px; }   /* safe: in a window narrower than the hint it starts at the left edge, where plain centring cut the page-size pill in half and no scroll could reach it */
   #ctl-cols[data-mode=empty] .ctl-col:last-child .ctl-cell { justify-content:flex-start; }
+  #ctl-cols[data-mode=empty] .ctl-col { background:transparent; box-shadow:none; }   /* a hint, not a group: no card */
   /* a phone scrolls the bar: B / I / U, which show with words selected, lead it rather than sit
      four swipes along (audit3.spec.js) */
   @media (max-width:600px) { .ctl-col:has(#ty-marks) { order:-1; } }
-  .ctl-col:first-child { border-left:0; padding-left:4px; }
-  .ctl-col:last-child { padding-right:4px; }
   .ctl-cell { display:flex; align-items:center; gap:5px; min-width:min-content; }
   .ctl-cell.ctl-span { grid-row:1 / 3; }
   .ctl-cell > * { flex:none; }
@@ -367,44 +369,44 @@
      stray glyphs and no boxes-with-labels. */
   #ctl #cb-obj, #ctl #type, #ctl #arrange { gap:5px; row-gap:5px; }
   #ctl .cb-f { height:24px; box-sizing:border-box; padding:0 2px 0 8px; gap:4px;
-         background:#F2F5F3; border-radius:var(--r-ctl); color:#72857C; font:600 12px system-ui;
+         background:var(--ctl-field); border-radius:7px; color:var(--dim); font:600 12px system-ui;
          letter-spacing:.02em; transition:background var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease); }
-  #ctl .cb-f:hover { background:var(--hover); }
+  #ctl .cb-f:hover { background:var(--ctl-hover); }
   #ctl .cb-f:focus-within { background:#fff; box-shadow:0 0 0 2px var(--focus); }
   #ctl .cb-f:has(input.bad) { box-shadow:0 0 0 1.5px #C0603F; }
   #ctl .cb-f input { height:22px; width:46px; padding:0 6px 0 0; border:0; border-radius:0;
          background:transparent; box-shadow:none; font:500 12.5px system-ui; color:#2F3E46; }
   #ctl .cb-f input:hover { border:0; }
   #ctl .cb-f input:focus { outline:none; }
-  #ctl .cb-f .cb-ic { color:#72857C; }
+  #ctl .cb-f .cb-ic { color:var(--dim); }
   #ctl .cb-f select:not(:where(.pop) *), #ctl :is(#type, #arrange, #cb-obj, .ctl-cell) select:not(:where(.pop) *) {
-         height:24px; border:0; border-radius:var(--r-ctl); background-color:#F2F5F3; box-shadow:none;
+         height:24px; border:0; border-radius:7px; background-color:var(--ctl-field); box-shadow:none;
          color:#2F3E46; font:500 12.5px system-ui;
          /* one chevron, one size, one place, on every list in the bar (the native arrow differs by field) */
          appearance:none; -webkit-appearance:none; padding:0 22px 0 8px; text-overflow:ellipsis;
          background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5l3 3 3-3' fill='none' stroke='%2372857C' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
          background-repeat:no-repeat; background-position:right 7px center; background-size:10px 10px; }
-  #ctl :is(#type, #arrange, #cb-obj, .ctl-cell) select:not(:where(.pop) *):hover { background-color:var(--hover); border:0; }
+  #ctl :is(#type, #arrange, #cb-obj, .ctl-cell) select:not(:where(.pop) *):hover { background-color:var(--ctl-hover); border:0; }
   #ctl :is(#type, #arrange, #cb-obj, .ctl-cell) button:not(:where(.pop) *) {
-         height:24px; min-width:24px; padding:0 5px; border:0; border-radius:var(--r-ctl); background:#F2F5F3;
+         height:24px; min-width:24px; padding:0 5px; border:0; border-radius:7px; background:transparent;
          box-shadow:none; color:#2F3E46; }
-  #ctl :is(#type, #arrange, #cb-obj, .ctl-cell) button:not(:where(.pop) *):hover { background:var(--hover); border:0; }
+  #ctl :is(#type, #arrange, #cb-obj, .ctl-cell) button:not(:where(.pop) *):hover { background:var(--ctl-hover); border:0; }
   #ctl :is(#type, #arrange, #cb-obj, .ctl-cell) button:not(:where(.pop) *).on { background:#2F3E46; color:#fff; border:0; }
   #ctl :is(#type, #arrange, #cb-obj, .ctl-cell) button:not(:where(.pop) *):disabled { background:transparent; color:#B4C0B9; opacity:1; }
   #ctl :is(#type, #arrange, #cb-obj, .ctl-cell) button:not(:where(.pop) *):focus-visible { outline:2px solid var(--focus); outline-offset:1px; }
   /* a segmented group is one pale pill; its pressed button is the dark chip */
-  #ctl .ty-seg { background:#F2F5F3; border-radius:var(--r-ctl); gap:0; }
-  #ctl :is(#type, #arrange, #cb-obj, .ctl-cell) .ty-seg button:not(:where(.pop) *) { background:transparent; border-radius:var(--r-ctl); margin:0; }
-  #ctl :is(#type, #arrange, #cb-obj, .ctl-cell) .ty-seg button:not(:where(.pop) *):hover { background:var(--hover); }
+  #ctl .ty-seg, #ctl #cb-mode { background:var(--ctl-field); border-radius:7px; gap:0; }
+  #ctl :is(#type, #arrange, #cb-obj, .ctl-cell) .ty-seg button:not(:where(.pop) *) { background:transparent; border-radius:7px; margin:0; }
+  #ctl :is(#type, #arrange, #cb-obj, .ctl-cell) .ty-seg button:not(:where(.pop) *):hover { background:var(--ctl-hover); }
   #ctl :is(#type, #arrange, #cb-obj, .ctl-cell) .ty-seg button:not(:where(.pop) *).on { background:#2F3E46; }
-  #ctl .ty-step { background:#F2F5F3; border-radius:var(--r-ctl); }
+  #ctl .ty-step { background:var(--ctl-field); border-radius:7px; }
   #ctl :is(#type, #arrange, #cb-obj, .ctl-cell) .ty-step button:not(:where(.pop) *) { background:transparent; }
   #ctl .ty-step #cb-size { background:transparent; border:0; box-shadow:none; border-radius:0; }
   /* in the floating card Reset sits at the strip's far end; in the bar it is one more pill, not a
      control pushed to the row's right edge with a gap before it */
   #ctl #ty-reset { margin-left:0; }
   #ctl .ty-sep, #ctl .bar-sep { width:1px; height:16px; margin:0 3px; background:var(--hairline); }
-  #ctl .ty-key, #ctl .ar-count { background:#EEF3EF; color:#6B7C74; border-radius:var(--r-ctl);
+  #ctl .ty-key, #ctl .ar-count { background:transparent; color:var(--dim); border-radius:var(--r-ctl);
          padding:3px 8px; font:500 12px system-ui; }
   #ctl #ar-del { color:#C0603F; }
   #ctl #ar-del:hover { background:#F8E7E2; }
