@@ -46,9 +46,9 @@
   anywhere until you press it.
 -->
 <style>
-  :root { --ink:#2F3E46; --sage:#6B9E78; --deep:#52796F; --chrome:#FBFCFA;
-          --chrome2:#FBFCFA; --line:#DCE2DA; --ctl:#fff; --ctl-line:#CFD8CF;
-          --txt:#2F3E46; --dim:#64746F;
+  :root { --ink:#2F3E46; --sage:#6B9E78; --deep:#52796F; --chrome:#E9EDE7;
+          --chrome2:#E3E8E1; --line:#BFC9BE; --ctl:#fff; --ctl-line:#A9B5A9;
+          --txt:#2F3E46; --dim:#4F5F59;   /* a soft grey-green frame, a step darker than the page: --txt reads at 9:1 on it and --dim at 5.4:1 */
           --on-dark:#EDF2EF; --on-dark-dim:#A9BCB4;   /* words on the few surfaces that stay dark: tooltips, the focus pill */
           /* One number for the tool rail's width: #leftrail is that wide, and
              the floating panel starts exactly where it ends. */
@@ -65,7 +65,7 @@
              because three surfaces have to agree on it: the canvas, the band
              the contextual controls float in, and whatever shows through a
              rounded corner. */
-          --canvas:#EDF1EE;
+          --canvas:#CDD3CD;
           /* One radius scale for the whole chrome. Rounding each surface by
              eye is how an interface ends up with five nearly-equal corners
              that read as sloppiness rather than as a choice. */
@@ -93,7 +93,7 @@
           --focus:rgba(107,158,120,.6);   /* the focus ring, 2px */
           /* The chrome (the menu bar, the rail, the dock's icons): light since 2026-12, one surface with the Control bar. */
           --chrome-hover:rgba(47,62,70,.09);
-          --ctl-hover:#E9EFE8;      /* a bar button under the pointer */
+          --ctl-hover:#D6DED5;      /* a bar button under the pointer */
           /* Motion: two durations and one curve. Only opacity and transform
              (scale, translate) move; colours cross-fade. Nothing here lays out. */
           --dur-1:120ms;            /* hover, press, a control changing state */
@@ -208,7 +208,7 @@
      or the rail, and nothing is hidden behind a menu. */
   #ctl { flex:none; display:block; height:var(--ctl-h); box-sizing:border-box; position:relative;
          z-index:var(--z-bar);   /* above the rulers, the rail, the tray and the page strip: a pop-up hung from the bar is never cut by them */
-         background:#fff; color:var(--ink); border-bottom:1px solid var(--hairline); overflow:hidden; }
+         background:#F3F5F1; color:var(--ink); border-bottom:1px solid var(--line); overflow:hidden; }
   /* The content is a column of at most --ctl-max (1500px), centred in a bar whose own surface stays
      full width: the side padding is whatever the window has beyond it (never under 6px). Fields keep
      their own widths; what is left over goes between the groups, never into a field. */
@@ -256,7 +256,7 @@
   #ctl .ctl-cell > .cb-f input { flex:1 1 0; width:0; min-width:30px; text-align:right; }
   #ctl .ctl-cell > .ty-step #cb-size { flex:1 1 0; width:0; min-width:40px; }
   /* the unit, quiet, after a right-aligned number */
-  #ctl .cb-f::after { color:#9AA9A2; font:500 12px system-ui; letter-spacing:0; padding-right:6px; }
+  #ctl .cb-f::after { color:#5F6F69; font:500 12px system-ui; letter-spacing:0; padding-right:6px; }
   #ctl .cb-f:has(> input[data-unit="len"])::after, #ctl .cb-f:has(> :is(#cb-il, #cb-ti, #cb-ir, #cb-sb, #cb-sa, #cb-r))::after { content:"in"; }
   #ctl .cb-f:has(> :is(#cb-rot, #cb-skew))::after { content:"°"; }
   #ctl .cb-f:has(> :is(#cb-lead, #cb-shift))::after { content:"pt"; }
@@ -1169,7 +1169,7 @@
              at .6, two fifths of the page came through unblurred, so a cover's headline could be
              read behind the thumbnails, one thing drawn on another. The strip is still
              translucent and still dimmed at rest; what is under it is now only colour. */
-          background:rgba(251,252,250,.88);
+          background:rgba(227,232,225,.9);
           border-top:1px solid var(--line);
           opacity:.79;
           transition:opacity var(--dur-2) var(--ease), background-color var(--dur-2) var(--ease);
@@ -1184,7 +1184,7 @@
   /* :focus-within as well as :hover — reaching the strip by keyboard has to
      bring it up too, or Tab lands you on a control you cannot see. */
   #rail:hover, #rail:focus-within, #rail.dragging {
-          opacity:1; background:rgba(251,252,250,.96); }
+          opacity:1; background:rgba(227,232,225,.97); }
   /* The strip's frost: the band of canvas under the open strip, blurred until nothing in it
      can be read, and nothing else (no fill, no clicks). Just under the strip in the same
      layer (it comes first in the body, as the strip is the body's own child), as wide as the strip is in every arrangement. */
