@@ -526,7 +526,7 @@
               padding:0; border:0; background:none; color:var(--dim); cursor:pointer; opacity:.7;
               transition:background var(--dur-1) var(--ease), color var(--dur-1) var(--ease), opacity var(--dur-1) var(--ease); }
   #leftrail .rail-end { width:34px; height:24px; border-radius:var(--r-ctl); margin-top:2px; }
-  #dock-icons .dk-end { width:32px; height:26px; border-radius:var(--r-ctl); margin-top:auto; }
+  #dock-icons .dk-end { width:56px; height:26px; border-radius:var(--r-ctl); margin-top:auto; }
   #leftrail .rail-end:hover, #dock-icons .dk-end:hover, #leftrail .rail-end:focus-visible, #dock-icons .dk-end:focus-visible
     { background:var(--chrome-hover); color:var(--txt); opacity:1; }
   #leftrail .rail-end svg, #dock-icons .dk-end svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.8;
@@ -1336,27 +1336,37 @@
   #dock { flex:none; position:relative; z-index:var(--z-dock); display:flex; flex-direction:row-reverse;
           background:var(--chrome2); border-left:1px solid var(--line); }
   #dock[hidden] { display:none; }
-  #dock-icons { width:40px; box-sizing:border-box; padding:6px 4px; display:flex;
-          flex-direction:column; gap:3px; overflow-y:auto; scrollbar-width:none; }
-  #dock-icons button { width:32px; height:30px; padding:0; border:1px solid transparent;
+  #dock-icons { width:64px; box-sizing:border-box; padding:6px 4px; display:flex;
+          flex-direction:column; gap:4px; overflow-y:auto; scrollbar-width:none; }
+  /* five labelled buttons, a word under each icon; a group's panels are the
+     tabs across the open panel (#dock-tabs) */
+  #dock-icons button { width:56px; height:48px; padding:0; border:1px solid transparent;
           border-radius:var(--r-ctl); background:none; color:var(--dim); cursor:pointer;
-          display:flex; align-items:center; justify-content:center; font:600 12px system-ui; }
+          display:flex; flex-direction:column; gap:4px; align-items:center; justify-content:center;
+          font:500 12px system-ui; flex:none; }
+  #dock-icons button.on { font-weight:600; }
   #dock-icons button:hover { background:var(--chrome-hover); color:var(--txt); }
   #dock-icons button:focus-visible { outline:2px solid #BFE0C7; outline-offset:1px; }
-  #dock-icons button.on { background:var(--sage); color:#fff; }
-  #dock-icons svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.4;
+  #dock-icons button.on { background:var(--deep); color:#fff; }
+  #dock-icons svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.4;
           stroke-linecap:round; stroke-linejoin:round; }
-  #dock-icons .dk-sep { height:1px; margin:3px 2px; background:var(--line); flex:none; }
   #dock-panel { width:272px; display:flex; flex-direction:column; min-height:0;
           background:#fff; color:var(--ink); }
   #dock-panel[hidden] { display:none; }
-  #dock:not(.pinned) #dock-panel { position:absolute; right:40px; top:0; bottom:var(--strip-h, 0px);
+  #dock:not(.pinned) #dock-panel { position:absolute; right:64px; top:0; bottom:var(--strip-h, 0px);
           border-radius:var(--r-edge) 0 0 var(--r-edge); box-shadow:-1px 0 0 var(--edge), var(--shadow-sheet-r); }
   #dock.pinned #dock-panel { border-right:1px solid var(--surface); }
   #dock.pinned:has(#dock-panel:not([hidden])) { border-left-color:var(--edge); }
   #dock-head { display:flex; align-items:center; gap:2px; padding:8px 6px 7px 14px;
           border-bottom:1px solid var(--hairline); font:600 13px system-ui; }
   #dock-title { flex:1; }
+  #dock-tabs { display:flex; flex-wrap:wrap; gap:4px; padding:8px 10px; border-bottom:1px solid var(--hairline); }
+  #dock-tabs[hidden] { display:none; }
+  #dock-tabs button { height:26px; padding:0 10px; border:1px solid var(--ctl-line); border-radius:13px;
+          background:#fff; color:var(--ink); cursor:pointer; font:500 12px system-ui; white-space:nowrap; }
+  #dock-tabs button:hover { background:var(--ctl-hover); }
+  #dock-tabs button:focus-visible { outline:2px solid #BFE0C7; outline-offset:1px; }
+  #dock-tabs button.on { background:var(--deep); border-color:var(--deep); color:#fff; font-weight:600; }
   #dock-head button { width:26px; height:24px; padding:0; border:0; background:none;
           border-radius:var(--r-ctl); color:#5B6E66; cursor:pointer; font:14px system-ui; }
   #dock-head button:hover { background:var(--hover); color:var(--ink); }
@@ -3966,6 +3976,7 @@
         <button id="dock-pin" aria-label="Keep this panel open beside the page" title="Keep open">⇥</button>
         <button id="dock-x" aria-label="Close the panel" title="Close">✕</button>
       </div>
+      <div id="dock-tabs" role="tablist" aria-label="Panels in this group" hidden></div>
       <div id="dock-body"><p id="dock-empty" hidden></p></div>
     </section>
   </aside>
@@ -21796,31 +21807,56 @@ const DOCK_ICON = {
   preflight: '<circle cx="7" cy="7" r="5.2"/><path d="M4.7 7.2l1.6 1.6 3-3.3"/>',
 };
 const DOCK_PANELS = [
-  { key: 'layers', pop: 'layerspop', title: 'Layers', fill: () => { layersRender(); docLayersRender(); } },
-  { key: 'xform', pop: 'ar-pospop', title: 'Transform & align', opener: 'ar-pos', ok: dockObjOk,
+  { key: 'layers', group: 'layers', pop: 'layerspop', title: 'Layers', fill: () => { layersRender(); docLayersRender(); } },
+  { key: 'xform', group: 'layers', tab: 'Arrange', pop: 'ar-pospop', title: 'Transform & align', opener: 'ar-pos', ok: dockObjOk,
     none: 'Select an object to place, align, distribute or arrange it.' },
-  { key: 'stroke', pop: 'ar-borderpop', title: 'Stroke', opener: 'ar-border',
+  { key: 'stroke', group: 'styles', pop: 'ar-borderpop', title: 'Stroke', opener: 'ar-border',
     ok: () => dockObjOk() && !$('ar-border').hidden, none: 'Select a shape to set its stroke.' },
-  { key: 'alpha', pop: 'ar-alphapop', title: 'Transparency', opener: 'ar-alpha',
+  { key: 'alpha', group: 'styles', tab: 'Opacity', pop: 'ar-alphapop', title: 'Transparency', opener: 'ar-alpha',
     ok: () => dockObjOk() && !$('ar-alpha').hidden, none: 'Select an object to set its opacity and blend.' },
-  { key: 'fx', pop: 'ar-fxpop', title: 'Effects', opener: 'ar-fxbtn',
+  { key: 'fx', group: 'styles', pop: 'ar-fxpop', title: 'Effects', opener: 'ar-fxbtn',
     ok: () => dockObjOk() && !$('ar-fxbtn').hidden, none: 'Select a shape or a text frame to give it a shadow or an effect.' },
-  { key: 'objstyles', pop: 'ar-stylepop', title: 'Object styles', opener: 'ar-style-more',
+  { key: 'objstyles', group: 'styles', tab: 'Object', pop: 'ar-stylepop', title: 'Object styles', opener: 'ar-style-more',
     ok: () => dockObjOk() && selIds.size === 1 && !$('ar-style-more').hidden,
     none: 'Select one object to give it a style, or make one from it.' },
-  { sep: true },
-  { key: 'tstyles', pop: 'ty-stylepop', title: 'Text styles', opener: 'ty-style-more', ok: dockTextOk,
+  { key: 'tstyles', group: 'styles', tab: 'Text', pop: 'ty-stylepop', title: 'Text styles', opener: 'ty-style-more', ok: dockTextOk,
     none: 'Click into text, or select a text box, to give it a style.' },
-  { key: 'para', pop: 'ty-parapop', title: 'Paragraph', opener: 'ty-parabtn', ok: dockTextOk,
+  { key: 'para', group: 'styles', pop: 'ty-parapop', title: 'Paragraph', opener: 'ty-parabtn', ok: dockTextOk,
     none: 'Click into text, or select a text box, to set its paragraphs.' },
-  { sep: true },
-  { key: 'swatches', pop: 'colourspop', title: 'Swatches', fill: () => coloursRender() },
-  { key: 'links', pop: 'linkspop', title: 'Links', fill: () => linksRender() },
-  { key: 'hyperlinks', pop: 'hyperlinkspop', title: 'Hyperlinks', fill: () => hyperlinksRender() },
-  { key: 'notes', pop: 'notespop', title: 'Notes', fill: () => notesRender() },
-  { key: 'preflight', pop: 'preflightpop', title: 'Preflight', fill: () => preflightRender() },
+  { key: 'swatches', group: 'colors', pop: 'colourspop', title: 'Swatches', fill: () => coloursRender() },
+  { key: 'links', group: 'links', pop: 'linkspop', title: 'Links', fill: () => linksRender() },
+  { key: 'hyperlinks', group: 'links', tab: 'Web links', pop: 'hyperlinkspop', title: 'Hyperlinks', fill: () => hyperlinksRender() },
+  { key: 'notes', group: 'check', pop: 'notespop', title: 'Notes', fill: () => notesRender() },
+  { key: 'preflight', group: 'check', pop: 'preflightpop', title: 'Preflight', fill: () => preflightRender() },
 ];
 const DOCK_BY = Object.fromEntries(DOCK_PANELS.filter(p => p.key).map(p => [p.key, p]));
+// Thirteen icons with no words were a strip nobody could read: the strip is
+// five labelled buttons, and a group's panels are tabs across the top of the
+// open panel. `first` is the panel a group opens on until another was used.
+const DOCK_GROUPS = [
+  { key: 'layers', label: 'Layers', icon: 'layers', first: 'layers' },
+  { key: 'styles', label: 'Styles', icon: 'objstyles', first: 'objstyles',
+    tabs: ['objstyles', 'tstyles', 'para', 'stroke', 'alpha', 'fx'] },
+  { key: 'colors', label: 'Colors', icon: 'swatches', first: 'swatches' },
+  { key: 'links', label: 'Links', icon: 'links', first: 'links' },
+  { key: 'check', label: 'Check', icon: 'preflight', first: 'preflight' },
+];
+DOCK_GROUPS.forEach(g => {
+  g.panels = DOCK_PANELS.filter(p => p.group === g.key);
+  if (g.tabs) g.panels.sort((a, b) => g.tabs.indexOf(a.key) - g.tabs.indexOf(b.key));
+});
+const DOCK_GROUP_BY = Object.fromEntries(DOCK_GROUPS.map(g => [g.key, g]));
+const dockLast = {};                    // group -> the panel last shown in it
+/** The panel a group's button opens: the open one's sibling stays put, else
+ *  the one a selection can fill, else the last one used there. */
+function dockGroupPanel(g) {
+  const last = DOCK_BY[dockLast[g.key]];
+  if (last && (!last.ok || last.ok())) return last.key;
+  const first = DOCK_BY[g.first];
+  if (!first.ok || first.ok()) return first.key;
+  const can = g.panels.find(p => p.ok && p.ok());
+  return can ? can.key : (last || first).key;
+}
 let dockOn = true, dockPinned = false, dockTab = null, dockRefreshing = false, dockQueued = false;
 try {
   dockOn = localStorage.getItem('ds-dock') !== '0';
@@ -21828,20 +21864,26 @@ try {
   dockTab = localStorage.getItem('ds-docktab');
 } catch (e) { /* file: */ }
 if (!DOCK_BY[dockTab]) dockTab = null;
+if (dockTab) dockLast[DOCK_BY[dockTab].group] = dockTab;
 const dockHome = new Map();             // pop id -> [parent, next sibling]
 const dockStore = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* file: */ } };
 
 (function dockBuild() {
   const strip = $('dock-icons');
-  DOCK_PANELS.forEach(p => {
-    if (p.sep) { const s = document.createElement('span'); s.className = 'dk-sep'; strip.appendChild(s); return; }
+  DOCK_GROUPS.forEach(g => {
     const b = document.createElement('button');
-    b.dataset.dock = p.key;
-    b.title = p.title;
-    b.setAttribute('aria-label', p.title);
-    b.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true">' + DOCK_ICON[p.key] + '</svg>';
-    b.addEventListener('click', () => dockShow(p.key, { toggle: true }));
+    b.dataset.group = g.key;
+    b.title = g.panels.map(p => p.title).join(', ');
+    b.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true">' + DOCK_ICON[g.icon] + '</svg><span>' + g.label + '</span>';
+    b.addEventListener('click', () => {
+      const open = !$('dock-panel').hidden && DOCK_BY[dockTab] && DOCK_BY[dockTab].group === g.key;
+      if (open) dockClose(); else dockShow(dockGroupPanel(g));
+    });
     strip.appendChild(b);
+  });
+  $('dock-tabs').addEventListener('click', e => {
+    const t = e.target.closest('[data-dock]');
+    if (t) { dockShow(t.dataset.dock); const now = $('dock-tabs').querySelector('.on'); if (now) now.focus(); }
   });
   // A panel's action that closes its popover (Dashed, a style picked) would
   // blank the tab: an active panel that goes hidden is filled again, or
@@ -21906,8 +21948,13 @@ function dockLayout() {
   $('dock-pin').classList.toggle('on', dockPinned);
   $('dock-pin').title = dockPinned ? 'Let it fold away on a click elsewhere' : 'Keep open';
   const open = !$('dock-panel').hidden;
-  dock.querySelectorAll('#dock-icons button').forEach(b =>
-    b.classList.toggle('on', open && b.dataset.dock === dockTab));
+  const grp = DOCK_BY[dockTab] ? DOCK_GROUP_BY[DOCK_BY[dockTab].group] : null;
+  dock.querySelectorAll('#dock-icons button[data-group]').forEach(b => {
+    const on = open && !!grp && b.dataset.group === grp.key;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  dockTabs(open ? grp : null);
   const w = dockOn ? dock.offsetWidth : 0;
   const was = document.documentElement.style.getPropertyValue('--dock-w');
   document.documentElement.style.setProperty('--dock-w', w + 'px');
@@ -21917,6 +21964,30 @@ function dockLayout() {
     catch (e) { swallowed('dock: zoom', e); }
     try { startRulers(); } catch (e) { swallowed('dock: rulers', e); }
   }
+}
+/** The open group's panels as tabs under the head; a group of one has none. */
+function dockTabs(g) {
+  const row = $('dock-tabs');
+  const many = !!g && g.panels.length > 1;
+  row.hidden = !many;
+  if (!many) { row.dataset.group = ''; return; }
+  if (row.dataset.group !== g.key) {
+    row.dataset.group = g.key;
+    row.textContent = '';
+    g.panels.forEach(p => {
+      const t = document.createElement('button');
+      t.dataset.dock = p.key;
+      t.setAttribute('role', 'tab');
+      t.title = p.title;
+      t.textContent = p.tab || p.title;
+      row.appendChild(t);
+    });
+  }
+  row.querySelectorAll('button').forEach(t => {
+    const on = t.dataset.dock === dockTab;
+    t.classList.toggle('on', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
 }
 function dockShow(key, opts = {}) {
   const p = DOCK_BY[key];
@@ -21928,6 +21999,7 @@ function dockShow(key, opts = {}) {
   if (opts.toggle && open && dockTab === key) { dockClose(); return { ok: true, open: false }; }
   if (dockTab !== key) dockDetach(DOCK_BY[dockTab]);
   dockTab = key; dockStore('ds-docktab', key);
+  dockLast[p.group] = key;
   document.querySelectorAll('.pop:not(.docked)').forEach(x => { x.hidden = true; });
   dockAttach(p);
   $('dock-panel').hidden = false;
@@ -21986,6 +22058,7 @@ function dockReset() {
   }
   dockClose();
   dockPinned = false; dockTab = null;
+  for (const k of Object.keys(dockLast)) delete dockLast[k];
   if (!dockOn) { dockOn = true; dockMount(); } else dockLayout();
 }
 $('dockbtn').addEventListener('click', () => toggleDock());
@@ -21997,7 +22070,7 @@ $('dock').addEventListener('keydown', e => {
   if (e.key !== 'Escape' || dockPinned || $('dock-panel').hidden) return;
   if (e.target.matches && e.target.matches('input, textarea, select, [contenteditable]')) return;
   e.preventDefault(); e.stopPropagation();
-  const back = $('dock-icons').querySelector(`[data-dock="${dockTab}"]`);
+  const back = DOCK_BY[dockTab] && $('dock-icons').querySelector(`[data-group="${DOCK_BY[dockTab].group}"]`);
   dockClose();
   if (back) back.focus();
 });
