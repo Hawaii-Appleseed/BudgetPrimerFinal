@@ -59,6 +59,10 @@
        things you do to the REPORT AS A WHOLE — open another one, change the
        page size, take a copy out, check the token — as against the bar's
        remaining controls, which act on what is selected right now. -->
+  <!-- The app's own mark (the page from icons/icon.svg) and its name lead the bar: a
+       quiet anchor, not a control. It gives way first in a narrow window. -->
+  <span id="brand" aria-hidden="true"><svg viewBox="0 0 192 192" width="26" height="26"><rect width="192" height="192" rx="44" fill="#2F3E46"/><path d="M50 40h60l32 32v80a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8z" fill="#EDF1EE"/><path d="M110 40l32 32h-24a8 8 0 0 1-8-8V40z" fill="#95B7A2"/><rect x="58" y="92" width="76" height="9" rx="4.5" fill="#6B9E78"/><rect x="58" y="112" width="76" height="9" rx="4.5" fill="#6B9E78"/><rect x="58" y="132" width="48" height="9" rx="4.5" fill="#6B9E78"/></svg><b>Cider</b></span>
+  <span class="bar-sep" id="brand-sep" aria-hidden="true"></span>
   <button id="file" aria-label="File — open, resize, download">File ▾</button>
   <!-- .menu: the popovers that are MENUS — a list of things to do, each a row
        with an icon — as against the popovers that are panels (colour, type,

@@ -2632,6 +2632,25 @@
   #bar:has(#viewpop:not([hidden])) > #view, #bar:has(#checkpop:not([hidden])) > #check,
   #bar:has(#zoompop:not([hidden])) > #zoombtn { background:var(--ctl-hover); border-color:var(--ctl-line); color:var(--txt); }
   #bar > button:focus-visible { outline:2px solid var(--focus); outline-offset:1px; }
+  /* A roomier bar: 54px, 32px controls at 13px, Save a pill, and the app's mark at its head.
+     Same controls in the same order as before. */
+  #bar { height:54px; box-sizing:border-box; padding:0 16px; gap:6px; }
+  #bar > button { height:32px; font-size:13px; padding:0 11px; }
+  #bar > #save { border-radius:16px; padding:0 18px; box-shadow:0 1px 2px rgba(47,62,70,.18); }
+  #stat { font-size:13px; }
+  #brand { display:inline-flex; align-items:center; gap:8px; margin-right:2px; color:var(--txt); font:700 16px system-ui; letter-spacing:-.01em; }
+  #brand svg { display:block; }
+  #brand-sep { height:22px; margin:0 6px 0 4px; }
+  /* The hub's bar carries more (Share, Versions, Publish, the notices): under 1300px the bar goes
+     back to its tight measures and the mark gives way, so no control leaves the window
+     (toolbar-menus.spec.js holds it at 1100px in a wide font). */
+  @media (max-width:1300px) {
+    #bar { padding:0 10px; gap:5px; }
+    #bar > button { font-size:12px; padding:0 9px; }
+    #bar > #save { padding:0 12px; }
+    #stat { font-size:12px; }
+    #brand, #brand-sep { display:none; }
+  }
   /* Undo and redo: drawn arrows. The two characters they were (U+21B6, U+21B7)
      come from whatever font has them, and here that was a thin hook a third
      the size of its button. The characters stay in the markup for a reader
@@ -2748,6 +2767,10 @@
        things you do to the REPORT AS A WHOLE — open another one, change the
        page size, take a copy out, check the token — as against the bar's
        remaining controls, which act on what is selected right now. -->
+  <!-- The app's own mark (the page from icons/icon.svg) and its name lead the bar: a
+       quiet anchor, not a control. It gives way first in a narrow window. -->
+  <span id="brand" aria-hidden="true"><svg viewBox="0 0 192 192" width="26" height="26"><rect width="192" height="192" rx="44" fill="#2F3E46"/><path d="M50 40h60l32 32v80a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8z" fill="#EDF1EE"/><path d="M110 40l32 32h-24a8 8 0 0 1-8-8V40z" fill="#95B7A2"/><rect x="58" y="92" width="76" height="9" rx="4.5" fill="#6B9E78"/><rect x="58" y="112" width="76" height="9" rx="4.5" fill="#6B9E78"/><rect x="58" y="132" width="48" height="9" rx="4.5" fill="#6B9E78"/></svg><b>Cider</b></span>
+  <span class="bar-sep" id="brand-sep" aria-hidden="true"></span>
   <button id="file" aria-label="File — open, resize, download">File ▾</button>
   <!-- .menu: the popovers that are MENUS — a list of things to do, each a row
        with an icon — as against the popovers that are panels (colour, type,
