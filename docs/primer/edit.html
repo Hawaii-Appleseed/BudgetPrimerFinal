@@ -2747,11 +2747,47 @@
   .dsdlg-btns button:active:not(.dsdlg-ok) { background:var(--pressed); }
   #dock-icons button, #dock-head button, #pal-chips button, .pal-row, .dsdlg-btns button, #side-x, .ch-sec
         { transition:background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease); }
+  /* Motion that joins one state to the next. All of it moves or fades a thing (transform, translate,
+     opacity): nothing here lays the page out again, and nothing runs while the editor is idle. */
+  /* 1. a row of choices whose pressed chip slides (pillTrack) */
+  .pill-track { position:relative; }
+  .pill-track > button { position:relative; }
+  .pill-track::before { content:''; position:absolute; left:0; top:0; width:var(--pill-w, 0); height:var(--pill-h, 0);
+        transform:translate(var(--pill-x, 0), var(--pill-y, 0)); opacity:var(--pill-o, 0); pointer-events:none;
+        background:var(--pill-c, #2F3E46); border-radius:var(--pill-r, 7px); }
+  .pill-track.pill-live::before { transition:transform var(--dur-2) var(--ease), width var(--dur-2) var(--ease); }
+  #dock-tabs { --pill-c:var(--deep); --pill-r:13px; }
+  /* the pill passes UNDER the buttons, so an unpressed tab is clear rather than white (the panel behind
+     it is white already), and its hover is a wash the pill shows through */
+  #dock-tabs.pill-track > button:not(.on) { background:transparent; }
+  #dock-tabs.pill-track > button:not(.on):hover { background:rgba(82,121,111,.18); }
+  /* the pressed button's own fill arrives with the pill, so it never shows two chips at once */
+  .pill-track.pill-live > button.on { transition:background-color 0s var(--dur-2), border-color 0s var(--dur-2), color var(--dur-2) var(--ease) !important; }
+  /* 2. a dock panel arrives from the rail's side */
+  #dock-panel:not([hidden]) { animation:dock-in var(--dur-2) var(--ease); }
+  @keyframes dock-in { from { opacity:0; translate:14px 0; } }
+  /* 3. Save: a spinner while it is out, a tick when it came back clean */
+  #bar > #save.saving:disabled { opacity:.8; }
+  #bar > #save.saving::before { content:''; flex:none; width:10px; height:10px; border:2px solid rgba(255,255,255,.45);
+        border-top-color:#fff; border-radius:50%; animation:save-spin .7s linear infinite; }
+  #bar > #save.saved, #bar > #save.saved:disabled { background:var(--sage); border-color:var(--sage); opacity:1; }
+  #bar > #save.saved::before { content:''; flex:none; width:4px; height:9px; margin:0 3px 2px 2px; border:solid #fff; border-width:0 2px 2px 0;
+        rotate:45deg; animation:save-tick calc(var(--dur-2) * 1.75) cubic-bezier(.2,.9,.3,1.4); }
+  @keyframes save-spin { to { transform:rotate(360deg); } }
+  @keyframes save-tick { from { opacity:0; scale:.4; } }
+  /* 4. the Control bar's cards arrive one after another when the kind of thing in hand changes */
+  #ctl-cols.ctl-swap .ctl-col { animation:ctl-in var(--dur-2) var(--ease) backwards; }
+  #ctl-cols.ctl-swap .ctl-col:nth-child(2) { animation-delay:calc(var(--dur-1) / 6); }
+  #ctl-cols.ctl-swap .ctl-col:nth-child(3) { animation-delay:calc(var(--dur-1) / 3); }
+  #ctl-cols.ctl-swap .ctl-col:nth-child(4) { animation-delay:calc(var(--dur-1) / 2); }
+  #ctl-cols.ctl-swap .ctl-col:nth-child(5) { animation-delay:calc(var(--dur-1) / 1.5); }
+  #ctl-cols.ctl-swap .ctl-col:nth-child(n+6) { animation-delay:calc(var(--dur-1) / 1.2); }
+  @keyframes ctl-in { from { opacity:0; translate:0 4px; } }
   /* Reduced motion: the two durations are the whole system, so zero is all of
      it; the two standing pulses stop. */
   @media (prefers-reduced-motion:reduce) {
     :root { --dur-1:0ms; --dur-2:0ms; }
-    #agentlive, #ar-anchor.arming, #ty-anchor.arming { animation:none; }
+    #agentlive, #ar-anchor.arming, #ty-anchor.arming, #bar > #save.saving::before { animation:none; }
     .cmt.active { animation:none; }
     #stat, #present-hint { transition:none; }
   }
@@ -21542,6 +21578,28 @@ function setCtlMode(m) {
 }
 document.querySelectorAll('#cb-mode [data-m]').forEach(b =>
   b.addEventListener('click', () => setCtlMode(b.dataset.m)));
+// A selection that SLIDES: the dark chip of a row of choices glides to the one picked instead of
+// jumping. The row draws one pill (::before) at its pressed button's box; the button keeps its own
+// pressed look, which arrives as the pill does (editor.css, .pill-track), so the settled state is
+// what it always was. Placed from the buttons' own offsets: no layout is read but on a change.
+function pillTrack(box) {
+  if (!box) return;
+  box.classList.add('pill-track');
+  const place = () => {
+    const on = box.querySelector(':scope > button.on:not([hidden])');
+    if (!on || !on.offsetWidth) { box.style.setProperty('--pill-o', '0'); return; }
+    const st = box.style;
+    st.setProperty('--pill-x', on.offsetLeft + 'px'); st.setProperty('--pill-y', on.offsetTop + 'px');
+    st.setProperty('--pill-w', on.offsetWidth + 'px'); st.setProperty('--pill-h', on.offsetHeight + 'px');
+    st.setProperty('--pill-o', '1');
+    // the first placing is not a move: the pill is simply there
+    if (!box.classList.contains('pill-live')) setTimeout(() => box.classList.add('pill-live'), 60);
+  };
+  new MutationObserver(place).observe(box, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+  new ResizeObserver(place).observe(box);
+  place();
+}
+pillTrack($('cb-mode')); pillTrack($('dock-tabs'));
 // ------------------------------------------------------- two rows, aligned columns
 // The bar is TWO rows, --ctl-h tall, whatever the window's width and whatever is selected,
 // laid out as InDesign's Control panel is: ALIGNED COLUMNS. Each column is a vertical pair
@@ -21638,6 +21696,7 @@ const CTL_COLS = {
   ],
 };
 const CTL_TOPS = ['type', 'cb-obj', 'arrange', 'ctl-home'];
+let ctlSwapT = 0;
 const CTL_TRANSP = '#type, #arrange, #cb-obj, #cb-geo, #cb-turn, #cb-corner, #cb-fitx, #cb-frame, #cb-paraf';
 let ctlU = null, ctlFitting = false;
 let ctlPress = 0, ctlFitLater = false;   // a press is down on the editor's chrome: refit after it
@@ -21711,6 +21770,11 @@ function ctlFit() {
     // (words of the report's own, not a box, can be open with the bar still saying "empty":
     // the type controls are up, so they sit as A or ¶ does)
     const mode = CTL_COLS[ctl.dataset.mode] ? ctl.dataset.mode : !$('type').hidden ? ctlTextMode : 'obj';
+    // a different kind of thing in hand: the cards arrive one after another (editor.css, .ctl-swap)
+    if (cols.dataset.mode && cols.dataset.mode !== mode) {
+      cols.classList.remove('ctl-swap'); void cols.offsetWidth; cols.classList.add('ctl-swap');
+      clearTimeout(ctlSwapT); ctlSwapT = setTimeout(() => cols.classList.remove('ctl-swap'), 400);
+    }
     cols.dataset.mode = mode;
     const spec = CTL_COLS[mode];
     const want = spec.map(() => [[], []]), extra = [];
@@ -37737,6 +37801,22 @@ $('save').onclick = async () => {
   if (docStore()) { await docStoreSave(layoutText); return; }
   tell('nothing to save to — open this report from the local server or the staff hub');
 };
+// Save says what it is doing on its own face: a spinner while the save is out, then a tick for a
+// moment when it came back clean. Only a press that had something to save, and saved it, gets the
+// tick: a refused or cancelled save, or one with nothing to do, changes nothing here.
+{
+  const b = $('save'), run = b.onclick;
+  let t = 0;
+  b.onclick = async function (...a) {
+    const had = dirty;
+    clearTimeout(t); b.classList.remove('saved'); b.classList.add('saving');
+    try { return await run.apply(this, a); }
+    finally {
+      b.classList.remove('saving');
+      if (had && !dirty) { b.classList.add('saved'); t = setTimeout(() => b.classList.remove('saved'), 1600); }
+    }
+  };
+}
 
 // Push: send whatever is committed locally (one Save, or several since the
 // last Push) to GitHub. Independent of Save's own dirty state on purpose —

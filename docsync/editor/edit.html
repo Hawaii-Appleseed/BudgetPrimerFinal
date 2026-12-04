@@ -17384,6 +17384,28 @@ function setCtlMode(m) {
 }
 document.querySelectorAll('#cb-mode [data-m]').forEach(b =>
   b.addEventListener('click', () => setCtlMode(b.dataset.m)));
+// A selection that SLIDES: the dark chip of a row of choices glides to the one picked instead of
+// jumping. The row draws one pill (::before) at its pressed button's box; the button keeps its own
+// pressed look, which arrives as the pill does (editor.css, .pill-track), so the settled state is
+// what it always was. Placed from the buttons' own offsets: no layout is read but on a change.
+function pillTrack(box) {
+  if (!box) return;
+  box.classList.add('pill-track');
+  const place = () => {
+    const on = box.querySelector(':scope > button.on:not([hidden])');
+    if (!on || !on.offsetWidth) { box.style.setProperty('--pill-o', '0'); return; }
+    const st = box.style;
+    st.setProperty('--pill-x', on.offsetLeft + 'px'); st.setProperty('--pill-y', on.offsetTop + 'px');
+    st.setProperty('--pill-w', on.offsetWidth + 'px'); st.setProperty('--pill-h', on.offsetHeight + 'px');
+    st.setProperty('--pill-o', '1');
+    // the first placing is not a move: the pill is simply there
+    if (!box.classList.contains('pill-live')) setTimeout(() => box.classList.add('pill-live'), 60);
+  };
+  new MutationObserver(place).observe(box, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+  new ResizeObserver(place).observe(box);
+  place();
+}
+pillTrack($('cb-mode')); pillTrack($('dock-tabs'));
 // ------------------------------------------------------- two rows, aligned columns
 // The bar is TWO rows, --ctl-h tall, whatever the window's width and whatever is selected,
 // laid out as InDesign's Control panel is: ALIGNED COLUMNS. Each column is a vertical pair
@@ -17480,6 +17502,7 @@ const CTL_COLS = {
   ],
 };
 const CTL_TOPS = ['type', 'cb-obj', 'arrange', 'ctl-home'];
+let ctlSwapT = 0;
 const CTL_TRANSP = '#type, #arrange, #cb-obj, #cb-geo, #cb-turn, #cb-corner, #cb-fitx, #cb-frame, #cb-paraf';
 let ctlU = null, ctlFitting = false;
 let ctlPress = 0, ctlFitLater = false;   // a press is down on the editor's chrome: refit after it
@@ -17553,6 +17576,11 @@ function ctlFit() {
     // (words of the report's own, not a box, can be open with the bar still saying "empty":
     // the type controls are up, so they sit as A or ¶ does)
     const mode = CTL_COLS[ctl.dataset.mode] ? ctl.dataset.mode : !$('type').hidden ? ctlTextMode : 'obj';
+    // a different kind of thing in hand: the cards arrive one after another (editor.css, .ctl-swap)
+    if (cols.dataset.mode && cols.dataset.mode !== mode) {
+      cols.classList.remove('ctl-swap'); void cols.offsetWidth; cols.classList.add('ctl-swap');
+      clearTimeout(ctlSwapT); ctlSwapT = setTimeout(() => cols.classList.remove('ctl-swap'), 400);
+    }
     cols.dataset.mode = mode;
     const spec = CTL_COLS[mode];
     const want = spec.map(() => [[], []]), extra = [];
@@ -33579,6 +33607,22 @@ $('save').onclick = async () => {
   if (docStore()) { await docStoreSave(layoutText); return; }
   tell('nothing to save to — open this report from the local server or the staff hub');
 };
+// Save says what it is doing on its own face: a spinner while the save is out, then a tick for a
+// moment when it came back clean. Only a press that had something to save, and saved it, gets the
+// tick: a refused or cancelled save, or one with nothing to do, changes nothing here.
+{
+  const b = $('save'), run = b.onclick;
+  let t = 0;
+  b.onclick = async function (...a) {
+    const had = dirty;
+    clearTimeout(t); b.classList.remove('saved'); b.classList.add('saving');
+    try { return await run.apply(this, a); }
+    finally {
+      b.classList.remove('saving');
+      if (had && !dirty) { b.classList.add('saved'); t = setTimeout(() => b.classList.remove('saved'), 1600); }
+    }
+  };
+}
 
 // Push: send whatever is committed locally (one Save, or several since the
 // last Push) to GitHub. Independent of Save's own dirty state on purpose —
