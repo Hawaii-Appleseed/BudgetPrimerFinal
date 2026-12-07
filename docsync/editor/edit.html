@@ -33105,7 +33105,15 @@ async function docStoreLoad(urls, files) {
  *  ahead of this answer. */
 async function collabSavedByPeer(j) {
   const same = (a, b) => a && b && String(a).toLowerCase() === String(b).toLowerCase();
-  const here = () => (collabPeers || []).some(p => same(p.login, j.updated_by)) || same(collabInfo.login, j.updated_by);
+  // Only ANOTHER connection in this room counts as "saved from inside it". This
+  // tab's own login used to count too, and the hub's connector (Claude's
+  // headless editor, a restore from a script) saves AS the person: their own
+  // stale tab then read Claude's newer version as its own room's save, took the
+  // stale room copy as the saved baseline and moved its base up to the new
+  // version, so the next small edit autosaved the stale layout over it
+  // (2026-12-07, conveyance-tax-game-background-card, two versions lost). Two
+  // tabs of one person are still peers: each is its own entry in collabPeers.
+  const here = () => (collabPeers || []).some(p => same(p.login, j.updated_by));
   const deadline = Date.now() + 1500;
   for (;;) {
     if (collab.baseSha() === j.version || here()) return true;
@@ -33243,7 +33251,8 @@ async function docStoreSave(layoutText, force = false, auto = false, leaving = f
         // Not a question an automatic Save may answer: hold, and leave the
         // choice to a press of Save.
         hubAutosaveHold = true;
-        tell(`not saved — the document changed outside this session${who}; press Save to choose`);
+        tell(`not saved — the document changed outside this session${who}; press Save to choose, or click here to reload the current version`,
+             { kind: 'warn', keep: true, click: () => location.reload() });
         markDirty(); return false;
       }
       const ok = await dsConfirm(`This document was saved outside this session${who}${when}.\n\n`
