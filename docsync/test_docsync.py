@@ -1213,8 +1213,12 @@ check_eq("a layout override of a built-pageless report wins",
 # The shipped renderers, rebuilt: no min-height of 160in/84in/38.5in left.
 import subprocess as _sp
 for _slug in ("our-mission", "wfc-credits", "rxkids", "tfc-2027-priorities"):
+    _rr = Path(__file__).resolve().parent.parent / "projects" / _slug / "render_report.py"
+    if not _rr.exists():   # Cider's reports; a consumer repo has none of them
+        print(f"note: projects/{_slug} is not here — skipped its pageless build check")
+        continue
     _out = Path(tempfile.mkdtemp()) / "out.html"
-    _r = _sp.run([sys.executable, str(Path(__file__).resolve().parent.parent / "projects" / _slug / "render_report.py")],
+    _r = _sp.run([sys.executable, str(_rr)],
                  env={**os.environ, "DOCSYNC_OUT": str(_out)}, capture_output=True, text=True)
     _h = _out.read_text() if _out.exists() else ""
     check(f"{_slug} builds", _r.stdout, "wrote")
@@ -4124,7 +4128,7 @@ for _f in sorted([*(_root_es / "tools").glob("*.mjs"), *(_root_es / "tools").glo
     if re.search(r"docsync/editor/edit\.html'|'editor', 'edit\.html'", _code) and "readFileSync" in _code and "editor-source" not in _t:
         _raw_readers.append(str(_f.relative_to(_root_es)))
 check_eq("every tool that reads the editor reads it assembled (tools/editor-source.cjs)", _raw_readers, [])
-if _shutil_es.which("node"):
+if _shutil_es.which("node") and (_root_es / "tools" / "editor-source.cjs").exists():
     _node = _sp_es.run(["node", "-e", "process.stdout.write(require('./tools/editor-source.cjs').assembled().text)"],
                            cwd=Path(__file__).resolve().parent.parent, capture_output=True)
     check_eq("Node's assembled editor is Python's, byte for byte",
@@ -5554,17 +5558,22 @@ check("the scaffold renderer linkifies its citation markers",
 # as written, not as imagined.
 from docsync import build_parity as _bp                          # noqa: E402
 _bpb = _bp.bindings(_bp.ROOT)
-check_eq("build_parity reads every binding that has a renderer",
-         "rxkids" in _bpb and "budget-primer" in _bpb, True)
-check_eq("a report's content is its own", _bp.is_own("projects/rxkids/content.md", _bpb["rxkids"]["own"]), True)
-check_eq("...so is anything in its folder", _bp.is_own("projects/rxkids/original.html", _bpb["rxkids"]["own"]), True)
-check_eq("...and a file a watched glob names", _bp.is_own("projects/rxkids/assets/hero.png", _bpb["rxkids"]["own"]), True)
-check_eq("...but the engine is not", _bp.is_own("docsync/layout.py", _bpb["rxkids"]["own"]), False)
-check_eq("...nor another report", _bp.is_own("projects/retitc/content.md", _bpb["rxkids"]["own"]), False)
-check_eq("the primer's data under docs/js is its own (engine: in its binding)",
-         _bp.is_own("docs/js/historical_trends.json", _bpb["budget-primer"]["own"]), True)
-check_eq("a folder prefix is a folder, not a string prefix",
-         _bp.is_own("projects/rxkids-fiscal/content.md", _bpb["rxkids"]["own"]), False)
+# rxkids and budget-primer are Cider's bindings; a consumer running this file
+# (BudgetPrimerFinal's build self-tests its vendored engine) binds neither.
+if "rxkids" in _bpb and "budget-primer" in _bpb:
+    check_eq("build_parity reads every binding that has a renderer",
+             "rxkids" in _bpb and "budget-primer" in _bpb, True)
+    check_eq("a report's content is its own", _bp.is_own("projects/rxkids/content.md", _bpb["rxkids"]["own"]), True)
+    check_eq("...so is anything in its folder", _bp.is_own("projects/rxkids/original.html", _bpb["rxkids"]["own"]), True)
+    check_eq("...and a file a watched glob names", _bp.is_own("projects/rxkids/assets/hero.png", _bpb["rxkids"]["own"]), True)
+    check_eq("...but the engine is not", _bp.is_own("docsync/layout.py", _bpb["rxkids"]["own"]), False)
+    check_eq("...nor another report", _bp.is_own("projects/retitc/content.md", _bpb["rxkids"]["own"]), False)
+    check_eq("the primer's data under docs/js is its own (engine: in its binding)",
+             _bp.is_own("docs/js/historical_trends.json", _bpb["budget-primer"]["own"]), True)
+    check_eq("a folder prefix is a folder, not a string prefix",
+             _bp.is_own("projects/rxkids-fiscal/content.md", _bpb["rxkids"]["own"]), False)
+else:
+    print("note: rxkids/budget-primer are not bound here — skipped the build_parity ownership checks")
 
 # --- a new report from a template carries the typed title everywhere ---------
 for _tn in ("appleseed-report", "appleseed-brief", "appleseed-onepager"):
@@ -6325,6 +6334,9 @@ for _slug, _wh in (("blank-document", (8.5, 11.0)), ("slides", (10.0, 7.5)),
                    ("link-card", (12.5, 6.5625)), ("letter-landscape", (11.0, 8.5)),
                    ("poster-tabloid", (11.0, 17.0))):
     _proj = Path(__file__).resolve().parent.parent / "projects" / _slug
+    if not (_proj / "content.md").exists():   # a consumer repo has none of the starting points
+        print(f"note: projects/{_slug} is not here — skipped its starting-point checks")
+        continue
     _cmd = (_proj / "content.md").read_text()
     check_eq(f"{_slug}: no placeholder source", "example.com" in _cmd or "placeholder" in _cmd.lower(), False)
     with tempfile.TemporaryDirectory() as _td2:
@@ -6439,62 +6451,67 @@ check_eq("ledger: staged with the engine",
           for k in ("engine/docsync/ledger.py", "engine/docsync/ledger/tax-and-budget.json")], [True, True])
 
 # ---- the ledger, brought in from the hub (tools/ledger_from_hub.py) ----------
-import importlib.util as _ilu                              # noqa: E402
-_spec = _ilu.spec_from_file_location("ledger_from_hub", Path(__file__).resolve().parent.parent / "tools" / "ledger_from_hub.py")
-_LFH = _ilu.module_from_spec(_spec)
-_spec.loader.exec_module(_LFH)
-from docsync.ledger import AREAS as _LAREAS                # noqa: E402
-with _tempfile.TemporaryDirectory() as _d:
-    _d = Path(_d)
-    _mine, _hub = _d / "ledger", _d / "hub"
-    _mine.mkdir(); _hub.mkdir()
-    _A = {"id": "a-rate", "says": "A rate", "value": 13, "unit": "pct", "status": "confirmed", "source": "s"}
-    _B = {"id": "b-count", "says": "A count", "value": 5000, "unit": "count", "status": "confirmed", "source": "s"}
-    _hand = '{\n  "area": "tax-and-budget",\n  "name": "Taxes & Budget",\n  "facts": [\n    ' \
-        + json.dumps(_B) + ',\n    ' + json.dumps(_A) + '\n  ]\n}\n'
-    (_mine / "tax-and-budget.json").write_text(_hand, encoding="utf-8")
+_lfh_path = Path(__file__).resolve().parent.parent / "tools" / "ledger_from_hub.py"
+# Cider's own tool; a consumer repo vendors docsync/ without tools/.
+if _lfh_path.exists():
+    import importlib.util as _ilu                              # noqa: E402
+    _spec = _ilu.spec_from_file_location("ledger_from_hub", _lfh_path)
+    _LFH = _ilu.module_from_spec(_spec)
+    _spec.loader.exec_module(_LFH)
+    from docsync.ledger import AREAS as _LAREAS                # noqa: E402
+    with _tempfile.TemporaryDirectory() as _d:
+        _d = Path(_d)
+        _mine, _hub = _d / "ledger", _d / "hub"
+        _mine.mkdir(); _hub.mkdir()
+        _A = {"id": "a-rate", "says": "A rate", "value": 13, "unit": "pct", "status": "confirmed", "source": "s"}
+        _B = {"id": "b-count", "says": "A count", "value": 5000, "unit": "count", "status": "confirmed", "source": "s"}
+        _hand = '{\n  "area": "tax-and-budget",\n  "name": "Taxes & Budget",\n  "facts": [\n    ' \
+            + json.dumps(_B) + ',\n    ' + json.dumps(_A) + '\n  ]\n}\n'
+        (_mine / "tax-and-budget.json").write_text(_hand, encoding="utf-8")
 
-    def _serve(facts_by_area):
-        for a in _LAREAS:
-            (_hub / f"{a}.json").write_text(json.dumps({"area": a, "name": _LAREAS[a], "facts": facts_by_area.get(a, [])}), encoding="utf-8")
+        def _serve(facts_by_area):
+            for a in _LAREAS:
+                (_hub / f"{a}.json").write_text(json.dumps({"area": a, "name": _LAREAS[a], "facts": facts_by_area.get(a, [])}), encoding="utf-8")
 
-    _serve({"tax-and-budget": [_A, _B]})
-    _lines = _LFH.sync(_hub, _mine)
-    check_eq("from the hub: nothing changed, a hand-formatted file is left byte for byte",
-             (_mine / "tax-and-budget.json").read_text(encoding="utf-8"), _hand)
-    check_eq("and an area the hub has empty gets its (empty) file", sorted(p.name for p in _mine.iterdir()),
-             sorted(f"{a}.json" for a in _LAREAS))
-    _lines = _LFH.sync(_hub, _mine)
-    check_eq("in step: no lines, no writes", _lines, [])
+        _serve({"tax-and-budget": [_A, _B]})
+        _lines = _LFH.sync(_hub, _mine)
+        check_eq("from the hub: nothing changed, a hand-formatted file is left byte for byte",
+                 (_mine / "tax-and-budget.json").read_text(encoding="utf-8"), _hand)
+        check_eq("and an area the hub has empty gets its (empty) file", sorted(p.name for p in _mine.iterdir()),
+                 sorted(f"{a}.json" for a in _LAREAS))
+        _lines = _LFH.sync(_hub, _mine)
+        check_eq("in step: no lines, no writes", _lines, [])
 
-    _A2 = {**_A, "value": 14, "status": "proposed"}
-    _H = {"id": "rent", "says": "Rent", "value": 2100, "unit": "usd", "shown": "$2,100", "status": "proposed", "source": "ACS"}
-    _serve({"tax-and-budget": [_A2, _B], "housing": [_H]})
-    _lines = _LFH.sync(_hub, _mine)
-    check_eq("a new value and a new fact are said, one line each", sorted(_lines),
-             ["+ rent (housing): $2,100, proposed", "~ a-rate (tax-and-budget): 13 -> 14; now proposed"])
-    check_eq("the file keeps its order", [f["id"] for f in json.loads((_mine / "tax-and-budget.json").read_text())["facts"]],
-             ["b-count", "a-rate"])
-    from docsync.ledger import load as _lload               # noqa: E402
-    check_eq("and the engine reads what was written", _lload(_mine)["rent"]["value"], 2100)
+        _A2 = {**_A, "value": 14, "status": "proposed"}
+        _H = {"id": "rent", "says": "Rent", "value": 2100, "unit": "usd", "shown": "$2,100", "status": "proposed", "source": "ACS"}
+        _serve({"tax-and-budget": [_A2, _B], "housing": [_H]})
+        _lines = _LFH.sync(_hub, _mine)
+        check_eq("a new value and a new fact are said, one line each", sorted(_lines),
+                 ["+ rent (housing): $2,100, proposed", "~ a-rate (tax-and-budget): 13 -> 14; now proposed"])
+        check_eq("the file keeps its order", [f["id"] for f in json.loads((_mine / "tax-and-budget.json").read_text())["facts"]],
+                 ["b-count", "a-rate"])
+        from docsync.ledger import load as _lload               # noqa: E402
+        check_eq("and the engine reads what was written", _lload(_mine)["rent"]["value"], 2100)
 
-    _before = {p.name: p.read_text() for p in _mine.iterdir()}
-    _serve({"tax-and-budget": [_A2]})
-    try:
-        _LFH.sync(_hub, _mine); _why = ""
-    except _LFH.Refused as e:
-        _why = str(e)
-    check_eq("a fact missing from the hub refuses the lot (the hub cannot delete one)",
-             ("b-count" in _why, {p.name: p.read_text() for p in _mine.iterdir()} == _before), (True, True))
-    _serve({"tax-and-budget": [_A2, _B], "housing": [_H, {**_H, "id": "Bad Id"}]})
-    try:
-        _LFH.sync(_hub, _mine); _why = ""
-    except _LFH.Refused as e:
-        _why = str(e)
-    check_eq("a ledger the engine would refuse is refused, and nothing written",
-             ("would not load" in _why, {p.name: p.read_text() for p in _mine.iterdir()} == _before), (True, True))
-    (_hub / "labor.json").unlink()
-    check_eq("a missing area file refuses", _LFH.main([str(_hub), "--ledger", str(_mine)]), 1)
+        _before = {p.name: p.read_text() for p in _mine.iterdir()}
+        _serve({"tax-and-budget": [_A2]})
+        try:
+            _LFH.sync(_hub, _mine); _why = ""
+        except _LFH.Refused as e:
+            _why = str(e)
+        check_eq("a fact missing from the hub refuses the lot (the hub cannot delete one)",
+                 ("b-count" in _why, {p.name: p.read_text() for p in _mine.iterdir()} == _before), (True, True))
+        _serve({"tax-and-budget": [_A2, _B], "housing": [_H, {**_H, "id": "Bad Id"}]})
+        try:
+            _LFH.sync(_hub, _mine); _why = ""
+        except _LFH.Refused as e:
+            _why = str(e)
+        check_eq("a ledger the engine would refuse is refused, and nothing written",
+                 ("would not load" in _why, {p.name: p.read_text() for p in _mine.iterdir()} == _before), (True, True))
+        (_hub / "labor.json").unlink()
+        check_eq("a missing area file refuses", _LFH.main([str(_hub), "--ledger", str(_mine)]), 1)
+else:
+    print("note: tools/ledger_from_hub.py is not here — skipped the hub ledger sync checks")
 
 if FAILS:
     print("\n\n".join("FAIL: " + f for f in FAILS))

@@ -255,6 +255,16 @@ def vendor_one(repo: Path, files: list[str], *, dry: bool, force: bool,
         if guarded:
             paths.append(".claude")
         subprocess.run(["git", "add", "--", *paths], cwd=repo, capture_output=True)
+        # The engine files themselves are added by name with -f: a consumer's
+        # own ignore rule must not drop one silently. BudgetPrimerFinal's
+        # `parts/` line ignored docsync/editor/parts/ from Oct 2026, so the
+        # editor's parts never reached it and its build self-test failed.
+        if changed:
+            r = subprocess.run(["git", "add", "-f", "--", *changed], cwd=repo,
+                               capture_output=True, text=True)
+            if r.returncode != 0:
+                print(f"  git add failed: {r.stderr.strip()}", file=sys.stderr)
+                return False
         bits = ([f"Files: {', '.join(changed)}"] if changed else []) \
              + (["Added a permissions.ask guard on engine paths in "
                  ".claude/settings.json"] if guarded else [])
