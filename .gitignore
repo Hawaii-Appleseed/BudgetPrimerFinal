@@ -18,6 +18,9 @@ eggs/
 lib/
 lib64/
 parts/
+# ...but not the Cider editor's source parts, which docsync.vendor copies in
+# (ignored by the line above since Oct 2026, so the build self-test failed).
+!docsync/editor/parts/
 sdist/
 var/
 wheels/
