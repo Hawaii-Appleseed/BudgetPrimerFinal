@@ -148,6 +148,12 @@
       "meeting_date": "2026-09-03",
       "title": "Attachment 3"
     },
+    "https://files.hawaii.gov/tax/useful/cor/2026gf12-22.pdf": {
+      "doc_type": "other",
+      "first_seen": "2026-12-08",
+      "meeting_date": "2026-12-22",
+      "title": "Tuesday, December 22, 2026 at 2:00 P.M."
+    },
     "https://files.hawaii.gov/tax/useful/cor/2026tpi07-30RptGov.pdf": {
       "doc_type": "tpi_forecast",
       "first_seen": "2026-08-17",
@@ -179,6 +185,12 @@
       "first_seen": "2026-11-13",
       "meeting_date": "2026-10-29",
       "title": "DOTAX Presentation"
+    },
+    "https://files.hawaii.gov/tax/useful/cor/2027gf01-06.pdf": {
+      "doc_type": "other",
+      "first_seen": "2026-12-08",
+      "meeting_date": "2027-01-06",
+      "title": "Wednesday, January 6, 2027 at 2:00 P.M."
     },
     "https://files.hawaii.gov/tax/useful/cor/COR-Minutes-March-10-2026-GF-Final.pdf": {
       "doc_type": "minutes",
@@ -229,8 +241,12 @@
       "title": "October 29, 2026 VIDEO"
     }
   },
-  "generated": "2026-12-01",
-  "next_meeting": null,
-  "page_last_updated": "October 30, 2026",
+  "generated": "2026-12-08",
+  "next_meeting": {
+    "date": "2026-12-22",
+    "title": "Tuesday, December 22, 2026 at 2:00 P.M.",
+    "url": "https://files.hawaii.gov/tax/useful/cor/2026gf12-22.pdf"
+  },
+  "page_last_updated": "December 7, 2026",
   "source": "https://tax.hawaii.gov/useful/a9_1cor/"
 }
