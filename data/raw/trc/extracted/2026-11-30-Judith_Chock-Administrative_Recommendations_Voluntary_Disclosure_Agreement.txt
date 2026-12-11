@@ -1,0 +1,177 @@
+
+===== page 1 =====
+STATE OF HAWAIʻI | 2025–2027 TAX REVIEW COMMISSION
+DRAFT FOR COMMISSION REVIEW AND ADOPTION
+Tax Administration Modernization, Revenue
+Recovery, and Voluntary Compliance
+Objective
+Improve the collection of outstanding delinquent tax liabilities, prevent future delinquency, expand voluntary
+compliance, and enhance the administrative efficiency of Hawaiʻi’s tax system without increasing existing
+statutory tax rates.
+The Commission recognizes the concerns expressed by members of the Legislature regarding delinquent tax
+collections and the substantial progress made by the Department of Taxation (Department) through Hawaiʻi
+Tax Online (HTO), existing collection procedures, installment payment agreements, electronic payments,
+offers in compromise, and voluntary disclosure programs. The following recommendations build upon
+existing capabilities rather than duplicate established programs.
+1. Improve the Recovery of Delinquent Tax Liabilities
+A. Streamline Existing Installment Payment Agreements
+Although the Department currently administers installment agreements and accepts electronic applications
+through HTO, the Commission recommends evaluating additional improvements to increase participation,
+improve completion rates, and reduce collection costs.
+• Immediate approval for qualifying low-risk taxpayers based on objective eligibility criteria.
+• Simplified financial documentation for qualifying repayment periods exceeding twelve months.
+• Online modification of payment amounts, payment dates, and banking information without individual
+intervention by Collections Branch personnel.
+• A limited opportunity to cure eligible defaults or electronically reinstate qualifying agreements.
+• A no-fee short-term repayment option for qualifying taxpayers.
+The Department should evaluate whether amendments to HRS §231-25.5 and applicable HAR Chapter 18-
+231 cost recovery rules are necessary. The Internal Revenue Service (IRS) provides comparative examples of
+immediate online qualification, electronic modification, reinstatement, and no-fee short-term repayment
+arrangements. These improvements may facilitate earlier repayment without creating a separate installment
+agreement program.
+B. Improve Collection Resource Allocation
+The Commission recommends evaluating existing delinquent account inventories and collection practices to
+increase actual net recoveries. Resource allocation should consider account age, legal enforceability,
+collectibility, financial circumstances, collection costs, and applicable statutory limitation periods. The
+TRC adoption draft | 1
+
+===== page 2 =====
+Department should distinguish reasonably collectible receivables from amounts unlikely to be recovered and
+review applicable authority under HRS Chapter 231.
+The Department should evaluate existing private collection agency arrangements, if any, to determine
+whether expansion or modification would produce additional net revenue after agency compensation,
+oversight costs, and amounts otherwise collectible through existing procedures. The objective is sustainable
+net recovery rather than gross collections or nominal reductions in receivables.
+2. Prevent Future Tax Delinquency Through Hawaiʻi Tax Online
+A. Voluntary Automatic Estimated Tax Payments
+The Commission recommends evaluating a voluntary recurring estimated income tax payment program
+through HTO. Upon filing an annual return, taxpayers could establish a payment schedule based on prior-year
+liability, anticipated income, withholding, credits, and expected current-year obligations.
+For example, a taxpayer anticipating an annual estimated income tax obligation of $18,000 could authorize
+monthly advance payments of $1,500 under a schedule designed to satisfy applicable statutory deadlines.
+HRS §235-97 and HAR §18-235-97 provide the existing estimated tax framework. The proposed improvement
+is a convenient mechanism to satisfy existing obligations, not a new estimated tax requirement. Prior-year
+information should not independently establish a subsequent-year assessment.
+B. Full-Year Scheduling and Recurring Payment Authorization
+The Department should evaluate extending future-dated payment capabilities to permit an entire annual
+estimated payment schedule in one session. The IRS permits qualifying individual payments to be scheduled
+up to 365 days in advance. The Department should also evaluate standing authorizations for GET, use tax,
+and other appropriate periodic taxes based on actual reported liabilities, without requiring separate initiation
+of each transaction.
+Recurring payments should require affirmative authorization, notification, modification, cancellation, and
+error correction procedures. Relevant statutory considerations include HRS §§231-9.9, 235-97, 237-30, and
+237-33.
+C. Integrate Preventive Compliance Assistance
+Subject to confirmation of existing capabilities, the Department should evaluate the following
+enhancements:
+• Personalized filing and payment calendars.
+• Notifications of missed deadlines, unsuccessful payments, and emerging estimated tax shortfalls.
+• Immediate repayment eligibility screening when a return is filed without full payment.
+• Early outreach to taxpayers who discontinue filing or paying periodic taxes.
+• Personalized compliance guidance for newly registered businesses and taxpayers with recurring
+underpayments.
+Existing statutory deadlines would remain unchanged. The objective is to make timely payment more
+convenient and predictable while reducing formal collection activity.
+TRC adoption draft | 2
+
+===== page 3 =====
+3. Modernize the Existing Voluntary Disclosure Agreement Program
+The Commission recommends a one-year limited-lookback voluntary disclosure pilot, subject to appropriate
+statutory authority, modeled in part on the Streamlined Sales Tax Governing Board’s Limited Lookback
+Program. The pilot would supplement existing programs and incorporate:
+• A two-year lookback period for qualifying taxpayers.
+• Objective qualification criteria and expedited approval.
+• Non-anonymous enrollment and prompt registration.
+• Defined historical filing and payment obligations and continued future compliance.
+• Safeguards against material misrepresentation, intentional abuse, and repeated participation.
+The Department should evaluate whether the pilot should initially be limited to GET and use tax obligations
+of remote businesses without a physical presence in Hawaiʻi. Existing in-house and Multistate Tax
+Commission programs should be maintained. Current voluntary disclosure practice is described in TIR No.
+2020-03.
+For illustration, a business with annual historical obligations of $30,000 could face $300,000 in principal
+under a ten-year lookback compared with $60,000 under a two-year lookback. Increased participation and
+future compliance may offset historical revenue forgone, but this is not a revenue forecast.
+The Department should measure historical collections, additional registrations, recurring revenues, future
+compliance, administrative costs, and displacement of existing program participation. In consultation with
+the Attorney General, the Department should determine whether express statutory authorization is
+necessary.
+4. Strengthen Administrative Efficiency and Legislative Accountability
+A. Tax Gap Assessment
+The Commission recommends evaluating a comprehensive assessment of Hawaiʻi’s tax gap, potentially with
+UHERO and other qualified researchers. Consistent with the IRS framework, the tax gap includes nonfiling,
+underreporting, and underpayment. Understanding their relative magnitude would inform allocation of
+resources among collections, registration enforcement, audits, education, and technology, while promoting
+fairness for compliant taxpayers.
+B. Targeted Technology and Artificial Intelligence Investment
+The Commission recommends supporting additional automation, data analytics, and artificial intelligence
+only where operational deficiencies are not adequately addressed by existing systems or planned initiatives.
+Potential applications include predictive delinquency analysis, collection prioritization, legally authorized data
+matching, document processing, internal research assistance, and identification of compliance discrepancies.
+Investments should be evaluated based on incremental revenue recovery, administrative savings, taxpayer
+service, and implementation costs, with confidentiality, cybersecurity, accuracy testing, and professional
+oversight safeguards.
+TRC adoption draft | 3
+
+===== page 4 =====
+C. Administrative Rules and Legislative Feasibility
+The Commission recommends periodic review of administrative rules and procedures to identify outdated
+requirements, inconsistencies with statutory amendments, and unnecessary burdens, particularly those
+affecting electronic payments, installment fees, repayment documentation, and voluntary disclosure.
+The Legislature should evaluate administrative feasibility before enactment, including timelines, technology,
+reporting obligations, and availability of information. The adjusted gross income certification requirement
+associated with the renewable energy tax credit under Act 24, SLH 2026, warrants further review. The
+Commission reiterates the importance of adequate staffing, recruitment, policy development, and
+rulemaking resources, consistent with the 2020–2022 Commission recommendations.
+D. Collection Performance and Return on Administrative Investment
+The Commission recommends enhanced annual reporting to the Legislature, supplementing existing
+reporting where necessary, including:
+• Outstanding liabilities by tax type, age, principal, penalties, and interest.
+• Annual new delinquencies, actual cash collections, and estimated collectible and uncollectible
+receivables.
+• Collection costs per dollar recovered and installment completion and default rates.
+• Voluntary disclosure participation, subsequent recurring revenue, and on-time filing and payment rates.
+• Incremental net revenue and administrative savings attributable to modernization.
+Gross collections may increase while total delinquent balances continue to rise if new delinquencies exceed
+collections and other adjustments. The Department should also evaluate how an additional $1 million in
+annual funding could be allocated among collections, prevention, technology, taxpayer assistance, and
+modernization, together with measurable anticipated outcomes.
+Implementation
+Before implementation, the Department should identify enhancements already available or under
+development and those requiring statutory authority, rulemaking, appropriations, or technology
+modifications. Recommendations should be implemented only to the extent that they supplement existing
+capabilities and provide demonstrable benefits. The Department should report implementation priorities,
+resource requirements, anticipated outcomes, and necessary statutory amendments to the Legislature.
+Conclusion
+Effective tax administration requires both recovery of outstanding liabilities and prevention of future
+noncompliance. Building upon existing collection authority and HTO may improve revenue recovery, expand
+voluntary compliance, reduce administrative costs, and promote equitable treatment without increasing
+existing statutory tax rates. Administrative investments should be evaluated in terms of measurable
+recovery, prevention of revenue losses, taxpayer service, economic fairness, and long-term fiscal
+sustainability.
+TRC adoption draft | 4
+
+===== page 5 =====
+Supporting Statutory and Research References
+Authorities for review: HRS Chapter 91; §§231-3, 231-9, 231-9.2, 231-9.9, 231-25, 231-25.5, 231-32, 231-39,
+235-97, 235-111, 237-9, 237-30, 237-33; HAR §18-235-97; TIR 2020-03. Federal comparative authorities: IRC
+§§6159, 6306, 6311, 6654, 6655, 7122, 6103, 7803(a)(3); 12 CFR §1005.10.
+UHERO — To Tax or Not to Tax: Making a High-Quality State Revenue/Tax System
+UHERO — Research Proposal
+UHERO — Final Report, November 21, 2026 (pending full review)
+HRS Chapter 231
+HRS Chapter 235
+HRS Chapter 237
+Hawaiʻi — TIR 2020-03
+IRS — Tax Gap Research
+IRS — Online Payment Agreements
+IRS — Direct Pay
+IRS — Offer in Compromise
+Washington — Voluntary Disclosure Program
+California — Payment Services
+New York — Installment Payment Agreements
+Streamlined Sales Tax — Limited Lookback Program
+Multistate Tax Commission
+DOTAX — Existing payment plans
+DOTAX — Electronic payment guidance
+HAR Chapter 18-231
+TRC adoption draft | 5

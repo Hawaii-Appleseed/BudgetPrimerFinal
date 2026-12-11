@@ -1,0 +1,93 @@
+
+===== page 1 =====
+Objective: DOTAX classifies three main types of tax credits in Hawai’i: those providing
+income to families below an income threshold (such as the Earned Income Tax Credit),
+those addressing the pyramiding of the GET; and those subsidizing certain business
+activities through lowered taxes. Our focus is on the last one, and we want to provide a
+framework to evaluate tax credits for the Legislature and Administration, as well as discuss
+a couple of examples of applying that framework.
+Recommendations: The Commission recommends:
+(1) Using a framework to evaluate the adoption and maintenance of tax credits that
+would analyze:
+a. What is the goal?
+b. What is the benefit to Hawaii residents only?
+c. Would it happen (or not happen) anyway (i.e., how much does the credit
+actually change behavior)?
+d. What is the real budget cost?
+e. What is the net gain after costs for Hawaii residents only?
+f. Could the money do more elsewhere?
+g. Would modifying the tax credit to target the desired benefits with greater
+specificity change the initial answers to the above questions?
+(2) Applying the framework to the now-ended renewable energy credit and film
+production credit suggests that neither is sufficiently justified with current
+information. In a separate discussion, we suggest that the framework supports tax
+credits to stimulate housing development.
+Narrative:
+At the outset, we observe that a tax credit or benefit is no different from a cash expenditure,
+though the former may be more politically palatable. Unfortunately, for the same reason
+that tax credits seem less painful in terms of the State budget, they may also receive less
+scrutiny.
+We propose that all significant tax credits, both existing and proposed, be evaluated under
+the framework outlined above. Note that this framework focuses on economic benefits
+and costs, and it does not consider non-economic justifications. That said, if a proposed
+tax credit fails the economic test, that suggests that any non-economic justification must
+be particularly compelling.
+
+===== page 2 =====
+The answer to the first question (What is the goal?) determines how to measure the
+success of a tax credit. If the goal is to create jobs, then numbers of jobs created and
+maintained over a specified time period is the metric. If the goal is to support an industry,
+then sustainable economic activity (e.g., revenues, GET receipts, jobs and profitability)
+would be measured, as well as whether progress on those metrics indicates that the
+industry can be self-sufficient by a certain date without the support of a tax credit. If
+marketing is the objective, then one would assess typical marketing metrics like
+impressions, web traffic, conversions into certain activities, return on ad spend (ROAS),
+etc.
+The second question is a critical one, which is, what is the benefit to Hawaii residents only?
+Some tax credits have collateral benefits to people outside of Hawaii but that should not be
+considered given the need to be financially prudent. As discussed below, this was a major
+problem with the renewable solar energy credit.
+The third question is also a critical, which is, would the activity that is supported by the tax
+credit happen (or not happen) anyway? While the goal may have merit, sometimes a tax
+credit doesn’t actually motivate the desired behavior as there are other motivations or
+existing market forces that are sufficient, and the tax credit becomes a gift. A good part of
+this analysis turns on why the desired behavior is not happening. If the barrier is not
+economic or if helping to subsidize costs wouldn’t matter, then a tax credit would not be
+justified.
+Once the actual benefit to Hawaii residents is quantified in answers to questions 2 and 3,
+then we turn to analyzing the cost of the tax credit. That is the cost of lost taxes due to the
+credit, plus administrative costs, less the tax revenues generated from the desired activity.
+The next step is comparing total benefits less the total costs and determining the net gain
+for Hawai’i residents. Even if we have a positive net gain, we need to compare that return
+on the credit to other potential returns on those funds. As the sixth question asks, is there
+a better use of that money?
+Finally, if a tax credit fails the above tests, would modifying the credit in a way to more
+specifically support the goal change the test results? Here, focusing on the answers to
+questions 1 and 2 would help to tailor the credit to those targeted outcomes. An example
+of where this could work is the film production credit.
+In the case of the renewable energy credit, we do not believe it passes the above tests. In
+particular, when the benefits of this credit are measured for Hawaii residents only, they are
+not sufficiently large to justify the cost. Because reductions in carbon dioxide emissions
+are shared globally, most of the benefit goes to people who are not Hawai’i residents. If
+
+===== page 3 =====
+Hawai’i was a major contributor to global CO2 and would get quantifiable political benefits
+from carbon reduction, then those benefits might tip the scale in favor of that credit.
+The film production tax credit may also be difficult to justify under the above framework,
+but much depends on what the goal is. If it is to create a self-sustaining film industry, the
+analysis suggests that those benefits have not materialized. Film production in Hawai’i has
+been done on a project-by-project basis and tax credits have been used opportunistically
+as opposed to strategically. In Hawai’i and elsewhere, the credits spur film production only
+as long as they are available, and, once the credit is reduced, film production also falls. If
+the goal is to market Hawai’i, then it should be evaluated under marketing metrics and
+compared with other prospective results from alternative marketing initiatives. If the goal is
+to create and maintain film production jobs, then the case for this credit would be
+strengthened by requiring a certain percentage of film payroll be directed towards Hawai’i
+residents. As it now stands, about half of the film production jobs are to non-Hawai’i
+residents and those tend to be the higher-paid positions.
+As discussed in a separate recommendation, we believe housing development is a major
+priority for the State and tax credits may be helpful. We suggest a menu of possible tax
+credits and benefits to support housing development. But, a key issue is whether tax
+credits will change behavior. Would they not address the critical issues (that might be
+solved by using funds that would be spend on a tax credit)? Or are they too small to cause
+developers or homebuyers to act differently? See the separate discussion.

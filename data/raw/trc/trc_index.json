@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T09:06:56+00:00",
+  "checked_at": "2026-12-11T08:20:19+00:00",
   "documents": {
     "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-01-15-TRC_Presentation-DOTAX-TRP.pdf": {
       "doc_type": "presentation",
@@ -133,12 +133,82 @@
       "text": "data/raw/trc/extracted/2026-11-24_TRC_Report.txt",
       "title": "TRC Report Template \u2013 11-20-26"
     },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-11-30-Judith_Chock-Administrative_Recommendations_Voluntary_Disclosure_Agreement.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": "2026-11-30",
+      "pdf": "data/raw/trc/pdfs/2026-11-30-Judith_Chock-Administrative_Recommendations_Voluntary_Disclosure_Agreement.pdf",
+      "text": "data/raw/trc/extracted/2026-11-30-Judith_Chock-Administrative_Recommendations_Voluntary_Disclosure_Agreement.txt",
+      "title": "Judith Chock-Administrative Recommendations and Voluntary Disclosure Agreement"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-11-30-Karacaovali_Presentation-Revenue_Estimates-Marginal_Rate_Structure_Conveyance_Tax.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": "2026-11-30",
+      "pdf": "data/raw/trc/pdfs/2026-11-30-Karacaovali_Presentation-Revenue_Estimates-Marginal_Rate_Structure_Conveyance_Tax.pdf",
+      "text": "data/raw/trc/extracted/2026-11-30-Karacaovali_Presentation-Revenue_Estimates-Marginal_Rate_Structure_Conveyance_Tax.txt",
+      "title": "2026-11-30-Karacaovali Presentation to TRC \u2013 Revenue Estimates \u2013 Marginal Rate Structure for Conveyance Tax"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-11-30-Mark_Fukunaga-Framing_Competitiveness_Issue.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": "2026-11-30",
+      "pdf": "data/raw/trc/pdfs/2026-11-30-Mark_Fukunaga-Framing_Competitiveness_Issue.pdf",
+      "text": "data/raw/trc/extracted/2026-11-30-Mark_Fukunaga-Framing_Competitiveness_Issue.txt",
+      "title": "Mark Fukunaga-Framing the Competitiveness Issue"
+    },
     "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-04-Jeffrey_Ueoka-Revised_Recommendation_Proposal-Marginal_Conveyance_Tax.pdf": {
       "doc_type": "presentation",
       "meeting_date": "2026-12-04",
       "pdf": "data/raw/trc/pdfs/2026-12-04-Jeffrey_Ueoka-Revised_Recommendation_Proposal-Marginal_Conveyance_Tax.pdf",
       "text": "data/raw/trc/extracted/2026-12-04-Jeffrey_Ueoka-Revised_Recommendation_Proposal-Marginal_Conveyance_Tax.txt",
       "title": "Jeffrey Ueoka-Revised Recommendation Proposal-Marginal Conveyance Tax"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-04-Jon-Yasuda-Proposed-Recommendation-Taxation-of-Pension-Benefits.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": "2026-12-04",
+      "pdf": "data/raw/trc/pdfs/2026-12-04-Jon-Yasuda-Proposed-Recommendation-Taxation-of-Pension-Benefits.pdf",
+      "text": "data/raw/trc/extracted/2026-12-04-Jon-Yasuda-Proposed-Recommendation-Taxation-of-Pension-Benefits.txt",
+      "title": "Jon Yasuda-Proposed Recommendation-Taxation of Pension Benefits"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-Estate_Taxes.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": "2026-12-04",
+      "pdf": "data/raw/trc/pdfs/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-Estate_Taxes.pdf",
+      "text": "data/raw/trc/extracted/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-Estate_Taxes.txt",
+      "title": "Mark Fukunaga-Proposed Recommendation-Estate Taxes"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-GET_EITC.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": "2026-12-04",
+      "pdf": "data/raw/trc/pdfs/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-GET_EITC.pdf",
+      "text": "data/raw/trc/extracted/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-GET_EITC.txt",
+      "title": "Mark Fukunaga-Proposed Recommendation-GET and EITC"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-Housing_Ideas.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": "2026-12-04",
+      "pdf": "data/raw/trc/pdfs/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-Housing_Ideas.pdf",
+      "text": "data/raw/trc/extracted/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-Housing_Ideas.txt",
+      "title": "Mark Fukunaga-Proposed Recommendation-Housing Ideas"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-Indexing_Inflation_TAT.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": "2026-12-04",
+      "pdf": "data/raw/trc/pdfs/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-Indexing_Inflation_TAT.pdf",
+      "text": "data/raw/trc/extracted/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-Indexing_Inflation_TAT.txt",
+      "title": "Mark Fukunaga-Proposed Recommendation- Indexing to Inflation and TAT"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-Tax_Credits.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": "2026-12-04",
+      "pdf": "data/raw/trc/pdfs/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-Tax_Credits.pdf",
+      "text": "data/raw/trc/extracted/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-Tax_Credits.txt",
+      "title": "Mark Fukunaga-Proposed Recommendation-Tax Credits"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-Wealth_Taxes.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": "2026-12-04",
+      "pdf": "data/raw/trc/pdfs/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-Wealth_Taxes.pdf",
+      "text": "data/raw/trc/extracted/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-Wealth_Taxes.txt",
+      "title": "Mark Fukunaga-Proposed Recommendation-Wealth Taxes"
     },
     "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-3-TRC_Report-Draft.pdf": {
       "doc_type": "minutes_draft",
@@ -392,15 +462,49 @@
       "text": "data/raw/trc/extracted/2026trc11-24_min.txt",
       "title": "November 24, 2026 Minutes"
     },
+    "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc11-30.pdf": {
+      "doc_type": "notice",
+      "meeting_date": "2026-11-30",
+      "title": "November 30, 2026 at 2:00 P.M."
+    },
+    "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc11-30_min.pdf": {
+      "doc_type": "minutes_final",
+      "meeting_date": "2026-11-30",
+      "pdf": "data/raw/trc/pdfs/2026trc11-30_min.pdf",
+      "text": "data/raw/trc/extracted/2026trc11-30_min.txt",
+      "title": "November 30, 2026 Minutes"
+    },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-04.pdf": {
       "doc_type": "notice",
       "meeting_date": "2026-12-04",
       "title": "December 4, 2026 at 2:00 P.M."
     },
+    "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-04_min_draft.pdf": {
+      "doc_type": "minutes_draft",
+      "meeting_date": "2026-12-04",
+      "pdf": "data/raw/trc/pdfs/2026trc12-04_min_draft.pdf",
+      "text": "data/raw/trc/extracted/2026trc12-04_min_draft.txt",
+      "title": "December 4, 2026 Minutes \u2013 Draft"
+    },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-11.pdf": {
       "doc_type": "notice",
       "meeting_date": "2026-12-11",
       "title": "December 11, 2026 at 2:00 P.M."
+    },
+    "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-16.pdf": {
+      "doc_type": "notice",
+      "meeting_date": "2026-12-16",
+      "title": "December 16, 2026 at 2:00 P.M."
+    },
+    "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-18.pdf": {
+      "doc_type": "notice",
+      "meeting_date": "2026-12-18",
+      "title": "December 18, 2026 at 2:00 P.M."
+    },
+    "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-21.pdf": {
+      "doc_type": "notice",
+      "meeting_date": "2026-12-21",
+      "title": "December 21, 2026 at 2:00 P.M."
     },
     "https://www.youtube.com/watch?v=-YIVfkYDMSE": {
       "doc_type": "video",
@@ -452,6 +556,11 @@
       "meeting_date": "2026-07-14",
       "title": "July 14, 2026 VIDEO"
     },
+    "https://youtu.be/Jx5EZE6JsUM?si=vqvMVFyqJj1DALRh": {
+      "doc_type": "video",
+      "meeting_date": "2026-12-04",
+      "title": "December 4, 2026 VIDEO"
+    },
     "https://youtu.be/KQVUdBnDlOU": {
       "doc_type": "video",
       "meeting_date": "2026-10-20",
@@ -471,6 +580,11 @@
       "doc_type": "video",
       "meeting_date": "2026-11-18",
       "title": "November 18, 2026 VIDEO"
+    },
+    "https://youtu.be/Uc-MuO81ezM": {
+      "doc_type": "video",
+      "meeting_date": "2026-11-30",
+      "title": "November 30, 2026 VIDEO"
     },
     "https://youtu.be/a3IqfjcJDP0": {
       "doc_type": "video",
@@ -493,5 +607,5 @@
       "title": "September 1, 2026 VIDEO"
     }
   },
-  "page_last_updated": "December 3, 2026"
+  "page_last_updated": "December 10, 2026"
 }
