@@ -382,7 +382,7 @@ Tax credits can lower or even eliminate the taxes that people or businesses owe 
 [[whopays.callout.p2]]
 In 2022, the state gave out $433.9 million in tax credits.[^tax-credits] Only $111 million went to tax credits for lower-income households, such as the Earned Income Tax Credit and Refundable Food/Excise Tax Credit, while a larger $168 million went to tax credits for wealthier taxpayers and businesses, such as the Film/Media Production Credit.
 
-The state should be investing more money in tax credits and other means of lifting up working families. It could, for example, create a state-level Child Tax Credit (CTC). At the national level, the CTC brought 2.9 million children out of poverty in 2021. Other options include programs like RxKids—which has successfully delivered millions of dollars in no-strings-attached benefits to mothers with infants throughout Michigan.
+The state should be investing more money in tax credits and other means of lifting up working families. It could, for example, create a state-level Child Tax Credit (CTC). At the national level, the CTC brought {fact:ctc-children-out-of-poverty-2021} children out of poverty in 2021. Other options include programs like RxKids—which has successfully delivered millions of dollars in no-strings-attached benefits to mothers with infants throughout Michigan.
 
 [[endnotes.h1]]
 # ENDNOTES
