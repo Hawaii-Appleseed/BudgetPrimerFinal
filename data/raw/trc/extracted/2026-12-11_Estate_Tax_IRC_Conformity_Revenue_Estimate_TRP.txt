@@ -1,0 +1,28 @@
+
+===== page 1 =====
+Description BBB Effective Date Conform Conformity Current Treatment Under Act Section Topic IRC Section
+as of Citation Hawaii Law
+2024?
+This is a provision that the State decoupled from based on amendments made by the Tax Cuts and Jobs Act.
+Prior to OBBB: Temporary increase to $10M estate Decedents dying N 236E-6(a)(3) Hawaii's estate tax 70106 Estate and Gift Tax 2010(c)(3)
+and gift tax exemption amount for decedents dying and gifts made exemption is set at the Exemption
+and gifts made after 12/31/17, indexed annually for after 12/31/25. federal amount existing on Amounts
+inflation. Increased rates applied to decedents 12/21/17 ($5.49M per
+dying and gifts made before 1/1/26. individual, which is
+portable to a surviving
+OBBB: Permanently increases estate and gift tax spouse). Hawaii does not
+exemption amount to $15M for decedents dying have a Gift Tax.
+and gifts made after 12/31/25. Indexed for inflation
+for subsequent years.
+Revenue Impact expressed in $ millions.
+Revenue Impact Description FY 27 FY 28 FY 29 FY 30 FY 31 FY 32
+Impact if increase exemption amounts from ($39.99) ($44.09) ($46.00) ($48.74) ($51.95) ($55.41)
+$5.49M to federal amounts
+
+--- page 1 table 1 ---
+Description | BBB Effective Date | Conform as of 2024? | Conformity Citation | Current Treatment Under Hawaii Law | Act Section | Topic | IRC Section
+This is a provision that the State decoupled from based on amendments made by the Tax Cuts and Jobs Act. |  |  |  |  |  |  | 
+
+--- page 1 table 2 ---
+Revenue Impact expressed in $ millions. |  |  |  |  |  | 
+Revenue Impact Description | FY 27 | FY 28 | FY 29 | FY 30 | FY 31 | FY 32

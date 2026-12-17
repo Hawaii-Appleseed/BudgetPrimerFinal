@@ -1,0 +1,443 @@
+
+===== page 1 =====
+HAWAIʻI TAX REVIEW COMMISSION | WORKING DRAFT
+Improve Administration, Revenue Recovery, and Voluntary Compliance
+Objective:
+Improve the collection of outstanding delinquent tax liabilities, prevent future delinquency,
+expand voluntary compliance, and enhance the administrative efficiency of Hawaiʻi's tax system.
+The Commission recognizes the concerns expressed by members of the Legislature regarding
+delinquent tax collections and the substantial progress made by the Department through Hawaiʻi
+Tax Online (HTO), existing collection procedures, installment payment agreements, electronic
+payments, offers in compromise, and voluntary disclosure programs.
+The following recommendations build upon existing capabilities rather than duplicate
+established programs. Where recommended functionality or procedures are already available or
+under development, the Commission recommends evaluating opportunities to enhance their
+effectiveness, accessibility, and utilization. Implementation should be consistent with applicable
+statutory authority, administrative rules, available resources, and existing Department
+modernization initiatives.
+Recommendation 1:
+Improve the Recovery of Delinquent Tax Liabilities.
+Narrative:
+The Commission believes the Department can improve and streamline existing installment
+payment agreements through HTO.
+To the extent that the following functionality is not currently available or could be further
+enhanced, the Commission recommends that the Department consider:
+• Immediate or expedited approval for qualifying low-risk taxpayers based on objective
+eligibility criteria.
+• Simplified financial documentation for qualifying repayment periods exceeding twelve
+months, where appropriate based on the amount owed, repayment capacity, and
+compliance history.
+• Online modification of payment amounts, payment dates, and banking information, where
+appropriate, without requiring individual intervention by Collections Branch personnel.
+• Opportunities to cure eligible defaults or electronically reinstate qualifying agreements.
+• Options for no-fee short-term repayment arrangements for qualifying taxpayers, subject to
+applicable statutory and administrative requirements.
+The Internal Revenue Service provides examples of online qualification, electronic modification,
+reinstatement, and no-fee short-term repayment arrangements. These improvements may
+facilitate earlier repayment without creating a separate installment agreement program.
+Additionally, the Commission recommends that the Department evaluate its existing delinquent
+tax account inventory and collection practices to identify opportunities to increase actual cash
+collections and improve the allocation of collection resources. Consistent with HRS §231-32 and
+other applicable statutory provisions, the Department should consider account age, legal
+enforceability, collectability, taxpayers' financial circumstances, collection costs, and applicable
+Page 1
+
+--- page 1 table 1 ---
+The following recommendations build upon existing capabilities rather than duplicate
+established programs. Where recommended functionality or procedures are already available or
+under development, the Commission recommends evaluating opportunities to enhance their
+effectiveness, accessibility, and utilization. Implementation should be consistent with applicable
+statutory authority, administrative rules, available resources, and existing Department
+modernization initiatives.
+
+--- page 1 table 2 ---
+To the extent that the following functionality is not currently available or could be further
+enhanced, the Commission recommends that the Department consider:
+
+--- page 1 table 3 ---
+• | 
+ | applicable statutory and administrative requirements.
+
+--- page 1 table 4 ---
+collections and improve the allocation of collection resources. Consistent with HRS §231-32 and
+other applicable statutory provisions,
+
+===== page 2 =====
+HAWAIʻI TAX REVIEW COMMISSION | WORKING DRAFT
+statutory limitation periods. The Department should distinguish amounts reasonably expected to
+be collected from amounts unlikely to be recovered.
+For purposes of evaluating collection effectiveness, gross cash collections represent the actual
+payments received from taxpayers toward outstanding delinquent tax liabilities before deducting
+collection-related costs. Net cash recoveries represent gross cash collections less the
+attributable costs incurred to recover those amounts, including, where applicable, collection
+agency compensation, personnel costs, and administrative oversight expenses.
+For example, if a collection initiative generates $1 million in actual cash collections and incurs
+$150,000 in attributable collection costs, the gross cash collections would be $1 million and the
+net cash recoveries would be $850,000. If the Department would otherwise have recovered
+$600,000 under existing procedures, after accounting for the costs of those procedures, the
+initiative would generate an estimated $250,000 in additional net revenue. These amounts are
+illustrative only.
+The Commission recognizes that reductions in outstanding delinquent receivables do not
+necessarily represent cash collections. Outstanding balances may also be reduced through
+authorized write-offs, abatements, corrections, or other adjustments. Accordingly, the
+effectiveness of collection activities should be evaluated based on actual cash collections,
+collection costs, additional net revenue attributable to the activity, and subsequent taxpayer
+compliance, rather than solely on gross collections or reductions in recorded receivables.
+The Department should evaluate its existing private collection agency arrangements, if any, to
+determine whether expansion or modification would produce additional net revenue after
+considering agency compensation, administrative oversight costs, and amounts otherwise
+recoverable through existing Department procedures.
+The Commission also recommends evaluating opportunities to improve the accessibility,
+processing efficiency, and effectiveness of the Department's existing offer in compromise
+procedures for eligible taxpayers whose financial circumstances may prevent full repayment
+through ordinary collection or installment payment arrangements. Any enhancements should
+remain consistent with existing statutory authority and appropriate safeguards.
+Recommendation 2:
+Prevent Future Tax Delinquency through Hawaiʻi Tax Online.
+Narrative:
+The Commission recommends efforts to prevent future tax delinquencies in addition to
+addressing existing delinquencies. The Commission has identified three ways to do this through
+enhancements to existing HTO capabilities.
+First, allow or enhance voluntary automatic estimated tax payments. The Commission suggests
+allowing taxpayers to establish a payment schedule based on their prior year's liability,
+anticipated income, withholding, credits, and expected current-year obligations. This is not a
+new estimated tax requirement, but a more convenient way to satisfy existing obligations. Under
+this proposal, a taxpayer with an annual estimated income tax obligation of $18,000 could elect
+to make monthly payments of $1,500 beginning in January, provided that the cumulative
+payments satisfy the applicable statutory installment deadlines. The payment schedule should
+Page 2
+
+--- page 2 table 1 ---
+For purposes of evaluating collection effectiveness, gross cash collections represent the actual
+payments received from taxpayers toward outstanding delinquent tax liabilities before deducting
+collection-related costs. Net cash recoveries represent gross cash collections less the
+attributable costs incurred to recover those amounts, including, where applicable, collection
+agency compensation, personnel costs, and administrative oversight expenses.
+
+--- page 2 table 2 ---
+For example, if a collection initiative generates $1 million in actual cash collections and incurs
+$150,000 in attributable collection costs, the gross cash collections would be $1 million and the
+net cash recoveries would be $850,000. If the Department would otherwise have recovered
+$600,000 under existing procedures, after accounting for the costs of those procedures, the
+initiative would generate an estimated $250,000 in additional net revenue. These amounts are
+illustrative only.
+
+--- page 2 table 3 ---
+The Commission recognizes that reductions in outstanding delinquent receivables do not
+necessarily represent cash collections. Outstanding balances may also be reduced through
+authorized write-offs, abatements, corrections, or other adjustments. Accordingly, the
+effectiveness of collection activities should be evaluated based on actual cash collections,
+collection costs, additional net revenue attributable to the activity, and subsequent taxpayer
+compliance, rather than solely on gross collections or reductions in recorded receivables.
+
+--- page 2 table 4 ---
+The Commission also recommends evaluating opportunities to improve the accessibility,
+processing efficiency, and effectiveness of the Department's existing offer in compromise
+procedures for eligible taxpayers whose financial circumstances may prevent full repayment
+through ordinary collection or installment payment arrangements. Any enhancements shoul
+remain consistent with existing statutory authority and appropriate safeguards.
+
+===== page 3 =====
+HAWAIʻI TAX REVIEW COMMISSION | WORKING DRAFT
+account for the taxpayer's enrollment date, amounts previously paid, remaining estimated
+obligations, and applicable payment deadlines.
+The proposed functionality would not change statutory estimated tax requirements or eliminate
+otherwise applicable penalties and interest. For taxes based on actual periodic business activity,
+including the general excise tax, the Department should consider appropriate filing and payment
+reminders and scheduling capabilities consistent with the applicable reporting and payment
+requirements.
+Next, the Commission suggests extending existing future-dated payment capabilities, where
+necessary, to permit taxpayers to establish an entire annual estimated tax payment schedule in
+one session. The Internal Revenue Service permits qualifying individual income tax payments to
+be scheduled up to 365 days in advance through certain electronic payment services. Recurring
+payments should require affirmative authorization, notification, modification, cancellation, and
+error correction procedures.
+Finally, the Commission suggests the Department consider enhancing preventive compliance
+assistance, including the following, to the extent not already available or under development:
+• Personalized filing and payment calendars;
+• Notifications of upcoming or missed deadlines, unsuccessful payments, and potential
+estimated tax shortfalls, where sufficient information is available;
+• Immediate or expedited repayment eligibility screening when a return is filed without full
+payment;
+• Early outreach to taxpayers who discontinue filing or paying periodically; and
+• Personalized compliance guidance for newly registered businesses and taxpayers with
+recurring underpayments.
+The Department should also continue evaluating opportunities to simplify taxpayer registration,
+enhance taxpayer education, and provide appropriate assistance to taxpayers who may
+experience difficulty using electronic services.
+The goal is to make timely filing and payment more convenient and predictable while reducing
+the need for formal collection activity. This recommendation would not change existing statutory
+filing or payment deadlines.
+Recommendation 3:
+Modernize the Existing Voluntary Disclosure Agreement Program.
+Narrative:
+The Commission recommends evaluating enhancements to the existing voluntary disclosure
+program to supplement taxpayers' current options. The Commission recommends a pilot
+program, lasting one year, that would incorporate:
+• A two-year lookback period for qualifying taxpayers;
+• Objective qualification criteria and expedited approval;
+• Non-anonymous enrollment and prompt registration;
+• Defined historical filing and payment obligations and continued future compliance; and
+• Safeguards against material misrepresentation, intentional abuse, and repeated
+participation.
+Page 3
+
+--- page 3 table 1 ---
+The proposed functionality would not change statutory estimated tax requirements or eliminate
+otherwise applicable penalties and interest. For taxes based on actual periodic business activity,
+including the general excise tax, the Department should consider appropriate filing and payment
+reminders and scheduling capabilities consistent with the applicable reporting and payment
+requirements.
+
+--- page 3 table 2 ---
+The Department should also continue evaluating opportunities to simplify taxpayer registration,
+enhance taxpayer education, and provide appropriate assistance to taxpayers who may
+experience difficulty using electronic services.
+
+===== page 4 =====
+HAWAIʻI TAX REVIEW COMMISSION | WORKING DRAFT
+Eligibility criteria should also address taxpayers previously contacted by the Department
+regarding the relevant liabilities, taxpayers subject to existing audits or investigations, and taxes
+collected or withheld from others but not remitted to the State. Appropriate exclusions and
+enforcement safeguards should be established before implementation.
+The features above are modeled in part on the Streamlined Sales Tax Governing Board's
+limited lookback program. The two-year lookback period is suggested to distinguish the pilot
+program from the Department's current offering, which generally applies a ten-year lookback
+period, subject to applicable exceptions and Department discretion. For illustration, a business
+with annual historical obligations of $30,000 could face $300,000 in principal under a ten-year
+lookback period compared to $60,000 under a two-year lookback period. Participation may bring
+more taxpayers into compliance, potentially increasing historical collections and recurring future
+tax revenue. However, due to the shortened lookback period, the historical amount collected per
+participating taxpayer would generally be lower than under a longer lookback period.
+The financial effectiveness of the pilot program would therefore depend on the extent to which it
+attracts additional taxpayers who would not otherwise participate in existing voluntary disclosure
+programs or be identified through ordinary enforcement activities. The evaluation should
+consider both the potential increase in historical and recurring future revenues and the potential
+reduction in amounts otherwise recoverable under existing programs.
+The Commission recommends the Department continue operating its in-house voluntary
+disclosure program and participating in the Multistate Tax Commission Voluntary Disclosure
+Program.
+To measure the effectiveness of the proposed program, the Commission suggests measuring
+historical collections, additional registrations, recurring revenues, future compliance,
+administrative costs, and displacement of existing program participation. The Department
+should evaluate the results of the pilot program before recommending its continuation,
+expansion, or modification. The Commission acknowledges that implementation of the proposed
+pilot may require statutory authorization or other changes to existing administrative
+requirements.
+Recommendation 4:
+Strengthen Administrative Efficiency and Legislative Accountability. Support the Department of
+Taxation.
+The following recommendations are intended to supplement existing capabilities and should be
+implemented only after the Department has identified enhancements currently available or
+under development. The Department should also identify which recommendations require
+statutory authority, rulemaking, appropriations, or technology modifications.
+Recommendation 4a:
+The Commission recommends a comprehensive assessment of Hawaiʻi's tax gap. This may
+require the use of outside researchers. The Internal Revenue Service provides data on how the
+federal government measures the tax gap. Under the IRS measure, the gross tax gap consists
+of three components: the nonfiling gap, the underreporting gap, and the underpayment gap.
+The nonfiling gap represents taxes owed but not timely reported because required returns were
+not filed. The underreporting gap represents taxes understated on timely filed returns. The
+Page 4
+
+--- page 4 table 1 ---
+Eligibility criteria should also address taxpayers previously contacted by the Department
+regarding the relevant liabilities, taxpayers subject to existing audits or investigations, and taxes
+collected or withheld from others but not remitted to the State. Appropriate exclusions and
+enforcement safeguards should be established before implementation.
+
+--- page 4 table 2 ---
+historical collections and recurring future | 
+ | the historical amount collected per
+
+--- page 4 table 3 ---
+tax revenue
+participating taxpayer would generally be lower than under a longer lookback period
+
+--- page 4 table 4 ---
+The financial effectiveness of the pilot program would therefore depend on the extent to which it
+attracts additional taxpayers who would not otherwise participate in existing voluntary disclosure
+programs or be identified through ordinary enforcement activities. The evaluation should
+consider both the potential increase in historical and recurring future revenues and the potential
+reduction in amounts otherwise recoverable under existing programs.
+
+--- page 4 table 5 ---
+should evaluate the results of the pilot program before recommending its continuation,
+expansion, or modification. The Commission acknowledges that implementation of the proposed
+pilot may require statutory authorization or other changes to existing administrative
+requirements.
+
+===== page 5 =====
+HAWAIʻI TAX REVIEW COMMISSION | WORKING DRAFT
+underpayment gap represents taxes reported but not timely paid. The gross tax gap differs from
+the net tax gap, which reflects the portion remaining unpaid after subsequent enforcement
+collections and other late payments.
+The tax gap also differs from the Department's recorded delinquent tax receivables, because
+certain unpaid tax obligations may not yet have been identified, reported, or assessed.
+Understanding and tracking the scale of the State's tax gap, as well as the relative magnitude
+among the distinct gaps, may better inform allocation of resources across the Department and
+highlight a measure of fairness for compliant taxpayers.
+Recognizing potential data limitations, administrative costs, and methodological challenges, the
+Department may consider conducting the assessment in phases, initially focusing on major tax
+types and areas for which reliable information is available. The assessment should identify
+material assumptions and limitations associated with the estimates.
+Recommendation 4b:
+The Commission recommends supporting additional automation, data analytics, and artificial
+intelligence only where operational deficiencies are not adequately addressed by existing
+systems or planned initiatives. Potential applications include predictive delinquency analysis,
+collection prioritization, legally authorized data matching, document processing, internal
+research assistance, and identification of compliance discrepancies.
+Investments should be evaluated based on incremental revenue recovery, administrative
+savings, taxpayer service, and implementation costs, with confidentiality, cybersecurity,
+accuracy testing, and professional oversight safeguards.
+Appropriate human review and error correction procedures should be maintained, particularly
+where automated analyses may affect taxpayer liabilities, eligibility determinations, or
+enforcement actions. Technology should supplement, rather than replace, appropriate
+professional judgment and existing taxpayer protections.
+Recommendation 4c:
+The Commission recommends periodic review of administrative rules and procedures to identify
+outdated requirements, inconsistencies with statutory amendments, and unnecessary burdens,
+particularly those affecting electronic payments, installment fees, repayment documentation,
+and voluntary disclosure.
+The Legislature should evaluate administrative feasibility before enactment, including
+implementation timelines, technology, reporting obligations, interagency coordination, and
+availability of information. For example, the adjusted gross income certification requirement
+associated with the Renewable Energy Technologies Income Tax Credit under HRS §235-12.5,
+as amended by Act 24, Session Laws of Hawaiʻi 2026, warrants further review.
+The requirement to submit a certified statement to the Hawaiʻi State Energy Office before March
+1 may precede the availability of information necessary for taxpayers to accurately determine
+their adjusted gross income for the preceding taxable year. Certain taxpayers, particularly
+business owners, partners, S corporation shareholders, and individuals with investment or other
+complex sources of income, may not receive all necessary tax information before the
+certification deadline. For example, Schedule K-1 information from partnerships and S
+Page 5
+
+--- page 5 table 1 ---
+The tax gap also differs from the Department's recorded delinquent tax receivables, because
+certain unpaid tax obligations may not yet have been identified, reported, or assessed.
+
+--- page 5 table 2 ---
+Understanding and tracking the scale of the State's tax gap, as well as the relative magnitude
+among the distinct gaps, may better inform allocation of resources across the Department and
+highlight a measure of fairness for compliant taxpayers.
+
+--- page 5 table 3 ---
+Recognizing potential data limitations, administrative costs, and methodological challenges, the
+Department may consider conducting the assessment in phases, initially focusing on major tax
+types and areas for which reliable information is available. The assessment should identify
+material assumptions and limitations associated with the estimates.
+
+--- page 5 table 4 ---
+Appropriate human review and error correction procedures should be maintained, particularly
+where automated analyses may affect taxpayer liabilities, eligibility determinations, or
+enforcement actions. Technology should supplement, rather than replace, appropriate
+professional judgment and existing taxpayer protections.
+
+--- page 5 table 5 ---
+The requirement to submit a certified statement to the Hawaiʻi State Energy Office before March
+1 may precede the availability of information necessary for taxpayers to accurately determine
+their adjusted gross income for the preceding taxable year. Certain taxpayers, particularly
+business owners, partners, S corporation shareholders, and individuals with investment or other
+complex sources of income, may not receive all necessary tax information before the
+certification deadline. For example, Schedule K-1 information from partnerships and S
+
+===== page 6 =====
+HAWAIʻI TAX REVIEW COMMISSION | WORKING DRAFT
+corporations may not be available until March or later. Other taxpayers may receive corrected
+income statements or require additional time to complete year-end accounting and determine
+applicable adjustments to income. As a result, taxpayers may be required to certify adjusted
+gross income before completing their income tax returns or obtaining the information necessary
+to accurately determine eligibility for the credit. This may create uncertainty for taxpayers and
+tax practitioners, increase the potential for inaccurate or subsequently revised certifications, and
+impose additional administrative responsibilities on the Hawaiʻi State Energy Office and the
+Department of Taxation.
+The Commission recommends that the Legislature, in consultation with the Department of
+Taxation, the Hawaiʻi State Energy Office, and affected stakeholders, evaluate whether the
+certification deadline, information requirements, and procedures for subsequent corrections or
+reconciliation can be better aligned with existing tax reporting requirements. Potential
+alternatives may include preliminary certifications based on reasonably available information,
+followed by reconciliation with actual reported adjusted gross income, or modification of the
+certification deadline, subject to appropriate safeguards. Any modification should preserve the
+Legislature's intended income eligibility requirements, applicable aggregate credit limitations,
+and the integrity of the credit administration process.
+Additionally, the Commission believes the Department must be properly funded if it is to keep
+pace with a competitive, growing, and innovating economy. The Commission reiterates the
+importance of adequate staffing, recruitment, taxpayer education, policy development, and
+rulemaking resources, consistent with the 2020–2022 Tax Review Commission's
+recommendations.
+Recommendation 4d:
+The Commission recommends enhanced annual reporting to the Legislature, supplementing
+existing reporting where necessary, including:
+• Outstanding liabilities by tax type, age, principal, penalties, and interest;
+• Annual new delinquencies, actual cash collections, and estimated collectible and
+uncollectible receivables;
+• A reconciliation of beginning and ending delinquent balances, separately identifying new
+delinquent liabilities, accrued penalties and interest, cash collections, write-offs, abatements,
+and other material adjustments;
+• Collection costs per dollar recovered and installment completion and default rates;
+• Subsequent behavior of participants in the Voluntary Disclosure Program, including
+subsequent recurring revenue and on-time filing and payment rates; and
+• Incremental net revenue and administrative savings attributable to modernization, where
+reasonably measurable against existing practices and appropriate performance baselines.
+Gross collections may increase while total delinquent balances continue to rise if new
+delinquencies and accrued penalties and interest exceed cash collections and other
+adjustments. For example, if the Department begins the year with $100 million in delinquent
+receivables, records $30 million in new delinquencies and accrued penalties and interest,
+collects $20 million in cash, and records $5 million in authorized write-offs or other reductions,
+the ending delinquent balance would be $105 million. Although the Department collected $20
+million, the outstanding balance increased by $5 million. This illustrates why both actual cash
+collections and changes in the delinquent account inventory should be evaluated when
+Page 6
+
+--- page 6 table 1 ---
+corporations may not be available until March or later. Other taxpayers may receive corrected
+income statements or require additional time to complete year-end accounting and determine
+applicable adjustments to income. As a result, taxpayers may be required to certify adjusted
+gross income before completing their income tax returns or obtaining the information necessary
+to accurately determine eligibility for the credit. This may create uncertainty for taxpayers and
+tax practitioners, increase the potential for inaccurate or subsequently revised certifications, and
+impose additional administrative responsibilities on the Hawaiʻi State Energy Office and the
+Department of Taxation.
+
+--- page 6 table 2 ---
+The Commission recommends that the Legislature, in consultation with the Department of
+Taxation, the Hawaiʻi State Energy Office, and affected stakeholders, evaluate whether the
+certification deadline, information requirements, and procedures for subsequent corrections o
+reconciliation can be better aligned with existing tax reporting requirements. Potential
+alternatives may include preliminary certifications based on reasonably available information,
+followed by reconciliation with actual reported adjusted gross income, or modification of the
+certification deadline, subject to appropriate safeguards. Any modification should preserve th
+Legislature's intended income eligibility requirements, applicable aggregate credit limitations,
+and the integrity of the credit administration process.
+
+--- page 6 table 3 ---
+receivables, records $30 million in new delinquencies and accrued penalties and interest,
+collects $20 million in cash, and records $5 million in authorized write-offs or other reductions
+the ending delinquent balance would be $105 million. Although the Department collected $20
+million, the outstanding balance increased by $5 million. This illustrates why both actual cash
+collections and changes in the delinquent account inventory should be evaluated when
+
+===== page 7 =====
+HAWAIʻI TAX REVIEW COMMISSION | WORKING DRAFT
+assessing collection performance. The Department should also evaluate how additional annual
+funding could be allocated among collections, prevention, technology, taxpayer assistance, and
+modernization, together with measurable anticipated outcomes.
+For illustrative purposes, the Department could evaluate an additional $1 million in annual
+funding, distinguishing recurring operating expenses from one-time implementation costs and
+identifying the anticipated benefits, resource requirements, and measurable outcomes
+associated with alternative allocations. The appropriate level of funding should be determined
+based on the Department's assessment of operational needs, existing resources, and
+anticipated benefits.
+Page 7
+
+--- page 7 table 1 ---
+assessing collection performance.
+funding could be allocated
+
+--- page 7 table 2 ---
+For illustrative purposes, the Department could evaluate an additional $1 million in annual
+funding, distinguishing recurring operating expenses from one-time implementation costs and
+identifying the anticipated benefits, resource requirements, and measurable outcomes
+associated with alternative allocations. The appropriate level of funding should be determined
+based on the Department's assessment of operational needs, existing resources, and
+anticipated benefits.

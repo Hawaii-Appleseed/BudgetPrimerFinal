@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11T08:20:19+00:00",
+  "checked_at": "2026-12-17T20:57:56+00:00",
   "documents": {
     "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-01-15-TRC_Presentation-DOTAX-TRP.pdf": {
       "doc_type": "presentation",
@@ -210,6 +210,62 @@
       "text": "data/raw/trc/extracted/2026-12-04-Mark_Fukunaga-Proposed_Recommendation-Wealth_Taxes.txt",
       "title": "Mark Fukunaga-Proposed Recommendation-Wealth Taxes"
     },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-11_Dylan_Moore-Statewide_Homeowner_Exemption-Brief-2026-12-07.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": "2026-12-11",
+      "pdf": "data/raw/trc/pdfs/2026-12-11_Dylan_Moore-Statewide_Homeowner_Exemption-Brief-2026-12-07.pdf",
+      "text": "data/raw/trc/extracted/2026-12-11_Dylan_Moore-Statewide_Homeowner_Exemption-Brief-2026-12-07.txt",
+      "title": "Dylan Moore-Statewide Homeowner Exemption Brief"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-11_Estate_Tax_IRC_Conformity_Revenue_Estimate_TRP.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": "2026-12-11",
+      "pdf": "data/raw/trc/pdfs/2026-12-11_Estate_Tax_IRC_Conformity_Revenue_Estimate_TRP.pdf",
+      "text": "data/raw/trc/extracted/2026-12-11_Estate_Tax_IRC_Conformity_Revenue_Estimate_TRP.txt",
+      "title": "Estate Tax IRC Conformity Revenue Estimate from TRP"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-11_Inflation_Indexing_Individual_Income_Tax_Revenue_Estimates_2020-2022_TRC.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": "2026-12-11",
+      "pdf": "data/raw/trc/pdfs/2026-12-11_Inflation_Indexing_Individual_Income_Tax_Revenue_Estimates_2020-2022_TRC.pdf",
+      "text": "data/raw/trc/extracted/2026-12-11_Inflation_Indexing_Individual_Income_Tax_Revenue_Estimates_2020-2022_TRC.txt",
+      "title": "Inflation Indexing for Individual Income Tax Revenue Estimates from 2020-2022 TRC"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-11_Jessica_Enos-Proposed_Recommendation-RPT_Homeowner_Exemption.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": "2026-12-11",
+      "pdf": "data/raw/trc/pdfs/2026-12-11_Jessica_Enos-Proposed_Recommendation-RPT_Homeowner_Exemption.pdf",
+      "text": "data/raw/trc/extracted/2026-12-11_Jessica_Enos-Proposed_Recommendation-RPT_Homeowner_Exemption.txt",
+      "title": "Jessica Enos-Proposed Recommendation-RPT Homeowner Exemption"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-11_Jessica_Enos-Revised_1031_Clawback_Recommendation_TRC_Report.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": "2026-12-11",
+      "pdf": "data/raw/trc/pdfs/2026-12-11_Jessica_Enos-Revised_1031_Clawback_Recommendation_TRC_Report.pdf",
+      "text": "data/raw/trc/extracted/2026-12-11_Jessica_Enos-Revised_1031_Clawback_Recommendation_TRC_Report.txt",
+      "title": "Jessica Enos-Revised 1031 Clawback Recommendation for TRC Report"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-11_Judy_Chock-Revised_Administrative_Recommendations_TRC_Report.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": "2026-12-11",
+      "pdf": "data/raw/trc/pdfs/2026-12-11_Judy_Chock-Revised_Administrative_Recommendations_TRC_Report.pdf",
+      "text": "data/raw/trc/extracted/2026-12-11_Judy_Chock-Revised_Administrative_Recommendations_TRC_Report.txt",
+      "title": "Judy Chock-Revised Administrative Recommendations for TRC Report"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-11_Revenue_Estimates_TRP-EITC_Food-Excise_Tax_Credit_Act_163_SLH_2023_Extension.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": "2026-12-11",
+      "pdf": "data/raw/trc/pdfs/2026-12-11_Revenue_Estimates_TRP-EITC_Food-Excise_Tax_Credit_Act_163_SLH_2023_Extension.pdf",
+      "text": "data/raw/trc/extracted/2026-12-11_Revenue_Estimates_TRP-EITC_Food-Excise_Tax_Credit_Act_163_SLH_2023_Extension.txt",
+      "title": "Revenue Estimates from TRP-EITC and Food-Excise Tax Credit Act 163 SLH 2023 Extension"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-11_TRC_Report-Draft-2026-12-9.pdf": {
+      "doc_type": "minutes_draft",
+      "meeting_date": "2026-12-11",
+      "pdf": "data/raw/trc/pdfs/2026-12-11_TRC_Report-Draft-2026-12-9.pdf",
+      "text": "data/raw/trc/extracted/2026-12-11_TRC_Report-Draft-2026-12-9.txt",
+      "title": "TRC Report Draft 2026-12-9"
+    },
     "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-3-TRC_Report-Draft.pdf": {
       "doc_type": "minutes_draft",
       "meeting_date": null,
@@ -247,6 +303,13 @@
       "doc_type": "presentation",
       "meeting_date": null,
       "title": "Senate Resolution SR19 SD1"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/TRC_Report-Draft-2026-12-15.pdf": {
+      "doc_type": "minutes_draft",
+      "meeting_date": null,
+      "pdf": "data/raw/trc/pdfs/TRC_Report-Draft-2026-12-15.pdf",
+      "text": "data/raw/trc/extracted/TRC_Report-Draft-2026-12-15.txt",
+      "title": "TRC Report Draft 2026-12-15"
     },
     "https://files.hawaii.gov/tax/stats/trc/docs2025/Testimony1_to_Tax_Review_Commission-2026-10-28-Hawaii_Tax_Fairness_Coalition.pdf": {
       "doc_type": "presentation",
@@ -479,17 +542,24 @@
       "meeting_date": "2026-12-04",
       "title": "December 4, 2026 at 2:00 P.M."
     },
-    "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-04_min_draft.pdf": {
-      "doc_type": "minutes_draft",
+    "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-04_min.pdf": {
+      "doc_type": "minutes_final",
       "meeting_date": "2026-12-04",
-      "pdf": "data/raw/trc/pdfs/2026trc12-04_min_draft.pdf",
-      "text": "data/raw/trc/extracted/2026trc12-04_min_draft.txt",
-      "title": "December 4, 2026 Minutes \u2013 Draft"
+      "pdf": "data/raw/trc/pdfs/2026trc12-04_min.pdf",
+      "text": "data/raw/trc/extracted/2026trc12-04_min.txt",
+      "title": "December 4, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-11.pdf": {
       "doc_type": "notice",
       "meeting_date": "2026-12-11",
       "title": "December 11, 2026 at 2:00 P.M."
+    },
+    "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-11_min_draft.pdf": {
+      "doc_type": "minutes_draft",
+      "meeting_date": "2026-12-11",
+      "pdf": "data/raw/trc/pdfs/2026trc12-11_min_draft.pdf",
+      "text": "data/raw/trc/extracted/2026trc12-11_min_draft.txt",
+      "title": "December 11, 2026 Minutes \u2013 Draft"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-16.pdf": {
       "doc_type": "notice",
@@ -571,6 +641,11 @@
       "meeting_date": "2026-09-29",
       "title": "September 29, 2026 VIDEO"
     },
+    "https://youtu.be/MnEpfiA-iBM": {
+      "doc_type": "video",
+      "meeting_date": "2026-12-11",
+      "title": "December 11, 2026 VIDEO"
+    },
     "https://youtu.be/P2oE4v6CyGw": {
       "doc_type": "video",
       "meeting_date": "2026-11-24",
@@ -607,5 +682,5 @@
       "title": "September 1, 2026 VIDEO"
     }
   },
-  "page_last_updated": "December 10, 2026"
+  "page_last_updated": "December 15, 2026"
 }

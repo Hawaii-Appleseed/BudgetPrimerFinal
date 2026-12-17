@@ -1,0 +1,114 @@
+
+===== page 1 =====
+Objective:
+Preserve Hawai‘i’s ability to tax gain that builds up on Hawai‘i property when that property is
+exchanged under IRC §1031 for property in another state. Align Hawai‘i’s treatment of these
+exchanges with that of other states that have adopted a 1031 clawback.
+Recommendation:
+Adopt a 1031 clawback rule, modeled on Montana’s rule, under which gain deferred on the exchange
+of Hawai‘i property for out-of-state replacement property keeps its Hawai‘i source and is taxed when
+the deferral ends. Require an annual information return, modeled on California’s Form FTB 3840,
+until the deferred Hawai‘i gain is recognized.
+Narrative:
+IRC §1031 lets a taxpayer defer federal gain by exchanging real property for like-kind property, and
+most states follow that deferral.1 But a state generally taxes nonresidents only on income sourced to
+that state. If an investor exchanges property in State A for property in State B and later sells the State
+B property in a taxable sale, State A could lose its chance to tax the gain that built up while the
+investor owned property there. A clawback rule closes that gap. The relinquished-property state
+treats the deferred gain as still belonging to it and taxes it when the deferral ends.2
+A clawback works as follows. First, the taxpayer does a §1031 exchange out of State A into
+replacement property in another state. Second, the state tracks the deferred gain from the original
+exchange, often through an annual information return.3 Third, if the replacement property is later sold
+in a taxable transaction, State A taxes the deferred gain as State A-source income, even if the
+taxpayer no longer lives or owns property there.4 Fourth, if the taxpayer exchanges again under §1031,
+the deferral generally continues and no tax is due yet.5
+To illustrate with hypothetical numbers, assume Hawai‘i adopted a 1031 clawback. An investor owns
+a Hawai‘i rental with a $400,000 basis and a $1.5 million value, so $1.1 million of gain is deferred.
+They exchange into a Texas property, then later sell it outright for $1.8 million. The federal gain is $1.4
+million. Hawai‘i would tax the $1.1 million of deferred gain, not the $300,000 of later appreciation,
+which arose in Texas.6
+1 I.R.C. § 1031(a).
+2 MONT. ADMIN. R. 42.2.308(1); OR. REV. STAT. § 317.327(1); CAL. FRANCHISE TAX BD., 2025 INSTRUCTIONS FOR FORM
+FTB 3840, CALIFORNIA LIKE-KIND EXCHANGES 1 (2025) (the source of gain from California property “is preserved
+without regard to when such gain or loss may be recognized”).
+3 CAL. REV. & TAX. CODE §§ 18032(a), 24953(a); OR. REV. STAT. § 317.327(3) (authorizing the Department of
+Revenue to require an annual report on out-of-state replacement property).
+4 MONT. ADMIN. R. 42.2.308(1), (2)(d).
+5 MONT. ADMIN. R. 42.2.308(1) (gain must be reported “if and when the gain is recognized for federal income tax
+purposes”).
+6 This follows the approach of MONT. ADMIN. R. 42.2.308(2)(a), (2)(d) (Examples 1 and 4).
+
+===== page 2 =====
+Similarly, if the original property was not in Hawai‘i, the gain recognized in Hawai‘i would be limited
+to the appreciation of the Hawai‘i property only. Keeping the same facts as in the above example,
+assume the investor originally had a California property with a $400,000 basis and $900,000 value,
+so $500,000 of gain is deferred. They exchanged into a Hawai‘i rental worth the same $900,000 value
+and later exchanged the Hawai‘i property into a Texas property when the value of the Hawai‘i property
+was $1.5 million. The Texas property was later sold outright for $1.8 million. The federal gain is $1.4
+million. Of the $1.4 million, $600,000 of gain would be sourced to Hawai‘i ($1.5 million − $900,000).7
+California, Oregon, Massachusetts, and Montana are the four states consistently named as having
+clawbacks.8 California uses Form FTB 3840, authorized by R&TC §18032 for individuals and §24953
+for corporations.9 Oregon authorizes its Department of Revenue to require an annual report on out-
+of-state replacement property, but California is the only state found that requires an annual filing by
+statute.10 An annual filing is recommended for Hawai‘i because it is easier to track and reminds the
+taxpayer of the clawback. If a taxpayer changes CPAs, the deferred gain could get lost without an
+annual filing requirement.
+Massachusetts takes a different approach through its nonresident withholding rules. For sales or
+exchanges of Massachusetts real estate of $1 million or more closing on or after November 1, 2025,
+the closing agent must file Form NRW and may have to withhold tax on behalf of a nonresident
+seller.11 A nonresident seller doing a §1031 exchange can avoid withholding on the deferred gain by
+stating the amount of deferred gain on a Transferor’s Certification and consenting to Massachusetts
+jurisdiction to collect the tax when the gain is later realized.12 Withholding still applies to any gain
+recognized in the exchange, such as boot. If the exchange later fails, the seller must notify the
+Commissioner in writing within ten days after the §1031 identification and exchange periods end and
+pay the amount that would have been withheld.13
+7 MONT. ADMIN. R. 42.2.308(2) (Montana source income “does not include the gain attributable to the out-of-
+state property that has been deferred from the prior exchange”); ID. 42.2.308(2)(c) (Example 3).
+8 CAL. REV. & TAX. CODE §§ 18032, 24953; OR. REV. STAT. § 317.327; MONT. ADMIN. R. 42.2.308; 830 MASS. CODE
+REGS. 62B.2.4(6)(a).
+9 CAL. REV. & TAX. CODE § 18032(a) (individuals); ID. § 24953(a) (corporations); CAL. FRANCHISE TAX BD., 2025
+INSTRUCTIONS FOR FORM FTB 3840, CALIFORNIA LIKE-KIND EXCHANGES 1 (2025).
+10 OR. REV. STAT. § 317.327(3); CAL. REV. & TAX. CODE §§ 18032(a), 24953(a).
+11 830 MASS. CODE REGS. 62B.2.4; MASS. DEP’T OF REVENUE, Filing and Withholding Rules: Real Estate Sales of $1
+Million or More (updated Mar. 4, 2026), https://www.mass.gov/info-details/filing-and-withholding-rules-real-
+estate-sales-of-1-million-or-more.
+12 830 MASS. CODE REGS. 62B.2.4(6)(a); MASS. DEP’T OF REVENUE, Instructions for Transferor’s Certification pt. 3,
+§ 3, https://www.mass.gov/doc/massachusetts-dor-transferors-certification-instructions/download.
+13 830 MASS. CODE REGS. 62B.2.4(6)(b)–(c); I.R.C. § 1031(a)(3).
+
+===== page 3 =====
+Hawai‘i should follow two specifics of the California form. The annual filing duty continues until the
+deferred gain is recognized, even if the taxpayer otherwise has no Hawai‘i filing requirement.14 It also
+continues when the out-of-state replacement property is itself exchanged again.15
+There are several planning considerations. Taxpayers can keep deferring: another like-kind exchange
+preserves the deferral, and exchanging back into property in the original state resets the issue. There
+is also a risk of double tax. A taxpayer resident in the replacement state may be taxed on the full gain
+there and on the deferred gain by the relinquished-property state. To avoid double taxation of Hawai‘i
+residents, the Commission proposes that gain taxed by another state be eligible for Hawai‘i’s credit
+for taxes paid to other states, whether or not that state has a 1031 clawback provision.16
+For compliance, any 1031 exchange done with Hawai‘i property should trigger a letter to the taxpayer
+informing them of the clawback provisions. California has done something similar for enforcement
+purposes, sending compliance letters to taxpayers it identifies as having or potentially having an FTB
+3840 filing requirement.17 Finally, similar to the federal step-up in basis at the date of death, Hawai‘i
+should adopt the same step-up provisions if the taxpayer owner dies.18
+Of the states with clawback rules, California’s requirement is found mainly in the statute requiring
+the information return, so its rules are laid out largely in the Form FTB 3840 instructions.19 Between
+Oregon and Montana, the Montana rule would be the better model to follow because it is much more
+detailed and easier to follow with its examples.20 Oregon’s statute is shorter and does not include
+examples.21
+14 CAL. FRANCHISE TAX BD., 2025 INSTRUCTIONS FOR FORM FTB 3840, CALIFORNIA LIKE-KIND EXCHANGES 1 (2025)
+(General Information B and C).
+15 See CAL. FRANCHISE TAX BD., 2025 INSTRUCTIONS FOR FORM FTB 3840, CALIFORNIA LIKE-KIND EXCHANGES 1 (2025)
+(Form FTB 3840 must be filed “for each subsequent taxable year, generally until the California sourced
+deferred gain or loss is recognized”).
+16 HAW. REV. STAT. § 235-55.
+17 CAL. FRANCHISE TAX BD., Compliance Effort for FTB 3840, California Like-Kind Exchanges Letters Continues,
+TAX NEWS (Feb. 2021), https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/February-2021/compliance-
+effort-for-FTB-3840-california-like-kind-exchanges-letters-continues.html; CAL. FRANCHISE TAX BD., California
+Like-Kind Exchanges (FTB 3840) Letters, TAX NEWS (July 2020), https://www.ftb.ca.gov/about-
+ftb/newsroom/tax-news/july-2020/like-kind-exchange-letters-ftb-3840.html.
+18 I.R.C. § 1014(a).
+19 CAL. REV. & TAX. CODE §§ 18032, 24953; CAL. FRANCHISE TAX BD., 2025 INSTRUCTIONS FOR FORM FTB 3840,
+CALIFORNIA LIKE-KIND EXCHANGES 1–3 (2025).
+20 MONT. ADMIN. R. 42.2.308(2)(a)–(d).
+21 OR. REV. STAT. § 317.327.

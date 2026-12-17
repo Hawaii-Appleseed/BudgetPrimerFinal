@@ -1,0 +1,110 @@
+
+===== page 1 =====
+A $500,000 homeowner exemption in a statewide property tax,
+paid for by a higher rate on non-owner homes above $2 million
+Dylan T. Moore, UHERO · December 7, 2026
+The question
+For a $500,000 exemption for owner-occupied homes to be revenue neutral, what would the rate on
+non-owner-occupied homes over $2 million have to be? We answer it for a new statewide residential
+property levy of the kind discussed in the report, leaving county property tax codes unchanged. (The
+same question for each county’s own tax code can be answered separately.)
+Two starting points and an alternative
+We start from two uniform statewide levies on every residential property, with no exemptions: $1 per
+$1,000 of assessed value, raising about $454.0M a year, and $3 per $1,000, raising about $1,299M
+a year.
+From either starting point, the alternative code exempts the first $500,000 of each owner-occupied
+home and charges a higher rate on the part of a non-owner-occupied home’s value above $2 million
+(so there is no jump in tax at the threshold), set so the levy raises the same amount. Owner-occupied
+means a home with a county homeowner exemption; non-owner-occupied means every other resi-
+dential property, including rentals and condominium units, defined the same way in all four counties.
+Hotels, timeshares and condo-hotel units are left out. A state property levy would require a constitu-
+tional amendment (Haw. Const. art. VIII, §3).
+The answer
+The rate on non-owner value above $2 million needs to be roughly four times the starting rate
+to offset the cost of the exemption.
+• Starting from $1 per $1,000: the exemption costs $113.3M a year, and the rate above $2 million
+must be about $3.92 per $1,000.
+• Starting from $3 per $1,000: the exemption costs $340.0M a year, and the rate above $2 million
+must be about $13.68 per $1,000 (a little over four times).
+Table 1. Main results, per year
+Starting from $1 Starting from $3
+per $1,000 per $1,000
+Rate needed on non-owner value above $2 million, per $1,000 $3.92 $13.68
+Revenue of the uniform levy $454.0M $1,298.7M
+Cost of the $500,000 owner-occupied exemption $113.3M $340.0M
+Non-owner homes worth more than $2 million (total value) 14,769 ($68.2B) 13,693 ($58.9B)
+Value change, non-owner homes above $2 million (median) −1.9% −5.4%
+Value change, exempt owner-occupied homes (median) +1.5% +4.5%
+Note: The rates allow for the higher rate lowering the value of the homes it falls on, which shrinks its own base because
+counties reassess every year. Value changes are compared with the uniform levy; properties keep their classification. Source:
+UHERO calculations with parcel-level county assessment rolls (2025) under fiscal year 2027 rules.
+1
+
+===== page 2 =====
+UHERO · Statewide property tax: a $500,000 homeowner exemption December 7, 2026
+A smaller exemption or a lower threshold needs a smaller increase. Figure 1 shows the rate needed
+above the threshold for other combinations, starting from $1 per $1,000; starting from $3, the rates
+are roughly three times as high.
+Figure 1. Rate needed above the threshold, per $1,000, starting from $1 per $1,000
+Who gains and who pays
+An owner-occupied home saves up to $500 a year starting from $1 per $1,000, and up to $1,500
+starting from $3. The higher rate falls on high-value non-owner homes, which are more concentrated
+outside Oʻahu. Starting from $1 per $1,000, Honolulu receives $40.6M more in exemptions than
+it pays in the higher rate, while Maui pays $24.8M, Hawaiʻi County $11.8M and Kauaʻi $4.1M net.
+Starting from $3, the amounts are roughly three times as large (Table 2).
+Table 2. Who receives and who pays, by county, per year
+Exemption Net, starting from Net, starting from
+County received Higher rate paid $1 $3
+Honolulu $77.4M $35.6M gains $40.6M gains $120.3M
+Maui $13.3M $38.5M pays $24.8M pays $72.4M
+Hawaiʻi County $16.0M $28.0M pays $11.8M pays $36.5M
+Kauaʻi $6.6M $10.8M pays $4.1M pays $11.4M
+Note: Exemption received and higher rate paid are starting from $1 per $1,000. Source: UHERO calculations.
+Different possible scenarios
+Switching classifications. Our main estimates assume properties keep their classification when the
+tax changes. In practice some owners would respond, for example by living in a property they now
+rent out or by claiming an exemption they had not claimed before. UHERO developed a model of
+this based on historical patterns of behavior in Hawaiʻi property tax classifications following property
+tax rate changes. Such patterns may not be a perfect guide to future behavior, so these numbers are
+more uncertain. Nonetheless, some such switches will almost certainly occur, and the model gives a
+reasonable expectation of how many:
+• Starting from $1 per $1,000: about 3,340 homes switch; the rate above $2 million rises to about
+2
+
+===== page 3 =====
+UHERO · Statewide property tax: a $500,000 homeowner exemption December 7, 2026
+$4.07, and counties lose a further $14.1M a year in their own exemptions.
+• Starting from $3 per $1,000: about 10,290 homes switch; the rate rises to about $15.69, and
+counties lose a further $56.5M a year.
+How buyers value future taxes. How much property values change depends on how much buyers
+discount future tax payments relative to money today. Our benchmark assumes future payments are
+discounted by about 2.8 percent a year. With heavier discounting (3.85 percent a year) values respond
+less and the required rate is slightly lower; if values did not respond at all, it would be lower still.
+If short-term rentals paid only the starting rate, other non-owner homes would need a higher rate.
+Table 3 lays out all of these scenarios.
+Table 3. Alternative scenarios: rate needed on non-owner value above $2 million, per $1,000
+Starting from $1 Starting from $3
+Scenario per $1,000 per $1,000
+Main estimate (values respond, 2.8 percent discount, no switching) $3.92 $13.68
+Properties switch classification (estimated from historical behavior; $4.07 $15.69
+more uncertain) ($3.91–$4.26) ($14.25–$18.47)
+Future taxes discounted more heavily (3.85 percent) $3.86 $12.97
+Property values do not respond $3.66 $10.99
+Short-term rentals pay only the starting rate $4.52 $16.33
+Note: Ranges for switching reflect uncertainty in the estimated switching response. Source: UHERO calculations with parcel-
+level county assessment rolls and the UHERO Hawaiʻi property tax model.
+Effects on county property taxes
+Lower property values also reduce what the counties collect at their own rates. Any state levy does
+this, and the alternative code adds a little more, mostly in Maui and Hawaiʻi County. Starting from
+$1 per $1,000, county revenue falls by $58.7M a year under the uniform levy and $74.0M under the
+alternative code; starting from $3, by $167.3M and $211.5M (Table 4).
+Table 4. Change in county property tax revenue, per year
+Uniform levy, from Alternative code, Uniform levy, from Alternative code,
+County $1 from $1 $3 from $3
+Honolulu −$33.7M −$32.6M −$95.1M −$91.1M
+Maui −$12.5M −$22.0M −$35.9M −$63.6M
+Hawaiʻi County −$8.8M −$14.1M −$25.5M −$41.4M
+Kauaʻi −$3.8M −$5.4M −$10.8M −$15.4M
+All counties −$58.7M −$74.0M −$167.3M −$211.5M
+Note: County rates and exemptions unchanged; the changes come from lower assessed values. Source: UHERO calculations.
+3

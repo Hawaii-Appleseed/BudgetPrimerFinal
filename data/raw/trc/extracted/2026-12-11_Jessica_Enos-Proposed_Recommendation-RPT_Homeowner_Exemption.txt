@@ -1,0 +1,88 @@
+
+===== page 1 =====
+Objective:
+Lower property taxes for Hawai‘i’s resident homeowners by exempting the first $500,000 of value of
+every owner-occupied home. Pay for the exemption with a higher rate on the value of non-owner-
+occupied homes above $2,000,000, so that the change is revenue neutral.
+Recommendation:
+If a statewide residential property levy is adopted, exempt the first $500,000 of assessed value of
+each owner-occupied home. Apply a higher rate to the portion of a non-owner-occupied residential
+property’s value above $2,000,000, set so the levy raises the same revenue as a uniform rate. Under
+UHERO’s estimates, that rate is about $3.92 per $1,000 if the levy starts at $1 per $1,000, or about
+$13.68 if it starts at $3.
+Narrative:
+Currently, Hawai‘i’s real property tax is levied only by the counties, and each county sets its own
+homeowner exemption.1 The City and County of Honolulu exempts $120,000 of an owner-occupied
+home’s value ($160,000 for owners 65 and older), rising to $140,000 and $180,000 in July 2027.2 The
+other counties exempt more: $300,000 in Maui County, $220,000 to $260,000 on Kaua‘i, and $50,000
+to $110,000 in Hawai‘i County, depending on the owner’s age.3
+Small increases to the exemption deliver little relief. Honolulu’s most recent $20,000 increase was
+estimated to cost about $5.1 million a year and save a qualifying homeowner only about $70 a year.4
+A $500,000 exemption would save an owner-occupied home up to $500 a year under a statewide levy
+of $1 per $1,000 of assessed value, and up to $1,500 under a levy of $3 per $1,000.5 Because the
+exemption applies only to a home its owner occupies as a principal residence, the relief goes to
+Hawai‘i residents rather than to investors and second-home owners.6
+1 HAW. CONST. art. VIII, § 3.
+2 REV. ORDINANCES OF HONOLULU § 8-10.3 (2021), amended by Honolulu, Haw., Ordinance 25-43 (2025); City &
+County of Honolulu, Real Property Assessment Division, Home Exemption,
+https://realproperty.honolulu.gov/tax-relief-and-forms/exemptions/home-exemption/ (last visited Dec. 11,
+2026).
+3 County of Maui, Real Property Tax FAQ, https://www.mauicounty.gov/FAQ.aspx?QID=900 (last visited Dec.
+11, 2026); County of Kaua‘i, Understanding Real Property Taxes (Jan. 22, 2026),
+https://www.kauai.gov/files/assets/public/v/2/finance/rpa/2027-tax-relief-exemption-forms/understanding-
+rptaxes_1.22.2026.1aa.pdf; AARP Foundation, Property Tax Relief: Hawai‘i,
+https://my.aarpfoundation.org/property-taxes/taxpayer-states/hawaii/ (last visited Dec. 11, 2026) (Hawai‘i
+County amounts).
+4 Hawai‘i Public Radio, Honolulu Considers Expanding Residential Property Tax Exemptions (July 23, 2025),
+https://www.hawaiipublicradio.org/local-news/2025-07-23/honolulu-considers-expanding-residential-
+property-tax-exemptions.
+5 DYLAN T. MOORE, UNIVERSITY OF HAWAI‘I ECONOMIC RESEARCH ORGANIZATION, A $500,000 HOMEOWNER EXEMPTION IN
+A STATEWIDE PROPERTY TAX, PAID FOR BY A HIGHER RATE ON NON-OWNER HOMES ABOVE $2 MILLION 2 (Dec. 7, 2026).
+6 REV. ORDINANCES OF HONOLULU § 8-10.3 (2021) (exemption limited to property the owner occupies as a
+principal home).
+
+===== page 2 =====
+The counties already use this principle. Each one taxes high-value homes without a homeowner
+exemption at higher rates than owner-occupied homes, and Kaua‘i and Hawai‘i County start their top
+non-owner tiers at $2 million, the same line used here.7
+The University of Hawai‘i Economic Research Organization (UHERO) estimated the rate needed to
+pay for the exemption under a new statewide residential levy, using parcel-level county assessment
+rolls.8 Starting from a uniform levy of $1 per $1,000, which raises about $454.0 million a year, the
+$500,000 exemption costs $113.3 million, and the rate on non-owner value above $2 million must be
+about $3.92 per $1,000. Starting from $3 per $1,000, which raises about $1,298.7 million, the
+exemption costs $340.0 million and the rate must be about $13.68.9 In both cases the offset rate is
+roughly four times the starting rate, and it falls on about 14,000 homes. Because the higher rate
+applies only to value above $2 million, there is no jump in tax at the threshold.10 A smaller exemption
+or a lower threshold would need a smaller increase: with a $250,000 exemption, for example, the rate
+above $2 million would be about $2.51 per $1,000.11
+The proposal benefits O‘ahu homeowners most. Starting from $1 per $1,000, Honolulu receives
+$40.6 million more in exemptions than it pays in the higher rate, while Maui pays $24.8 million,
+Hawai‘i County $11.8 million, and Kaua‘i $4.1 million net, because high-value non-owner homes are
+concentrated outside O‘ahu.12 UHERO also estimates that the median exempt owner-occupied
+home would rise in value by 1.5 percent, and the median non-owner home above $2 million would
+fall by 1.9 percent, compared with a uniform levy.13
+Some owners would respond to the change, for example by moving into a home they now rent out or
+by claiming an exemption they had not claimed before. UHERO estimates that about 3,340 homes
+would switch classification, which would raise the required rate to about $4.07 per $1,000 (a range
+of $3.91 to $4.26) and cost the counties a further $14.1 million a year as more homes claim their own
+exemptions. If buyers discounted future taxes more heavily, the required rate would be slightly lower,
+about $3.86. If short-term rentals paid only the starting rate, the rate on other non-owner homes
+would need to be about $4.52.14 Lower property values would also reduce county property tax
+collections by about $74.0 million a year, compared with $58.7 million under a uniform levy of the
+same size.15
+7 See City & County of Honolulu, Real Property Tax Rates by County, Tax Year July 1, 2026 to June 30, 2027,
+https://realproperty.honolulu.gov/media/b3pcwo2o/state-report-fy27-final_tax-rates.pdf.
+8 MOORE, supra note 5, at 1.
+9 Id. at 1 tbl. 1.
+10 Id. at 1.
+11 MOORE, supra note 5, at 2 fig. 1.
+12 Id. at 2 tbl. 2.
+13 Id. at 1 tbl. 1.
+14 Id. at 2–3 tbl. 3.
+15 Id. at 3 tbl. 4.
+
+===== page 3 =====
+A statewide levy would require a constitutional amendment, since the Hawai‘i Constitution reserves
+the real property tax to the counties.16 The recommendation is revenue neutral by design: the higher
+rate on non-owner value above $2 million is set to replace the full cost of the $500,000 exemption.
+16 HAW. CONST. art. VIII, § 3; MOORE, supra note 5, at 1.

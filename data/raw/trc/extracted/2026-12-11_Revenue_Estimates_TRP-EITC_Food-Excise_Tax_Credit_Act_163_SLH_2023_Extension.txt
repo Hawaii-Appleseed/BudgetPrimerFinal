@@ -1,0 +1,54 @@
+
+===== page 1 =====
+Refundable Food/Excise Tax Credit (Section 235-55.85(b))
+Act 163, SLH 2023 changes to food/excise tax credit effective TY2023 is supposed to sunset at the end of TY2027
+but this proposal extends it and makes it permanent.
+Act 163 doubled the amount of the food/excise tax credit and increased the AGI limits by $10,000 in all income brackets.
+Expected Loss
+Estimated Total Revenue Impact ($ Millions)
+FY2027 FY2028 FY2029 FY2030 FY2031 FY2032
+Refundable Food/Excise Tax Credit Act 163 Extension 0.0 -51.0 -49.3 -47.6 -46.0 -44.4
+Earned Income Tax Credit (Section 235-75(a))
+Act 163, SLH 2023 change to the EITC (from 20% to 40%) effective TY2023 was supposed to sunset at the end of TY2027
+but this proposal extends it and makes it permanent.
+Expected Loss
+Estimated Total Revenue Impact ($ Millions)
+FY2027 FY2028 FY2029 FY2030 FY2031 FY2032
+Earned Income Tax Credit Act 163 Extension (Keep 40% of Fed) 0.0 -42.9 -43.8 -44.8 -45.8 -46.8
+
+--- page 1 table 1 ---
+ | FY2027 | FY2028 | FY2029 | FY2030 | FY2031 | FY2032
+Refundable Food/Excise Tax Credit Act 163 Extension | 0.0 | -51.0 | -49.3 | -47.6 | -46.0 | -44.4
+
+--- page 1 table 2 ---
+ | FY2027 | FY2028 | FY2029 | FY2030 | FY2031 | FY2032
+Earned Income Tax Credit Act 163 Extension (Keep 40% of Fed) | 0.0 | -42.9 | -43.8 | -44.8 | -45.8 | -46.8
+
+===== page 2 =====
+ILLUSTRATING BENEFITS OF ACT 163, SLH 2023 (GAP I) FOR WORKING FAMILIES
+DOLLAR AMOUNTS OF TAX CREDITS CLAIMED BY INDIVIDUALS
+BY TYPE OF CREDIT AND INCOME CLASS* - 2023 (in $ Millions)
+INCOME CLASS*
+Less than $10,000 to $30,000 to $60,000 to $100,000 to $200,000
+Type of Credit ALL
+$10,000 $29,999 $59,999 $99,999 $199,999 or more
+Refundable Food/Excise Tax Credit-2023 $64 $23 $25 $15 $0 $0 $0
+Refundable Food/Excise Tax Credit-2022 $25 $11 $10 $4 $0 $0 $0
+Benefit $39 $12 $16 $11 $0 $0 $0
+Earned Income Tax Credit-2023 $77 $7 $43 $26 $1 $0 $0
+Earned Income Tax Credit-2022 $20 $0 $8 $11 $0 $0 $0
+Benefit $57 $7 $35 $15 $0 $0 $0
+Tax Credit for Child and Dependent Care Expenses-2023 $15 $0 $1 $2 $2 $5 $4
+Tax Credit for Child and Dependent Care Expenses-2022 $6 $0 $1 $1 $1 $2 $1
+Benefit $8 $0 $0 $1 $1 $3 $3
+TOTAL-2023 $156 $30 $69 $43 $3 $6 $4
+TOTAL-2022 $51 $12 $18 $16 $2 $3 $1
+Benefit $105 $19 $51 $27 $2 $3 $3
+* Income class is measured using Hawaii AGI for Form N-11 (residents) and total AGI for Form N-15 (nonresidents/part-year residents).
+
+--- page 2 table 1 ---
+ALL
+$64 $25 $39
+$77 $20 $57
+$15 $6 $8
+$156 $51 $105
