@@ -1,0 +1,277 @@
+program	name	what it does	request page	perm fy28	temp fy28	perm fy29	temp fy29
+AGR101	Financial Assistance for Agriculture	Makes loans to farmers, food manufacturers and aquaculture businesses.	17	9	0	9	0
+AGR122	Plant Pest and Disease Control	Keeps harmful insects, diseases, animals and other pests out of Hawaiʻi and controls the ones that get in.	22	153	0	153	0
+AGR131	Rabies Quarantine	Keeps rabies out of Hawaiʻi by checking and quarantining imported cats and dogs.	27	32.32	0	32.32	0
+AGR132	Animal Disease Control	Prevents and responds to diseases in livestock and poultry.	31	27.68	1	27.68	1
+AGR141	Agricultural Resource Management	Manages irrigation water, farmland, and processing and slaughter facilities.	47	40	0	40	0
+AGR151	Quality and Price Assurance	Checks the quality of farm products, licenses dealers, and controls milk prices and quotas.	37	23.5	0	23.5	0
+AGR153	Aquaculture Development	Helps aquaculture businesses with permits, disease, marketing and startup.	56	7	0	7	0
+AGR171	Agricultural Development and Marketing	Helps farmers find markets and increases local food production.	42	13	0	13	0
+AGR192	General Administration for Agriculture	Leadership, policy and staff support for the Department of Agriculture and Biosecurity.	51	35	0	35	0
+AGR812	Measurement Standards	Checks scales, pumps, prices and labels so that buyers and sellers get what they paid for.	69	10	0	10	0
+AGR846	Pesticides	Makes sure pesticides are used safely.	62	39	3	39	3
+AGS101	Accounting System Development and Maintenance	Runs the state’s accounting and reporting systems.	48	22	0	22	0
+AGS102	Expenditure Examination	Checks that state payments are legal and go out on time.	52	18	0	18	0
+AGS103	Recording and Reporting	Records and reports the state’s financial transactions.	55	13	0	13	0
+AGS104	Internal Post Audit	Audits state agencies’ financial controls.	58	7	3	7	3
+AGS105	Enforcement of Information Practices	Helps the public get government records and access to public meetings.	30	10.5	0	10.5	0
+AGS111	Archives: Records Management	Preserves the state’s historic records and makes them available to the public.	68	23	3	23	3
+AGS131	Enterprise Technology Services	Provides computer and telecommunication services for state agencies.	63	182	0	182	0
+AGS203	State Risk Management and Insurance Administration	Insures the state against major losses.	78	5	0	5	0
+AGS211	Land Survey	Surveys public and private land.	81	10	0	10	0
+AGS221	Public Works: Planning, Design, and Construction	Plans, designs and builds state facilities.	91	93	0	93	0
+AGS223	Office Leasing	Leases private office space for state agencies.	85	8	0	8	0
+AGS231	Central Services: Custodial Services	Cleans and runs state office buildings, and pays their utilities.	95	127	1	127	1
+AGS232	Central Services: Grounds Maintenance	Takes care of the grounds, trees and trash pickup at state buildings.	99	32	0	32	0
+AGS233	Central Services: Building Repairs and Alterations	Repairs and maintains public buildings, libraries and health centers.	102	33	0	33	0
+AGS234	Central Services: Cemetery Management Office	Takes care of state cemeteries and their records.	105	2	0	2	0
+AGS240	State Procurement	Sets the rules for how state and county governments buy goods, services and construction.	112	25	1	25	1
+AGS244	Surplus Property Management	Transfers and disposes of surplus state and federal property.	117	5	0	5	0
+AGS251	Automotive Management: Motor Pool	Runs the state’s motor pool of vehicles.	123	13	0	13	0
+AGS252	Automotive Management: Parking Control	Runs and maintains parking on state land.	126	27	0	27	0
+AGS807	School Repair and Maintenance, Neighbor Island Districts	Repairs and maintains public schools on the neighbor islands.	21	91	0	91	0
+AGS820	Hawaiʻi Broadband and Digital Equity Office	Coordinates the expansion of affordable high-speed internet across the state.	15	0	3	0	3
+AGS871	Campaign Spending Commission	Tracks campaign contributions and spending, and runs the public funding program for candidates.	38	7	0	7	0
+AGS879	Office of Elections	Runs state elections and encourages people to register and vote.	42	17	4	17	4
+AGS891	Enhanced 911 Board	Collects the 911 surcharge on wireless phones and pays for 911 call center equipment.	73	2	0	2	0
+AGS892	State Building Code Council	Supports the council that sets the state building code.	108	2	0	2	0
+AGS901	General Administrative Services	Leadership, budget and staff support for the Department of Accounting and General Services.	129	55	8	55	8
+ATG100	Legal Services	Gives legal advice to the state, represents it in court and enforces state law.	35	493.28	44.5	493.28	44.5
+ATG103	Hawaiʻi Correctional System Oversight Commission	Independent commission that oversees the state’s correctional system.	21	9	0	9	0
+ATG105	Law Enforcement Standards Board	Sets standards for law enforcement officers and certifies them.	25	6	0	6	0
+ATG231	State Criminal Justice Information and Identification	Keeps criminal history records and the state’s fingerprint identification system.	29	48	0	48	0
+ATG500	Child Support Enforcement Services	Sets, collects and pays out child support.	14	205	1	205	1
+BED100	Strategic Marketing and Support	Helps new and growing businesses in industries the state is targeting.	16	11	1	11	1
+BED101	Office of International Affairs	Promotes trade, investment and business ties with other countries.	20	0	0	0	0
+BED105	Creative Industries Division	Supports the film, media, music, design and fashion industries.	23	14	1	14	1
+BED107	Foreign Trade Zone	Runs the foreign trade zone, which helps businesses that import and export goods.	27	16	0	16	0
+BED113	Hawaiʻi Tourism Authority: Administration and Governance	The Hawaiʻi Tourism Authority, which markets Hawaiʻi and manages tourism’s effects on residents.	36	36	0	37	0
+BED120	Hawaiʻi State Energy Office	Plans the state’s move to clean energy, clean transportation and energy efficiency.	63	1	29	1	29
+BED130	Economic Planning and Research	Forecasts Hawaiʻi’s economy and publishes state data.	108	26.5	5	26.5	5
+BED138	Hawaiʻi Green Infrastructure Authority	Lends money for clean energy to households and businesses that have trouble getting loans.	75	0	9	0	9
+BED142	General Support for Economic Development	Leadership, budget and staff support for the business and economic development department.	31	38	6	38	6
+BED143	Hawaiʻi Technology Development Corporation	Supports technology companies, startups and research.	67	8	13	8	13
+BED144	Statewide Planning and Coordination	Does long-range planning for the state, including land use, coasts and transit areas.	103	31	16	31	16
+BED146	Natural Energy Laboratory of Hawaiʻi Authority	Runs a research and technology park for ocean science and energy.	71	0	17	0	17
+BED150	Hawaiʻi Community Development Authority	Plans and redevelops community districts such as Kakaʻako and Kalaeloa.	79	18	1	18	1
+BED160	Hawaiʻi Housing Finance and Development Corporation	Finances affordable rental and for-sale housing, and helps with mortgages and down payments.	5	21	47	21	47
+BED170	Agribusiness Development and Research	Develops farmland, water systems and facilities for agriculture.	58	16	6	16	6
+BED180	Spectator Events and Shows: Aloha Stadium	The Aloha Stadium program, for spectator events and shows.	97	16	0	16	0
+BED185	Office of Community Culture, Arts, and Innovation	Uses arts and culture projects to improve public spaces.	89	1	0	1	0
+BED190	State Foundation on Culture and the Arts	Supports culture and the arts, including the King Kamehameha celebrations.	92	22	0	22	0
+BUF101	Departmental Administration and Budget Division	Prepares and manages the state budget. It also holds the Mass Transit Special Fund.	44	58	0	58	0
+BUF102	Collective Bargaining Statewide	Holds money for pay raises that state workers win in bargaining.	48	0	0	0	0
+BUF103	Vacation Payout, Statewide	Pays out unused vacation for people who leave state jobs.	51	0	0	0	0
+BUF115	Financial Administration	Manages the state’s cash, bonds and financial policies.	56	27	0	27	0
+BUF141	Employees’ Retirement System	Runs pensions for retired state and county workers.	65	118	0	118	0
+BUF143	Hawaiʻi Employer-Union Trust Fund	Runs health and life insurance for state and county workers and retirees.	69	64	0	64	0
+BUF151	Office of the Public Defender	Represents people in court who cannot afford a lawyer.	37	136.5	0	136.5	0
+BUF721	Debt Service Payments: State	Pays principal and interest on the state’s bonds, except for schools and the University of Hawaiʻi.	60	0	0	0	0
+BUF725	Debt Service Payments: Public Schools	Pays principal and interest on bonds for public school construction.	21	0	0	0	0
+BUF728	Debt Service Payments: University of Hawaiʻi	Pays principal and interest on bonds for University of Hawaiʻi construction.	32	0	0	0	0
+BUF741	Retirement Benefits: State	Pays the state’s share of pensions, Social Security and Medicare for state workers outside the schools and the university.	74	0	0	0	0
+BUF745	Retirement Benefits: Public Schools	Pays the state’s share of pensions, Social Security and Medicare for public school workers.	15	0	0	0	0
+BUF748	Retirement Benefits: University of Hawaiʻi	Pays the state’s share of pensions, Social Security and Medicare for university workers.	26	0	0	0	0
+BUF761	Health Premium Payments: State	Pays the state’s share of health premiums for state workers outside the schools and the university.	77	0	0	0	0
+BUF762	Health Premium Payments, Annual Required Contribution	Sets money aside now for the future cost of retirees’ health benefits.	80	0	0	0	0
+BUF765	Health Premium Payments: Public Schools	Pays the state’s share of health premiums for public school workers.	18	0	0	0	0
+BUF768	Health Premium Payments: University of Hawaiʻi	Pays the state’s share of health premiums for university workers.	29	0	0	0	0
+CCA102	Cable Television	Issues cable franchises, enforces cable rules and supports public access channels.	15	6	0	6	0
+CCA103	Consumer Advocate for Communication, Utilities, and Transportation Services	Speaks for consumers when utilities and transportation companies want to change rates.	19	25	0	25	0
+CCA104	Financial Services Regulation	Regulates state-licensed banks, lenders, mortgage companies and money transmitters.	23	43	0	43	0
+CCA105	Professional and Vocational Licensing	Licenses professionals and trades, from nurses to contractors.	27	80	15	80	15
+CCA106	Insurance Regulatory Services	Regulates insurance companies and their rates.	31	95	0	95	0
+CCA107	Post-Secondary Education Authorization	Authorizes colleges and other degree-granting schools.	36	1	0	1	0
+CCA110	Office of Consumer Protection	Investigates and stops unfair or deceptive business practices.	45	22	1	22	1
+CCA111	Business Registration and Securities Regulation	Registers businesses and enforces securities laws.	49	77	0	77	0
+CCA112	Regulated Industries Complaints Office	Investigates complaints about licensed professionals and unlicensed work.	53	66	1	66	1
+CCA191	General Support	Leadership, budget and staff support for the consumer affairs department.	56	54	1	54	1
+CCA901	Public Utilities Commission	The Public Utilities Commission, which regulates utility rates and service.	40	69	0	69	0
+DEF110	Amelioration of Physical Disasters	Leadership, budget and staff support for the Department of Defense.	29	124	3	124	3
+DEF112	Services to Veterans	Provides services, counseling and burials for veterans.	15	28	0	28	0
+DEF114	Hawaiʻi National Guard Youth Challenge Academy	Residential program for teenagers who left high school.	5	0	54	0	54
+DEF116	Hawaiʻi Army and Air National Guard	Trains and equips the Hawaiʻi Army and Air National Guard.	33	119	24	119	24
+DEF118	Hawaiʻi Emergency Management Agency	Prepares for and responds to hurricanes, fires, tsunamis and other disasters.	38	49	152	49	152
+EDN100	School-Based Budgeting	Teachers, staff and supplies in public school classrooms.	24	12410.8	680.25	12410.8	680.25
+EDN150	Special Education and Student Support Services	Special education, counseling, and behavioral and health support for students.	29	5401.5	1263.25	5401.5	1263.25
+EDN200	Instructional Support	Curriculum, testing, and coaching for teachers and schools.	34	432	49	464	49
+EDN300	State Administration	The central offices of the Department of Education.	39	430	7	430	7
+EDN400	School Support	School meals, buses, utilities, computer systems, repairs and construction.	45	1616	105.5	1616	105.5
+EDN407	Public Libraries	Runs the state’s 51 public libraries.	71	567.5	0	570.5	0
+EDN450	School Facilities Authority	Plans and builds new schools, preschool classrooms and housing for educators.	51	12	0	12	0
+EDN500	School Community Services	Classes for adults, including high school equivalency.	55	42	8	42	8
+EDN600	Charter Schools	Per pupil funding for public charter schools.	60	0	0	0	0
+EDN612	Charter Schools Commission and Administration	Authorizes and oversees public charter schools.	63	88	0	88	0
+EDN700	Early Learning	Public preschool and other early learning programs.	66	334	3	334	3
+GOV100	Office of the Governor	The Governor’s office.	14	24	23	24	23
+HHL602	Planning and Development for Hawaiian Homesteads	Develops homestead lots and manages Hawaiian home lands.	18	4	11	4	11
+HHL625	Administration and Operating Support	Staff and operations of the Department of Hawaiian Home Lands.	22	200	0	200	0
+HMS202	Aged, Blind and Disabled Payments	Cash assistance for people who are aged, blind or disabled and do not get federal benefits.	54	0	0	0	0
+HMS204	General Assistance Payments	Cash assistance for people with temporary disabilities who do not get federal benefits.	58	0	0	0	0
+HMS206	Federal Assistance Payments	Helps low-income households pay their utility bills.	62	0	0	0	0
+HMS211	Cash Support for Families: Self-Sufficiency	Cash assistance for low-income families with children.	66	0	0	0	0
+HMS220	Rental Housing Services	Runs and repairs public housing.	71	213	4.5	213	4.5
+HMS222	Rental Assistance Services	Helps low-income families and kūpuna pay rent for private housing.	79	37	1	37	1
+HMS224	Homeless Services	Shelters, outreach and housing help for people experiencing homelessness.	83	11	0	11	0
+HMS229	Hawaiʻi Public Housing Authority Administration	Leadership and staff support for the Hawaiʻi Public Housing Authority.	75	121	50	121	50
+HMS234	State-Funded SNAP Payments	Pays the state’s share of SNAP food benefits.	109	0	0	0	0
+HMS236	Case Management for Self-Sufficiency	Staff who decide who qualifies for food, cash and medical assistance.	96	514	0	514	0
+HMS237	Employment and Training	Job training and placement for people who get SNAP.	104	0	0	0	0
+HMS238	Disability Determination	Decides federal disability benefit claims.	101	49	0	49	0
+HMS301	Child Protective Services	Investigates child abuse and neglect, and provides services for children and families.	23	389.5	0	389.5	0
+HMS302	General Support for Child Care	Licenses child care providers and helps families find care.	27	77	0	77	0
+HMS303	Child Protective Services Payments	Payments to foster and adoptive families and guardians.	31	0	0	0	0
+HMS305	Cash Support for Child Care	Helps low-income working families pay for child care.	35	0	0	0	0
+HMS401	Health Care Payments	Pays for medical and long-term care for people covered by Med-QUEST, the state’s Medicaid program.	91	0	0	0	0
+HMS501	In-Community Youth Programs	Programs that keep young people out of the justice system.	40	20	1.5	20	1.5
+HMS503	Hawaiʻi Youth Correctional Facility	Runs the state’s youth correctional facility.	44	89	0	89	0
+HMS555	Office of Wellness and Resilience	Office that brings trauma-informed care into state services.	132	12	0	12	0
+HMS601	Adult Protective and Community Services	Protects vulnerable adults and provides services in their homes and communities.	48	76.5	3	76.5	3
+HMS605	Community-Based Residential and Medicaid Facility Support	Helps low-income kūpuna and people with disabilities pay for care homes and other residential care.	88	0	0	0	0
+HMS777	Office on Homelessness and Housing Solutions	Coordinates the state’s response to homelessness, including kauhale and ʻOhana Zones.	128	12	0	12	0
+HMS802	Vocational Rehabilitation	Job training and support for people with disabilities.	15	112	2	112	2
+HMS888	Commission on the Status of Women	State commission on the status of women.	138	1	1	1	1
+HMS901	General Support for Social Services	Leadership and staff support for social services programs.	124	43	0	43	0
+HMS902	General Support for Health Care Payments	Staff and computer systems that run Med-QUEST, the state’s Medicaid program.	112	283.5	28	283.5	28
+HMS903	General Support for Self-Sufficiency Services	Contracts and computer systems for food, cash, job and child care assistance.	116	98	0	98	0
+HMS904	General Administration: Human Services	Leadership, budget and technology support for the Department of Human Services.	120	184	5	184	5
+HRD102	Workforce Attraction, Selection, Classification, and Effectiveness	Recruits, classifies and supports the state’s workforce.	14	99	0	99	0
+HRD191	Supporting Services: Human Resources Development	Leadership and staff support for the Department of Human Resources Development.	19	12	0	12	0
+HTH100	Communicable Disease and Public Health Nursing	Prevents and treats tuberculosis, HIV and other communicable diseases, and provides public health nursing.	36	250.87	46.5	250.87	46.5
+HTH131	Disease Outbreak Control	Tracks and responds to disease outbreaks, and runs vaccine programs.	41	49	30.5	49	30.5
+HTH210	Hawaiʻi Health Systems Corporation: Corporate Office	Central office of the Hawaiʻi Health Systems Corporation, which runs public hospitals.	66	54.5	0	54.5	0
+HTH211	Kahuku Hospital	State support for Kahuku Medical Center on Oʻahu’s North Shore.	70	0	0	0	0
+HTH212	Hawaiʻi Health Systems Corporation: Regions	State support for public hospitals on the neighbor islands.	75	2337.85	0	2337.85	0
+HTH213	Alii Community Care	Assisted living services in Maui County.	79	0	0	0	0
+HTH214	Maui Health System	State support for Maui Memorial Medical Center, Kula Hospital and Lānaʻi Community Hospital.	82	0	0	0	0
+HTH215	Hawaiʻi Health Systems Corporation: Oʻahu Region	State support for the public long-term care hospitals on Oʻahu.	85	439	0	439	0
+HTH420	Adult Mental Health: Outpatient	Community mental health services for adults, including crisis care and housing.	91	334	43.5	334	43.5
+HTH430	Adult Mental Health: Inpatient	Runs the Hawaiʻi State Hospital for people who need inpatient psychiatric care.	95	854	20	854	20
+HTH440	Alcohol and Drug Abuse Division	Prevents and treats alcohol and drug use disorders.	99	33	7	33	7
+HTH460	Child and Adolescent Mental Health	Intensive mental health services for children and teenagers.	103	196.5	12	196.5	12
+HTH495	Behavioral Health Administration	Leadership and staff support for behavioral health programs.	111	5	5	5	5
+HTH501	Developmental Disabilities	Services that help people with intellectual and developmental disabilities live in the community.	107	216	1	216	1
+HTH520	Disability and Communications Access Board	Makes sure people with disabilities have equal access to services and facilities.	158	22	0	22	0
+HTH560	Family Health Services	Health services for mothers, babies, children and families, including early intervention.	49	245	23	245	23
+HTH590	Chronic Disease Prevention and Health Promotion	Prevents and manages chronic diseases such as diabetes, heart disease and asthma.	53	57	27.5	57	27.5
+HTH595	Health Resources Administration	Leadership and staff support for health resources programs.	57	2	0	2	0
+HTH596	Office of Medical Cannabis Control and Regulation	Registers patients, licenses dispensaries and regulates hemp products.	60	32	1	32	1
+HTH610	Environmental Health Services	Inspects restaurants and controls vectors, noise, radiation and indoor air quality.	117	168	0	168	0
+HTH710	State Laboratory Services	Tests for disease outbreaks, toxic chemicals and other public health threats.	121	71	13	71	13
+HTH720	Health Care Assurance	Licenses and inspects hospitals, care homes and other health facilities.	126	47	2	47	2
+HTH730	Emergency Medical Services and Injury Prevention System	Ambulance service and emergency medical care.	45	10	14.2	10	11.2
+HTH760	Health Status Monitoring	Birth, death and marriage records, and health statistics.	135	43.5	5	43.5	5
+HTH840	Environmental Management	Protects air and water quality, and regulates waste and drinking water.	22	233.75	10	233.75	10
+HTH849	Environmental Health Administration	Leadership for environmental health programs, and response to chemical hazards.	28	54.6	4	54.6	4
+HTH904	Executive Office on Aging	Plans and pays for services that help kūpuna live independently.	154	25	12.35	25	12.35
+HTH905	Developmental Disabilities Council	Council that advocates for people with developmental disabilities.	140	7.5	0	7.5	0
+HTH906	State Health Planning and Development Agency	Plans health services and reviews proposals for new health facilities.	131	10	0	10	0
+HTH907	General Administration	Leadership and staff support for the Department of Health.	144	192	27	192	27
+HTH908	Office of Language Access	Makes sure people with limited English can use state services.	148	6	0	6	0
+LAW502	Narcotics Enforcement Division	Enforces laws on controlled substances and regulated chemicals.	20	25	0	25	0
+LAW503	Sheriff	Deputy sheriffs who protect state buildings, courts, airports and harbors.	23	467	0	467	0
+LAW504	Criminal Investigation Division	Investigates crimes for the Department of Law Enforcement.	27	18	14	18	11
+LAW505	Law Enforcement Training Division	Trains law enforcement officers.	30	11	0	11	0
+LAW822	Office of the State Fire Marshal	Prevents fires, enforces the State Fire Code and prepares communities for wildfire.	41	7	0	7	0
+LAW900	General Administration	Leadership, budget and staff support for the Department of Law Enforcement.	33	70	0	70	0
+LAW901	Office of Homeland Security	Collects and shares information on security threats.	37	14	8.5	14	8.5
+LBR111	Workforce Development	Job training and placement for workers and employers.	17	71	53	71	53
+LBR135	Workforce Development Council	Council that oversees the state’s workforce system.	21	7	0	7	0
+LBR143	Hawaiʻi Occupational Safety and Health Program	Inspects workplaces, elevators, boilers and amusement rides for safety.	34	59	0	59	0
+LBR152	Wage Standards Program	Enforces wage, hour and child labor laws.	38	20	0	20	0
+LBR153	Hawaiʻi Civil Rights Commission	Enforces laws against discrimination in jobs, housing and public places.	42	23	5	23	5
+LBR161	Hawaiʻi Labor Relations Board	Settles disputes between public employers and unions.	51	3	7	3	7
+LBR171	Unemployment Insurance Program	Pays unemployment benefits.	26	197.5	0	197.5	0
+LBR183	Disability Compensation Program	Runs workers’ compensation, temporary disability and prepaid health care programs.	46	88	5	88	5
+LBR812	Labor and Industrial Relations Appeals Board	Hears appeals of workers’ compensation and safety decisions.	55	12	0	12	0
+LBR901	Research and Statistics	Collects and publishes data on jobs, wages and the economy.	59	6	1.5	6	1.5
+LBR902	General Administration	Leadership and staff support for the labor department, and the state’s new retirement savings program.	63	55	3	55	3
+LBR903	Office of Community Services	Grants and services for low-income people, immigrants and refugees.	29	13	9	13	9
+LNR101	Public Lands Management	Leases and manages state land, and protects beaches.	103	62	0	62	0
+LNR102	Legacy Land Conservation Program	Buys and protects land with important natural and cultural resources.	108	2	0	2	0
+LNR103	Climate Change Mitigation and Adaptation Commission	Plans how the state will reduce emissions and adapt to climate change.	112	2	1	2	1
+LNR111	Conveyances and Recordings	Records land titles, deeds and related documents.	97	56	1	56	1
+LNR141	Water and Land Development	Develops water sources and state-owned land, and regulates geothermal and mineral resources.	21	28	0	28	0
+LNR172	Forestry: Resource Management and Development	Manages state forests.	16	35	0	35	0
+LNR401	Ecosystem Protection and Restoration	Protects reefs, fisheries and marine life.	29	75	9	75	9
+LNR402	Native Resources and Fire Protection Program	Protects native plants, animals and watersheds from wildfire and invasive species.	35	94.5	11	94.5	11
+LNR404	Water Resources	Sets water use policy and protects streams and groundwater.	40	33	0	33	0
+LNR405	Conservation and Resources Enforcement	Officers who enforce the state’s natural resource laws.	45	203	0	203	0
+LNR407	Natural Area Reserves and Watershed Management	Protects forested watersheds and natural area reserves.	49	70	20	70	20
+LNR801	Ocean-Based Recreation	Runs boat harbors, ramps and ocean recreation areas.	85	131	0	131	0
+LNR802	Historic Preservation	Protects historic sites, burials and cultural resources.	72	54	0	54	0
+LNR804	Forest and Outdoor Recreation	Hiking trails, hunting areas and camping in state forests.	77	63.5	3	63.5	3
+LNR806	Parks Administration and Operation	Runs and repairs state parks.	81	182	0	182	0
+LNR810	Prevention of Natural Disasters	Regulates dams and reservoirs, and reduces flood risk.	91	10	0	10	0
+LNR906	Natural and Physical Environment (department administration)	Leadership, budget and staff support for the Department of Land and Natural Resources.	55	77	5	77	5
+LNR907	ʻAha Moku Advisory Committee	Brings Native Hawaiian knowledge into decisions about natural resources.	60	1	0	1	0
+LNR908	Kahoʻolawe Island Reserve Commission	Restores and manages the Kahoʻolawe Island Reserve.	63	2	14	2	14
+LNR909	Mauna Kea Stewardship and Oversight Authority	Governs the summit lands of Mauna Kea.	67	0	13	0	13
+LTG100	Office of the Lieutenant Governor	The Lieutenant Governor’s office.	13	17	0	17	0
+PSD402	Hālawa Correctional Facility	Hālawa prison on Oʻahu.	20	410	0	410	0
+PSD403	Kulani Correctional Facility	Kulani prison on Hawaiʻi Island.	24	83	0	83	0
+PSD404	Waiawa Correctional Facility	Waiawa prison on Oʻahu.	27	112	0	112	0
+PSD405	Hawaiʻi Community Correctional Center	Hawaiʻi Island’s jail, in Hilo.	30	193	0	193	0
+PSD406	Maui Community Correctional Center	Maui’s jail.	33	205	0	205	0
+PSD407	Oʻahu Community Correctional Center	Oʻahu’s jail.	37	500	0	500	0
+PSD408	Kauaʻi Community Correctional Center	Kauaʻi’s jail.	40	74	0	74	0
+PSD409	Women’s Community Correctional Center	The women’s prison on Oʻahu.	44	269	0	269	0
+PSD410	Intake Service Centers	Assesses and supervises people before trial.	48	73	0	73	0
+PSD420	Corrections Program Services	Food service, education, treatment and reentry programs for people in custody.	52	185	0	185	0
+PSD421	Health Care	Medical, dental and mental health care for people in custody.	56	299.6	0	299.6	0
+PSD422	Hawaiʻi Correctional Industries	Work and job training for people in custody.	60	2	42	2	42
+PSD611	Adult Parole Determinations	The parole board, which decides who is ready for release.	67	7	0	7	0
+PSD612	Adult Parole Supervision and Counseling	Supervises people on parole.	71	61	0	61	0
+PSD613	Crime Victim Compensation Commission	Compensates victims of certain crimes.	75	13	1	13	1
+PSD808	Non-State Facilities	Holds people from Hawaiʻi in out-of-state facilities and the federal detention center.	63	9	0	9	0
+PSD900	General Administration	Leadership and staff support for corrections, and repairs to jails and prisons.	80	153	0	153	0
+SUB201	City and County of Honolulu	State grants to the City and County of Honolulu.		0	0	0	0
+SUB301	County of Hawaiʻi	State grants to the County of Hawaiʻi.		0	0	0	0
+SUB401	County of Maui	State grants to the County of Maui.		0	0	0	0
+TAX100	Compliance	Audits tax returns and enforces tax law.	15	150	0	150	0
+TAX103	Tax Collection Services Office	Collects overdue taxes and finds people who did not file.	19	42	1	42	1
+TAX105	Tax Services and Processing	Processes tax returns and answers taxpayers’ questions.	23	127	0	127	0
+TAX107	Supporting Services: Revenue Collection	Leadership, technology, rules and tax research for the Department of Taxation.	27	88	22	88	22
+TRN102	Daniel K. Inouye International Airport	Runs Honolulu’s main airport.	19	654	15	654	15
+TRN104	General Aviation	Runs Kalaeloa Airport and Kawaihāpai Airfield for small aircraft.	23	30	0	30	0
+TRN111	Hilo International Airport	Runs Hilo’s airport.	26	86	2	86	2
+TRN114	Ellison Onizuka Kona International Airport at Keahole	Runs Kona’s airport.	30	109	3	109	3
+TRN116	Waimea-Kohala Airport	Runs Waimea-Kohala Airport on Hawaiʻi Island.	34	4	0	4	0
+TRN118	ʻUpolu Airport	Runs ʻUpolu Airport on Hawaiʻi Island.	38	0	0	0	0
+TRN131	Kahului Airport	Runs Kahului Airport on Maui.	41	184	4	184	4
+TRN133	Hāna Airport	Runs Hāna Airport on Maui.	45	3	0	3	0
+TRN135	Kapalua Airport	Runs Kapalua Airport on Maui.	49	11	0	11	0
+TRN141	Molokaʻi Airport	Runs Molokaʻi’s main airport.	53	14	0	14	0
+TRN143	Kalaupapa Airport	Runs Kalaupapa Airport on Molokaʻi.	57	2	0	2	0
+TRN151	Lānaʻi Airport	Runs Lānaʻi’s airport.	60	14	0	14	0
+TRN161	Līhuʻe Airport	Runs Līhuʻe Airport on Kauaʻi.	64	115	3	115	3
+TRN163	Port Allen Airport	Runs Port Allen Airport on Kauaʻi.	68	0	0	0	0
+TRN195	Airports Administration	Statewide airport management, special maintenance projects and debt payments.	71	140	0	140	0
+TRN301	Honolulu Harbor	Runs Honolulu’s commercial harbor.	78	104	0	104	0
+TRN303	Kalaeloa Barbers Point Harbor	Runs Kalaeloa Barbers Point Harbor on Oʻahu.	81	6	0	6	0
+TRN311	Hilo Harbor	Runs Hilo’s commercial harbor.	85	15	0	15	0
+TRN313	Kawaihae Harbor	Runs Kawaihae Harbor on Hawaiʻi Island.	89	2	0	2	0
+TRN331	Kahului Harbor	Runs Kahului Harbor on Maui.	93	19	0	19	0
+TRN333	Hāna Harbor	Runs Hāna Harbor on Maui.	117	0	0	0	0
+TRN341	Kaunakakai Harbor	Runs Kaunakakai Harbor on Molokaʻi.	97	1	0	1	0
+TRN351	Kaumalapau Harbor	Runs Kaumalapau Harbor on Lānaʻi.	109	1	0	1	0
+TRN361	Nāwiliwili Harbor	Runs Nāwiliwili Harbor on Kauaʻi.	101	15	0	15	0
+TRN363	Port Allen Harbor	Runs Port Allen Harbor on Kauaʻi.	105	1	0	1	0
+TRN395	Harbors Administration	Statewide harbor management, special maintenance projects and debt payments.	113	72	0	72	0
+TRN501	Oʻahu Highways	Maintains and improves state highways on Oʻahu.	123	184	0	184	0
+TRN511	Hawaiʻi Highways	Maintains and improves state highways on Hawaiʻi Island.	128	117.5	0	117.5	0
+TRN531	Maui Highways	Maintains and improves state highways on Maui, Molokaʻi and Lānaʻi.	133	90	1	90	1
+TRN561	Kauaʻi Highways	Maintains and improves state highways on Kauaʻi.	138	60	0	60	0
+TRN595	Highways Administration	Statewide highway management, projects and debt payments.	142	521.5	2	521.5	2
+TRN597	Highways Safety	Highway safety programs and commercial truck inspections.	148	43	0	43	0
+TRN695	Aloha Tower Development Corporation	Redevelops the Aloha Tower area.	156	0	1	0	1
+TRN995	General Administration	Leadership, technology and staff support for the Department of Transportation.	152	110	4	110	7
+UOH100	University of Hawaiʻi at Mānoa	The university’s main campus, which includes the state’s only law school.	14	3440.95	44.25	3440.95	44.25
+UOH110	John A. Burns School of Medicine	Trains doctors and other health workers, treats patients and does medical research.	20	209.03	3.5	209.03	3.5
+UOH115	University of Hawaiʻi Cancer Center	Researches cancer and offers patient care, education and community outreach.	45	37	0	37	0
+UOH210	University of Hawaiʻi at Hilo	The university’s four-year campus in Hilo, which offers certificates and degrees.	27	561.25	7	561.25	7
+UOH220	Small Business Development	Consulting and training for small businesses.	30	0	11	0	11
+UOH700	University of Hawaiʻi at West Oʻahu	The university’s four-year campus in West Oʻahu, which offers bachelor’s degrees.	33	249.5	1.5	249.5	1.5
+UOH800	University of Hawaiʻi Community Colleges	The university’s seven community colleges, which offer certificates, two-year degrees and job training.	37	1860	46	1860	46
+UOH881	Aquaria	Runs the Waikīkī Aquarium.	53	16	0	16	0
+UOH900	University of Hawaiʻi Systemwide Support	Management, finance and student support for all 10 university campuses.	41	444	5	444	5

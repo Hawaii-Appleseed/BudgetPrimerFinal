@@ -19,3 +19,24 @@ def test_every_row_has_a_named_program_and_department():
     for row in DATA["rows"]:
         program = DATA["programs"][row[0]]
         assert program["name"] and program["dept"] in DATA["departments"] and row[2] in DATA["funds"]
+
+
+def _details():
+    import sys
+    sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "scripts"))
+    import build_executive_details
+    return build_executive_details
+
+
+def test_explanations_add_up_to_the_state_totals():
+    """Projects match every capital line; requests match each department and fund."""
+    programs, problems = _details().build()
+    assert problems == []
+    assert set(programs) == set(DATA["programs"])
+
+
+def test_published_explanations_are_current():
+    d = _details()
+    programs, _ = d.build()
+    assert json.loads(d.OUT.read_text()) == {"departments": dict(d.table("departments.tsv")), "programs": programs}
+    assert set(dict(d.table("departments.tsv"))) == set(DATA["departments"])

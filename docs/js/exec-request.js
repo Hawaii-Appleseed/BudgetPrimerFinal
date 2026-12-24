@@ -1,6 +1,9 @@
-// Governor's FY2028–29 request (#/fy2028-29). Data: exec_biennium_fy2829.json,
-// built and reconciled by scripts/parse_executive_biennium.py. Uses the shared
-// helpers in app.js (fmtHtml, fmtHtmlCard, fmtPct, escapeHtml, downloadCSV).
+// Governor's FY2028–29 request (#/fy2028-29). Amounts: exec_biennium_fy2829.json,
+// built and reconciled by scripts/parse_executive_biennium.py. Explanations (what
+// each program does, what each request pays for, capital projects, positions):
+// exec_biennium_details_fy2829.json, built by scripts/build_executive_details.py.
+// Uses the shared helpers in app.js (fmtHtml, fmtHtmlCard, fmtPct, posChip,
+// escapeHtml, downloadCSV, historicalTrendsData).
 (function () {
     const BRIEF = 'https://budget.hawaii.gov/wp-content/uploads/2026/12/FB-27-29-BIB-rev.-12.21.26-v.4.6.pdf';
     const brief = (p) => `<a href="${BRIEF}#page=${p}" target="_blank" rel="noopener">Budget in Brief, p. ${p}</a>`;
@@ -31,23 +34,52 @@
         <p>The request also sets aside $189 million over two years for a new ${row('HMS234', 'state share of SNAP benefits')}. Since the farm bill signed in December delays that cost until October 2029, lawmakers could use the money for other needs. They will be deciding this while the state’s general fund balance is projected to fall from $2.24 billion at the end of FY26 to $672 million at the end of FY31.</p>`;
 
     let data = null;
-    const ui = { section: 'O', fund: '', query: '', sort: 'size', open: new Set() };
+    let info = null; // { departments: {code: text}, programs: {id: {does, page, pos, asks, projects}} }
+    const ui = { section: 'O', fund: '', query: '', sort: 'size', open: new Set(), progs: new Set() };
+
+    // Search ignores case, ʻokina and kahakō, so "waikiki" finds Waikīkī.
+    const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036fʻ‘’']/g, '').toLowerCase();
+    const query = () => fold(ui.query.trim());
+    function mark(text) {
+        const q = query();
+        if (!q) return escapeHtml(text);
+        let folded = '';
+        const at = []; // folded index -> index in text
+        text.split('').forEach((ch, i) => { for (const c of fold(ch)) { folded += c; at.push(i); } });
+        let out = '', from = 0;
+        for (let i = folded.indexOf(q); i >= 0; i = folded.indexOf(q, i + q.length)) {
+            const end = at[i + q.length - 1] + 1;
+            out += `${escapeHtml(text.slice(from, at[i]))}<mark>${escapeHtml(text.slice(at[i], end))}</mark>`;
+            from = end;
+        }
+        return out + escapeHtml(text.slice(from));
+    }
+
+    const list = (id, section) => info.programs[id][section === 'O' ? 'asks' : 'projects'] || [];
+    // [label, tag, page, {fund: [fy28, fy29]}] for the chosen budget and fund.
+    // An empty amounts object means the state describes a request without a figure.
+    const items = (id) => list(id, ui.section)
+        .map(x => (ui.section === 'O' ? [x[0], x[1], 0, x[2]] : x))
+        .map(([label, tag, page, amt]) => [label, tag, page, Object.entries(amt).filter(([f]) => !ui.fund || f === ui.fund), !Object.keys(amt).length])
+        .filter(([, , , amt, unlisted]) => amt.length || unlisted);
 
     // [fy27, fy28, fy29] summed by program, then department, for the filters.
     function build() {
         const progs = new Map();
         for (const [id, section, fund, ...v] of data.rows) {
             if (section !== ui.section || (ui.fund && fund !== ui.fund)) continue;
-            if (!progs.has(id)) progs.set(id, { id, ...data.programs[id], v: [0, 0, 0], funds: [] });
+            if (!progs.has(id)) progs.set(id, { id, ...data.programs[id], name: info.programs[id].name, v: [0, 0, 0], funds: [] });
             const p = progs.get(id);
             v.forEach((n, i) => { p.v[i] += n; });
             p.funds.push([data.funds[fund], v]);
         }
-        const q = ui.query.trim().toLowerCase();
+        const q = query();
         const depts = new Map();
         for (const p of progs.values()) {
             const name = data.departments[p.dept];
-            if (q && !`${p.id} ${p.name} ${name}`.toLowerCase().includes(q)) continue;
+            const inItems = q && items(p.id).some(x => fold(x[0]).includes(q));
+            if (q && !inItems && !fold(`${p.id} ${p.name} ${data.programs[p.id].name} ${name} ${info.programs[p.id].does}`).includes(q)) continue;
+            p.found = inItems;
             if (!depts.has(p.dept)) depts.set(p.dept, { code: p.dept, name, v: [0, 0, 0], programs: [] });
             const d = depts.get(p.dept);
             p.v.forEach((n, i) => { d.v[i] += n; });
@@ -59,48 +91,192 @@
             up: (a, b) => change(b) - change(a),
             down: (a, b) => change(a) - change(b),
         }[ui.sort];
-        const list = [...depts.values()].sort(by);
-        list.forEach(d => d.programs.sort(by));
-        return list;
+        const sorted = [...depts.values()].sort(by);
+        sorted.forEach(d => d.programs.sort(by));
+        return sorted;
     }
 
     const YEARS = ['FY27 enacted', 'FY28 request', 'FY29 request'];
-    const cell = (n, i) => `<td class="amount-cell" data-label="${YEARS[i]}">${n ? fmtHtml(n) : '<span class="xr-none">—</span>'}</td>`;
+    const money = (n) => (n ? fmtHtml(n) : '<span class="xr-none">—</span>');
+    const signed = (n) => (n ? `${n > 0 ? '+' : ''}${fmtHtml(n)}` : '<span class="xr-none">—</span>');
+    const cell = (n, i, under = '') => `<td class="amount-cell" data-label="${YEARS[i]}">${money(n)}${under}</td>`;
     function changeCell([a, b]) {
         const diff = b - a;
         const cls = diff > 0 ? 'is-up' : diff < 0 ? 'is-down' : '';
-        const tag = !a && b ? 'new' : a && !b ? 'ends' : a ? fmtPct(diff / a * 100) : '';
+        const tag = !a && b ? 'new' : a && !b ? 'ends' : a && diff / a < 10 ? fmtPct(diff / a * 100) : '';
         return `<td class="amount-cell xr-change ${cls}" data-label="Change to FY28">${diff ? `${diff > 0 ? '+' : ''}${fmtHtml(diff)}` : 'No change'}${diff ? `<small>${tag}</small>` : ''}</td>`;
+    }
+
+    const TAGS = { G: '<span class="xr-tag is-green">Green Fee</span>', M: '<span class="xr-tag">Moved, not new</span>' };
+    const chip = (f) => `<span class="fund-chip" data-fund-cat="${escapeHtml(data.funds[f])}">${escapeHtml(data.funds[f])}</span>`;
+
+    // One line per request or project, one amount row per fund, FY28 then FY29.
+    const line = (label, amounts, cls = '') => `<li class="${cls}"><div class="xr-item-label">${label}</div><div class="xr-item-amounts">${amounts}</div></li>`;
+    const pair = (fund, [a, b], show) => `<div>${fund}<span class="xr-y"><small>FY28</small> ${show(a)}</span><span class="xr-y"><small>FY29</small> ${show(b)}</span></div>`;
+
+    function detailHTML(p) {
+        const it = items(p.id);
+        const x = info.programs[p.id];
+        const operating = ui.section === 'O';
+        const vs27 = [p.v[1] - p.v[0], p.v[2] - p.v[0]];
+        const show = operating ? signed : money;
+        const added = [0, 1].map(i => it.reduce((s, [, , , amt]) => s + amt.reduce((t, [, v]) => t + v[i], 0), 0));
+        const rows = it.map(([label, tag, page, amt]) => line(
+            `${mark(label)} ${TAGS[tag] || ''}${page ? ` <a href="${data.volumes[p.dept]}#page=${page}" target="_blank" rel="noopener">p. ${page}</a>` : ''}`,
+            amt.map(([f, v]) => pair(chip(f), v, show)).join('') || '<div class="xr-none">The state lists no amount</div>'));
+        let head;
+        if (operating) {
+            const base = vs27.map((n, i) => n - added[i]);
+            const unlisted = it.some(r => r[4]);
+            if (it.length) {
+                head = 'What the request would add or change';
+                if (base.some(Boolean)) rows.push(line(`Changes to the base budget${unlisted ? ', and the requests with no listed amount' : ''}<small>Pay raises, one-time FY27 money taken out and other adjustments</small>`, pair('', base, signed), 'is-base'));
+                rows.push(line('Change from FY27', pair('', vs27, signed), 'is-sum'));
+            } else {
+                head = vs27.some(Boolean) ? 'No new requests. The change comes from the base budget.' : 'No new requests, and no change from FY27.';
+            }
+        } else if (it.length) {
+            head = 'Projects in the request';
+            if (rows.length > 1) rows.push(line('Total request', pair('', [p.v[1], p.v[2]], money), 'is-sum'));
+        } else {
+            head = 'No projects requested. The FY27 amount is for projects in the current budget.';
+        }
+        const other = operating ? list(p.id, 'C').length : list(p.id, 'O').length;
+        const links = [
+            x.page ? vol(data, p.dept, x.page, 'Read the state’s explanation') : '',
+            other ? `<a class="xr-jump" href="#/fy2028-29?program=${p.id}${operating ? '&type=C' : ''}">${operating ? `See ${other} capital project${other > 1 ? 's' : ''}` : 'See the operating request'}</a>` : '',
+        ].filter(Boolean);
+        return `<tr class="xr-detail"><td colspan="5"><h4>${head}</h4>
+            ${rows.length ? `<ul class="xr-items">${rows.join('')}</ul>` : ''}
+            ${p.note && operating ? `<p>${escapeHtml(p.note)}</p>` : ''}
+            ${links.length ? `<p class="xr-links">${links.join('')}</p>` : ''}</td></tr>`;
+    }
+
+    function programHTML(p) {
+        const x = info.programs[p.id];
+        const open = ui.progs.has(p.id);
+        // Positions are listed by program, not by fund, so hide them when filtered.
+        const pos = ui.section === 'O' && !ui.fund && x.pos;
+        const staff = (perm, temp) => (pos ? posChip(perm + temp, temp) : '');
+        return `<tr class="xr-prog${open ? ' is-open' : ''}" data-program="${p.id}" tabindex="-1">
+                <td><button type="button" class="xr-toggle xr-prog-name" data-prog="${p.id}" aria-expanded="${open}"><span aria-hidden="true">${open ? '▾' : '▸'}</span> ${mark(p.name)}</button>
+                    <span class="xr-does">${mark(x.does)}</span>
+                    <span class="xr-prog-meta">${mark(p.id)} · ${p.funds.length > 1 ? 'FY28: ' : ''}${(p.funds.length > 1 ? p.funds.filter(([, v]) => v[1]) : p.funds).map(([n, v]) => `${escapeHtml(n)}${p.funds.length > 1 ? ` ${fmtHtml(v[1])}` : ''}`).join(', ') || 'none'}${p.page ? ` · <a href="${data.volumes[p.dept]}#page=${p.page}" target="_blank" rel="noopener">source</a>` : ''}</span></td>
+                ${cell(p.v[0], 0)}${cell(p.v[1], 1, staff(...(x.pos || []).slice(0, 2)))}${cell(p.v[2], 2, staff(...(x.pos || []).slice(2)))}${changeCell(p.v)}</tr>${open ? detailHTML(p) : ''}`;
+    }
+
+    // Matches in the half of the budget that is not showing, as a button.
+    function otherHalf() {
+        const here = ui.section;
+        ui.section = here === 'O' ? 'C' : 'O';
+        const other = ui.section;
+        const n = build().reduce((s, d) => s + d.programs.length, 0);
+        ui.section = here;
+        return n ? `<button type="button" class="xr-other" data-section="${other}">See ${n} match${n > 1 ? 'es' : ''} in the ${other === 'O' ? 'operating' : 'capital'} budget</button>` : '';
     }
 
     function tableHTML() {
         const list = build();
-        if (!list.length) return '<p class="xr-empty">No programs match. Try a different search or fund.</p>';
+        if (!list.length) return `<p class="xr-empty">No programs in the ${ui.section === 'O' ? 'operating' : 'capital'} budget match. ${otherHalf() || 'Try a different search or fund.'}</p>`;
         const total = [0, 1, 2].map(i => list.reduce((s, d) => s + d.v[i], 0));
-        const searching = !!ui.query.trim();
+        const searching = !!query();
         const body = list.map(d => {
             const open = searching || ui.open.has(d.code);
             const head = `<tr class="xr-dept">
                 <td><button type="button" class="xr-toggle" data-dept="${d.code}" aria-expanded="${open}"><span aria-hidden="true">${open ? '▾' : '▸'}</span> ${escapeHtml(d.name)}</button></td>
-                ${d.v.map(cell).join('')}${changeCell(d.v)}</tr>`;
-            return head + (open ? d.programs.map(p => `<tr class="xr-prog" data-program="${p.id}" tabindex="-1">
-                <td><span class="xr-prog-name">${escapeHtml(p.name)}</span>
-                    <span class="xr-prog-meta">${p.id} · ${p.funds.length > 1 ? 'FY28: ' : ''}${p.funds.map(([n, v]) => `${escapeHtml(n)}${p.funds.length > 1 ? ` ${fmtHtml(v[1])}` : ''}`).join(', ')}${p.page ? ` · <a href="${data.volumes[p.dept]}#page=${p.page}" target="_blank" rel="noopener">source</a>` : ''}</span>
-                    ${p.note ? `<span class="xr-prog-meta">${escapeHtml(p.note)}</span>` : ''}</td>
-                ${p.v.map(cell).join('')}${changeCell(p.v)}</tr>`).join('') : '');
+                ${d.v.map((n, i) => cell(n, i)).join('')}${changeCell(d.v)}</tr>`;
+            const about = info.departments[d.code];
+            return head + (open ? `<tr class="xr-about"><td colspan="5">${about}${d.code === 'SUB' ? '' : ` <a href="#/department/${d.code.toLowerCase()}">See its FY27 budget</a>`}</td></tr>`
+                + d.programs.map(p => programHTML(p)).join('') : '');
         }).join('');
-        return `<div class="xr-scroll"><table class="data-table xr-table">
+        return `${searching ? otherHalf() : ''}<div class="xr-scroll"><table class="data-table xr-table">
             <thead><tr><th>Department and program</th><th class="amount-cell">FY27 enacted</th><th class="amount-cell">FY28 request</th><th class="amount-cell">FY29 request</th><th class="amount-cell">Change, FY27 to FY28</th></tr></thead>
-            <tbody>${body}<tr class="xr-total"><td>Total</td>${total.map(cell).join('')}${changeCell(total)}</tr></tbody></table></div>`;
+            <tbody>${body}<tr class="xr-total"><td>Total</td>${total.map((n, i) => cell(n, i)).join('')}${changeCell(total)}</tr></tbody></table></div>`;
+    }
+
+    const GUIDE = `<span class="compare-info-icon reading-guide-pill" tabindex="0">
+        <svg class="rg-info-svg" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="4.6" r="0.95" fill="currentColor"/><rect x="7.15" y="6.8" width="1.7" height="5.2" rx="0.6" fill="currentColor"/></svg> How to read this
+        <div class="reading-guide-panel">
+            <p><strong>Base budget.</strong> The state starts with each program’s FY27 budget, adds negotiated pay raises and takes out one-time costs. New requests go on top of that.</p>
+            <p><strong>Requests</strong> are our plain-language versions of the state’s descriptions. The amounts are the state’s.</p>
+            <div class="rg-chips"><dl class="rg-chips-defs">
+                <dt>${TAGS.G}</dt><dd>Environment and climate projects paid for by the 2026 increase in the hotel room tax</dd>
+                <dt>${TAGS.M}</dt><dd>Money or positions moved from one program to another</dd>
+                <dt><span class="pos-sub"><span class="pos-perm">26<span class="pos-unit">perm</span></span></span></dt><dd>Permanent positions</dd>
+                <dt><span class="pos-sub"><span class="pos-temp">6<span class="pos-unit">temp</span></span></span></dt><dd>Temporary positions. The state counts FY27 positions differently, so only FY28 and FY29 are shown.</dd>
+            </dl></div>
+            <div class="rg-chips"><dl class="rg-chips-defs rg-funds-defs">
+                <dt><span class="fund-chip" data-fund-cat="General Funds">General</span></dt><dd>State tax money that can be used for any purpose</dd>
+                <dt><span class="fund-chip" data-fund-cat="Special Funds">Special, revolving, trust</span></dt><dd>State money set aside for a purpose, such as fees</dd>
+                <dt><span class="fund-chip" data-fund-cat="Federal Funds">Federal</span></dt><dd>Money from the federal government</dd>
+                <dt><span class="fund-chip" data-fund-cat="General Obligation Bond Fund">Bonds</span></dt><dd>Money the state borrows</dd>
+                <dt><span class="fund-chip" data-fund-cat="Interdepartmental Transfers">Transfers, other</span></dt><dd>Money from other agencies, counties or donors</dd>
+            </dl></div>
+        </div></span>`;
+
+    // Operating budget by year. The enacted years are the budget acts, the same
+    // totals as the By Department tab.
+    const opTotal = (i) => data.rows.reduce((s, r) => s + (r[1] === 'O' ? r[i] : 0), 0);
+    const years = () => [...historicalTrendsData.totals_by_fy.map(t => [t.fy, t.operating_nominal]), [2028, opTotal(4)], [2029, opTotal(5)]];
+    const inBillions = (n) => `$${(n / 1e9).toFixed(1)}B`;
+    const historyHTML = () => (typeof historicalTrendsData === 'undefined' || !historicalTrendsData ? '' : `
+            <h3 class="xr-h">How it compares with past budgets</h3>
+            <p class="xr-key"><span><i class="is-past"></i>Enacted budget</span><span><i class="is-ask"></i>Governor’s request</span></p>
+            <div class="xr-chart"><canvas id="xr-history" role="img" aria-label="Operating budget by fiscal year, from ${inBillions(years()[0][1])} in FY2016 to a requested ${inBillions(opTotal(5))} in FY2029"></canvas></div>
+            <p class="xr-fine">Operating budget, all funds, not adjusted for inflation. Each year counts only the budget act, so money approved in other laws is left out.</p>
+            <details class="xr-years"><summary>Show the numbers</summary><ul>${years().map(([y, n]) => `<li>FY${y} <strong>${fmtHtml(n)}</strong></li>`).join('')}</ul></details>`);
+
+    let chart = null;
+    function drawHistory() {
+        const canvas = document.getElementById('xr-history');
+        if (!canvas || typeof Chart === 'undefined') return;
+        if (chart) chart.destroy();
+        const v = years();
+        const small = window.innerWidth < 600;
+        const labelled = new Set(small ? [2029] : [2016, 2027, 2028, 2029]); // more would collide on a phone
+        const ink = { color: '#4a5a52', font: { size: small ? 13 : 15 } };
+        chart = new Chart(canvas.getContext('2d'), {
+            type: 'bar',
+            plugins: typeof ChartDataLabels === 'undefined' ? [] : [ChartDataLabels],
+            data: {
+                labels: v.map(([y]) => `FY${String(y).slice(2)}`),
+                datasets: [{
+                    data: v.map(([, n]) => n),
+                    backgroundColor: v.map(([y]) => (y > 2027 ? '#3d5249' : '#8aa898')),
+                    borderRadius: 4, maxBarThickness: 40,
+                }],
+            },
+            options: {
+                maintainAspectRatio: false, responsive: true,
+                layout: { padding: { top: 24, right: small ? 16 : 0 } },
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { label: (c) => `$${(c.parsed.y / 1e9).toFixed(2)}B ${v[c.dataIndex][0] > 2027 ? 'requested' : 'enacted'}` } },
+                    datalabels: {
+                        display: (c) => labelled.has(v[c.dataIndex][0]),
+                        anchor: 'end', align: 'top', offset: 0, formatter: inBillions,
+                        color: '#2c3e35', font: { size: small ? 13 : 15, weight: 600 },
+                    },
+                },
+                scales: {
+                    y: { beginAtZero: true, border: { display: false }, grid: { color: '#e6ece8' }, ticks: { ...ink, stepSize: 5e9, callback: (n) => `$${n / 1e9}B` } },
+                    x: { grid: { display: false }, ticks: { ...ink, maxRotation: 0, autoSkip: true } },
+                },
+            },
+        });
     }
 
     window.execRequestPage = async function () {
         if (!data) {
-            const r = await fetch('./js/exec_biennium_fy2829.json?v=6');
-            if (!r.ok) throw new Error(`HTTP ${r.status}`);
-            data = await r.json();
+            const load = async (file) => {
+                const r = await fetch(`./js/${file}`);
+                if (!r.ok) throw new Error(`HTTP ${r.status}`);
+                return r.json();
+            };
+            [data, info] = await Promise.all([load('exec_biennium_fy2829.json?v=6'), load('exec_biennium_details_fy2829.json?v=1')]);
         }
-        Object.assign(ui, { section: 'O', fund: '', query: '', sort: 'size', open: new Set() });
+        Object.assign(ui, { section: 'O', fund: '', query: '', sort: 'size', open: new Set(), progs: new Set() });
         const sum = (section, fund) => [3, 4, 5].map(i => data.rows.reduce((s, r) =>
             s + (r[1] === section && (!fund || r[2] === fund) ? r[i] : 0), 0));
         const card = (label, v) => `<div class="xr-card"><h3>${label}</h3><dl>${YEARS.map((y, i) =>
@@ -113,12 +289,14 @@
             <p class="xr-fine">Percentages compare each year with the FY27 program amounts in the budget act, which leave out money approved separately.</p>
             <h3 class="xr-h">Summary</h3>
             <div class="xr-summary">${summary()}<p class="xr-fine">Links open the program in the table below. Sources are in the notes that follow and in each program’s row.</p></div>
+            ${historyHTML()}
             <h3 class="xr-h">What stands out</h3>
             <div class="xr-notes">${notes(data).map(([t, n, body, src]) => `<details class="xr-note"><summary><span>${t}</span><strong>${n}</strong></summary><p>${body}</p><p class="xr-src">${src}</p></details>`).join('')}</div>
-            <h3 class="xr-h">Every department and program</h3>
+            <div class="xr-h-row"><h3 class="xr-h">Every department and program</h3>${GUIDE}</div>
+            <p class="xr-hint">Open a department to see what its programs do, then open a program to see what the new money would pay for.</p>
             <div class="xr-controls">
                 <div class="xr-seg" role="group" aria-label="Budget type"><button type="button" data-section="O" aria-pressed="true">Operating</button><button type="button" data-section="C" aria-pressed="false">Capital</button></div>
-                <input id="xr-search" type="search" placeholder="Search programs" aria-label="Search programs">
+                <input id="xr-search" type="search" placeholder="Search programs, requests and projects" aria-label="Search programs, requests and projects">
                 <select id="xr-fund" aria-label="Fund"><option value="">All funds</option>${funds.map(f => `<option value="${f}">${escapeHtml(data.funds[f])}</option>`).join('')}</select>
                 <select id="xr-sort" aria-label="Sort"><option value="size">Largest request</option><option value="up">Largest increase</option><option value="down">Largest decrease</option></select>
                 <button type="button" id="xr-csv">Download CSV</button>
@@ -131,8 +309,14 @@
     window.initExecRequestPage = function () {
         const table = document.getElementById('xr-table');
         const draw = () => { table.innerHTML = tableHTML(); };
+        drawHistory();
         const pressSection = () => document.querySelectorAll('.xr-seg button').forEach(b =>
             b.setAttribute('aria-pressed', b.dataset.section === ui.section));
+        // A match inside a request or project opens that row, unless there are too many.
+        const openFound = () => {
+            const ids = build().flatMap(d => d.programs).filter(p => p.found).map(p => p.id);
+            ui.progs = new Set(ids.length <= 25 ? ids : []);
+        };
         // Clear the filters so the row is certain to be there, then go to it.
         const jump = (query) => {
             const q = new URLSearchParams(query);
@@ -142,15 +326,16 @@
             document.getElementById('xr-fund').value = '';
             document.getElementById('xr-search').value = '';
             ui.open.add(data.programs[id].dept);
+            ui.progs.add(id);
             pressSection();
             draw();
             const target = table.querySelector(`[data-program="${id}"]`);
             if (!target) return;
             target.classList.add('is-target');
             target.focus({ preventScroll: true });
-            target.scrollIntoView({ block: 'center' });
+            target.scrollIntoView({ block: 'start' });
         };
-        document.querySelector('.xr-summary').addEventListener('click', (e) => {
+        document.querySelector('.xr-page').addEventListener('click', (e) => {
             const link = e.target.closest('.xr-jump');
             if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
             e.preventDefault();
@@ -160,26 +345,33 @@
             jump(href.split('?')[1]);
         });
         table.addEventListener('click', (e) => {
-            const code = e.target.closest('.xr-toggle')?.dataset.dept;
-            if (!code || ui.query.trim()) return;
-            ui.open.has(code) ? ui.open.delete(code) : ui.open.add(code);
+            const other = e.target.closest('.xr-other');
+            if (other) { ui.section = other.dataset.section; pressSection(); openFound(); draw(); return; }
+            const { dept, prog } = e.target.closest('.xr-toggle')?.dataset || {};
+            if (!prog && (!dept || query())) return;
+            const [open, id] = prog ? [ui.progs, prog] : [ui.open, dept];
+            open.has(id) ? open.delete(id) : open.add(id);
             draw();
-            table.querySelector(`[data-dept="${code}"]`).focus();
+            table.querySelector(prog ? `[data-prog="${id}"]` : `[data-dept="${id}"]`).focus({ preventScroll: true });
         });
         document.querySelector('.xr-seg').addEventListener('click', (e) => {
             const btn = e.target.closest('button');
             if (!btn) return;
             ui.section = btn.dataset.section;
             pressSection();
+            if (query()) openFound();
             draw();
         });
-        document.getElementById('xr-search').addEventListener('input', (e) => { ui.query = e.target.value; draw(); });
+        document.getElementById('xr-search').addEventListener('input', (e) => { ui.query = e.target.value; openFound(); draw(); });
         document.getElementById('xr-fund').addEventListener('change', (e) => { ui.fund = e.target.value; draw(); });
         document.getElementById('xr-sort').addEventListener('change', (e) => { ui.sort = e.target.value; draw(); });
         document.getElementById('xr-csv').addEventListener('click', () => downloadCSV(build().flatMap(d => d.programs.map(p => ({
-            department: d.name, program_id: p.id, program: p.name,
+            department: d.name, program_id: p.id, program: p.name, what_it_does: info.programs[p.id].does,
             budget: ui.section === 'O' ? 'Operating' : 'Capital', funds: p.funds.map(f => f[0]).join('; '),
             fy2027_enacted: p.v[0], fy2028_request: p.v[1], fy2029_request: p.v[2],
+            ...(ui.section === 'O' && !ui.fund ? Object.fromEntries(['fy2028_permanent', 'fy2028_temporary', 'fy2029_permanent', 'fy2029_temporary'].map((k, i) => [k, info.programs[p.id].pos?.[i] ?? 0])) : {}),
+            [ui.section === 'O' ? 'requests' : 'projects']: items(p.id).map(([label, , , amt]) => `${label} (${amt.length
+                ? amt.map(([f, v]) => `${data.funds[f]}: FY28 ${v[0]}, FY29 ${v[1]}`).join('; ') : 'no amount listed'})`).join(' | '),
         }))), 'governor-request-fy2028-29.csv'));
         // After the router has finished its own work on the page.
         if (window._routeQueryString) setTimeout(() => jump(window._routeQueryString), 0);
