@@ -13,7 +13,7 @@
         ['SNAP benefits', '$189M over two years', `The budget adds $81 million in FY2028 and $108 million in FY2029 for the state’s share of SNAP benefits. That assumes states begin paying in October 2027. The farm bill <a href="https://www.washingtonexaminer.com/news/white-house/4843438/trump-signs-farm-bill-delaying-snap-cuts/" target="_blank" rel="noopener">signed on December 23, 2026</a> moved the start to October 2029, which is in FY2030.`, vol(d, 'HMS', 107, 'Human Services volume, PDF p. 107')],
         ['Debt service', '+$310M in FY2029', `Debt service grows by $88.6 million in FY2028 and $309.9 million in FY2029. The total would be 12.6 percent of general fund revenue in FY2029, but the state’s own <a href="https://budget.hawaii.gov/wp-content/uploads/2026/12/37.-Appendix-7-Debt-Affordability-Study-FB27-29-PFP.4DaX.pdf" target="_blank" rel="noopener">debt study</a> projects 9.9 percent. The two may define revenue or debt service differently.`, brief(69)],
         ['Mass transit fund', '$1.03B to $1B', `The request raises the Mass Transit Special Fund’s spending limit in the budget by $573 million, to $1 billion a year. That is not new spending, because ${act(2026, 99)} separately allows $600 million from the fund in FY2027, on top of the $427 million in the budget act. Counting it, the operating budget would grow 3.6 percent in FY2028 instead of 6.7 percent.`, brief(69)],
-        ['What FY2027 leaves out', '$1.5B', `The FY2027 figures here cover only the state budget act. Other laws provide $600 million from the Mass Transit Special Fund and, according to the state’s financial plan, another $913 million in general funds. That includes one-time costs such as $407.5 million for the Maui wildfire settlement (${act(2025, 301)}) and $100 million for disaster recovery (${act(2026, 99)}). By our count of the 2025 and 2026 session laws, about $253 million is for pay raises and health premiums, which the FY2028 request now includes.`, brief(28)],
+        ['What FY2027 leaves out', '$1.5B', `The FY2027 figures here cover only the program amounts in the state budget act. They leave out $600 million from the Mass Transit Special Fund and, according to the state’s financial plan, another $913 million in general funds. We matched the full $913 million to laws passed in 2025 and 2026. It includes one-time costs such as $407.5 million for the Maui wildfire settlement (${act(2025, 301)}) and $100 million for disaster recovery (${act(2026, 99)}). It also includes about $253 million for pay raises and health premiums, which are now part of the FY2028 request, and $20 million for grants to nonprofits (${act(2026, 175)}), which are not.`, brief(28)],
         ['General fund balance', '$2.24B to $672M', `Spending is higher than revenue every year from FY2027 through FY2031 in the state’s financial plan. The balance falls from $2.24 billion at the end of FY2026 to $672 million at the end of FY2031.`, brief(28)],
         ['Hawaiian Home Lands', '$50M a year for lots', `The request includes $50 million a year in bonds for homestead lot development. For FY2027 alone, the department told lawmakers it needed about $531 million, including $186 million for lots (<a href="https://data.capitol.hawaii.gov/CommitteeFiles/HOUSE/FIN/FINfiles/2026_DHHL.pdf#page=14" target="_blank" rel="noopener">January 2026 testimony</a>).`, vol(d, 'HHL', 8, 'Hawaiian Home Lands volume, PDF p. 8')],
         ['Nonprofit contracts', 'About $25M a year', `Human Services requests about $24.7 million a year in added contract funding, including $7.5 million for rising liability insurance costs. That is our sum of requests across its programs; the largest is $13.3 million. We found no cost-of-living adjustment for nonprofit wages in the Governor’s message, the major requests or the Human Services and Health volumes.`, vol(d, 'HMS', 116, 'Human Services volume, PDF p. 116')],
@@ -96,7 +96,7 @@
 
     window.execRequestPage = async function () {
         if (!data) {
-            const r = await fetch('./js/exec_biennium_fy2829.json?v=4');
+            const r = await fetch('./js/exec_biennium_fy2829.json?v=5');
             if (!r.ok) throw new Error(`HTTP ${r.status}`);
             data = await r.json();
         }
@@ -110,7 +110,7 @@
             <h2>The Governor’s FY2028–29 budget request</h2>
             <p class="xr-lead">These are proposals, not law. The Legislature takes up the request in the 2027 session and can change any of it.</p>
             <div class="xr-cards">${card('Operating budget, all funds', sum('O'))}${card('Operating budget, general funds', sum('O', 'A'))}${card('Capital projects', sum('C'))}</div>
-            <p class="xr-fine">Percentages compare each year with the FY27 budget act, which leaves out money approved in other laws.</p>
+            <p class="xr-fine">Percentages compare each year with the FY27 program amounts in the budget act, which leave out money approved separately.</p>
             <h3 class="xr-h">Summary</h3>
             <div class="xr-summary">${summary()}<p class="xr-fine">Links open the program in the table below. Sources are in the notes that follow and in each program’s row.</p></div>
             <h3 class="xr-h">What stands out</h3>
@@ -124,7 +124,7 @@
                 <button type="button" id="xr-csv">Download CSV</button>
             </div>
             <div id="xr-table">${tableHTML()}</div>
-            <p class="xr-fine">FY27 is the enacted budget (Act 175) and does not include money approved in separate laws. Capital amounts swing from year to year because projects are funded once. Each program is counted under its own department, so FY27 totals can differ from the By Department tab, which lists some projects under the agency that builds them. The FY28 and FY29 figures match the state’s printed totals for every department.</p>
+            <p class="xr-fine">FY27 is the enacted budget (Act 175) and does not include money approved separately. Capital amounts swing from year to year because projects are funded once. Each program is counted under its own department, so FY27 totals can differ from the By Department tab, which lists some projects under the agency that builds them. The FY28 and FY29 figures match the state’s printed totals for every department.</p>
         </section>`;
     };
 
