@@ -6963,3 +6963,7 @@ html.embed-auto .compare-page .table-scroll.is-wide { max-height: none; }
     .main-nav { flex-wrap: wrap; justify-content: center; border-radius: 22px; }
     .nav-link { padding: 0.45rem 0.5rem; font-size: 0.95rem; }
 }
+.xr-summary { max-width: 46rem; }
+.xr-summary p:not(.xr-fine) { font-size: 1.1rem; line-height: 1.65; margin: 0 0 0.9rem; }
+.xr-page .xr-prog.is-target td { background: #fbf3dc; }
+.xr-page .xr-prog.is-target { background: #fbf3dc !important; outline: none; }

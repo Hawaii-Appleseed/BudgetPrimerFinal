@@ -18,6 +18,15 @@
         ['Homelessness', '$0.6M to $39M', `The budget of the statewide homelessness office grows from $0.6 million to $39 million in FY2028 and $40 million in FY2029, mostly for kauhale.`, vol(d, 'HMS', 126, 'Human Services volume, PDF p. 126')],
     ];
 
+    // A link that opens one program's row in the table below. The address is
+    // real, so it can be shared: #/fy2028-29?program=HMS234 (&type=C = capital).
+    const row = (id, label, type) => `<a class="xr-jump" href="#/fy2028-29?program=${id}${type ? `&type=${type}` : ''}">${label}</a>`;
+    const summary = () => `
+        <p>The Governor’s request would raise the state’s operating budget from $20.3 billion in FY27 to $21.7 billion in FY28 and $22.2 billion in FY29. Nearly two-thirds of the FY28 increase is in the Department of Budget and Finance, which pays for debt, retirement and health benefits. The largest piece, $573 million, raises the spending limit of the ${row('BUF101', 'Mass Transit Special Fund')}. Debt service, which is split among programs for the ${row('BUF721', 'state')}, ${row('BUF725', 'public schools')} and ${row('BUF728', 'the University of Hawaiʻi')}, would cost $310 million more in FY29 than in FY27.</p>
+        <p>Several programs that serve low-income residents would also grow. The ${row('HMS777', 'statewide homelessness office')} would go from less than $1 million to $39 million, and general fund subsidies for ${row('HTH212', 'public hospitals')} would rise by about 9 percent in FY28. The Department of Hawaiian Home Lands would receive $50 million a year in bonds for ${row('HHL602', 'homestead lots', 'C')}. In comparison, the ${row('HMS305', 'child care subsidy')} budget would fall by $38 million, all of it federal spending authority that went almost entirely unused in FY26.</p>
+        <p>For nonprofit providers, the request includes $13.3 million a year in contract funding for ${row('HMS903', 'self-sufficiency services')} and $12 million a year for ${row('HTH420', 'adult mental health')} services. We found no cost-of-living adjustment for provider wages in the documents we reviewed.</p>
+        <p>The request also sets aside $189 million over two years for a new ${row('HMS234', 'state share of SNAP benefits')}. Since the farm bill signed in December delays that cost until October 2029, lawmakers could use the money for other needs. They will be deciding this while the state’s general fund balance is projected to fall from $2.24 billion at the end of FY26 to $672 million at the end of FY31.</p>`;
+
     let data = null;
     const ui = { section: 'O', fund: '', query: '', sort: 'size', open: new Set() };
 
@@ -71,7 +80,7 @@
             const head = `<tr class="xr-dept">
                 <td><button type="button" class="xr-toggle" data-dept="${d.code}" aria-expanded="${open}"><span aria-hidden="true">${open ? '▾' : '▸'}</span> ${escapeHtml(d.name)}</button></td>
                 ${d.v.map(cell).join('')}${changeCell(d.v)}</tr>`;
-            return head + (open ? d.programs.map(p => `<tr class="xr-prog">
+            return head + (open ? d.programs.map(p => `<tr class="xr-prog" data-program="${p.id}" tabindex="-1">
                 <td><span class="xr-prog-name">${escapeHtml(p.name)}</span>
                     <span class="xr-prog-meta">${p.id} · ${p.funds.length > 1 ? 'FY28: ' : ''}${p.funds.map(([n, v]) => `${escapeHtml(n)}${p.funds.length > 1 ? ` ${fmtHtml(v[1])}` : ''}`).join(', ')}${p.page ? ` · <a href="${data.volumes[p.dept]}#page=${p.page}" target="_blank" rel="noopener">source</a>` : ''}</span>
                     ${p.note ? `<span class="xr-prog-meta">${escapeHtml(p.note)}</span>` : ''}</td>
@@ -84,7 +93,7 @@
 
     window.execRequestPage = async function () {
         if (!data) {
-            const r = await fetch('./js/exec_biennium_fy2829.json?v=1');
+            const r = await fetch('./js/exec_biennium_fy2829.json?v=2');
             if (!r.ok) throw new Error(`HTTP ${r.status}`);
             data = await r.json();
         }
@@ -99,6 +108,8 @@
             <p class="xr-lead">These are proposals, not law. The Legislature takes up the request in the 2027 session and can change any of it.</p>
             <div class="xr-cards">${card('Operating budget, all funds', sum('O'))}${card('Operating budget, general funds', sum('O', 'A'))}${card('Capital projects', sum('C'))}</div>
             <p class="xr-fine">Percentages compare each year with FY27.</p>
+            <h3 class="xr-h">Summary</h3>
+            <div class="xr-summary">${summary()}<p class="xr-fine">Links open the program in the table below. Sources are in the notes that follow and in each program’s row.</p></div>
             <h3 class="xr-h">What stands out</h3>
             <div class="xr-notes">${notes(data).map(([t, n, body, src]) => `<details class="xr-note"><summary><span>${t}</span><strong>${n}</strong></summary><p>${body}</p><p class="xr-src">${src}</p></details>`).join('')}</div>
             <h3 class="xr-h">Every department and program</h3>
@@ -117,6 +128,34 @@
     window.initExecRequestPage = function () {
         const table = document.getElementById('xr-table');
         const draw = () => { table.innerHTML = tableHTML(); };
+        const pressSection = () => document.querySelectorAll('.xr-seg button').forEach(b =>
+            b.setAttribute('aria-pressed', b.dataset.section === ui.section));
+        // Clear the filters so the row is certain to be there, then go to it.
+        const jump = (query) => {
+            const q = new URLSearchParams(query);
+            const id = q.get('program');
+            if (!data.programs[id]) return;
+            Object.assign(ui, { section: q.get('type') === 'C' ? 'C' : 'O', fund: '', query: '' });
+            document.getElementById('xr-fund').value = '';
+            document.getElementById('xr-search').value = '';
+            ui.open.add(data.programs[id].dept);
+            pressSection();
+            draw();
+            const target = table.querySelector(`[data-program="${id}"]`);
+            if (!target) return;
+            target.classList.add('is-target');
+            target.focus({ preventScroll: true });
+            target.scrollIntoView({ block: 'center' });
+        };
+        document.querySelector('.xr-summary').addEventListener('click', (e) => {
+            const link = e.target.closest('.xr-jump');
+            if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault();
+            e.stopPropagation(); // the router would re-render the whole page
+            const href = link.getAttribute('href');
+            window.history.pushState({}, '', href);
+            jump(href.split('?')[1]);
+        });
         table.addEventListener('click', (e) => {
             const code = e.target.closest('.xr-toggle')?.dataset.dept;
             if (!code || ui.query.trim()) return;
@@ -128,7 +167,7 @@
             const btn = e.target.closest('button');
             if (!btn) return;
             ui.section = btn.dataset.section;
-            document.querySelectorAll('.xr-seg button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+            pressSection();
             draw();
         });
         document.getElementById('xr-search').addEventListener('input', (e) => { ui.query = e.target.value; draw(); });
@@ -139,5 +178,7 @@
             budget: ui.section === 'O' ? 'Operating' : 'Capital', funds: p.funds.map(f => f[0]).join('; '),
             fy2027_enacted: p.v[0], fy2028_request: p.v[1], fy2029_request: p.v[2],
         }))), 'governor-request-fy2028-29.csv'));
+        // After the router has finished its own work on the page.
+        if (window._routeQueryString) setTimeout(() => jump(window._routeQueryString), 0);
     };
 })();

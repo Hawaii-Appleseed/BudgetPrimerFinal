@@ -75,7 +75,8 @@ ACT175_TOTALS = (20315201838, 4533833000)  # operating, capital
 # Programs the request folds into another; FY2027 moves with them so the
 # comparison is like for like.
 MOVED = {"AGS881": "BED190", **{f"BED{n}": "BED113" for n in range(114, 119)}}
-MOVE_NOTES = {
+PROGRAM_NOTES = {
+    "BUF101": "Includes the Mass Transit Special Fund, whose spending limit would rise by $573 million a year to $1 billion.",
     "BED190": "Listed under Accounting and General Services (AGS881) in FY2027.",
     "BED113": "FY2027 combines the six Hawaiʻi Tourism Authority programs (BED113–118) that the request merges into one.",
 }
@@ -269,7 +270,7 @@ def main(folder):
     enacted = tuple(sum(v[0] for k, v in amounts.items() if k[1] == s) for s in ("Operating", "Capital"))
     if enacted != ACT175_TOTALS:
         sys.exit(f"FY2027 {enacted} != Act 175 {ACT175_TOTALS}")
-    for pid, note in MOVE_NOTES.items():
+    for pid, note in PROGRAM_NOTES.items():
         programs[pid]["note"] = note
     rows = [[pid, sec[0], f, *v] for (pid, sec, f), v in sorted(amounts.items()) if any(v)]
     used = {r[0] for r in rows}
