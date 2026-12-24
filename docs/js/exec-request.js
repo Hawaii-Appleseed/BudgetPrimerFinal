@@ -1,0 +1,143 @@
+// Governor's FY2028–29 request (#/fy2028-29). Data: exec_biennium_fy2829.json,
+// built and reconciled by scripts/parse_executive_biennium.py. Uses the shared
+// helpers in app.js (fmtHtml, fmtHtmlCard, fmtPct, escapeHtml, downloadCSV).
+(function () {
+    const BRIEF = 'https://budget.hawaii.gov/wp-content/uploads/2026/12/FB-27-29-BIB-rev.-12.21.26-v.4.6.pdf';
+    const brief = (p) => `<a href="${BRIEF}#page=${p}" target="_blank" rel="noopener">Budget in Brief, p. ${p}</a>`;
+    const vol = (d, dept, p, label) => `<a href="${d.volumes[dept]}#page=${p}" target="_blank" rel="noopener">${label}</a>`;
+
+    // Page numbers are PDF pages, so the links open where the text says.
+    const notes = (d) => [
+        ['SNAP benefits', '$189M over two years', `The budget adds $81 million in FY2028 and $108 million in FY2029 for the state’s share of SNAP benefits. That assumes states begin paying in October 2027. The farm bill <a href="https://www.washingtonexaminer.com/news/white-house/4843438/trump-signs-farm-bill-delaying-snap-cuts/" target="_blank" rel="noopener">signed on December 23, 2026</a> moved the start to October 2029, which is in FY2030.`, vol(d, 'HMS', 107, 'Human Services volume, PDF p. 107')],
+        ['Debt service', '+$310M in FY2029', `Debt service grows by $88.6 million in FY2028 and $309.9 million in FY2029. The total would be 12.6 percent of general fund revenue in FY2029, but the state’s own <a href="https://budget.hawaii.gov/wp-content/uploads/2026/12/37.-Appendix-7-Debt-Affordability-Study-FB27-29-PFP.4DaX.pdf" target="_blank" rel="noopener">debt study</a> projects 9.9 percent. The two may define revenue or debt service differently.`, brief(69)],
+        ['Mass transit fund', '+$573M a year', `This raises the spending limit of the Mass Transit Special Fund to $1 billion. It accounts for a large part of the budget’s growth: without it, the operating budget would grow 3.9 percent in FY2028 instead of 6.7 percent.`, brief(69)],
+        ['General fund balance', '$2.24B to $672M', `Spending is higher than revenue every year from FY2027 through FY2031 in the state’s financial plan. The balance falls from $2.24 billion at the end of FY2026 to $672 million at the end of FY2031.`, brief(28)],
+        ['Hawaiian Home Lands', '$50M a year for lots', `The request includes $50 million a year in bonds for homestead lot development. For FY2027 alone, the department told lawmakers it needed about $531 million, including $186 million for lots (<a href="https://data.capitol.hawaii.gov/CommitteeFiles/HOUSE/FIN/FINfiles/2026_DHHL.pdf#page=14" target="_blank" rel="noopener">January 2026 testimony</a>).`, vol(d, 'HHL', 8, 'Hawaiian Home Lands volume, PDF p. 8')],
+        ['Nonprofit contracts', 'About $25M a year', `Human Services requests about $24.7 million a year in added contract funding, including $7.5 million for rising liability insurance costs. That is our sum of requests across its programs; the largest is $13.3 million. We found no cost-of-living adjustment for nonprofit wages in the Governor’s message, the major requests or the Human Services and Health volumes.`, vol(d, 'HMS', 116, 'Human Services volume, PDF p. 116')],
+        ['Public hospitals', '$223M to $262M', `General fund subsidies rise from $223 million in FY2027 to $244 million in FY2028 and $262 million in FY2029, then fall to about $170 million in FY2030. Maui Health System has no subsidy in FY2028 or FY2029.`, brief(169)],
+        ['Homelessness', '$0.6M to $39M', `The budget of the statewide homelessness office grows from $0.6 million to $39 million in FY2028 and $40 million in FY2029, mostly for kauhale.`, vol(d, 'HMS', 126, 'Human Services volume, PDF p. 126')],
+    ];
+
+    let data = null;
+    const ui = { section: 'O', fund: '', query: '', sort: 'size', open: new Set() };
+
+    // [fy27, fy28, fy29] summed by program, then department, for the filters.
+    function build() {
+        const progs = new Map();
+        for (const [id, section, fund, ...v] of data.rows) {
+            if (section !== ui.section || (ui.fund && fund !== ui.fund)) continue;
+            if (!progs.has(id)) progs.set(id, { id, ...data.programs[id], v: [0, 0, 0], funds: [] });
+            const p = progs.get(id);
+            v.forEach((n, i) => { p.v[i] += n; });
+            p.funds.push([data.funds[fund], v]);
+        }
+        const q = ui.query.trim().toLowerCase();
+        const depts = new Map();
+        for (const p of progs.values()) {
+            const name = data.departments[p.dept];
+            if (q && !`${p.id} ${p.name} ${name}`.toLowerCase().includes(q)) continue;
+            if (!depts.has(p.dept)) depts.set(p.dept, { code: p.dept, name, v: [0, 0, 0], programs: [] });
+            const d = depts.get(p.dept);
+            p.v.forEach((n, i) => { d.v[i] += n; });
+            d.programs.push(p);
+        }
+        const change = (x) => x.v[1] - x.v[0];
+        const by = {
+            size: (a, b) => b.v[1] - a.v[1] || b.v[0] - a.v[0],
+            up: (a, b) => change(b) - change(a),
+            down: (a, b) => change(a) - change(b),
+        }[ui.sort];
+        const list = [...depts.values()].sort(by);
+        list.forEach(d => d.programs.sort(by));
+        return list;
+    }
+
+    const YEARS = ['FY27 enacted', 'FY28 request', 'FY29 request'];
+    const cell = (n, i) => `<td class="amount-cell" data-label="${YEARS[i]}">${n ? fmtHtml(n) : '<span class="xr-none">—</span>'}</td>`;
+    function changeCell([a, b]) {
+        const diff = b - a;
+        const cls = diff > 0 ? 'is-up' : diff < 0 ? 'is-down' : '';
+        const tag = !a && b ? 'new' : a && !b ? 'ends' : a ? fmtPct(diff / a * 100) : '';
+        return `<td class="amount-cell xr-change ${cls}" data-label="Change to FY28">${diff ? `${diff > 0 ? '+' : ''}${fmtHtml(diff)}` : 'No change'}${diff ? `<small>${tag}</small>` : ''}</td>`;
+    }
+
+    function tableHTML() {
+        const list = build();
+        if (!list.length) return '<p class="xr-empty">No programs match. Try a different search or fund.</p>';
+        const total = [0, 1, 2].map(i => list.reduce((s, d) => s + d.v[i], 0));
+        const searching = !!ui.query.trim();
+        const body = list.map(d => {
+            const open = searching || ui.open.has(d.code);
+            const head = `<tr class="xr-dept">
+                <td><button type="button" class="xr-toggle" data-dept="${d.code}" aria-expanded="${open}"><span aria-hidden="true">${open ? '▾' : '▸'}</span> ${escapeHtml(d.name)}</button></td>
+                ${d.v.map(cell).join('')}${changeCell(d.v)}</tr>`;
+            return head + (open ? d.programs.map(p => `<tr class="xr-prog">
+                <td><span class="xr-prog-name">${escapeHtml(p.name)}</span>
+                    <span class="xr-prog-meta">${p.id} · ${p.funds.length > 1 ? 'FY28: ' : ''}${p.funds.map(([n, v]) => `${escapeHtml(n)}${p.funds.length > 1 ? ` ${fmtHtml(v[1])}` : ''}`).join(', ')}${p.page ? ` · <a href="${data.volumes[p.dept]}#page=${p.page}" target="_blank" rel="noopener">source</a>` : ''}</span>
+                    ${p.note ? `<span class="xr-prog-meta">${escapeHtml(p.note)}</span>` : ''}</td>
+                ${p.v.map(cell).join('')}${changeCell(p.v)}</tr>`).join('') : '');
+        }).join('');
+        return `<div class="xr-scroll"><table class="data-table xr-table">
+            <thead><tr><th>Department and program</th><th class="amount-cell">FY27 enacted</th><th class="amount-cell">FY28 request</th><th class="amount-cell">FY29 request</th><th class="amount-cell">Change, FY27 to FY28</th></tr></thead>
+            <tbody>${body}<tr class="xr-total"><td>Total</td>${total.map(cell).join('')}${changeCell(total)}</tr></tbody></table></div>`;
+    }
+
+    window.execRequestPage = async function () {
+        if (!data) {
+            const r = await fetch('./js/exec_biennium_fy2829.json?v=1');
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            data = await r.json();
+        }
+        Object.assign(ui, { section: 'O', fund: '', query: '', sort: 'size', open: new Set() });
+        const sum = (section, fund) => [3, 4, 5].map(i => data.rows.reduce((s, r) =>
+            s + (r[1] === section && (!fund || r[2] === fund) ? r[i] : 0), 0));
+        const card = (label, v) => `<div class="xr-card"><h3>${label}</h3><dl>${YEARS.map((y, i) =>
+            `<div><dt>${y}</dt><dd>${fmtHtml(v[i])}${i ? `<small>${fmtPct((v[i] / v[0] - 1) * 100)}</small>` : ''}</dd></div>`).join('')}</dl></div>`;
+        const funds = [...new Set(data.rows.map(r => r[2]))].sort((a, b) => data.funds[a].localeCompare(data.funds[b]));
+        return `<section class="compare-page xr-page">
+            <h2>The Governor’s FY2028–29 budget request</h2>
+            <p class="xr-lead">These are proposals, not law. The Legislature takes up the request in the 2027 session and can change any of it.</p>
+            <div class="xr-cards">${card('Operating budget, all funds', sum('O'))}${card('Operating budget, general funds', sum('O', 'A'))}${card('Capital projects', sum('C'))}</div>
+            <p class="xr-fine">Percentages compare each year with FY27.</p>
+            <h3 class="xr-h">What stands out</h3>
+            <div class="xr-notes">${notes(data).map(([t, n, body, src]) => `<details class="xr-note"><summary><span>${t}</span><strong>${n}</strong></summary><p>${body}</p><p class="xr-src">${src}</p></details>`).join('')}</div>
+            <h3 class="xr-h">Every department and program</h3>
+            <div class="xr-controls">
+                <div class="xr-seg" role="group" aria-label="Budget type"><button type="button" data-section="O" aria-pressed="true">Operating</button><button type="button" data-section="C" aria-pressed="false">Capital</button></div>
+                <input id="xr-search" type="search" placeholder="Search programs" aria-label="Search programs">
+                <select id="xr-fund" aria-label="Fund"><option value="">All funds</option>${funds.map(f => `<option value="${f}">${escapeHtml(data.funds[f])}</option>`).join('')}</select>
+                <select id="xr-sort" aria-label="Sort"><option value="size">Largest request</option><option value="up">Largest increase</option><option value="down">Largest decrease</option></select>
+                <button type="button" id="xr-csv">Download CSV</button>
+            </div>
+            <div id="xr-table">${tableHTML()}</div>
+            <p class="xr-fine">FY27 is the enacted budget (Act 175). Capital amounts swing from year to year because projects are funded once. Each program is counted under its own department, so FY27 totals can differ from the By Department tab, which lists some projects under the agency that builds them. The FY28 and FY29 figures match the state’s printed totals for every department.</p>
+        </section>`;
+    };
+
+    window.initExecRequestPage = function () {
+        const table = document.getElementById('xr-table');
+        const draw = () => { table.innerHTML = tableHTML(); };
+        table.addEventListener('click', (e) => {
+            const code = e.target.closest('.xr-toggle')?.dataset.dept;
+            if (!code || ui.query.trim()) return;
+            ui.open.has(code) ? ui.open.delete(code) : ui.open.add(code);
+            draw();
+            table.querySelector(`[data-dept="${code}"]`).focus();
+        });
+        document.querySelector('.xr-seg').addEventListener('click', (e) => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            ui.section = btn.dataset.section;
+            document.querySelectorAll('.xr-seg button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+            draw();
+        });
+        document.getElementById('xr-search').addEventListener('input', (e) => { ui.query = e.target.value; draw(); });
+        document.getElementById('xr-fund').addEventListener('change', (e) => { ui.fund = e.target.value; draw(); });
+        document.getElementById('xr-sort').addEventListener('change', (e) => { ui.sort = e.target.value; draw(); });
+        document.getElementById('xr-csv').addEventListener('click', () => downloadCSV(build().flatMap(d => d.programs.map(p => ({
+            department: d.name, program_id: p.id, program: p.name,
+            budget: ui.section === 'O' ? 'Operating' : 'Capital', funds: p.funds.map(f => f[0]).join('; '),
+            fy2027_enacted: p.v[0], fy2028_request: p.v[1], fy2029_request: p.v[2],
+        }))), 'governor-request-fy2028-29.csv'));
+    };
+})();

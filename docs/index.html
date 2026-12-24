@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=20261105164246">
+    <link rel="stylesheet" href="css/styles.css?v=20261224081914">
     <!-- Chart.js for visualizations — self-hosted so the app never depends on a
          third-party CDN being reachable. A blocked or slow cdn.jsdelivr.net was
          a render-blocking single point of failure that could hang the page on
@@ -78,6 +78,7 @@
                 <nav class="main-nav">
                     <a href="#/" class="nav-link nav-link-stacked" title="HB1800 — 2026 budget bill">HB1800<span class="nav-sub">2026 budget bill</span></a>
                     <a href="#/tax-calculator" class="nav-link nav-link-calc" data-dev-only="true" hidden title="Where Do My Taxes Go? — Tax calculator">Where Do My Taxes Go?<span class="nav-sub">Tax calculator</span></a>
+                    <a href="#/fy2028-29" class="nav-link nav-link-stacked" title="FY2028–29 — the Governor's budget request">FY28–29<span class="nav-sub">Governor’s request</span></a>
                     <a href="#/enacted" class="nav-link nav-link-hb300" title="By Department — enacted budgets by department, FY2016–2027">By Department<span class="nav-sub">Enacted by dept · FY16–27</span></a>
                     <a href="#/actuals" class="nav-link nav-link-actuals" title="Actuals — FY2025 spending">Actuals<span class="nav-sub">FY2025 spending</span></a>
                     <a href="#/about" class="nav-link">About</a>
@@ -107,8 +108,9 @@
     </div>
 
     <!-- Load app and router scripts -->
-    <script src="js/app.js?v=232"></script>
-    <script src="js/router.js?v=29"></script>
+    <script src="js/app.js?v=20261224081914"></script>
+    <script src="js/exec-request.js?v=20261224081914"></script>
+    <script src="js/router.js?v=20261224081914"></script>
     <script src="js/header-ocean.js?v=1" defer></script>
     
     <script>
@@ -171,6 +173,11 @@
                     path: '/',
                     component: draftComparePage,
                     init: initDraftComparePage
+                },
+                {
+                    path: '/fy2028-29',
+                    component: execRequestPage,
+                    init: initExecRequestPage
                 },
                 {
                     path: '/enacted',

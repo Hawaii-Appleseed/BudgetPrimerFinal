@@ -2025,6 +2025,7 @@ window.aboutPage = async function () {
                 <h2>About This Tracker</h2>
                 <p class="about-lead">This dashboard tracks <strong>HB1800</strong>, Hawaiʻi's supplemental appropriations bill for the FY 2026–2027 biennium. It follows the bill from the Governor's request through the House Draft (HD1), Senate Draft (SD1), and Conference Draft (CD1) to show how proposed spending changed through the legislative process. On June 26, 2026 the Governor signed the bill into law as <strong>Act 175</strong> with no line-item vetoes, so the Enacted budget matches CD1.</p>
                 <p class="about-lead">The <strong>By Department</strong> tab shows enacted appropriations by department across fiscal years 2016–2027. A year picker steps through each year's enacted budget; FY2026–27 reflect the enacted supplemental (<strong>Act 175</strong>, SLH 2026 — the same figures the HB1800 tab tracks), with full program-level detail. It provides the multi-year context for what HB1800 changed.</p>
+                <p class="about-lead">The <strong>FY28–29</strong> tab shows the Governor's request for the next two fiscal years, released in December 2026, next to the enacted FY2027 budget. It is a proposal: the Legislature takes it up in the 2027 session.</p>
                 <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #ddd;">
             </div>
 

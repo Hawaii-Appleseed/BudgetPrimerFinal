@@ -171,6 +171,10 @@ class Router {
     
     updateHeaderText(path) {
         const configs = {
+            '/fy2028-29': {
+                subtitle: 'FY2028–29 · What the Governor is asking for, next to what was enacted for FY2027.',
+                docTitle: 'Governor’s FY2028–29 Request · Hawaiʻi Budget Tracker'
+            },
             '/enacted': {
                 subtitle: 'Enacted appropriations by department · FY2016–FY2027. Pick a year; FY2026–27 reflect the enacted supplemental (Act 175).',
                 docTitle: 'Hawaiʻi Budget Tracker · By Department'
@@ -218,6 +222,8 @@ class Router {
         if (footerSourceEl) {
             if (isCounties) {
                 footerSourceEl.innerHTML = 'Data Source: county budget documents — Honolulu via <a href="https://data.honolulu.gov" target="_blank" rel="noopener">data.honolulu.gov</a> + capital budget ordinance; Kauaʻi operating &amp; capital budget ordinances; Maui FY2026 Mayor’s Proposed budget; Hawaiʻi FY2026-27 operating budget (Bill 135, by fund)';
+            } else if (path === '/fy2028-29') {
+                footerSourceEl.innerHTML = 'Data Source: <a href="https://budget.hawaii.gov/budget/executive-biennium-budget-fiscal-budget-2027-2029/" target="_blank" rel="noopener">FB 2027–29 Executive Biennium Budget</a> (December 2026) and Act 175 (2026) for FY2027';
             } else if (path === '/school-food-service') {
                 footerSourceEl.innerHTML = 'Data Source: <a href="https://hawaiipublicschools.org/data-reports/fiscal/" target="_blank" rel="noopener">HIDOE School Food Services</a> · cash basis, FY2021–FY2025 (as of June 30, 2025)';
             } else {
