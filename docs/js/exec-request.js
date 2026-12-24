@@ -96,7 +96,7 @@
 
     window.execRequestPage = async function () {
         if (!data) {
-            const r = await fetch('./js/exec_biennium_fy2829.json?v=5');
+            const r = await fetch('./js/exec_biennium_fy2829.json?v=6');
             if (!r.ok) throw new Error(`HTTP ${r.status}`);
             data = await r.json();
         }

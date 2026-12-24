@@ -82,7 +82,7 @@ PROGRAM_NOTES = {
     "LNR101": "FY2027 includes $87 million in general funds for Green Fee projects. The request puts Green Fee money in individual programs.",
     "EDN450": "The operating increase is a $30 million spending limit for school impact fees. FY2027 leaves out $176 million that Act 123 of 2026 provides for King Kamehameha III Elementary.",
     "LBR903": "FY2027 leaves out $20 million for grants to nonprofits, which Act 175 of 2026 lists separately. The request has no new money for these grants.",
-    "HMS401": "FY2027 leaves out $16.5 million that Act 21 of 2026 provides for health insurance premiums. The request adds $12 million a year for premium assistance.",
+    "HMS401": "FY2027 leaves out $16.5 million from Act 21 of 2026, which the Department of Human Services said would expand its Premium Assistance Program. The request adds $12 million a year for that program, $4.5 million less.",
     "HMS501": "FY2027 leaves out $1.8 million that Act 297 of 2025 provides for Safe Spaces for Youth.",
     "BED170": "FY2027 leaves out $4.8 million that Act 99 of 2026 provides for operations.",
     "BED143": "FY2027 leaves out $2.6 million that Act 99 of 2026 provides for operations.",
