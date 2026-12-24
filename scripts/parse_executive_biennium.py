@@ -76,8 +76,19 @@ ACT175_TOTALS = (20315201838, 4533833000)  # operating, capital
 # comparison is like for like.
 MOVED = {"AGS881": "BED190", **{f"BED{n}": "BED113" for n in range(114, 119)}}
 PROGRAM_NOTES = {
+    # FY27 is the budget act only. These come from reading every 2025 and 2026
+    # act for a FY2026-27 appropriation that matches a program here.
+    "BUF761": "FY2027 leaves out about $52 million for health premiums in separate pay raise laws.",
+    "LNR101": "FY2027 includes $87 million in general funds for Green Fee projects. The request puts Green Fee money in individual programs.",
+    "EDN450": "The operating increase is a $30 million spending limit for school impact fees. FY2027 leaves out $176 million that Act 123 of 2026 provides for King Kamehameha III Elementary.",
+    "HMS501": "FY2027 leaves out $1.8 million that Act 297 of 2025 provides for Safe Spaces for Youth.",
+    "BED170": "FY2027 leaves out $4.8 million that Act 99 of 2026 provides for operations.",
+    "BED143": "FY2027 leaves out $2.6 million that Act 99 of 2026 provides for operations.",
+    "BED150": "FY2027 leaves out $1 million that Act 99 of 2026 provides for operations.",
+    "DEF118": "FY2027 leaves out $100 million that Act 99 of 2026 provides from the major disaster fund.",
+    "AGS901": "FY2027 leaves out $3 million that Act 135 of 2026 provides for the state construction manager’s office.",
     "HMS777": "FY2027 leaves out $30.2 million that Act 309 of 2025 separately provides for kauhale and ʻOhana Zones.",
-    "BUF101": "Includes the Mass Transit Special Fund, whose spending limit would rise by $573 million a year to $1 billion.",
+    "BUF101": "Mostly the Mass Transit Special Fund. FY2027 leaves out $600 million that Act 99 of 2026 separately allows from that fund.",
     "BED190": "Listed under Accounting and General Services (AGS881) in FY2027.",
     "BED113": "FY2027 combines the six Hawaiʻi Tourism Authority programs (BED113–118) that the request merges into one.",
 }
