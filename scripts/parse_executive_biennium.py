@@ -76,6 +76,7 @@ ACT175_TOTALS = (20315201838, 4533833000)  # operating, capital
 # comparison is like for like.
 MOVED = {"AGS881": "BED190", **{f"BED{n}": "BED113" for n in range(114, 119)}}
 PROGRAM_NOTES = {
+    "HMS777": "FY2027 leaves out $30.2 million that Act 309 of 2025 separately provides for kauhale and ʻOhana Zones.",
     "BUF101": "Includes the Mass Transit Special Fund, whose spending limit would rise by $573 million a year to $1 billion.",
     "BED190": "Listed under Accounting and General Services (AGS881) in FY2027.",
     "BED113": "FY2027 combines the six Hawaiʻi Tourism Authority programs (BED113–118) that the request merges into one.",
