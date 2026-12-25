@@ -23,6 +23,10 @@ import pathlib
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from compare_drafts import DRAFTS_DIR, UNFUNDED_TEMP, FastBudgetParser  # noqa: E402
+from parse_executive_biennium import MOVED  # noqa: E402
+
 SRC = HERE / "exec_fy2829"
 JS = HERE.parent / "docs/js"
 OUT = JS / "exec_biennium_details_fy2829.json"
@@ -55,7 +59,21 @@ def add(total, key, pair):
     total[key][1] += pair[1]
 
 
+def fy27_positions():
+    """{program: [permanent, temporary]} in Act 175 (HB1800 CD1)."""
+    out = collections.defaultdict(lambda: [0, 0])
+    for a in FastBudgetParser(fy1=2026, fy2=2027).parse(str(DRAFTS_DIR / "HB1800_CD1.txt")):
+        if a.fiscal_year == 2027 and a.positions:
+            pid = MOVED.get(a.program_id, a.program_id)  # where the request lists it
+            out[pid][0] += a.positions - a.positions_temp
+            out[pid][1] += a.positions_temp
+    for (pid, _), n in UNFUNDED_TEMP.items():
+        out[pid][1] += n
+    return {k: [round(n, 2) for n in v] for k, v in out.items()}
+
+
 def build():
+    fy27 = fy27_positions()
     data = json.loads((JS / "exec_biennium_fy2829.json").read_text())
     base = {tuple(k.split(" ")): v for k, v in json.loads((SRC / "base.json").read_text()).items()}
     problems, programs = [], {}
@@ -63,8 +81,9 @@ def build():
         entry = {"name": name, "does": does}
         if page:
             entry["page"] = int(page)
-        if any(float(n) for n in pos):
-            entry["pos"] = [float(n) for n in pos]
+        pos = fy27.get(pid, [0, 0]) + [float(n) for n in pos]
+        if any(pos):
+            entry["pos"] = pos  # permanent and temporary for FY27, FY28, FY29
         programs[pid] = entry
     if set(programs) != set(data["programs"]):
         problems.append(f"programs differ: {set(programs) ^ set(data['programs'])}")

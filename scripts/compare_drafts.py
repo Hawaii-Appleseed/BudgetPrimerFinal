@@ -31,6 +31,11 @@ DRAFTS_DIR = PROJECT_ROOT / 'data' / 'raw' / 'drafts'
 JSON_DIR = PROJECT_ROOT / 'docs' / 'js'
 
 
+# Temporary positions the bill lists after a program's last dollar line, so the
+# parser has no fund row for them. The state's budget calls these trust-funded.
+UNFUNDED_TEMP = {('AGS111', 'AGS'): 2.0}
+
+
 def resolve_draft_path(label: str) -> Path:
     """Resolve a draft label (HD1, SD1, introduced) to its file path."""
     meta_path = DRAFTS_DIR / 'metadata.json'
@@ -81,16 +86,16 @@ def compare_drafts(
 
     logger.info(f'FY{fy}: {len(df1)} records in {label1}, {len(df2)} in {label2}')
 
-    # Program-level position lookup per draft. Positions (perm+temp) are a
-    # program-level figure that repeats on every fund/section row, so we dedupe
-    # by program_id with max() — summing would inflate the count by the number
-    # of fund rows. NaN (program with no position line) → None.
+    # Position lookup per draft. The bill lists positions (perm+temp) for each
+    # fund, so a program's count is the sum of its fund rows. Keyed by department
+    # too: a program's capital can sit in another department (often AGS), which
+    # has none of its positions. No position line at all → None.
     def _program_positions(df, col):
         if col not in df.columns:
             return {}
-        grouped = df.groupby('program_id')[col].max()
-        return {pid: (None if (v is None or (isinstance(v, float) and np.isnan(v))) else v)
-                for pid, v in grouped.items()}
+        grouped = df.groupby(['program_id', 'department_code'])[col].sum(min_count=1)
+        return {key: (None if (v is None or np.isnan(v)) else round(float(v) + UNFUNDED_TEMP.get(key, 0), 2))
+                for key, v in grouped.items()}
 
     pos1 = _program_positions(df1, 'positions')
     pos2 = _program_positions(df2, 'positions')
@@ -160,10 +165,10 @@ def compare_drafts(
             if isinstance(v, float) and (np.isnan(v) or np.isinf(v)):
                 rec[k] = None
 
-    # Attach deduped program-level positions (perm+temp) for each draft, plus
+    # Attach program-level positions (perm+temp) for each draft, plus
     # the temporary portion so the frontend can show a perm vs temp breakdown.
     for rec in records:
-        pid = rec.get('program_id')
+        pid = (rec.get('program_id'), rec.get('department_code'))
         rec[pos1_key] = pos1.get(pid)
         rec[pos2_key] = pos2.get(pid)
         rec[pos1_temp_key] = pos1_temp.get(pid)

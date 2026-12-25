@@ -9,7 +9,7 @@
     "capital_budget": 34400000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 4804441975.0,
-    "positions": 3136.3899999999994,
+    "positions": 2434.5,
     "fund_breakdown": {
       "Federal Funds": 2989775824.0,
       "General Funds": 1440996746.0,
@@ -163,7 +163,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 30104367.0,
-        "positions": 5.37
+        "positions": 0.87
       },
       {
         "program_id": "HMS224",
@@ -181,7 +181,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 27864996.0,
-        "positions": 5.0
+        "positions": 0
       },
       {
         "program_id": "HMS211",
@@ -208,7 +208,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 24400000.0,
-        "positions": 8.0
+        "positions": 0
       },
       {
         "program_id": "HMS204",
@@ -235,7 +235,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 19560000.0,
-        "positions": 46.7
+        "positions": 0
       },
       {
         "program_id": "HMS802",
@@ -244,7 +244,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 19176876.0,
-        "positions": 75.27
+        "positions": 73.27
       },
       {
         "program_id": "HMS904",
@@ -280,7 +280,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 17288921.0,
-        "positions": 39.41
+        "positions": 37.41
       },
       {
         "program_id": "HMS902",
@@ -325,7 +325,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 10000000.0,
-        "positions": 39.41
+        "positions": 0
       },
       {
         "program_id": "HMS503",
@@ -388,7 +388,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 5134715.0,
-        "positions": 21.5
+        "positions": 17.0
       },
       {
         "program_id": "HMS802",
@@ -478,7 +478,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 2000000.0,
-        "positions": 75.27
+        "positions": 0
       },
       {
         "program_id": "HMS222",
@@ -505,7 +505,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 1321390.0,
-        "positions": 10.02
+        "positions": 0
       },
       {
         "program_id": "HMS902",
@@ -514,7 +514,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 1200000.0,
-        "positions": 162.13
+        "positions": 0
       },
       {
         "program_id": "HMS601",
@@ -532,7 +532,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 814000.0,
-        "positions": 11.0
+        "positions": 0
       },
       {
         "program_id": "HMS777",
@@ -568,7 +568,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 400000.0,
-        "positions": 84.75
+        "positions": 0
       },
       {
         "program_id": "HMS601",
@@ -577,7 +577,7 @@
         "fund_type": "U",
         "fund_category": "Interdepartmental Transfers",
         "amount": 387560.0,
-        "positions": 10.02
+        "positions": 0
       },
       {
         "program_id": "HMS888",
@@ -595,7 +595,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 30237.0,
-        "positions": 226.57
+        "positions": 0
       },
       {
         "program_id": "HMS601",
@@ -604,7 +604,7 @@
         "fund_type": "R",
         "fund_category": "Private Contributions",
         "amount": 10000.0,
-        "positions": 10.02
+        "positions": 0
       }
     ],
     "path": "/pages/hms.html"
@@ -619,7 +619,7 @@
     "capital_budget": 0.0,
     "one_time_appropriations": 0.0,
     "total_budget": 4349371728.0,
-    "positions": 446.5,
+    "positions": 393.5,
     "fund_breakdown": {
       "General Funds": 3860142444.0,
       "Interdepartmental Transfers": 4000000.0,
@@ -680,7 +680,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 427305000.0,
-        "positions": 53.0
+        "positions": 0
       },
       {
         "program_id": "BUF748",
@@ -812,7 +812,7 @@
     "capital_budget": 378300000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 3493927838.0,
-    "positions": 89116.25,
+    "positions": 23339.75,
     "fund_breakdown": {
       "Federal Funds": 314734434.0,
       "General Funds": 2639333109.0,
@@ -859,7 +859,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 323300000.0,
-        "positions": 681.25
+        "positions": 0
       },
       {
         "program_id": "EDN100",
@@ -868,7 +868,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 167203642.0,
-        "positions": 13078.0
+        "positions": 0
       },
       {
         "program_id": "EDN600",
@@ -913,7 +913,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 55000000.0,
-        "positions": 12.0
+        "positions": 0
       },
       {
         "program_id": "EDN300",
@@ -940,7 +940,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 44200920.0,
-        "positions": 16.0
+        "positions": 11.0
       },
       {
         "program_id": "EDN500",
@@ -949,7 +949,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 23224665.0,
-        "positions": 44.0
+        "positions": 0
       },
       {
         "program_id": "EDN100",
@@ -958,7 +958,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 21414657.0,
-        "positions": 681.25
+        "positions": 1.0
       },
       {
         "program_id": "EDN700",
@@ -976,7 +976,7 @@
         "fund_type": "T",
         "fund_category": "Trust Funds",
         "amount": 13390000.0,
-        "positions": 13078.0
+        "positions": 0
       },
       {
         "program_id": "EDN612",
@@ -1003,7 +1003,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 11000000.0,
-        "positions": 47.0
+        "positions": 14.0
       },
       {
         "program_id": "EDN100",
@@ -1012,7 +1012,7 @@
         "fund_type": "U",
         "fund_category": "Interdepartmental Transfers",
         "amount": 7495605.0,
-        "positions": 13078.0
+        "positions": 0
       },
       {
         "program_id": "EDN500",
@@ -1030,7 +1030,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 5950000.0,
-        "positions": 47.0
+        "positions": 0
       },
       {
         "program_id": "EDN100",
@@ -1039,7 +1039,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 5251693.0,
-        "positions": 13078.0
+        "positions": 0
       },
       {
         "program_id": "EDN600",
@@ -1057,7 +1057,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 4000000.0,
-        "positions": 566.5
+        "positions": 0
       },
       {
         "program_id": "EDN300",
@@ -1066,7 +1066,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 3807440.0,
-        "positions": 429.0
+        "positions": 0
       },
       {
         "program_id": "EDN500",
@@ -1075,7 +1075,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 3266757.0,
-        "positions": 44.0
+        "positions": 2.0
       },
       {
         "program_id": "EDN100",
@@ -1084,7 +1084,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 3239686.0,
-        "positions": 689.25
+        "positions": 9.0
       },
       {
         "program_id": "EDN700",
@@ -1093,7 +1093,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 3000000.0,
-        "positions": 281.0
+        "positions": 0
       },
       {
         "program_id": "EDN407",
@@ -1102,7 +1102,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 2000000.0,
-        "positions": 566.5
+        "positions": 0
       },
       {
         "program_id": "EDN612",
@@ -1129,7 +1129,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 1633908.0,
-        "positions": 48.0
+        "positions": 0
       },
       {
         "program_id": "EDN400",
@@ -1138,7 +1138,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 1000000.0,
-        "positions": 6.0
+        "positions": 0
       },
       {
         "program_id": "EDN200",
@@ -1147,7 +1147,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 500000.0,
-        "positions": 459.0
+        "positions": 2.0
       },
       {
         "program_id": "EDN700",
@@ -1156,7 +1156,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 380000.0,
-        "positions": 283.0
+        "positions": 2.0
       },
       {
         "program_id": "EDN500",
@@ -1165,7 +1165,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 300000.0,
-        "positions": 44.0
+        "positions": 0
       },
       {
         "program_id": "EDN200",
@@ -1174,7 +1174,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 273794.0,
-        "positions": 458.0
+        "positions": 1.0
       },
       {
         "program_id": "EDN150",
@@ -1183,7 +1183,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 250000.0,
-        "positions": 6576.75
+        "positions": 0
       },
       {
         "program_id": "EDN400",
@@ -1192,7 +1192,7 @@
         "fund_type": "R",
         "fund_category": "Private Contributions",
         "amount": 150000.0,
-        "positions": 817.0
+        "positions": 0
       },
       {
         "program_id": "EDN700",
@@ -1201,7 +1201,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 125628.0,
-        "positions": 282.0
+        "positions": 1.0
       },
       {
         "program_id": "EDN300",
@@ -1210,7 +1210,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 112140.0,
-        "positions": 429.0
+        "positions": 0
       }
     ],
     "path": "/pages/edn.html"
@@ -1225,7 +1225,7 @@
     "capital_budget": 1781045000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 3427208480.0,
-    "positions": 10788.0,
+    "positions": 2761.0,
     "fund_breakdown": {
       "County Funds": 1700000.0,
       "Federal Funds": 723721000.0,
@@ -1245,7 +1245,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 614705000.0,
-        "positions": 523.5
+        "positions": 0
       },
       {
         "program_id": "TRN195",
@@ -1263,7 +1263,7 @@
         "fund_type": "X",
         "fund_category": "Other Funds",
         "amount": 301200000.0,
-        "positions": 135.0
+        "positions": 0
       },
       {
         "program_id": "TRN195",
@@ -1272,7 +1272,7 @@
         "fund_type": "E",
         "fund_category": "Revenue Bond Funds",
         "amount": 294381000.0,
-        "positions": 135.0
+        "positions": 0
       },
       {
         "program_id": "TRN102",
@@ -1299,7 +1299,7 @@
         "fund_type": "E",
         "fund_category": "Revenue Bond Funds",
         "amount": 156684000.0,
-        "positions": 523.5
+        "positions": 0
       },
       {
         "program_id": "TRN114",
@@ -1308,7 +1308,7 @@
         "fund_type": "E",
         "fund_category": "Revenue Bond Funds",
         "amount": 137045000.0,
-        "positions": 113.0
+        "positions": 0
       },
       {
         "program_id": "TRN395",
@@ -1344,7 +1344,7 @@
         "fund_type": "E",
         "fund_category": "Revenue Bond Funds",
         "amount": 52250000.0,
-        "positions": 187.0
+        "positions": 0
       },
       {
         "program_id": "TRN114",
@@ -1407,7 +1407,7 @@
         "fund_type": "E",
         "fund_category": "Revenue Bond Funds",
         "amount": 26000000.0,
-        "positions": 87.0
+        "positions": 0
       },
       {
         "program_id": "TRN511",
@@ -1425,7 +1425,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 25000000.0,
-        "positions": 72.0
+        "positions": 0
       },
       {
         "program_id": "TRN301",
@@ -1434,7 +1434,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 24992000.0,
-        "positions": 104.0
+        "positions": 0
       },
       {
         "program_id": "TRN595",
@@ -1443,7 +1443,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 22721000.0,
-        "positions": 523.5
+        "positions": 0
       },
       {
         "program_id": "TRN501",
@@ -1452,7 +1452,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 22134000.0,
-        "positions": 184.0
+        "positions": 0
       },
       {
         "program_id": "TRN595",
@@ -1479,7 +1479,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 17492000.0,
-        "positions": 72.0
+        "positions": 0
       },
       {
         "program_id": "TRN102",
@@ -1488,7 +1488,7 @@
         "fund_type": "E",
         "fund_category": "Revenue Bond Funds",
         "amount": 17061000.0,
-        "positions": 676.0
+        "positions": 0
       },
       {
         "program_id": "TRN595",
@@ -1497,7 +1497,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 15763634.0,
-        "positions": 523.5
+        "positions": 0
       },
       {
         "program_id": "TRN561",
@@ -1515,7 +1515,7 @@
         "fund_type": "E",
         "fund_category": "Revenue Bond Funds",
         "amount": 14898000.0,
-        "positions": 184.0
+        "positions": 0
       },
       {
         "program_id": "TRN995",
@@ -1524,7 +1524,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 12784696.0,
-        "positions": 3.0
+        "positions": 1.0
       },
       {
         "program_id": "TRN597",
@@ -1542,7 +1542,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 10000000.0,
-        "positions": 113.0
+        "positions": 0
       },
       {
         "program_id": "TRN361",
@@ -1551,7 +1551,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 9992000.0,
-        "positions": 15.0
+        "positions": 0
       },
       {
         "program_id": "TRN161",
@@ -1560,7 +1560,7 @@
         "fund_type": "E",
         "fund_category": "Revenue Bond Funds",
         "amount": 9225000.0,
-        "positions": 118.0
+        "positions": 0
       },
       {
         "program_id": "TRN195",
@@ -1569,7 +1569,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 7500000.0,
-        "positions": 135.0
+        "positions": 0
       },
       {
         "program_id": "TRN331",
@@ -1596,7 +1596,7 @@
         "fund_type": "E",
         "fund_category": "Revenue Bond Funds",
         "amount": 6230000.0,
-        "positions": 14.0
+        "positions": 0
       },
       {
         "program_id": "TRN501",
@@ -1605,7 +1605,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 5445000.0,
-        "positions": 184.0
+        "positions": 0
       },
       {
         "program_id": "TRN131",
@@ -1614,7 +1614,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 5000000.0,
-        "positions": 187.0
+        "positions": 0
       },
       {
         "program_id": "TRN531",
@@ -1623,7 +1623,7 @@
         "fund_type": "E",
         "fund_category": "Revenue Bond Funds",
         "amount": 5000000.0,
-        "positions": 91.0
+        "positions": 0
       },
       {
         "program_id": "TRN311",
@@ -1659,7 +1659,7 @@
         "fund_type": "E",
         "fund_category": "Revenue Bond Funds",
         "amount": 4500000.0,
-        "positions": 117.5
+        "positions": 0
       },
       {
         "program_id": "TRN531",
@@ -1668,7 +1668,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 4001000.0,
-        "positions": 91.0
+        "positions": 0
       },
       {
         "program_id": "TRN561",
@@ -1677,7 +1677,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 4000000.0,
-        "positions": 60.0
+        "positions": 0
       },
       {
         "program_id": "TRN141",
@@ -1722,7 +1722,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 2000000.0,
-        "positions": 14.0
+        "positions": 0
       },
       {
         "program_id": "TRN695",
@@ -1740,7 +1740,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 1802000.0,
-        "positions": 135.0
+        "positions": 0
       },
       {
         "program_id": "TRN116",
@@ -1767,7 +1767,7 @@
         "fund_type": "S",
         "fund_category": "County Funds",
         "amount": 1000000.0,
-        "positions": 117.5
+        "positions": 0
       },
       {
         "program_id": "TRN531",
@@ -1776,7 +1776,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 1000000.0,
-        "positions": 91.0
+        "positions": 0
       },
       {
         "program_id": "TRN561",
@@ -1785,7 +1785,7 @@
         "fund_type": "E",
         "fund_category": "Revenue Bond Funds",
         "amount": 1000000.0,
-        "positions": 60.0
+        "positions": 0
       },
       {
         "program_id": "TRN595",
@@ -1794,7 +1794,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 1000000.0,
-        "positions": 523.5
+        "positions": 0
       },
       {
         "program_id": "TRN341",
@@ -1821,7 +1821,7 @@
         "fund_type": "R",
         "fund_category": "Private Contributions",
         "amount": 743067.0,
-        "positions": 3.0
+        "positions": 0
       },
       {
         "program_id": "TRN595",
@@ -1830,7 +1830,7 @@
         "fund_type": "S",
         "fund_category": "County Funds",
         "amount": 700000.0,
-        "positions": 523.5
+        "positions": 0
       },
       {
         "program_id": "TRN143",
@@ -1893,7 +1893,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 4000.0,
-        "positions": 104.0
+        "positions": 0
       },
       {
         "program_id": "TRN301",
@@ -1902,7 +1902,7 @@
         "fund_type": "R",
         "fund_category": "Private Contributions",
         "amount": 4000.0,
-        "positions": 104.0
+        "positions": 0
       },
       {
         "program_id": "TRN303",
@@ -1911,7 +1911,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 4000.0,
-        "positions": 6.0
+        "positions": 0
       },
       {
         "program_id": "TRN303",
@@ -1920,7 +1920,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 4000.0,
-        "positions": 6.0
+        "positions": 0
       },
       {
         "program_id": "TRN303",
@@ -1929,7 +1929,7 @@
         "fund_type": "R",
         "fund_category": "Private Contributions",
         "amount": 4000.0,
-        "positions": 6.0
+        "positions": 0
       },
       {
         "program_id": "TRN311",
@@ -1938,7 +1938,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 4000.0,
-        "positions": 15.0
+        "positions": 0
       },
       {
         "program_id": "TRN311",
@@ -1947,7 +1947,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 4000.0,
-        "positions": 15.0
+        "positions": 0
       },
       {
         "program_id": "TRN311",
@@ -1956,7 +1956,7 @@
         "fund_type": "R",
         "fund_category": "Private Contributions",
         "amount": 4000.0,
-        "positions": 15.0
+        "positions": 0
       },
       {
         "program_id": "TRN331",
@@ -1965,7 +1965,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 4000.0,
-        "positions": 19.0
+        "positions": 0
       },
       {
         "program_id": "TRN331",
@@ -1974,7 +1974,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 4000.0,
-        "positions": 19.0
+        "positions": 0
       },
       {
         "program_id": "TRN331",
@@ -1983,7 +1983,7 @@
         "fund_type": "R",
         "fund_category": "Private Contributions",
         "amount": 4000.0,
-        "positions": 19.0
+        "positions": 0
       },
       {
         "program_id": "TRN341",
@@ -1992,7 +1992,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 4000.0,
-        "positions": 1.0
+        "positions": 0
       },
       {
         "program_id": "TRN341",
@@ -2001,7 +2001,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 4000.0,
-        "positions": 1.0
+        "positions": 0
       },
       {
         "program_id": "TRN341",
@@ -2010,7 +2010,7 @@
         "fund_type": "R",
         "fund_category": "Private Contributions",
         "amount": 4000.0,
-        "positions": 1.0
+        "positions": 0
       },
       {
         "program_id": "TRN351",
@@ -2019,7 +2019,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 4000.0,
-        "positions": 1.0
+        "positions": 0
       },
       {
         "program_id": "TRN351",
@@ -2028,7 +2028,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 4000.0,
-        "positions": 1.0
+        "positions": 0
       },
       {
         "program_id": "TRN351",
@@ -2037,7 +2037,7 @@
         "fund_type": "R",
         "fund_category": "Private Contributions",
         "amount": 4000.0,
-        "positions": 1.0
+        "positions": 0
       },
       {
         "program_id": "TRN361",
@@ -2046,7 +2046,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 4000.0,
-        "positions": 15.0
+        "positions": 0
       },
       {
         "program_id": "TRN361",
@@ -2055,7 +2055,7 @@
         "fund_type": "R",
         "fund_category": "Private Contributions",
         "amount": 4000.0,
-        "positions": 15.0
+        "positions": 0
       },
       {
         "program_id": "TRN395",
@@ -2064,7 +2064,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 4000.0,
-        "positions": 72.0
+        "positions": 0
       },
       {
         "program_id": "TRN395",
@@ -2073,7 +2073,7 @@
         "fund_type": "R",
         "fund_category": "Private Contributions",
         "amount": 4000.0,
-        "positions": 72.0
+        "positions": 0
       },
       {
         "program_id": "TRN163",
@@ -2091,7 +2091,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 1000.0,
-        "positions": 676.0
+        "positions": 0
       },
       {
         "program_id": "TRN111",
@@ -2100,7 +2100,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 1000.0,
-        "positions": 87.0
+        "positions": 0
       },
       {
         "program_id": "TRN161",
@@ -2109,7 +2109,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 1000.0,
-        "positions": 118.0
+        "positions": 0
       }
     ],
     "path": "/pages/trn.html"
@@ -2124,7 +2124,7 @@
     "capital_budget": 112198000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 2346721494.0,
-    "positions": 10774.64,
+    "positions": 6286.12,
     "fund_breakdown": {
       "Federal Funds": 157528643.0,
       "General Funds": 930274303.0,
@@ -2151,7 +2151,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 260514599.0,
-        "positions": 44.0
+        "positions": 43.0
       },
       {
         "program_id": "HTH212",
@@ -2223,7 +2223,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 54964000.0,
-        "positions": 11.25
+        "positions": 0
       },
       {
         "program_id": "HTH590",
@@ -2232,7 +2232,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 48706356.0,
-        "positions": 48.5
+        "positions": 0
       },
       {
         "program_id": "HTH215",
@@ -2286,7 +2286,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 28839000.0,
-        "positions": 2337.85
+        "positions": 0
       },
       {
         "program_id": "HTH730",
@@ -2295,7 +2295,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 22323419.0,
-        "positions": 16.0
+        "positions": 6.0
       },
       {
         "program_id": "HTH440",
@@ -2340,7 +2340,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 15375579.0,
-        "positions": 37.0
+        "positions": 29.0
       },
       {
         "program_id": "HTH904",
@@ -2376,7 +2376,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 11610000.0,
-        "positions": 392.5
+        "positions": 0
       },
       {
         "program_id": "HTH840",
@@ -2385,7 +2385,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 10995000.0,
-        "positions": 11.25
+        "positions": 0
       },
       {
         "program_id": "HTH904",
@@ -2448,7 +2448,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 8827137.0,
-        "positions": 258.87
+        "positions": 22.0
       },
       {
         "program_id": "HTH215",
@@ -2466,7 +2466,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 7747738.0,
-        "positions": 6.0
+        "positions": 5.0
       },
       {
         "program_id": "HTH840",
@@ -2502,7 +2502,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 6654376.0,
-        "positions": 6.0
+        "positions": 5.0
       },
       {
         "program_id": "HTH214",
@@ -2529,7 +2529,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 5600000.0,
-        "positions": 439.0
+        "positions": 0
       },
       {
         "program_id": "HTH100",
@@ -2556,7 +2556,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 4841562.0,
-        "positions": 23.6
+        "positions": 21.6
       },
       {
         "program_id": "HTH610",
@@ -2628,7 +2628,7 @@
         "fund_type": "U",
         "fund_category": "Interdepartmental Transfers",
         "amount": 3013024.0,
-        "positions": 3.0
+        "positions": 2.0
       },
       {
         "program_id": "HTH849",
@@ -2637,7 +2637,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 2826328.0,
-        "positions": 11.6
+        "positions": 11.0
       },
       {
         "program_id": "HTH596",
@@ -2646,7 +2646,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 2578518.0,
-        "positions": 12.0
+        "positions": 7.0
       },
       {
         "program_id": "HTH720",
@@ -2655,7 +2655,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 2355000.0,
-        "positions": 4.85
+        "positions": 2.85
       },
       {
         "program_id": "HTH460",
@@ -2664,7 +2664,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 2339630.0,
-        "positions": 34.0
+        "positions": 5.0
       },
       {
         "program_id": "HTH131",
@@ -2682,7 +2682,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 2333370.0,
-        "positions": 344.0
+        "positions": 1.0
       },
       {
         "program_id": "HTH849",
@@ -2700,7 +2700,7 @@
         "fund_type": "U",
         "fund_category": "Interdepartmental Transfers",
         "amount": 2281992.0,
-        "positions": 31.0
+        "positions": 2.0
       },
       {
         "program_id": "HTH520",
@@ -2727,7 +2727,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 1223791.0,
-        "positions": 15.4
+        "positions": 8.0
       },
       {
         "program_id": "HTH590",
@@ -2736,7 +2736,7 @@
         "fund_type": "U",
         "fund_category": "Interdepartmental Transfers",
         "amount": 1192408.0,
-        "positions": 3.0
+        "positions": 1.0
       },
       {
         "program_id": "HTH710",
@@ -2745,7 +2745,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 1029222.0,
-        "positions": 9.75
+        "positions": 9.0
       },
       {
         "program_id": "HTH906",
@@ -2763,7 +2763,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 750000.0,
-        "positions": 29.0
+        "positions": 0
       },
       {
         "program_id": "HTH520",
@@ -2790,7 +2790,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 684932.0,
-        "positions": 12.0
+        "positions": 4.0
       },
       {
         "program_id": "HTH100",
@@ -2799,7 +2799,7 @@
         "fund_type": "U",
         "fund_category": "Interdepartmental Transfers",
         "amount": 637849.0,
-        "positions": 25.0
+        "positions": 3.0
       },
       {
         "program_id": "HTH760",
@@ -2808,7 +2808,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 627294.0,
-        "positions": 7.0
+        "positions": 5.0
       },
       {
         "program_id": "HTH760",
@@ -2817,7 +2817,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 530318.0,
-        "positions": 40.5
+        "positions": 2.0
       },
       {
         "program_id": "HTH905",
@@ -2835,7 +2835,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 429999.0,
-        "positions": 2.25
+        "positions": 2.0
       },
       {
         "program_id": "HTH730",
@@ -2844,7 +2844,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 420000.0,
-        "positions": 13.0
+        "positions": 3.0
       },
       {
         "program_id": "HTH610",
@@ -2862,7 +2862,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 340000.0,
-        "positions": 7.0
+        "positions": 0
       },
       {
         "program_id": "HTH520",
@@ -2943,7 +2943,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 137363.0,
-        "positions": 344.0
+        "positions": 1.0
       },
       {
         "program_id": "HTH560",
@@ -2952,7 +2952,7 @@
         "fund_type": "U",
         "fund_category": "Interdepartmental Transfers",
         "amount": 101558.0,
-        "positions": 100.8
+        "positions": 1.0
       },
       {
         "program_id": "HTH710",
@@ -2961,7 +2961,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 23967.0,
-        "positions": 9.25
+        "positions": 0.25
       }
     ],
     "path": "/pages/hth.html"
@@ -2976,7 +2976,7 @@
     "capital_budget": 209206000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 1573156984.0,
-    "positions": 10537.54,
+    "positions": 6932.98,
     "fund_breakdown": {
       "Federal Funds": 13642735.0,
       "General Funds": 655472330.0,
@@ -3020,7 +3020,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 75650296.0,
-        "positions": 1871.5
+        "positions": 0
       },
       {
         "program_id": "UOH100",
@@ -3029,7 +3029,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 65569059.0,
-        "positions": 30.0
+        "positions": 28.0
       },
       {
         "program_id": "UOH900",
@@ -3047,7 +3047,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 59750000.0,
-        "positions": 30.0
+        "positions": 0
       },
       {
         "program_id": "UOH210",
@@ -3065,7 +3065,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 50504000.0,
-        "positions": 6.0
+        "positions": 0
       },
       {
         "program_id": "UOH800",
@@ -3074,7 +3074,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 45000000.0,
-        "positions": 80.0
+        "positions": 0
       },
       {
         "program_id": "UOH210",
@@ -3083,7 +3083,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 44435015.0,
-        "positions": 32.0
+        "positions": 25.0
       },
       {
         "program_id": "UOH800",
@@ -3092,7 +3092,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 31826332.0,
-        "positions": 80.0
+        "positions": 34.0
       },
       {
         "program_id": "UOH100",
@@ -3101,7 +3101,7 @@
         "fund_type": "E",
         "fund_category": "Revenue Bond Funds",
         "amount": 30750000.0,
-        "positions": 30.0
+        "positions": 0
       },
       {
         "program_id": "UOH110",
@@ -3110,7 +3110,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 28917688.0,
-        "positions": 212.53
+        "positions": 0
       },
       {
         "program_id": "UOH110",
@@ -3128,7 +3128,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 24242602.0,
-        "positions": 15.0
+        "positions": 14.0
       },
       {
         "program_id": "UOH700",
@@ -3146,7 +3146,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 22028269.0,
-        "positions": 248.0
+        "positions": 0
       },
       {
         "program_id": "UOH900",
@@ -3155,7 +3155,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 18501700.0,
-        "positions": 6.0
+        "positions": 2.0
       },
       {
         "program_id": "UOH210",
@@ -3164,7 +3164,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 15000000.0,
-        "positions": 9.0
+        "positions": 0
       },
       {
         "program_id": "UOH110",
@@ -3173,7 +3173,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 8010453.0,
-        "positions": 212.53
+        "positions": 0
       },
       {
         "program_id": "UOH210",
@@ -3182,7 +3182,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 7489592.0,
-        "positions": 9.0
+        "positions": 2.0
       },
       {
         "program_id": "UOH100",
@@ -3191,7 +3191,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 6873565.0,
-        "positions": 77.06
+        "positions": 75.06
       },
       {
         "program_id": "UOH700",
@@ -3200,7 +3200,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 6500000.0,
-        "positions": 248.0
+        "positions": 0
       },
       {
         "program_id": "UOH800",
@@ -3209,7 +3209,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 4428296.0,
-        "positions": 46.5
+        "positions": 0.5
       },
       {
         "program_id": "UOH115",
@@ -3236,7 +3236,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 2097704.0,
-        "positions": 248.0
+        "positions": 0
       },
       {
         "program_id": "UOH881",
@@ -3245,7 +3245,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 1702000.0,
-        "positions": 7.0
+        "positions": 0
       },
       {
         "program_id": "UOH900",
@@ -3263,7 +3263,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 996530.0,
-        "positions": 7.0
+        "positions": 0
       },
       {
         "program_id": "UOH220",
@@ -3290,7 +3290,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 802037.0,
-        "positions": 248.0
+        "positions": 0
       },
       {
         "program_id": "UOH210",
@@ -3299,7 +3299,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 443962.0,
-        "positions": 32.0
+        "positions": 0
       }
     ],
     "path": "/pages/uoh.html"
@@ -3314,7 +3314,7 @@
     "capital_budget": 366146000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 658754072.0,
-    "positions": 828.0,
+    "positions": 389.5,
     "fund_breakdown": {
       "Federal Funds": 5141871.0,
       "General Funds": 96932301.0,
@@ -3333,7 +3333,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 111201000.0,
-        "positions": 8.0
+        "positions": 0
       },
       {
         "program_id": "BED160",
@@ -3342,7 +3342,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 100000000.0,
-        "positions": 71.0
+        "positions": 0
       },
       {
         "program_id": "BED138",
@@ -3360,7 +3360,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 68000000.0,
-        "positions": 21.5
+        "positions": 0
       },
       {
         "program_id": "BED114",
@@ -3378,7 +3378,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 38000000.0,
-        "positions": 12.0
+        "positions": 0
       },
       {
         "program_id": "BED113",
@@ -3387,7 +3387,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 36400000.0,
-        "positions": 14.0
+        "positions": 0
       },
       {
         "program_id": "BED113",
@@ -3396,7 +3396,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 26977020.0,
-        "positions": 14.0
+        "positions": 0
       },
       {
         "program_id": "BED170",
@@ -3450,7 +3450,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 7500000.0,
-        "positions": 35.0
+        "positions": 0
       },
       {
         "program_id": "BED115",
@@ -3468,7 +3468,7 @@
         "fund_type": "T",
         "fund_category": "Trust Funds",
         "amount": 7146250.0,
-        "positions": 26.0
+        "positions": 0
       },
       {
         "program_id": "BED130",
@@ -3567,7 +3567,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 3000000.0,
-        "positions": 71.0
+        "positions": 0
       },
       {
         "program_id": "BED107",
@@ -3603,7 +3603,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 2041871.0,
-        "positions": 35.0
+        "positions": 5.0
       },
       {
         "program_id": "BED143",
@@ -3612,7 +3612,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 2017203.0,
-        "positions": 12.0
+        "positions": 0
       },
       {
         "program_id": "BED144",
@@ -3621,7 +3621,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 2000000.0,
-        "positions": 35.0
+        "positions": 0
       },
       {
         "program_id": "BED105",
@@ -3639,7 +3639,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 1823499.0,
-        "positions": 11.0
+        "positions": 0
       },
       {
         "program_id": "BED143",
@@ -3648,7 +3648,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 1604258.0,
-        "positions": 12.0
+        "positions": 0
       },
       {
         "program_id": "BED150",
@@ -3666,7 +3666,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 1080000.0,
-        "positions": 16.0
+        "positions": 0
       },
       {
         "program_id": "BED118",
@@ -3684,7 +3684,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 994214.0,
-        "positions": 18.0
+        "positions": 10.0
       },
       {
         "program_id": "BED130",
@@ -3693,7 +3693,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 864351.0,
-        "positions": 13.04
+        "positions": 8.04
       },
       {
         "program_id": "BED120",
@@ -3702,7 +3702,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 795000.0,
-        "positions": 26.0
+        "positions": 0
       },
       {
         "program_id": "BED100",
@@ -3711,7 +3711,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 700000.0,
-        "positions": 11.0
+        "positions": 0
       },
       {
         "program_id": "BED138",
@@ -3762,7 +3762,7 @@
     "capital_budget": 20000000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 483806077.0,
-    "positions": 1041.09,
+    "positions": 614.0,
     "fund_breakdown": {
       "Federal Funds": 42207322.0,
       "General Funds": 33110524.0,
@@ -3781,7 +3781,7 @@
         "fund_type": "T",
         "fund_category": "Trust Funds",
         "amount": 341400000.0,
-        "positions": 187.5
+        "positions": 0
       },
       {
         "program_id": "LBR183",
@@ -3799,7 +3799,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 20000000.0,
-        "positions": 17.0
+        "positions": 0
       },
       {
         "program_id": "LBR171",
@@ -3853,7 +3853,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 6517000.0,
-        "positions": 17.0
+        "positions": 4.0
       },
       {
         "program_id": "LBR902",
@@ -3871,7 +3871,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 5364646.0,
-        "positions": 13.1
+        "positions": 0
       },
       {
         "program_id": "LBR903",
@@ -3898,7 +3898,7 @@
         "fund_type": "U",
         "fund_category": "Interdepartmental Transfers",
         "amount": 2891173.0,
-        "positions": 91.2
+        "positions": 0
       },
       {
         "program_id": "LBR143",
@@ -3907,7 +3907,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 2746105.0,
-        "positions": 19.5
+        "positions": 19.0
       },
       {
         "program_id": "LBR143",
@@ -3916,7 +3916,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 2400000.0,
-        "positions": 20.2
+        "positions": 19.7
       },
       {
         "program_id": "LBR171",
@@ -3925,7 +3925,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 2173756.0,
-        "positions": 10.0
+        "positions": 0
       },
       {
         "program_id": "LBR153",
@@ -3988,7 +3988,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 500000.0,
-        "positions": 20.0
+        "positions": 0
       },
       {
         "program_id": "LBR135",
@@ -4024,7 +4024,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 300000.0,
-        "positions": 34.7
+        "positions": 0.7
       },
       {
         "program_id": "LBR902",
@@ -4033,7 +4033,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 200000.0,
-        "positions": 22.29
+        "positions": 0
       },
       {
         "program_id": "LBR901",
@@ -4051,7 +4051,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 5000.0,
-        "positions": 18.0
+        "positions": 0
       }
     ],
     "path": "/pages/lbr.html"
@@ -4066,7 +4066,7 @@
     "capital_budget": 215524000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 476758034.0,
-    "positions": 2996.1800000000003,
+    "positions": 839.0,
     "fund_breakdown": {
       "Federal Funds": 622768.0,
       "General Funds": 183137729.0,
@@ -4085,7 +4085,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 64750000.0,
-        "positions": 4.0
+        "positions": 0
       },
       {
         "program_id": "AGS131",
@@ -4103,7 +4103,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 35000000.0,
-        "positions": 56.0
+        "positions": 0
       },
       {
         "program_id": "EDN407",
@@ -4112,7 +4112,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 27000000.0,
-        "positions": 566.5
+        "positions": 0
       },
       {
         "program_id": "AGS203",
@@ -4148,7 +4148,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 24004000.0,
-        "positions": 91.0
+        "positions": 0
       },
       {
         "program_id": "HTH430",
@@ -4157,7 +4157,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 23650000.0,
-        "positions": 873.0
+        "positions": 0
       },
       {
         "program_id": "AGS891",
@@ -4193,7 +4193,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 8500000.0,
-        "positions": 1.5
+        "positions": 0
       },
       {
         "program_id": "AGS221",
@@ -4211,7 +4211,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 8000000.0,
-        "positions": 34.5
+        "positions": 0
       },
       {
         "program_id": "AGS223",
@@ -4229,7 +4229,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 7000000.0,
-        "positions": 26.68
+        "positions": 0
       },
       {
         "program_id": "AGS807",
@@ -4247,7 +4247,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 6500000.0,
-        "positions": 51.0
+        "positions": 0
       },
       {
         "program_id": "AGS879",
@@ -4265,7 +4265,7 @@
         "fund_type": "U",
         "fund_category": "Interdepartmental Transfers",
         "amount": 6315295.0,
-        "positions": 34.0
+        "positions": 33.0
       },
       {
         "program_id": "AGS901",
@@ -4283,7 +4283,7 @@
         "fund_type": "U",
         "fund_category": "Interdepartmental Transfers",
         "amount": 5500000.0,
-        "positions": 8.0
+        "positions": 0
       },
       {
         "program_id": "AGS252",
@@ -4310,7 +4310,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 4000000.0,
-        "positions": 34.0
+        "positions": 0
       },
       {
         "program_id": "AGS221",
@@ -4319,7 +4319,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 4000000.0,
-        "positions": 91.0
+        "positions": 0
       },
       {
         "program_id": "HMS503",
@@ -4328,7 +4328,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 3720000.0,
-        "positions": 90.0
+        "positions": 0
       },
       {
         "program_id": "AGS233",
@@ -4355,7 +4355,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 3335150.0,
-        "positions": 1.5
+        "positions": 0
       },
       {
         "program_id": "AGS871",
@@ -4418,7 +4418,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 1900000.0,
-        "positions": 33.0
+        "positions": 0
       },
       {
         "program_id": "AGS231",
@@ -4427,7 +4427,7 @@
         "fund_type": "U",
         "fund_category": "Interdepartmental Transfers",
         "amount": 1699084.0,
-        "positions": 126.0
+        "positions": 0
       },
       {
         "program_id": "AGS102",
@@ -4445,7 +4445,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 1500000.0,
-        "positions": 51.0
+        "positions": 0
       },
       {
         "program_id": "AGS103",
@@ -4481,7 +4481,7 @@
         "fund_type": "T",
         "fund_category": "Trust Funds",
         "amount": 1043732.0,
-        "positions": 7.0
+        "positions": 0
       },
       {
         "program_id": "AGS104",
@@ -4508,7 +4508,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 523074.0,
-        "positions": 1.5
+        "positions": 0
       },
       {
         "program_id": "AGS111",
@@ -4517,7 +4517,16 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 521304.0,
-        "positions": 4.0
+        "positions": 3.0
+      },
+      {
+        "program_id": "AGS111",
+        "program_name": "ARCHIVES - RECORDS MANAGEMENT",
+        "section": "Operating",
+        "fund_type": "T",
+        "fund_category": "Trust Funds",
+        "amount": 0.0,
+        "positions": 2.0
       },
       {
         "program_id": "AGS211",
@@ -4526,7 +4535,7 @@
         "fund_type": "U",
         "fund_category": "Interdepartmental Transfers",
         "amount": 285000.0,
-        "positions": 10.0
+        "positions": 0
       },
       {
         "program_id": "AGS879",
@@ -4550,7 +4559,7 @@
     "capital_budget": 75655000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 400612895.0,
-    "positions": 2543.0,
+    "positions": 1197.0,
     "fund_breakdown": {
       "Federal Funds": 18340874.0,
       "General Funds": 127106903.0,
@@ -4578,7 +4587,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 31094536.0,
-        "positions": 155.0
+        "positions": 0
       },
       {
         "program_id": "LNR801",
@@ -4587,7 +4596,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 28650000.0,
-        "positions": 124.0
+        "positions": 0
       },
       {
         "program_id": "LNR402",
@@ -4605,7 +4614,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 24483607.0,
-        "positions": 64.0
+        "positions": 63.0
       },
       {
         "program_id": "LNR405",
@@ -4659,7 +4668,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 10522413.0,
-        "positions": 8.0
+        "positions": 0
       },
       {
         "program_id": "LNR402",
@@ -4668,7 +4677,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 10500000.0,
-        "positions": 9.5
+        "positions": 0
       },
       {
         "program_id": "LNR102",
@@ -4695,7 +4704,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 8400000.0,
-        "positions": 155.0
+        "positions": 0
       },
       {
         "program_id": "LNR111",
@@ -4722,7 +4731,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 7200000.0,
-        "positions": 4.5
+        "positions": 0
       },
       {
         "program_id": "LNR172",
@@ -4749,7 +4758,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 6000000.0,
-        "positions": 5.0
+        "positions": 0
       },
       {
         "program_id": "LNR401",
@@ -4803,7 +4812,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 4571982.0,
-        "positions": 9.5
+        "positions": 2.5
       },
       {
         "program_id": "LNR802",
@@ -4821,7 +4830,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 4450000.0,
-        "positions": 3.75
+        "positions": 0
       },
       {
         "program_id": "LNR401",
@@ -4866,7 +4875,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 3355000.0,
-        "positions": 64.0
+        "positions": 0
       },
       {
         "program_id": "LNR101",
@@ -4875,7 +4884,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 3200000.0,
-        "positions": 64.0
+        "positions": 0
       },
       {
         "program_id": "LNR407",
@@ -4884,7 +4893,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 3000000.0,
-        "positions": 4.5
+        "positions": 0.5
       },
       {
         "program_id": "LNR172",
@@ -4893,7 +4902,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 2455475.0,
-        "positions": 34.0
+        "positions": 0
       },
       {
         "program_id": "LNR405",
@@ -4902,7 +4911,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 2021447.0,
-        "positions": 199.25
+        "positions": 0
       },
       {
         "program_id": "LNR141",
@@ -4911,7 +4920,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 2000000.0,
-        "positions": 4.0
+        "positions": 0
       },
       {
         "program_id": "LNR908",
@@ -4929,7 +4938,7 @@
         "fund_type": "U",
         "fund_category": "Interdepartmental Transfers",
         "amount": 1686056.0,
-        "positions": 25.5
+        "positions": 7.0
       },
       {
         "program_id": "LNR801",
@@ -4938,7 +4947,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 1500000.0,
-        "positions": 124.0
+        "positions": 0
       },
       {
         "program_id": "LNR404",
@@ -4956,7 +4965,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 1150000.0,
-        "positions": 8.5
+        "positions": 0
       },
       {
         "program_id": "LNR405",
@@ -5019,7 +5028,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 750000.0,
-        "positions": 155.0
+        "positions": 0
       },
       {
         "program_id": "LNR801",
@@ -5037,7 +5046,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 440000.0,
-        "positions": 73.5
+        "positions": 0
       },
       {
         "program_id": "LNR907",
@@ -5055,7 +5064,7 @@
         "fund_type": "T",
         "fund_category": "Trust Funds",
         "amount": 199479.0,
-        "positions": 4.0
+        "positions": 0
       },
       {
         "program_id": "LNR407",
@@ -5064,7 +5073,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 180000.0,
-        "positions": 73.5
+        "positions": 0
       },
       {
         "program_id": "LNR101",
@@ -5082,7 +5091,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 116466.0,
-        "positions": 21.0
+        "positions": 1.0
       },
       {
         "program_id": "LNR810",
@@ -5100,7 +5109,7 @@
         "fund_type": "T",
         "fund_category": "Trust Funds",
         "amount": 106475.0,
-        "positions": 19.5
+        "positions": 0
       },
       {
         "program_id": "LNR405",
@@ -5109,7 +5118,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 100000.0,
-        "positions": 3.75
+        "positions": 0
       },
       {
         "program_id": "LNR405",
@@ -5118,7 +5127,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 32671.0,
-        "positions": 3.75
+        "positions": 0
       }
     ],
     "path": "/pages/lnr.html"
@@ -5133,7 +5142,7 @@
     "capital_budget": 10000000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 330439082.0,
-    "positions": 2875.6,
+    "positions": 2656.6,
     "fund_breakdown": {
       "Federal Funds": 1045989.0,
       "General Funds": 305056004.0,
@@ -5241,7 +5250,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 10000000.0,
-        "positions": 4.0
+        "positions": 0
       },
       {
         "program_id": "PSD404",
@@ -5304,7 +5313,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 1186017.0,
-        "positions": 13.0
+        "positions": 0
       },
       {
         "program_id": "PSD613",
@@ -5322,7 +5331,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 1045989.0,
-        "positions": 185.0
+        "positions": 0
       },
       {
         "program_id": "PSD613",
@@ -5331,7 +5340,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 859315.0,
-        "positions": 14.0
+        "positions": 1.0
       },
       {
         "program_id": "PSD611",
@@ -5349,7 +5358,7 @@
         "fund_type": "T",
         "fund_category": "Trust Funds",
         "amount": 75065.0,
-        "positions": 4.0
+        "positions": 0
       }
     ],
     "path": "/pages/psd.html"
@@ -5364,7 +5373,7 @@
     "capital_budget": 106121000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 219325466.0,
-    "positions": 1207.75,
+    "positions": 532.5,
     "fund_breakdown": {
       "Federal Funds": 4156958.0,
       "General Funds": 37586014.0,
@@ -5381,7 +5390,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 58000000.0,
-        "positions": 28.0
+        "positions": 0
       },
       {
         "program_id": "DEF116",
@@ -5399,7 +5408,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 35000000.0,
-        "positions": 28.0
+        "positions": 0
       },
       {
         "program_id": "DEF118",
@@ -5408,7 +5417,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 22497034.0,
-        "positions": 51.0
+        "positions": 25.0
       },
       {
         "program_id": "DEF118",
@@ -5435,7 +5444,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 8000000.0,
-        "positions": 73.5
+        "positions": 0
       },
       {
         "program_id": "DEF116",
@@ -5462,7 +5471,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 4156958.0,
-        "positions": 116.0
+        "positions": 0
       },
       {
         "program_id": "DEF114",
@@ -5480,7 +5489,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 3223000.0,
-        "positions": 119.25
+        "positions": 0
       },
       {
         "program_id": "DEF112",
@@ -5507,7 +5516,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 1173000.0,
-        "positions": 119.25
+        "positions": 0
       },
       {
         "program_id": "DEF110",
@@ -5516,7 +5525,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 725000.0,
-        "positions": 23.25
+        "positions": 0
       },
       {
         "program_id": "DEF118",
@@ -5525,7 +5534,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 500000.0,
-        "positions": 116.0
+        "positions": 0
       },
       {
         "program_id": "DEF118",
@@ -5534,7 +5543,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 500000.0,
-        "positions": 28.0
+        "positions": 2.0
       }
     ],
     "path": "/pages/def.html"
@@ -5549,7 +5558,7 @@
     "capital_budget": 20000000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 185159472.0,
-    "positions": 250.0,
+    "positions": 215.0,
     "fund_breakdown": {
       "Federal Funds": 24126731.0,
       "General Funds": 28032234.0,
@@ -5585,7 +5594,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 20000000.0,
-        "positions": 7.0
+        "positions": 0
       },
       {
         "program_id": "HHL625",
@@ -5612,7 +5621,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 7000000.0,
-        "positions": 12.0
+        "positions": 0
       },
       {
         "program_id": "HHL602",
@@ -5621,7 +5630,7 @@
         "fund_type": "T",
         "fund_category": "Trust Funds",
         "amount": 3740534.0,
-        "positions": 12.0
+        "positions": 0
       },
       {
         "program_id": "HHL602",
@@ -5630,7 +5639,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 393600.0,
-        "positions": 7.0
+        "positions": 3.0
       }
     ],
     "path": "/pages/hhl.html"
@@ -5645,7 +5654,7 @@
     "capital_budget": 0.0,
     "one_time_appropriations": 0.0,
     "total_budget": 135475160.0,
-    "positions": 925.45,
+    "positions": 792.78,
     "fund_breakdown": {
       "Federal Funds": 11641670.0,
       "General Funds": 55275505.0,
@@ -5690,7 +5699,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 11641670.0,
-        "positions": 38.129999999999995
+        "positions": 5.23
       },
       {
         "program_id": "ATG100",
@@ -5735,7 +5744,7 @@
         "fund_type": "T",
         "fund_category": "Trust Funds",
         "amount": 4065177.0,
-        "positions": 6.23
+        "positions": 1.0
       },
       {
         "program_id": "ATG100",
@@ -5762,7 +5771,7 @@
         "fund_type": "T",
         "fund_category": "Trust Funds",
         "amount": 2231224.0,
-        "positions": 70.04
+        "positions": 0
       },
       {
         "program_id": "ATG231",
@@ -5771,7 +5780,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 1204841.0,
-        "positions": 24.5
+        "positions": 0
       }
     ],
     "path": "/pages/atg.html"
@@ -5786,7 +5795,7 @@
     "capital_budget": 0.0,
     "one_time_appropriations": 0.0,
     "total_budget": 119071633.0,
-    "positions": 713.0,
+    "positions": 554.0,
     "fund_breakdown": {
       "Special Funds": 115588696.0,
       "Trust Funds": 3482937.0
@@ -5898,7 +5907,7 @@
         "fund_type": "T",
         "fund_category": "Trust Funds",
         "amount": 301000.0,
-        "positions": 43.0
+        "positions": 0
       },
       {
         "program_id": "CCA107",
@@ -5916,7 +5925,7 @@
         "fund_type": "T",
         "fund_category": "Trust Funds",
         "amount": 201000.0,
-        "positions": 95.0
+        "positions": 0
       },
       {
         "program_id": "CCA110",
@@ -5925,7 +5934,7 @@
         "fund_type": "T",
         "fund_category": "Trust Funds",
         "amount": 100681.0,
-        "positions": 21.0
+        "positions": 0
       }
     ],
     "path": "/pages/cca.html"
@@ -5940,7 +5949,7 @@
     "capital_budget": 3000000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 104676615.0,
-    "positions": 1286.5,
+    "positions": 621.5,
     "fund_breakdown": {
       "Federal Funds": 4324886.0,
       "General Funds": 60193319.0,
@@ -5984,7 +5993,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 9405469.0,
-        "positions": 22.5
+        "positions": 0
       },
       {
         "program_id": "LAW900",
@@ -5993,7 +6002,7 @@
         "fund_type": "U",
         "fund_category": "Interdepartmental Transfers",
         "amount": 5000000.0,
-        "positions": 72.0
+        "positions": 0
       },
       {
         "program_id": "LAW504",
@@ -6011,7 +6020,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 3724886.0,
-        "positions": 22.5
+        "positions": 0
       },
       {
         "program_id": "LAW900",
@@ -6020,7 +6029,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 3000000.0,
-        "positions": 72.0
+        "positions": 0
       },
       {
         "program_id": "LAW505",
@@ -6065,7 +6074,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 800000.0,
-        "positions": 8.0
+        "positions": 0
       },
       {
         "program_id": "LAW504",
@@ -6083,7 +6092,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 600000.0,
-        "positions": 318.0
+        "positions": 0
       },
       {
         "program_id": "LAW503",
@@ -6092,7 +6101,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 600000.0,
-        "positions": 150.0
+        "positions": 0
       }
     ],
     "path": "/pages/law.html"
@@ -6107,7 +6116,7 @@
     "capital_budget": 5001000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 80709926.0,
-    "positions": 1369.8600000000001,
+    "positions": 379.5,
     "fund_breakdown": {
       "Federal Funds": 2152568.0,
       "General Funds": 42824495.0,
@@ -6144,7 +6153,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 5500000.0,
-        "positions": 9.0
+        "positions": 0
       },
       {
         "program_id": "AGR171",
@@ -6162,7 +6171,7 @@
         "fund_type": "C",
         "fund_category": "General Obligation Bond Fund",
         "amount": 5000000.0,
-        "positions": 13.5
+        "positions": 0
       },
       {
         "program_id": "AGR131",
@@ -6189,7 +6198,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 4130800.0,
-        "positions": 143.0
+        "positions": 0
       },
       {
         "program_id": "AGR132",
@@ -6216,7 +6225,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 2747123.0,
-        "positions": 13.5
+        "positions": 0
       },
       {
         "program_id": "AGR846",
@@ -6234,7 +6243,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 2598038.0,
-        "positions": 39.0
+        "positions": 0
       },
       {
         "program_id": "AGR171",
@@ -6297,7 +6306,7 @@
         "fund_type": "T",
         "fund_category": "Trust Funds",
         "amount": 512962.0,
-        "positions": 143.0
+        "positions": 0
       },
       {
         "program_id": "AGR846",
@@ -6315,7 +6324,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 365946.0,
-        "positions": 143.0
+        "positions": 0
       },
       {
         "program_id": "AGR132",
@@ -6324,7 +6333,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 306941.0,
-        "positions": 26.68
+        "positions": 1.0
       },
       {
         "program_id": "AGR151",
@@ -6333,7 +6342,7 @@
         "fund_type": "T",
         "fund_category": "Trust Funds",
         "amount": 300000.0,
-        "positions": 23.5
+        "positions": 0
       },
       {
         "program_id": "AGR122",
@@ -6342,7 +6351,7 @@
         "fund_type": "U",
         "fund_category": "Interdepartmental Transfers",
         "amount": 212095.0,
-        "positions": 143.0
+        "positions": 0
       },
       {
         "program_id": "AGR151",
@@ -6351,7 +6360,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 186848.0,
-        "positions": 23.5
+        "positions": 0
       },
       {
         "program_id": "AGR151",
@@ -6360,7 +6369,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 138624.0,
-        "positions": 23.5
+        "positions": 0
       },
       {
         "program_id": "AGR153",
@@ -6369,7 +6378,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 125000.0,
-        "positions": 7.0
+        "positions": 0
       },
       {
         "program_id": "AGR151",
@@ -6378,7 +6387,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 109046.0,
-        "positions": 23.5
+        "positions": 0
       },
       {
         "program_id": "AGR151",
@@ -6387,7 +6396,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 100000.0,
-        "positions": 23.5
+        "positions": 0
       },
       {
         "program_id": "AGR122",
@@ -6396,7 +6405,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 50360.0,
-        "positions": 143.0
+        "positions": 0
       },
       {
         "program_id": "AGR132",
@@ -6405,7 +6414,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 47802.0,
-        "positions": 25.68
+        "positions": 0
       },
       {
         "program_id": "AGR171",
@@ -6414,7 +6423,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 15000.0,
-        "positions": 11.0
+        "positions": 0
       },
       {
         "program_id": "AGR141",
@@ -6423,7 +6432,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 1000.0,
-        "positions": 13.5
+        "positions": 0
       }
     ],
     "path": "/pages/agr.html"
@@ -6438,7 +6447,7 @@
     "capital_budget": 0.0,
     "one_time_appropriations": 0.0,
     "total_budget": 43315613.0,
-    "positions": 516.0,
+    "positions": 430.0,
     "fund_breakdown": {
       "General Funds": 39685987.0,
       "Special Funds": 3629626.0
@@ -6478,7 +6487,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 3629626.0,
-        "positions": 101.0
+        "positions": 15.0
       },
       {
         "program_id": "TAX103",
@@ -6502,7 +6511,7 @@
     "capital_budget": 0.0,
     "one_time_appropriations": 0.0,
     "total_budget": 37052068.0,
-    "positions": 192.0,
+    "positions": 103.0,
     "fund_breakdown": {
       "General Funds": 31173907.0,
       "Interdepartmental Transfers": 5178161.0,
@@ -6543,7 +6552,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 700000.0,
-        "positions": 89.0
+        "positions": 0
       }
     ],
     "path": "/pages/hrd.html"
@@ -6558,7 +6567,7 @@
     "capital_budget": 26000375.0,
     "one_time_appropriations": 0.0,
     "total_budget": 26000375.0,
-    "positions": 0.0,
+    "positions": 0,
     "fund_breakdown": {
       "County Funds": 13000000.0,
       "General Obligation Bond Fund": 13000375.0
@@ -6595,7 +6604,7 @@
     "capital_budget": 10000000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 10000000.0,
-    "positions": 0.0,
+    "positions": 0,
     "fund_breakdown": {
       "County Funds": 8000000.0,
       "General Obligation Bond Fund": 2000000.0
@@ -6632,7 +6641,7 @@
     "capital_budget": 7000000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 7000000.0,
-    "positions": 0.0,
+    "positions": 0,
     "fund_breakdown": {
       "County Funds": 3500000.0,
       "General Obligation Bond Fund": 3500000.0
@@ -6696,7 +6705,7 @@
     "capital_budget": 0.0,
     "one_time_appropriations": 0.0,
     "total_budget": 2563665.0,
-    "positions": 34.0,
+    "positions": 17.0,
     "fund_breakdown": {
       "General Funds": 2251665.0,
       "Special Funds": 312000.0
@@ -6718,7 +6727,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 312000.0,
-        "positions": 17.0
+        "positions": 0
       }
     ],
     "path": "/pages/ltg.html"

@@ -9,7 +9,7 @@
     "capital_budget": 34400000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 4804441975.0,
-    "positions": 2428.5,
+    "positions": 2434.5,
     "fund_breakdown": {
       "Federal Funds": 2989775824.0,
       "General Funds": 1440996746.0,
@@ -280,7 +280,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 17288921.0,
-        "positions": 31.41
+        "positions": 37.41
       },
       {
         "program_id": "HMS902",
@@ -4057,7 +4057,7 @@
     "capital_budget": 215524000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 476518034.0,
-    "positions": 840.0,
+    "positions": 842.0,
     "fund_breakdown": {
       "Federal Funds": 622768.0,
       "General Funds": 182897729.0,
@@ -4509,6 +4509,15 @@
         "fund_category": "Special Funds",
         "amount": 521304.0,
         "positions": 3.0
+      },
+      {
+        "program_id": "AGS111",
+        "program_name": "ARCHIVES - RECORDS MANAGEMENT",
+        "section": "Operating",
+        "fund_type": "T",
+        "fund_category": "Trust Funds",
+        "amount": 0.0,
+        "positions": 2.0
       },
       {
         "program_id": "AGS820",
@@ -6558,7 +6567,7 @@
     "capital_budget": 26000000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 26000000.0,
-    "positions": 0.0,
+    "positions": 0,
     "fund_breakdown": {
       "County Funds": 13000000.0,
       "General Obligation Bond Fund": 13000000.0
@@ -6595,7 +6604,7 @@
     "capital_budget": 10000000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 10000000.0,
-    "positions": 0.0,
+    "positions": 0,
     "fund_breakdown": {
       "County Funds": 8000000.0,
       "General Obligation Bond Fund": 2000000.0
@@ -6632,7 +6641,7 @@
     "capital_budget": 7000000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 7000000.0,
-    "positions": 0.0,
+    "positions": 0,
     "fund_breakdown": {
       "County Funds": 3500000.0,
       "General Obligation Bond Fund": 3500000.0

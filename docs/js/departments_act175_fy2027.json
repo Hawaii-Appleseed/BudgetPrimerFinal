@@ -628,7 +628,7 @@
     "capital_budget": 2690509000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 4313914062.0,
-    "positions": 2760.0,
+    "positions": 2761.0,
     "fund_breakdown": {
       "County Funds": 3000000.0,
       "Federal Funds": 1083844154.0,
@@ -1187,7 +1187,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 1842580.0,
-        "positions": 0.0
+        "positions": 1.0
       },
       {
         "program_id": "TRN116",
@@ -2151,7 +2151,7 @@
     "capital_budget": 248965000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 2607278923.0,
-    "positions": 6280.62,
+    "positions": 6289.62,
     "fund_breakdown": {
       "Federal Funds": 140902711.0,
       "General Funds": 915793306.0,
@@ -2350,7 +2350,7 @@
         "fund_type": "A",
         "fund_category": "General Funds",
         "amount": 20473713.0,
-        "positions": 29.0
+        "positions": 31.0
       },
       {
         "program_id": "HTH560",
@@ -2377,7 +2377,7 @@
         "fund_type": "B",
         "fund_category": "Special Funds",
         "amount": 15375579.0,
-        "positions": 29.0
+        "positions": 31.0
       },
       {
         "program_id": "HTH215",
@@ -2818,7 +2818,7 @@
         "fund_type": "A",
         "fund_category": "General Funds",
         "amount": 1178427.0,
-        "positions": 10.0
+        "positions": 15.0
       },
       {
         "program_id": "HTH710",
@@ -3396,7 +3396,7 @@
     "capital_budget": 268850000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 612494540.0,
-    "positions": 381.5,
+    "positions": 392.5,
     "fund_breakdown": {
       "Federal Funds": 5141871.0,
       "General Funds": 110242260.0,
@@ -3595,7 +3595,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 5250277.0,
-        "positions": null
+        "positions": 11.0
       },
       {
         "program_id": "BED100",
@@ -3889,7 +3889,7 @@
     "capital_budget": 97671000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 573133414.0,
-    "positions": 1232.5,
+    "positions": 1253.0,
     "fund_breakdown": {
       "Federal Funds": 20260131.0,
       "General Funds": 205850300.0,
@@ -3908,7 +3908,7 @@
         "fund_type": "A",
         "fund_category": "General Funds",
         "amount": 87307095.0,
-        "positions": 1.0
+        "positions": 3.0
       },
       {
         "program_id": "LNR801",
@@ -4142,7 +4142,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 6385749.0,
-        "positions": 19.0
+        "positions": 22.0
       },
       {
         "program_id": "LNR401",
@@ -4187,7 +4187,7 @@
         "fund_type": "P",
         "fund_category": "Other Federal Funds",
         "amount": 4947510.0,
-        "positions": 0.5
+        "positions": 15.5
       },
       {
         "program_id": "LNR804",
@@ -4475,7 +4475,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 58233.0,
-        "positions": null
+        "positions": 0.5
       },
       {
         "program_id": "LNR405",
@@ -4812,7 +4812,7 @@
     "capital_budget": 147129000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 407331494.0,
-    "positions": 857.25,
+    "positions": 865.5,
     "fund_breakdown": {
       "Federal Funds": 1092465.0,
       "General Funds": 177536492.0,
@@ -5236,7 +5236,7 @@
         "fund_type": "N",
         "fund_category": "Federal Funds",
         "amount": 992771.0,
-        "positions": null
+        "positions": 4.25
       },
       {
         "program_id": "AGS211",
@@ -5257,6 +5257,15 @@
         "positions": 3.0
       },
       {
+        "program_id": "AGS111",
+        "program_name": "ARCHIVES - RECORDS MANAGEMENT",
+        "section": "Operating",
+        "fund_type": "T",
+        "fund_category": "Trust Funds",
+        "amount": 0.0,
+        "positions": 2.0
+      },
+      {
         "program_id": "AGS820",
         "program_name": "HAWAII BROADBAND AND DIGITAL EQUITY OFFICE",
         "section": "Operating",
@@ -5272,7 +5281,7 @@
         "fund_type": "A",
         "fund_category": "General Funds",
         "amount": 326882.0,
-        "positions": null
+        "positions": 2.0
       },
       {
         "program_id": "AGS211",
@@ -5536,7 +5545,7 @@
     "capital_budget": 75950000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 166546681.0,
-    "positions": 382.0,
+    "positions": 389.5,
     "fund_breakdown": {
       "Federal Funds": 2151568.0,
       "General Funds": 41762901.0,
@@ -5690,7 +5699,7 @@
         "fund_type": "W",
         "fund_category": "Revolving Funds",
         "amount": 1375787.0,
-        "positions": null
+        "positions": 7.5
       },
       {
         "program_id": "AGR171",
@@ -6749,7 +6758,7 @@
     "capital_budget": 21000000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 21000000.0,
-    "positions": 0.0,
+    "positions": 0,
     "fund_breakdown": {
       "County Funds": 10500000.0,
       "General Obligation Bond Fund": 10500000.0
@@ -6786,7 +6795,7 @@
     "capital_budget": 15000000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 15000000.0,
-    "positions": 0.0,
+    "positions": 0,
     "fund_breakdown": {
       "County Funds": 5000000.0,
       "General Obligation Bond Fund": 5000000.0,
@@ -6860,7 +6869,7 @@
     "capital_budget": 2800000.0,
     "one_time_appropriations": 0.0,
     "total_budget": 2800000.0,
-    "positions": 0.0,
+    "positions": 0,
     "fund_breakdown": {
       "County Funds": 1400000.0,
       "General Obligation Bond Fund": 1400000.0

@@ -33,10 +33,10 @@
       "change_type": "modified",
       "program_name": "RENTAL HOUSING SERVICES",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 195.5,
-      "positions_sd1": 195.5,
-      "positions_temp_hd1": 4.5,
-      "positions_temp_sd1": 4.5
+      "positions_hd1": null,
+      "positions_sd1": null,
+      "positions_temp_hd1": null,
+      "positions_temp_sd1": null
     },
     {
       "program_id": "EDN407",
@@ -52,10 +52,10 @@
       "change_type": "removed",
       "program_name": "PUBLIC LIBRARIES",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 566.5,
-      "positions_sd1": 566.5,
-      "positions_temp_hd1": 0.0,
-      "positions_temp_sd1": 0.0
+      "positions_hd1": null,
+      "positions_sd1": null,
+      "positions_temp_hd1": null,
+      "positions_temp_sd1": null
     },
     {
       "program_id": "PSD900",
@@ -71,10 +71,10 @@
       "change_type": "modified",
       "program_name": "GENERAL ADMINISTRATION",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 149.0,
-      "positions_sd1": 149.0,
-      "positions_temp_hd1": 0.0,
-      "positions_temp_sd1": 0.0
+      "positions_hd1": null,
+      "positions_sd1": null,
+      "positions_temp_hd1": null,
+      "positions_temp_sd1": null
     },
     {
       "program_id": "HMS503",
@@ -90,10 +90,10 @@
       "change_type": "removed",
       "program_name": "HAWAII YOUTH CORRECTIONAL FACILITY (HYCF)",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 90.0,
-      "positions_sd1": 90.0,
-      "positions_temp_hd1": 0.0,
-      "positions_temp_sd1": 0.0
+      "positions_hd1": null,
+      "positions_sd1": null,
+      "positions_temp_hd1": null,
+      "positions_temp_sd1": null
     },
     {
       "program_id": "BED170",
@@ -109,8 +109,8 @@
       "change_type": "modified",
       "program_name": "AGRIBUSINESS DEVELOPMENT AND RESEARCH",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 13.5,
-      "positions_sd1": 13.5,
+      "positions_hd1": 22.0,
+      "positions_sd1": 22.0,
       "positions_temp_hd1": 6.0,
       "positions_temp_sd1": 6.0
     },
@@ -128,10 +128,10 @@
       "change_type": "removed",
       "program_name": "GENERAL ADMINISTRATION FOR AGRICULTURE",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 33.0,
-      "positions_sd1": 33.0,
-      "positions_temp_hd1": 0.0,
-      "positions_temp_sd1": 0.0
+      "positions_hd1": null,
+      "positions_sd1": null,
+      "positions_temp_hd1": null,
+      "positions_temp_sd1": null
     },
     {
       "program_id": "LAW901",
@@ -147,9 +147,9 @@
       "change_type": "modified",
       "program_name": "OFFICE OF HOMELAND SECURITY",
       "department_name": "Department of Law Enforcement",
-      "positions_hd1": 12.5,
+      "positions_hd1": 21.5,
       "positions_sd1": 22.5,
-      "positions_temp_hd1": 4.0,
+      "positions_temp_hd1": 7.5,
       "positions_temp_sd1": 8.5
     },
     {
@@ -394,10 +394,10 @@
       "change_type": "modified",
       "program_name": "ANIMAL DISEASE CONTROL",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 26.68,
-      "positions_sd1": 26.68,
-      "positions_temp_hd1": 1.0,
-      "positions_temp_sd1": 1.0
+      "positions_hd1": null,
+      "positions_sd1": null,
+      "positions_temp_hd1": null,
+      "positions_temp_sd1": null
     },
     {
       "program_id": "AGR141",
@@ -413,8 +413,8 @@
       "change_type": "modified",
       "program_name": "AGRICULTURAL RESOURCE MANAGEMENT",
       "department_name": "Department of Agriculture and Biosecurity",
-      "positions_hd1": 26.5,
-      "positions_sd1": 26.5,
+      "positions_hd1": 40.0,
+      "positions_sd1": 40.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -432,8 +432,8 @@
       "change_type": "modified",
       "program_name": "AGRICULTURAL RESOURCE MANAGEMENT",
       "department_name": "Department of Agriculture and Biosecurity",
-      "positions_hd1": 26.5,
-      "positions_sd1": 26.5,
+      "positions_hd1": 40.0,
+      "positions_sd1": 40.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -451,8 +451,8 @@
       "change_type": "modified",
       "program_name": "AGRICULTURAL RESOURCE MANAGEMENT",
       "department_name": "Department of Agriculture and Biosecurity",
-      "positions_hd1": 26.5,
-      "positions_sd1": 26.5,
+      "positions_hd1": 40.0,
+      "positions_sd1": 40.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -470,8 +470,8 @@
       "change_type": "modified",
       "program_name": "AGRICULTURAL RESOURCE MANAGEMENT",
       "department_name": "Department of Agriculture and Biosecurity",
-      "positions_hd1": 26.5,
-      "positions_sd1": 26.5,
+      "positions_hd1": 40.0,
+      "positions_sd1": 40.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -489,8 +489,8 @@
       "change_type": "modified",
       "program_name": "AGRICULTURAL RESOURCE MANAGEMENT",
       "department_name": "Department of Agriculture and Biosecurity",
-      "positions_hd1": 26.5,
-      "positions_sd1": 26.5,
+      "positions_hd1": 40.0,
+      "positions_sd1": 40.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -660,8 +660,8 @@
       "change_type": "modified",
       "program_name": "AGRICULTURAL DEVELOPMENT AND MARKETING",
       "department_name": "Department of Agriculture and Biosecurity",
-      "positions_hd1": 11.0,
-      "positions_sd1": 11.0,
+      "positions_hd1": 13.0,
+      "positions_sd1": 13.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -679,8 +679,8 @@
       "change_type": "modified",
       "program_name": "AGRICULTURAL DEVELOPMENT AND MARKETING",
       "department_name": "Department of Agriculture and Biosecurity",
-      "positions_hd1": 11.0,
-      "positions_sd1": 11.0,
+      "positions_hd1": 13.0,
+      "positions_sd1": 13.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -698,8 +698,8 @@
       "change_type": "modified",
       "program_name": "AGRICULTURAL DEVELOPMENT AND MARKETING",
       "department_name": "Department of Agriculture and Biosecurity",
-      "positions_hd1": 11.0,
-      "positions_sd1": 11.0,
+      "positions_hd1": 13.0,
+      "positions_sd1": 13.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -717,8 +717,8 @@
       "change_type": "modified",
       "program_name": "AGRICULTURAL DEVELOPMENT AND MARKETING",
       "department_name": "Department of Agriculture and Biosecurity",
-      "positions_hd1": 11.0,
-      "positions_sd1": 11.0,
+      "positions_hd1": 13.0,
+      "positions_sd1": 13.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -774,10 +774,10 @@
       "change_type": "modified",
       "program_name": "PESTICIDES",
       "department_name": "Department of Agriculture and Biosecurity",
-      "positions_hd1": 39.0,
-      "positions_sd1": 39.0,
-      "positions_temp_hd1": 2.0,
-      "positions_temp_sd1": 2.0
+      "positions_hd1": 42.0,
+      "positions_sd1": 42.0,
+      "positions_temp_hd1": 3.0,
+      "positions_temp_sd1": 3.0
     },
     {
       "program_id": "AGR846",
@@ -793,10 +793,10 @@
       "change_type": "modified",
       "program_name": "PESTICIDES",
       "department_name": "Department of Agriculture and Biosecurity",
-      "positions_hd1": 39.0,
-      "positions_sd1": 39.0,
-      "positions_temp_hd1": 2.0,
-      "positions_temp_sd1": 2.0
+      "positions_hd1": 42.0,
+      "positions_sd1": 42.0,
+      "positions_temp_hd1": 3.0,
+      "positions_temp_sd1": 3.0
     },
     {
       "program_id": "AGR846",
@@ -812,10 +812,10 @@
       "change_type": "modified",
       "program_name": "PESTICIDES",
       "department_name": "Department of Agriculture and Biosecurity",
-      "positions_hd1": 39.0,
-      "positions_sd1": 39.0,
-      "positions_temp_hd1": 2.0,
-      "positions_temp_sd1": 2.0
+      "positions_hd1": 42.0,
+      "positions_sd1": 42.0,
+      "positions_temp_hd1": 3.0,
+      "positions_temp_sd1": 3.0
     },
     {
       "program_id": "AGS101",
@@ -926,10 +926,10 @@
       "change_type": "modified",
       "program_name": "ARCHIVES - RECORDS MANAGEMENT",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 20.0,
-      "positions_sd1": 20.0,
-      "positions_temp_hd1": 1.0,
-      "positions_temp_sd1": 1.0
+      "positions_hd1": 25.0,
+      "positions_sd1": 25.0,
+      "positions_temp_hd1": 3.0,
+      "positions_temp_sd1": 3.0
     },
     {
       "program_id": "AGS111",
@@ -945,10 +945,10 @@
       "change_type": "modified",
       "program_name": "ARCHIVES - RECORDS MANAGEMENT",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 20.0,
-      "positions_sd1": 20.0,
-      "positions_temp_hd1": 1.0,
-      "positions_temp_sd1": 1.0
+      "positions_hd1": 25.0,
+      "positions_sd1": 25.0,
+      "positions_temp_hd1": 3.0,
+      "positions_temp_sd1": 3.0
     },
     {
       "program_id": "AGS131",
@@ -964,8 +964,8 @@
       "change_type": "modified",
       "program_name": "ENTERPRISE TECHNOLOGY SERVICES - OPERATIONS AND INFRASTRUCTURE MAINTENANCE",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 138.0,
-      "positions_sd1": 138.0,
+      "positions_hd1": 184.0,
+      "positions_sd1": 184.0,
       "positions_temp_hd1": 1.0,
       "positions_temp_sd1": 1.0
     },
@@ -983,8 +983,8 @@
       "change_type": "modified",
       "program_name": "ENTERPRISE TECHNOLOGY SERVICES - OPERATIONS AND INFRASTRUCTURE MAINTENANCE",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 138.0,
-      "positions_sd1": 138.0,
+      "positions_hd1": 184.0,
+      "positions_sd1": 184.0,
       "positions_temp_hd1": 1.0,
       "positions_temp_sd1": 1.0
     },
@@ -1002,8 +1002,8 @@
       "change_type": "modified",
       "program_name": "ENTERPRISE TECHNOLOGY SERVICES - OPERATIONS AND INFRASTRUCTURE MAINTENANCE",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 138.0,
-      "positions_sd1": 138.0,
+      "positions_hd1": 184.0,
+      "positions_sd1": 184.0,
       "positions_temp_hd1": 1.0,
       "positions_temp_sd1": 1.0
     },
@@ -1021,8 +1021,8 @@
       "change_type": "modified",
       "program_name": "ENTERPRISE TECHNOLOGY SERVICES - OPERATIONS AND INFRASTRUCTURE MAINTENANCE",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 138.0,
-      "positions_sd1": 138.0,
+      "positions_hd1": 184.0,
+      "positions_sd1": 184.0,
       "positions_temp_hd1": 1.0,
       "positions_temp_sd1": 1.0
     },
@@ -1382,8 +1382,8 @@
       "change_type": "modified",
       "program_name": "SCHOOL R&M, NEIGHBOR ISLAND DISTRICTS",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 81.0,
-      "positions_sd1": 81.0,
+      "positions_hd1": 91.0,
+      "positions_sd1": 91.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -1401,8 +1401,8 @@
       "change_type": "modified",
       "program_name": "SCHOOL R&M, NEIGHBOR ISLAND DISTRICTS",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 81.0,
-      "positions_sd1": 81.0,
+      "positions_hd1": 91.0,
+      "positions_sd1": 91.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -1421,9 +1421,9 @@
       "program_name": "HAWAII BROADBAND AND DIGITAL EQUITY OFFICE",
       "department_name": "Department of Accounting and General Services",
       "positions_hd1": 3.0,
-      "positions_sd1": null,
+      "positions_sd1": 3.0,
       "positions_temp_hd1": 3.0,
-      "positions_temp_sd1": null
+      "positions_temp_sd1": 3.0
     },
     {
       "program_id": "AGS871",
@@ -1477,10 +1477,10 @@
       "change_type": "modified",
       "program_name": "OFFICE OF ELECTIONS",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 19.5,
-      "positions_sd1": 19.5,
-      "positions_temp_hd1": 3.0,
-      "positions_temp_sd1": 3.0
+      "positions_hd1": 21.0,
+      "positions_sd1": 21.0,
+      "positions_temp_hd1": 4.0,
+      "positions_temp_sd1": 4.0
     },
     {
       "program_id": "AGS879",
@@ -1496,10 +1496,10 @@
       "change_type": "modified",
       "program_name": "OFFICE OF ELECTIONS",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 19.5,
-      "positions_sd1": 19.5,
-      "positions_temp_hd1": 3.0,
-      "positions_temp_sd1": 3.0
+      "positions_hd1": 21.0,
+      "positions_sd1": 21.0,
+      "positions_temp_hd1": 4.0,
+      "positions_temp_sd1": 4.0
     },
     {
       "program_id": "AGS881",
@@ -1648,10 +1648,10 @@
       "change_type": "modified",
       "program_name": "LEGAL SERVICES",
       "department_name": "Department of the Attorney General",
-      "positions_hd1": 340.41,
-      "positions_sd1": 340.41,
-      "positions_temp_hd1": 18.67,
-      "positions_temp_sd1": 18.67
+      "positions_hd1": 538.78,
+      "positions_sd1": 538.78,
+      "positions_temp_hd1": 44.5,
+      "positions_temp_sd1": 44.5
     },
     {
       "program_id": "ATG100",
@@ -1667,10 +1667,10 @@
       "change_type": "modified",
       "program_name": "LEGAL SERVICES",
       "department_name": "Department of the Attorney General",
-      "positions_hd1": 340.41,
-      "positions_sd1": 340.41,
-      "positions_temp_hd1": 18.67,
-      "positions_temp_sd1": 18.67
+      "positions_hd1": 538.78,
+      "positions_sd1": 538.78,
+      "positions_temp_hd1": 44.5,
+      "positions_temp_sd1": 44.5
     },
     {
       "program_id": "ATG100",
@@ -1686,10 +1686,10 @@
       "change_type": "modified",
       "program_name": "LEGAL SERVICES",
       "department_name": "Department of the Attorney General",
-      "positions_hd1": 340.41,
-      "positions_sd1": 340.41,
-      "positions_temp_hd1": 18.67,
-      "positions_temp_sd1": 18.67
+      "positions_hd1": 538.78,
+      "positions_sd1": 538.78,
+      "positions_temp_hd1": 44.5,
+      "positions_temp_sd1": 44.5
     },
     {
       "program_id": "ATG100",
@@ -1705,10 +1705,10 @@
       "change_type": "modified",
       "program_name": "LEGAL SERVICES",
       "department_name": "Department of the Attorney General",
-      "positions_hd1": 340.41,
-      "positions_sd1": 340.41,
-      "positions_temp_hd1": 18.67,
-      "positions_temp_sd1": 18.67
+      "positions_hd1": 538.78,
+      "positions_sd1": 538.78,
+      "positions_temp_hd1": 44.5,
+      "positions_temp_sd1": 44.5
     },
     {
       "program_id": "ATG100",
@@ -1724,10 +1724,10 @@
       "change_type": "modified",
       "program_name": "LEGAL SERVICES",
       "department_name": "Department of the Attorney General",
-      "positions_hd1": 340.41,
-      "positions_sd1": 340.41,
-      "positions_temp_hd1": 18.67,
-      "positions_temp_sd1": 18.67
+      "positions_hd1": 538.78,
+      "positions_sd1": 538.78,
+      "positions_temp_hd1": 44.5,
+      "positions_temp_sd1": 44.5
     },
     {
       "program_id": "ATG100",
@@ -1743,10 +1743,10 @@
       "change_type": "modified",
       "program_name": "LEGAL SERVICES",
       "department_name": "Department of the Attorney General",
-      "positions_hd1": 340.41,
-      "positions_sd1": 340.41,
-      "positions_temp_hd1": 18.67,
-      "positions_temp_sd1": 18.67
+      "positions_hd1": 538.78,
+      "positions_sd1": 538.78,
+      "positions_temp_hd1": 44.5,
+      "positions_temp_sd1": 44.5
     },
     {
       "program_id": "ATG100",
@@ -1762,10 +1762,10 @@
       "change_type": "modified",
       "program_name": "LEGAL SERVICES",
       "department_name": "Department of the Attorney General",
-      "positions_hd1": 340.41,
-      "positions_sd1": 340.41,
-      "positions_temp_hd1": 18.67,
-      "positions_temp_sd1": 18.67
+      "positions_hd1": 538.78,
+      "positions_sd1": 538.78,
+      "positions_temp_hd1": 44.5,
+      "positions_temp_sd1": 44.5
     },
     {
       "program_id": "ATG231",
@@ -1781,8 +1781,8 @@
       "change_type": "modified",
       "program_name": "STATE CRIMINAL JUSTICE INFORMATION AND IDENTIFICATION",
       "department_name": "Department of the Attorney General",
-      "positions_hd1": 24.5,
-      "positions_sd1": 24.5,
+      "positions_hd1": 48.0,
+      "positions_sd1": 48.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -1800,8 +1800,8 @@
       "change_type": "modified",
       "program_name": "STATE CRIMINAL JUSTICE INFORMATION AND IDENTIFICATION",
       "department_name": "Department of the Attorney General",
-      "positions_hd1": 24.5,
-      "positions_sd1": 24.5,
+      "positions_hd1": 48.0,
+      "positions_sd1": 48.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -1819,8 +1819,8 @@
       "change_type": "modified",
       "program_name": "STATE CRIMINAL JUSTICE INFORMATION AND IDENTIFICATION",
       "department_name": "Department of the Attorney General",
-      "positions_hd1": 24.5,
-      "positions_sd1": 24.5,
+      "positions_hd1": 48.0,
+      "positions_sd1": 48.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -1838,10 +1838,10 @@
       "change_type": "modified",
       "program_name": "CHILD SUPPORT ENFORCEMENT SERVICES",
       "department_name": "Department of the Attorney General",
-      "positions_hd1": 135.96,
-      "positions_sd1": 135.96,
-      "positions_temp_hd1": 0.66,
-      "positions_temp_sd1": 0.66
+      "positions_hd1": 206.0,
+      "positions_sd1": 206.0,
+      "positions_temp_hd1": 1.0,
+      "positions_temp_sd1": 1.0
     },
     {
       "program_id": "ATG500",
@@ -1857,10 +1857,10 @@
       "change_type": "modified",
       "program_name": "CHILD SUPPORT ENFORCEMENT SERVICES",
       "department_name": "Department of the Attorney General",
-      "positions_hd1": 135.96,
-      "positions_sd1": 135.96,
-      "positions_temp_hd1": 0.66,
-      "positions_temp_sd1": 0.66
+      "positions_hd1": 206.0,
+      "positions_sd1": 206.0,
+      "positions_temp_hd1": 1.0,
+      "positions_temp_sd1": 1.0
     },
     {
       "program_id": "ATG500",
@@ -1876,10 +1876,10 @@
       "change_type": "modified",
       "program_name": "CHILD SUPPORT ENFORCEMENT SERVICES",
       "department_name": "Department of the Attorney General",
-      "positions_hd1": 135.96,
-      "positions_sd1": 135.96,
-      "positions_temp_hd1": 0.66,
-      "positions_temp_sd1": 0.66
+      "positions_hd1": 206.0,
+      "positions_sd1": 206.0,
+      "positions_temp_hd1": 1.0,
+      "positions_temp_sd1": 1.0
     },
     {
       "program_id": "BED100",
@@ -1952,9 +1952,9 @@
       "change_type": "modified",
       "program_name": "OFFICE OF INTERNATIONAL AFFAIRS",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": null,
+      "positions_hd1": 0.0,
       "positions_sd1": null,
-      "positions_temp_hd1": null,
+      "positions_temp_hd1": 0.0,
       "positions_temp_sd1": null
     },
     {
@@ -1971,9 +1971,9 @@
       "change_type": "modified",
       "program_name": "OFFICE OF INTERNATIONAL AFFAIRS",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": null,
+      "positions_hd1": 0.0,
       "positions_sd1": null,
-      "positions_temp_hd1": null,
+      "positions_temp_hd1": 0.0,
       "positions_temp_sd1": null
     },
     {
@@ -2256,8 +2256,8 @@
       "change_type": "modified",
       "program_name": "ECONOMIC PLANNING AND RESEARCH",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 23.46,
-      "positions_sd1": 23.46,
+      "positions_hd1": 31.5,
+      "positions_sd1": 31.5,
       "positions_temp_hd1": 5.0,
       "positions_temp_sd1": 5.0
     },
@@ -2275,8 +2275,8 @@
       "change_type": "modified",
       "program_name": "ECONOMIC PLANNING AND RESEARCH",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 23.46,
-      "positions_sd1": 23.46,
+      "positions_hd1": 31.5,
+      "positions_sd1": 31.5,
       "positions_temp_hd1": 5.0,
       "positions_temp_sd1": 5.0
     },
@@ -2294,10 +2294,10 @@
       "change_type": "modified",
       "program_name": "HAWAII GREEN INFRASTRUCTURE AUTHORITY",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 7.25,
-      "positions_sd1": 7.25,
-      "positions_temp_hd1": 7.25,
-      "positions_temp_sd1": 7.25
+      "positions_hd1": 9.0,
+      "positions_sd1": 9.0,
+      "positions_temp_hd1": 9.0,
+      "positions_temp_sd1": 9.0
     },
     {
       "program_id": "BED138",
@@ -2313,10 +2313,10 @@
       "change_type": "modified",
       "program_name": "HAWAII GREEN INFRASTRUCTURE AUTHORITY",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 7.25,
-      "positions_sd1": 7.25,
-      "positions_temp_hd1": 7.25,
-      "positions_temp_sd1": 7.25
+      "positions_hd1": 9.0,
+      "positions_sd1": 9.0,
+      "positions_temp_hd1": 9.0,
+      "positions_temp_sd1": 9.0
     },
     {
       "program_id": "BED142",
@@ -2351,10 +2351,10 @@
       "change_type": "modified",
       "program_name": "HAWAII TECHNOLOGY DEVELOPMENT CORPORATION",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 18.0,
-      "positions_sd1": 18.0,
-      "positions_temp_hd1": 10.0,
-      "positions_temp_sd1": 10.0
+      "positions_hd1": 22.0,
+      "positions_sd1": 22.0,
+      "positions_temp_hd1": 14.0,
+      "positions_temp_sd1": 14.0
     },
     {
       "program_id": "BED143",
@@ -2370,10 +2370,10 @@
       "change_type": "modified",
       "program_name": "HAWAII TECHNOLOGY DEVELOPMENT CORPORATION",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 18.0,
-      "positions_sd1": 18.0,
-      "positions_temp_hd1": 10.0,
-      "positions_temp_sd1": 10.0
+      "positions_hd1": 22.0,
+      "positions_sd1": 22.0,
+      "positions_temp_hd1": 14.0,
+      "positions_temp_sd1": 14.0
     },
     {
       "program_id": "BED143",
@@ -2389,10 +2389,10 @@
       "change_type": "modified",
       "program_name": "HAWAII TECHNOLOGY DEVELOPMENT CORPORATION",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 18.0,
-      "positions_sd1": 18.0,
-      "positions_temp_hd1": 10.0,
-      "positions_temp_sd1": 10.0
+      "positions_hd1": 22.0,
+      "positions_sd1": 22.0,
+      "positions_temp_hd1": 14.0,
+      "positions_temp_sd1": 14.0
     },
     {
       "program_id": "BED143",
@@ -2408,10 +2408,10 @@
       "change_type": "modified",
       "program_name": "HAWAII TECHNOLOGY DEVELOPMENT CORPORATION",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 18.0,
-      "positions_sd1": 18.0,
-      "positions_temp_hd1": 10.0,
-      "positions_temp_sd1": 10.0
+      "positions_hd1": 22.0,
+      "positions_sd1": 22.0,
+      "positions_temp_hd1": 14.0,
+      "positions_temp_sd1": 14.0
     },
     {
       "program_id": "BED144",
@@ -2427,10 +2427,10 @@
       "change_type": "modified",
       "program_name": "OFFICE OF PLANNING AND SUSTAINABLE DEVELOPMENT",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 38.0,
-      "positions_sd1": 38.0,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 43.0,
+      "positions_sd1": 43.0,
+      "positions_temp_hd1": 13.0,
+      "positions_temp_sd1": 13.0
     },
     {
       "program_id": "BED144",
@@ -2446,10 +2446,10 @@
       "change_type": "modified",
       "program_name": "OFFICE OF PLANNING AND SUSTAINABLE DEVELOPMENT",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 38.0,
-      "positions_sd1": 38.0,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 43.0,
+      "positions_sd1": 43.0,
+      "positions_temp_hd1": 13.0,
+      "positions_temp_sd1": 13.0
     },
     {
       "program_id": "BED144",
@@ -2465,10 +2465,10 @@
       "change_type": "modified",
       "program_name": "OFFICE OF PLANNING AND SUSTAINABLE DEVELOPMENT",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 38.0,
-      "positions_sd1": 38.0,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 43.0,
+      "positions_sd1": 43.0,
+      "positions_temp_hd1": 13.0,
+      "positions_temp_sd1": 13.0
     },
     {
       "program_id": "BED144",
@@ -2484,10 +2484,10 @@
       "change_type": "modified",
       "program_name": "OFFICE OF PLANNING AND SUSTAINABLE DEVELOPMENT",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 38.0,
-      "positions_sd1": 38.0,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 43.0,
+      "positions_sd1": 43.0,
+      "positions_temp_hd1": 13.0,
+      "positions_temp_sd1": 13.0
     },
     {
       "program_id": "BED146",
@@ -2522,10 +2522,10 @@
       "change_type": "modified",
       "program_name": "HAWAII COMMUNITY DEVELOPMENT AUTHORITY",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 14.0,
-      "positions_sd1": 14.0,
-      "positions_temp_hd1": 1.0,
-      "positions_temp_sd1": 1.0
+      "positions_hd1": 26.0,
+      "positions_sd1": 26.0,
+      "positions_temp_hd1": 2.0,
+      "positions_temp_sd1": 2.0
     },
     {
       "program_id": "BED150",
@@ -2541,10 +2541,10 @@
       "change_type": "modified",
       "program_name": "HAWAII COMMUNITY DEVELOPMENT AUTHORITY",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 14.0,
-      "positions_sd1": 14.0,
-      "positions_temp_hd1": 1.0,
-      "positions_temp_sd1": 1.0
+      "positions_hd1": 26.0,
+      "positions_sd1": 26.0,
+      "positions_temp_hd1": 2.0,
+      "positions_temp_sd1": 2.0
     },
     {
       "program_id": "BED150",
@@ -2560,10 +2560,10 @@
       "change_type": "modified",
       "program_name": "HAWAII COMMUNITY DEVELOPMENT AUTHORITY",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 14.0,
-      "positions_sd1": 14.0,
-      "positions_temp_hd1": 1.0,
-      "positions_temp_sd1": 1.0
+      "positions_hd1": 26.0,
+      "positions_sd1": 26.0,
+      "positions_temp_hd1": 2.0,
+      "positions_temp_sd1": 2.0
     },
     {
       "program_id": "BED160",
@@ -2655,8 +2655,8 @@
       "change_type": "modified",
       "program_name": "AGRIBUSINESS DEVELOPMENT AND RESEARCH",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 13.5,
-      "positions_sd1": 13.5,
+      "positions_hd1": 22.0,
+      "positions_sd1": 22.0,
       "positions_temp_hd1": 6.0,
       "positions_temp_sd1": 6.0
     },
@@ -2674,8 +2674,8 @@
       "change_type": "modified",
       "program_name": "AGRIBUSINESS DEVELOPMENT AND RESEARCH",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 13.5,
-      "positions_sd1": 13.5,
+      "positions_hd1": 22.0,
+      "positions_sd1": 22.0,
       "positions_temp_hd1": 6.0,
       "positions_temp_sd1": 6.0
     },
@@ -2693,8 +2693,8 @@
       "change_type": "modified",
       "program_name": "AGRIBUSINESS DEVELOPMENT AND RESEARCH",
       "department_name": "Department of Business, Economic Development, and Tourism",
-      "positions_hd1": 13.5,
-      "positions_sd1": 13.5,
+      "positions_hd1": 22.0,
+      "positions_sd1": 22.0,
       "positions_temp_hd1": 6.0,
       "positions_temp_sd1": 6.0
     },
@@ -2788,8 +2788,8 @@
       "change_type": "modified",
       "program_name": "FINANCIAL ADMINISTRATION",
       "department_name": "Department of Budget and Finance",
-      "positions_hd1": 18.0,
-      "positions_sd1": 18.0,
+      "positions_hd1": 27.0,
+      "positions_sd1": 27.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -2807,8 +2807,8 @@
       "change_type": "modified",
       "program_name": "FINANCIAL ADMINISTRATION",
       "department_name": "Department of Budget and Finance",
-      "positions_hd1": 18.0,
-      "positions_sd1": 18.0,
+      "positions_hd1": 27.0,
+      "positions_sd1": 27.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -3168,10 +3168,10 @@
       "change_type": "modified",
       "program_name": "PROFESSIONAL AND VOCATIONAL LICENSING",
       "department_name": "Department of Commerce and Consumer Affairs",
-      "positions_hd1": 83.0,
-      "positions_sd1": 83.0,
-      "positions_temp_hd1": 11.0,
-      "positions_temp_sd1": 11.0
+      "positions_hd1": 95.0,
+      "positions_sd1": 95.0,
+      "positions_temp_hd1": 15.0,
+      "positions_temp_sd1": 15.0
     },
     {
       "program_id": "CCA105",
@@ -3187,10 +3187,10 @@
       "change_type": "modified",
       "program_name": "PROFESSIONAL AND VOCATIONAL LICENSING",
       "department_name": "Department of Commerce and Consumer Affairs",
-      "positions_hd1": 83.0,
-      "positions_sd1": 83.0,
-      "positions_temp_hd1": 11.0,
-      "positions_temp_sd1": 11.0
+      "positions_hd1": 95.0,
+      "positions_sd1": 95.0,
+      "positions_temp_hd1": 15.0,
+      "positions_temp_sd1": 15.0
     },
     {
       "program_id": "CCA106",
@@ -3377,10 +3377,10 @@
       "change_type": "modified",
       "program_name": "AMELIORATION OF PHYSICAL DISASTERS",
       "department_name": "Department of Defense",
-      "positions_hd1": 101.25,
-      "positions_sd1": 101.25,
-      "positions_temp_hd1": 1.5,
-      "positions_temp_sd1": 1.5
+      "positions_hd1": 124.5,
+      "positions_sd1": 124.5,
+      "positions_temp_hd1": 2.5,
+      "positions_temp_sd1": 2.5
     },
     {
       "program_id": "DEF110",
@@ -3396,10 +3396,10 @@
       "change_type": "modified",
       "program_name": "AMELIORATION OF PHYSICAL DISASTERS",
       "department_name": "Department of Defense",
-      "positions_hd1": 101.25,
-      "positions_sd1": 101.25,
-      "positions_temp_hd1": 1.5,
-      "positions_temp_sd1": 1.5
+      "positions_hd1": 124.5,
+      "positions_sd1": 124.5,
+      "positions_temp_hd1": 2.5,
+      "positions_temp_sd1": 2.5
     },
     {
       "program_id": "DEF110",
@@ -3415,10 +3415,10 @@
       "change_type": "modified",
       "program_name": "AMELIORATION OF PHYSICAL DISASTERS",
       "department_name": "Department of Defense",
-      "positions_hd1": 101.25,
-      "positions_sd1": 101.25,
-      "positions_temp_hd1": 1.5,
-      "positions_temp_sd1": 1.5
+      "positions_hd1": 124.5,
+      "positions_sd1": 124.5,
+      "positions_temp_hd1": 2.5,
+      "positions_temp_sd1": 2.5
     },
     {
       "program_id": "DEF112",
@@ -3491,10 +3491,10 @@
       "change_type": "modified",
       "program_name": "HAWAII NATIONAL GUARD YOUTH CHALLENGE ACADEMY",
       "department_name": "Department of Defense",
-      "positions_hd1": 73.5,
-      "positions_sd1": 73.5,
-      "positions_temp_hd1": 73.5,
-      "positions_temp_sd1": 73.5
+      "positions_hd1": 98.0,
+      "positions_sd1": 98.0,
+      "positions_temp_hd1": 98.0,
+      "positions_temp_sd1": 98.0
     },
     {
       "program_id": "DEF114",
@@ -3510,10 +3510,10 @@
       "change_type": "modified",
       "program_name": "HAWAII NATIONAL GUARD YOUTH CHALLENGE ACADEMY",
       "department_name": "Department of Defense",
-      "positions_hd1": 73.5,
-      "positions_sd1": 73.5,
-      "positions_temp_hd1": 73.5,
-      "positions_temp_sd1": 73.5
+      "positions_hd1": 98.0,
+      "positions_sd1": 98.0,
+      "positions_temp_hd1": 98.0,
+      "positions_temp_sd1": 98.0
     },
     {
       "program_id": "DEF114",
@@ -3529,10 +3529,10 @@
       "change_type": "modified",
       "program_name": "HAWAII NATIONAL GUARD YOUTH CHALLENGE ACADEMY",
       "department_name": "Department of Defense",
-      "positions_hd1": 73.5,
-      "positions_sd1": 73.5,
-      "positions_temp_hd1": 73.5,
-      "positions_temp_sd1": 73.5
+      "positions_hd1": 98.0,
+      "positions_sd1": 98.0,
+      "positions_temp_hd1": 98.0,
+      "positions_temp_sd1": 98.0
     },
     {
       "program_id": "DEF116",
@@ -3548,8 +3548,8 @@
       "change_type": "modified",
       "program_name": "HAWAII ARMY AND AIR NATIONAL GUARD",
       "department_name": "Department of Defense",
-      "positions_hd1": 119.25,
-      "positions_sd1": 119.25,
+      "positions_hd1": 139.0,
+      "positions_sd1": 139.0,
       "positions_temp_hd1": 20.0,
       "positions_temp_sd1": 20.0
     },
@@ -3567,8 +3567,8 @@
       "change_type": "modified",
       "program_name": "HAWAII ARMY AND AIR NATIONAL GUARD",
       "department_name": "Department of Defense",
-      "positions_hd1": 119.25,
-      "positions_sd1": 119.25,
+      "positions_hd1": 139.0,
+      "positions_sd1": 139.0,
       "positions_temp_hd1": 20.0,
       "positions_temp_sd1": 20.0
     },
@@ -3586,8 +3586,8 @@
       "change_type": "modified",
       "program_name": "HAWAII ARMY AND AIR NATIONAL GUARD",
       "department_name": "Department of Defense",
-      "positions_hd1": 119.25,
-      "positions_sd1": 119.25,
+      "positions_hd1": 139.0,
+      "positions_sd1": 139.0,
       "positions_temp_hd1": 20.0,
       "positions_temp_sd1": 20.0
     },
@@ -3605,8 +3605,8 @@
       "change_type": "modified",
       "program_name": "HAWAII ARMY AND AIR NATIONAL GUARD",
       "department_name": "Department of Defense",
-      "positions_hd1": 119.25,
-      "positions_sd1": 119.25,
+      "positions_hd1": 139.0,
+      "positions_sd1": 139.0,
       "positions_temp_hd1": 20.0,
       "positions_temp_sd1": 20.0
     },
@@ -3624,10 +3624,10 @@
       "change_type": "modified",
       "program_name": "HAWAII EMERGENCY MANAGEMENT AGENCY",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 116.0,
-      "positions_sd1": 116.0,
-      "positions_temp_hd1": 90.0,
-      "positions_temp_sd1": 90.0
+      "positions_hd1": null,
+      "positions_sd1": null,
+      "positions_temp_hd1": null,
+      "positions_temp_sd1": null
     },
     {
       "program_id": "DEF118",
@@ -3643,10 +3643,10 @@
       "change_type": "modified",
       "program_name": "HAWAII EMERGENCY MANAGEMENT AGENCY",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 116.0,
-      "positions_sd1": 116.0,
-      "positions_temp_hd1": 90.0,
-      "positions_temp_sd1": 90.0
+      "positions_hd1": null,
+      "positions_sd1": null,
+      "positions_temp_hd1": null,
+      "positions_temp_sd1": null
     },
     {
       "program_id": "DEF118",
@@ -3662,10 +3662,10 @@
       "change_type": "modified",
       "program_name": "HAWAII EMERGENCY MANAGEMENT AGENCY",
       "department_name": "Department of Defense",
-      "positions_hd1": 116.0,
-      "positions_sd1": 116.0,
-      "positions_temp_hd1": 90.0,
-      "positions_temp_sd1": 90.0
+      "positions_hd1": 143.0,
+      "positions_sd1": 143.0,
+      "positions_temp_hd1": 117.0,
+      "positions_temp_sd1": 117.0
     },
     {
       "program_id": "DEF118",
@@ -3681,10 +3681,10 @@
       "change_type": "modified",
       "program_name": "HAWAII EMERGENCY MANAGEMENT AGENCY",
       "department_name": "Department of Defense",
-      "positions_hd1": 116.0,
-      "positions_sd1": 116.0,
-      "positions_temp_hd1": 90.0,
-      "positions_temp_sd1": 90.0
+      "positions_hd1": 143.0,
+      "positions_sd1": 143.0,
+      "positions_temp_hd1": 117.0,
+      "positions_temp_sd1": 117.0
     },
     {
       "program_id": "DEF118",
@@ -3700,10 +3700,10 @@
       "change_type": "modified",
       "program_name": "HAWAII EMERGENCY MANAGEMENT AGENCY",
       "department_name": "Department of Defense",
-      "positions_hd1": 116.0,
-      "positions_sd1": 116.0,
-      "positions_temp_hd1": 90.0,
-      "positions_temp_sd1": 90.0
+      "positions_hd1": 143.0,
+      "positions_sd1": 143.0,
+      "positions_temp_hd1": 117.0,
+      "positions_temp_sd1": 117.0
     },
     {
       "program_id": "DEF118",
@@ -3719,10 +3719,10 @@
       "change_type": "modified",
       "program_name": "HAWAII EMERGENCY MANAGEMENT AGENCY",
       "department_name": "Department of Defense",
-      "positions_hd1": 116.0,
-      "positions_sd1": 116.0,
-      "positions_temp_hd1": 90.0,
-      "positions_temp_sd1": 90.0
+      "positions_hd1": 143.0,
+      "positions_sd1": 143.0,
+      "positions_temp_hd1": 117.0,
+      "positions_temp_sd1": 117.0
     },
     {
       "program_id": "DEF118",
@@ -3738,10 +3738,10 @@
       "change_type": "modified",
       "program_name": "HAWAII EMERGENCY MANAGEMENT AGENCY",
       "department_name": "Department of Defense",
-      "positions_hd1": 116.0,
-      "positions_sd1": 116.0,
-      "positions_temp_hd1": 90.0,
-      "positions_temp_sd1": 90.0
+      "positions_hd1": 143.0,
+      "positions_sd1": 143.0,
+      "positions_temp_hd1": 117.0,
+      "positions_temp_sd1": 117.0
     },
     {
       "program_id": "EDN100",
@@ -3757,8 +3757,8 @@
       "change_type": "modified",
       "program_name": "SCHOOL-BASED BUDGETING",
       "department_name": "Department of Education",
-      "positions_hd1": 13078.0,
-      "positions_sd1": 13078.0,
+      "positions_hd1": 13088.0,
+      "positions_sd1": 13088.0,
       "positions_temp_hd1": 680.25,
       "positions_temp_sd1": 680.25
     },
@@ -3776,8 +3776,8 @@
       "change_type": "modified",
       "program_name": "SCHOOL-BASED BUDGETING",
       "department_name": "Department of Education",
-      "positions_hd1": 13078.0,
-      "positions_sd1": 13078.0,
+      "positions_hd1": 13088.0,
+      "positions_sd1": 13088.0,
       "positions_temp_hd1": 680.25,
       "positions_temp_sd1": 680.25
     },
@@ -3795,8 +3795,8 @@
       "change_type": "modified",
       "program_name": "SCHOOL-BASED BUDGETING",
       "department_name": "Department of Education",
-      "positions_hd1": 13078.0,
-      "positions_sd1": 13078.0,
+      "positions_hd1": 13088.0,
+      "positions_sd1": 13088.0,
       "positions_temp_hd1": 680.25,
       "positions_temp_sd1": 680.25
     },
@@ -3814,8 +3814,8 @@
       "change_type": "modified",
       "program_name": "SCHOOL-BASED BUDGETING",
       "department_name": "Department of Education",
-      "positions_hd1": 13078.0,
-      "positions_sd1": 13078.0,
+      "positions_hd1": 13088.0,
+      "positions_sd1": 13088.0,
       "positions_temp_hd1": 680.25,
       "positions_temp_sd1": 680.25
     },
@@ -3833,8 +3833,8 @@
       "change_type": "modified",
       "program_name": "SCHOOL-BASED BUDGETING",
       "department_name": "Department of Education",
-      "positions_hd1": 13078.0,
-      "positions_sd1": 13078.0,
+      "positions_hd1": 13088.0,
+      "positions_sd1": 13088.0,
       "positions_temp_hd1": 680.25,
       "positions_temp_sd1": 680.25
     },
@@ -3852,8 +3852,8 @@
       "change_type": "modified",
       "program_name": "SCHOOL-BASED BUDGETING",
       "department_name": "Department of Education",
-      "positions_hd1": 13078.0,
-      "positions_sd1": 13078.0,
+      "positions_hd1": 13088.0,
+      "positions_sd1": 13088.0,
       "positions_temp_hd1": 680.25,
       "positions_temp_sd1": 680.25
     },
@@ -3871,8 +3871,8 @@
       "change_type": "modified",
       "program_name": "SCHOOL-BASED BUDGETING",
       "department_name": "Department of Education",
-      "positions_hd1": 13078.0,
-      "positions_sd1": 13078.0,
+      "positions_hd1": 13088.0,
+      "positions_sd1": 13088.0,
       "positions_temp_hd1": 680.25,
       "positions_temp_sd1": 680.25
     },
@@ -3890,8 +3890,8 @@
       "change_type": "modified",
       "program_name": "SCHOOL-BASED BUDGETING",
       "department_name": "Department of Education",
-      "positions_hd1": 13078.0,
-      "positions_sd1": 13078.0,
+      "positions_hd1": 13088.0,
+      "positions_sd1": 13088.0,
       "positions_temp_hd1": 680.25,
       "positions_temp_sd1": 680.25
     },
@@ -3909,10 +3909,10 @@
       "change_type": "modified",
       "program_name": "SPECIAL EDUCATION AND STUDENT SUPPORT SERVICES",
       "department_name": "Department of Education",
-      "positions_hd1": 6576.75,
-      "positions_sd1": 6576.75,
-      "positions_temp_hd1": 1228.25,
-      "positions_temp_sd1": 1228.25
+      "positions_hd1": 6625.75,
+      "positions_sd1": 6625.75,
+      "positions_temp_hd1": 1261.25,
+      "positions_temp_sd1": 1261.25
     },
     {
       "program_id": "EDN150",
@@ -3928,10 +3928,10 @@
       "change_type": "modified",
       "program_name": "SPECIAL EDUCATION AND STUDENT SUPPORT SERVICES",
       "department_name": "Department of Education",
-      "positions_hd1": 6576.75,
-      "positions_sd1": 6576.75,
-      "positions_temp_hd1": 1228.25,
-      "positions_temp_sd1": 1228.25
+      "positions_hd1": 6625.75,
+      "positions_sd1": 6625.75,
+      "positions_temp_hd1": 1261.25,
+      "positions_temp_sd1": 1261.25
     },
     {
       "program_id": "EDN150",
@@ -3947,10 +3947,10 @@
       "change_type": "modified",
       "program_name": "SPECIAL EDUCATION AND STUDENT SUPPORT SERVICES",
       "department_name": "Department of Education",
-      "positions_hd1": 6576.75,
-      "positions_sd1": 6576.75,
-      "positions_temp_hd1": 1228.25,
-      "positions_temp_sd1": 1228.25
+      "positions_hd1": 6625.75,
+      "positions_sd1": 6625.75,
+      "positions_temp_hd1": 1261.25,
+      "positions_temp_sd1": 1261.25
     },
     {
       "program_id": "EDN150",
@@ -3966,10 +3966,10 @@
       "change_type": "modified",
       "program_name": "SPECIAL EDUCATION AND STUDENT SUPPORT SERVICES",
       "department_name": "Department of Education",
-      "positions_hd1": 6576.75,
-      "positions_sd1": 6576.75,
-      "positions_temp_hd1": 1228.25,
-      "positions_temp_sd1": 1228.25
+      "positions_hd1": 6625.75,
+      "positions_sd1": 6625.75,
+      "positions_temp_hd1": 1261.25,
+      "positions_temp_sd1": 1261.25
     },
     {
       "program_id": "EDN150",
@@ -3985,10 +3985,10 @@
       "change_type": "modified",
       "program_name": "SPECIAL EDUCATION AND STUDENT SUPPORT SERVICES",
       "department_name": "Department of Education",
-      "positions_hd1": 6576.75,
-      "positions_sd1": 6576.75,
-      "positions_temp_hd1": 1228.25,
-      "positions_temp_sd1": 1228.25
+      "positions_hd1": 6625.75,
+      "positions_sd1": 6625.75,
+      "positions_temp_hd1": 1261.25,
+      "positions_temp_sd1": 1261.25
     },
     {
       "program_id": "EDN200",
@@ -4004,10 +4004,10 @@
       "change_type": "modified",
       "program_name": "INSTRUCTIONAL SUPPORT",
       "department_name": "Department of Education",
-      "positions_hd1": 505.0,
-      "positions_sd1": 505.0,
-      "positions_temp_hd1": 48.0,
-      "positions_temp_sd1": 48.0
+      "positions_hd1": 508.0,
+      "positions_sd1": 508.0,
+      "positions_temp_hd1": 51.0,
+      "positions_temp_sd1": 51.0
     },
     {
       "program_id": "EDN200",
@@ -4023,10 +4023,10 @@
       "change_type": "modified",
       "program_name": "INSTRUCTIONAL SUPPORT",
       "department_name": "Department of Education",
-      "positions_hd1": 505.0,
-      "positions_sd1": 505.0,
-      "positions_temp_hd1": 48.0,
-      "positions_temp_sd1": 48.0
+      "positions_hd1": 508.0,
+      "positions_sd1": 508.0,
+      "positions_temp_hd1": 51.0,
+      "positions_temp_sd1": 51.0
     },
     {
       "program_id": "EDN200",
@@ -4042,10 +4042,10 @@
       "change_type": "modified",
       "program_name": "INSTRUCTIONAL SUPPORT",
       "department_name": "Department of Education",
-      "positions_hd1": 505.0,
-      "positions_sd1": 505.0,
-      "positions_temp_hd1": 48.0,
-      "positions_temp_sd1": 48.0
+      "positions_hd1": 508.0,
+      "positions_sd1": 508.0,
+      "positions_temp_hd1": 51.0,
+      "positions_temp_sd1": 51.0
     },
     {
       "program_id": "EDN300",
@@ -4118,10 +4118,10 @@
       "change_type": "modified",
       "program_name": "SCHOOL SUPPORT",
       "department_name": "Department of Education",
-      "positions_hd1": 854.5,
-      "positions_sd1": 854.5,
-      "positions_temp_hd1": 98.5,
-      "positions_temp_sd1": 98.5
+      "positions_hd1": 1688.5,
+      "positions_sd1": 1688.5,
+      "positions_temp_hd1": 105.5,
+      "positions_temp_sd1": 105.5
     },
     {
       "program_id": "EDN400",
@@ -4137,10 +4137,10 @@
       "change_type": "modified",
       "program_name": "SCHOOL SUPPORT",
       "department_name": "Department of Education",
-      "positions_hd1": 854.5,
-      "positions_sd1": 854.5,
-      "positions_temp_hd1": 98.5,
-      "positions_temp_sd1": 98.5
+      "positions_hd1": 1688.5,
+      "positions_sd1": 1688.5,
+      "positions_temp_hd1": 105.5,
+      "positions_temp_sd1": 105.5
     },
     {
       "program_id": "EDN400",
@@ -4156,10 +4156,10 @@
       "change_type": "modified",
       "program_name": "SCHOOL SUPPORT",
       "department_name": "Department of Education",
-      "positions_hd1": 854.5,
-      "positions_sd1": 854.5,
-      "positions_temp_hd1": 98.5,
-      "positions_temp_sd1": 98.5
+      "positions_hd1": 1688.5,
+      "positions_sd1": 1688.5,
+      "positions_temp_hd1": 105.5,
+      "positions_temp_sd1": 105.5
     },
     {
       "program_id": "EDN400",
@@ -4175,10 +4175,10 @@
       "change_type": "modified",
       "program_name": "SCHOOL SUPPORT",
       "department_name": "Department of Education",
-      "positions_hd1": 854.5,
-      "positions_sd1": 854.5,
-      "positions_temp_hd1": 98.5,
-      "positions_temp_sd1": 98.5
+      "positions_hd1": 1688.5,
+      "positions_sd1": 1688.5,
+      "positions_temp_hd1": 105.5,
+      "positions_temp_sd1": 105.5
     },
     {
       "program_id": "EDN400",
@@ -4194,10 +4194,10 @@
       "change_type": "modified",
       "program_name": "SCHOOL SUPPORT",
       "department_name": "Department of Education",
-      "positions_hd1": 854.5,
-      "positions_sd1": 854.5,
-      "positions_temp_hd1": 98.5,
-      "positions_temp_sd1": 98.5
+      "positions_hd1": 1688.5,
+      "positions_sd1": 1688.5,
+      "positions_temp_hd1": 105.5,
+      "positions_temp_sd1": 105.5
     },
     {
       "program_id": "EDN400",
@@ -4213,10 +4213,10 @@
       "change_type": "modified",
       "program_name": "SCHOOL SUPPORT",
       "department_name": "Department of Education",
-      "positions_hd1": 854.5,
-      "positions_sd1": 854.5,
-      "positions_temp_hd1": 98.5,
-      "positions_temp_sd1": 98.5
+      "positions_hd1": 1688.5,
+      "positions_sd1": 1688.5,
+      "positions_temp_hd1": 105.5,
+      "positions_temp_sd1": 105.5
     },
     {
       "program_id": "EDN407",
@@ -4327,10 +4327,10 @@
       "change_type": "modified",
       "program_name": "SCHOOL COMMUNITY SERVICES",
       "department_name": "Department of Education",
-      "positions_hd1": 48.0,
-      "positions_sd1": 48.0,
-      "positions_temp_hd1": 6.0,
-      "positions_temp_sd1": 6.0
+      "positions_hd1": 50.0,
+      "positions_sd1": 50.0,
+      "positions_temp_hd1": 8.0,
+      "positions_temp_sd1": 8.0
     },
     {
       "program_id": "EDN500",
@@ -4346,10 +4346,10 @@
       "change_type": "modified",
       "program_name": "SCHOOL COMMUNITY SERVICES",
       "department_name": "Department of Education",
-      "positions_hd1": 48.0,
-      "positions_sd1": 48.0,
-      "positions_temp_hd1": 6.0,
-      "positions_temp_sd1": 6.0
+      "positions_hd1": 50.0,
+      "positions_sd1": 50.0,
+      "positions_temp_hd1": 8.0,
+      "positions_temp_sd1": 8.0
     },
     {
       "program_id": "EDN500",
@@ -4365,10 +4365,10 @@
       "change_type": "modified",
       "program_name": "SCHOOL COMMUNITY SERVICES",
       "department_name": "Department of Education",
-      "positions_hd1": 48.0,
-      "positions_sd1": 48.0,
-      "positions_temp_hd1": 6.0,
-      "positions_temp_sd1": 6.0
+      "positions_hd1": 50.0,
+      "positions_sd1": 50.0,
+      "positions_temp_hd1": 8.0,
+      "positions_temp_sd1": 8.0
     },
     {
       "program_id": "EDN500",
@@ -4384,10 +4384,10 @@
       "change_type": "modified",
       "program_name": "SCHOOL COMMUNITY SERVICES",
       "department_name": "Department of Education",
-      "positions_hd1": 48.0,
-      "positions_sd1": 48.0,
-      "positions_temp_hd1": 6.0,
-      "positions_temp_sd1": 6.0
+      "positions_hd1": 50.0,
+      "positions_sd1": 50.0,
+      "positions_temp_hd1": 8.0,
+      "positions_temp_sd1": 8.0
     },
     {
       "program_id": "EDN500",
@@ -4403,10 +4403,10 @@
       "change_type": "modified",
       "program_name": "SCHOOL COMMUNITY SERVICES",
       "department_name": "Department of Education",
-      "positions_hd1": 48.0,
-      "positions_sd1": 48.0,
-      "positions_temp_hd1": 6.0,
-      "positions_temp_sd1": 6.0
+      "positions_hd1": 50.0,
+      "positions_sd1": 50.0,
+      "positions_temp_hd1": 8.0,
+      "positions_temp_sd1": 8.0
     },
     {
       "program_id": "EDN600",
@@ -4460,8 +4460,8 @@
       "change_type": "modified",
       "program_name": "CHARTER SCHOOLS COMMISSION AND ADMINISTRATION",
       "department_name": "Department of Education",
-      "positions_hd1": 81.12,
-      "positions_sd1": 81.12,
+      "positions_hd1": 88.0,
+      "positions_sd1": 88.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -4479,8 +4479,8 @@
       "change_type": "modified",
       "program_name": "CHARTER SCHOOLS COMMISSION AND ADMINISTRATION",
       "department_name": "Department of Education",
-      "positions_hd1": 81.12,
-      "positions_sd1": 81.12,
+      "positions_hd1": 88.0,
+      "positions_sd1": 88.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -4498,10 +4498,10 @@
       "change_type": "modified",
       "program_name": "EARLY LEARNING",
       "department_name": "Department of Education",
-      "positions_hd1": 283.0,
-      "positions_sd1": 283.0,
-      "positions_temp_hd1": 2.0,
-      "positions_temp_sd1": 2.0
+      "positions_hd1": 284.0,
+      "positions_sd1": 284.0,
+      "positions_temp_hd1": 3.0,
+      "positions_temp_sd1": 3.0
     },
     {
       "program_id": "EDN700",
@@ -4517,10 +4517,10 @@
       "change_type": "modified",
       "program_name": "EARLY LEARNING",
       "department_name": "Department of Education",
-      "positions_hd1": 283.0,
-      "positions_sd1": 283.0,
-      "positions_temp_hd1": 2.0,
-      "positions_temp_sd1": 2.0
+      "positions_hd1": 284.0,
+      "positions_sd1": 284.0,
+      "positions_temp_hd1": 3.0,
+      "positions_temp_sd1": 3.0
     },
     {
       "program_id": "EDN700",
@@ -4536,10 +4536,10 @@
       "change_type": "modified",
       "program_name": "EARLY LEARNING",
       "department_name": "Department of Education",
-      "positions_hd1": 283.0,
-      "positions_sd1": 283.0,
-      "positions_temp_hd1": 2.0,
-      "positions_temp_sd1": 2.0
+      "positions_hd1": 284.0,
+      "positions_sd1": 284.0,
+      "positions_temp_hd1": 3.0,
+      "positions_temp_sd1": 3.0
     },
     {
       "program_id": "EDN700",
@@ -4555,10 +4555,10 @@
       "change_type": "modified",
       "program_name": "EARLY LEARNING",
       "department_name": "Department of Education",
-      "positions_hd1": 283.0,
-      "positions_sd1": 283.0,
-      "positions_temp_hd1": 2.0,
-      "positions_temp_sd1": 2.0
+      "positions_hd1": 284.0,
+      "positions_sd1": 284.0,
+      "positions_temp_hd1": 3.0,
+      "positions_temp_sd1": 3.0
     },
     {
       "program_id": "GOV100",
@@ -4593,10 +4593,10 @@
       "change_type": "modified",
       "program_name": "PLANNING AND DEVELOPMENT FOR HAWAIIAN HOMESTEADS",
       "department_name": "Department of Hawaiian Home Lands",
-      "positions_hd1": 12.0,
-      "positions_sd1": 12.0,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 15.0,
+      "positions_sd1": 15.0,
+      "positions_temp_hd1": 11.0,
+      "positions_temp_sd1": 11.0
     },
     {
       "program_id": "HHL602",
@@ -4612,10 +4612,10 @@
       "change_type": "modified",
       "program_name": "PLANNING AND DEVELOPMENT FOR HAWAIIAN HOMESTEADS",
       "department_name": "Department of Hawaiian Home Lands",
-      "positions_hd1": 12.0,
-      "positions_sd1": 12.0,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 15.0,
+      "positions_sd1": 15.0,
+      "positions_temp_hd1": 11.0,
+      "positions_temp_sd1": 11.0
     },
     {
       "program_id": "HHL602",
@@ -4631,10 +4631,10 @@
       "change_type": "modified",
       "program_name": "PLANNING AND DEVELOPMENT FOR HAWAIIAN HOMESTEADS",
       "department_name": "Department of Hawaiian Home Lands",
-      "positions_hd1": 12.0,
-      "positions_sd1": 12.0,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 15.0,
+      "positions_sd1": 15.0,
+      "positions_temp_hd1": 11.0,
+      "positions_temp_sd1": 11.0
     },
     {
       "program_id": "HHL602",
@@ -4650,10 +4650,10 @@
       "change_type": "modified",
       "program_name": "PLANNING AND DEVELOPMENT FOR HAWAIIAN HOMESTEADS",
       "department_name": "Department of Hawaiian Home Lands",
-      "positions_hd1": 12.0,
-      "positions_sd1": 12.0,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 15.0,
+      "positions_sd1": 15.0,
+      "positions_temp_hd1": 11.0,
+      "positions_temp_sd1": 11.0
     },
     {
       "program_id": "HHL602",
@@ -4669,10 +4669,10 @@
       "change_type": "modified",
       "program_name": "PLANNING AND DEVELOPMENT FOR HAWAIIAN HOMESTEADS",
       "department_name": "Department of Hawaiian Home Lands",
-      "positions_hd1": 12.0,
-      "positions_sd1": 12.0,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 15.0,
+      "positions_sd1": 15.0,
+      "positions_temp_hd1": 11.0,
+      "positions_temp_sd1": 11.0
     },
     {
       "program_id": "HHL602",
@@ -4688,10 +4688,10 @@
       "change_type": "modified",
       "program_name": "PLANNING AND DEVELOPMENT FOR HAWAIIAN HOMESTEADS",
       "department_name": "Department of Hawaiian Home Lands",
-      "positions_hd1": 12.0,
-      "positions_sd1": 12.0,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 15.0,
+      "positions_sd1": 15.0,
+      "positions_temp_hd1": 11.0,
+      "positions_temp_sd1": 11.0
     },
     {
       "program_id": "HHL602",
@@ -4707,10 +4707,10 @@
       "change_type": "modified",
       "program_name": "PLANNING AND DEVELOPMENT FOR HAWAIIAN HOMESTEADS",
       "department_name": "Department of Hawaiian Home Lands",
-      "positions_hd1": 12.0,
-      "positions_sd1": 12.0,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 15.0,
+      "positions_sd1": 15.0,
+      "positions_temp_hd1": 11.0,
+      "positions_temp_sd1": 11.0
     },
     {
       "program_id": "HHL625",
@@ -4859,8 +4859,8 @@
       "change_type": "modified",
       "program_name": "RENTAL HOUSING SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 195.5,
-      "positions_sd1": 195.5,
+      "positions_hd1": 217.5,
+      "positions_sd1": 217.5,
       "positions_temp_hd1": 4.5,
       "positions_temp_sd1": 4.5
     },
@@ -4878,8 +4878,8 @@
       "change_type": "modified",
       "program_name": "RENTAL HOUSING SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 195.5,
-      "positions_sd1": 195.5,
+      "positions_hd1": 217.5,
+      "positions_sd1": 217.5,
       "positions_temp_hd1": 4.5,
       "positions_temp_sd1": 4.5
     },
@@ -4897,8 +4897,8 @@
       "change_type": "modified",
       "program_name": "RENTAL HOUSING SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 195.5,
-      "positions_sd1": 195.5,
+      "positions_hd1": 217.5,
+      "positions_sd1": 217.5,
       "positions_temp_hd1": 4.5,
       "positions_temp_sd1": 4.5
     },
@@ -4916,8 +4916,8 @@
       "change_type": "modified",
       "program_name": "RENTAL ASSISTANCE SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 35.0,
-      "positions_sd1": 35.0,
+      "positions_hd1": 36.0,
+      "positions_sd1": 36.0,
       "positions_temp_hd1": 1.0,
       "positions_temp_sd1": 1.0
     },
@@ -4935,8 +4935,8 @@
       "change_type": "modified",
       "program_name": "RENTAL ASSISTANCE SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 35.0,
-      "positions_sd1": 35.0,
+      "positions_hd1": 36.0,
+      "positions_sd1": 36.0,
       "positions_temp_hd1": 1.0,
       "positions_temp_sd1": 1.0
     },
@@ -4992,10 +4992,10 @@
       "change_type": "modified",
       "program_name": "HAWAII PUBLIC HOUSING AUTHORITY ADMINISTRATION",
       "department_name": "Department of Human Services",
-      "positions_hd1": 166.0,
-      "positions_sd1": 166.0,
-      "positions_temp_hd1": 47.0,
-      "positions_temp_sd1": 47.0
+      "positions_hd1": 171.0,
+      "positions_sd1": 171.0,
+      "positions_temp_hd1": 50.0,
+      "positions_temp_sd1": 50.0
     },
     {
       "program_id": "HMS229",
@@ -5011,10 +5011,10 @@
       "change_type": "modified",
       "program_name": "HAWAII PUBLIC HOUSING AUTHORITY ADMINISTRATION",
       "department_name": "Department of Human Services",
-      "positions_hd1": 166.0,
-      "positions_sd1": 166.0,
-      "positions_temp_hd1": 47.0,
-      "positions_temp_sd1": 47.0
+      "positions_hd1": 171.0,
+      "positions_sd1": 171.0,
+      "positions_temp_hd1": 50.0,
+      "positions_temp_sd1": 50.0
     },
     {
       "program_id": "HMS229",
@@ -5030,10 +5030,10 @@
       "change_type": "modified",
       "program_name": "HAWAII PUBLIC HOUSING AUTHORITY ADMINISTRATION",
       "department_name": "Department of Human Services",
-      "positions_hd1": 166.0,
-      "positions_sd1": 166.0,
-      "positions_temp_hd1": 47.0,
-      "positions_temp_sd1": 47.0
+      "positions_hd1": 171.0,
+      "positions_sd1": 171.0,
+      "positions_temp_hd1": 50.0,
+      "positions_temp_sd1": 50.0
     },
     {
       "program_id": "HMS236",
@@ -5049,8 +5049,8 @@
       "change_type": "modified",
       "program_name": "CASE MANAGEMENT FOR SELF-SUFFICIENCY",
       "department_name": "Department of Human Services",
-      "positions_hd1": 287.43,
-      "positions_sd1": 287.43,
+      "positions_hd1": 514.0,
+      "positions_sd1": 514.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -5068,8 +5068,8 @@
       "change_type": "modified",
       "program_name": "CASE MANAGEMENT FOR SELF-SUFFICIENCY",
       "department_name": "Department of Human Services",
-      "positions_hd1": 287.43,
-      "positions_sd1": 287.43,
+      "positions_hd1": 514.0,
+      "positions_sd1": 514.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -5087,8 +5087,8 @@
       "change_type": "modified",
       "program_name": "CASE MANAGEMENT FOR SELF-SUFFICIENCY",
       "department_name": "Department of Human Services",
-      "positions_hd1": 287.43,
-      "positions_sd1": 287.43,
+      "positions_hd1": 514.0,
+      "positions_sd1": 514.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -5163,8 +5163,8 @@
       "change_type": "modified",
       "program_name": "CHILD PROTECTIVE SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 303.75,
-      "positions_sd1": 303.75,
+      "positions_hd1": 389.5,
+      "positions_sd1": 389.5,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -5182,8 +5182,8 @@
       "change_type": "modified",
       "program_name": "CHILD PROTECTIVE SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 303.75,
-      "positions_sd1": 303.75,
+      "positions_hd1": 389.5,
+      "positions_sd1": 389.5,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -5201,8 +5201,8 @@
       "change_type": "modified",
       "program_name": "CHILD PROTECTIVE SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 303.75,
-      "positions_sd1": 303.75,
+      "positions_hd1": 389.5,
+      "positions_sd1": 389.5,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -5220,8 +5220,8 @@
       "change_type": "modified",
       "program_name": "CHILD PROTECTIVE SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 303.75,
-      "positions_sd1": 303.75,
+      "positions_hd1": 389.5,
+      "positions_sd1": 389.5,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -5239,8 +5239,8 @@
       "change_type": "modified",
       "program_name": "GENERAL SUPPORT FOR CHILD CARE",
       "department_name": "Department of Human Services",
-      "positions_hd1": 38.92,
-      "positions_sd1": 38.92,
+      "positions_hd1": 77.0,
+      "positions_sd1": 77.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -5258,8 +5258,8 @@
       "change_type": "modified",
       "program_name": "GENERAL SUPPORT FOR CHILD CARE",
       "department_name": "Department of Human Services",
-      "positions_hd1": 38.92,
-      "positions_sd1": 38.92,
+      "positions_hd1": 77.0,
+      "positions_sd1": 77.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -5448,10 +5448,10 @@
       "change_type": "modified",
       "program_name": "IN-COMMUNITY YOUTH PROGRAMS",
       "department_name": "Department of Human Services",
-      "positions_hd1": 19.5,
-      "positions_sd1": 19.5,
-      "positions_temp_hd1": 1.0,
-      "positions_temp_sd1": 1.0
+      "positions_hd1": 20.5,
+      "positions_sd1": 20.5,
+      "positions_temp_hd1": 1.5,
+      "positions_temp_sd1": 1.5
     },
     {
       "program_id": "HMS501",
@@ -5467,10 +5467,10 @@
       "change_type": "modified",
       "program_name": "IN-COMMUNITY YOUTH PROGRAMS",
       "department_name": "Department of Human Services",
-      "positions_hd1": 19.5,
-      "positions_sd1": 19.5,
-      "positions_temp_hd1": 1.0,
-      "positions_temp_sd1": 1.0
+      "positions_hd1": 20.5,
+      "positions_sd1": 20.5,
+      "positions_temp_hd1": 1.5,
+      "positions_temp_sd1": 1.5
     },
     {
       "program_id": "HMS503",
@@ -5524,8 +5524,8 @@
       "change_type": "modified",
       "program_name": "ADULT PROTECTIVE AND COMMUNITY SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 69.48,
-      "positions_sd1": 69.48,
+      "positions_hd1": 79.5,
+      "positions_sd1": 79.5,
       "positions_temp_hd1": 3.0,
       "positions_temp_sd1": 3.0
     },
@@ -5543,8 +5543,8 @@
       "change_type": "modified",
       "program_name": "ADULT PROTECTIVE AND COMMUNITY SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 69.48,
-      "positions_sd1": 69.48,
+      "positions_hd1": 79.5,
+      "positions_sd1": 79.5,
       "positions_temp_hd1": 3.0,
       "positions_temp_sd1": 3.0
     },
@@ -5562,8 +5562,8 @@
       "change_type": "modified",
       "program_name": "ADULT PROTECTIVE AND COMMUNITY SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 69.48,
-      "positions_sd1": 69.48,
+      "positions_hd1": 79.5,
+      "positions_sd1": 79.5,
       "positions_temp_hd1": 3.0,
       "positions_temp_sd1": 3.0
     },
@@ -5581,8 +5581,8 @@
       "change_type": "modified",
       "program_name": "ADULT PROTECTIVE AND COMMUNITY SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 69.48,
-      "positions_sd1": 69.48,
+      "positions_hd1": 79.5,
+      "positions_sd1": 79.5,
       "positions_temp_hd1": 3.0,
       "positions_temp_sd1": 3.0
     },
@@ -5600,8 +5600,8 @@
       "change_type": "modified",
       "program_name": "ADULT PROTECTIVE AND COMMUNITY SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 69.48,
-      "positions_sd1": 69.48,
+      "positions_hd1": 79.5,
+      "positions_sd1": 79.5,
       "positions_temp_hd1": 3.0,
       "positions_temp_sd1": 3.0
     },
@@ -5676,8 +5676,8 @@
       "change_type": "modified",
       "program_name": "VOCATIONAL REHABILITATION",
       "department_name": "Department of Human Services",
-      "positions_hd1": 75.27,
-      "positions_sd1": 75.27,
+      "positions_hd1": 114.0,
+      "positions_sd1": 114.0,
       "positions_temp_hd1": 2.0,
       "positions_temp_sd1": 2.0
     },
@@ -5695,8 +5695,8 @@
       "change_type": "modified",
       "program_name": "VOCATIONAL REHABILITATION",
       "department_name": "Department of Human Services",
-      "positions_hd1": 75.27,
-      "positions_sd1": 75.27,
+      "positions_hd1": 114.0,
+      "positions_sd1": 114.0,
       "positions_temp_hd1": 2.0,
       "positions_temp_sd1": 2.0
     },
@@ -5714,8 +5714,8 @@
       "change_type": "modified",
       "program_name": "VOCATIONAL REHABILITATION",
       "department_name": "Department of Human Services",
-      "positions_hd1": 75.27,
-      "positions_sd1": 75.27,
+      "positions_hd1": 114.0,
+      "positions_sd1": 114.0,
       "positions_temp_hd1": 2.0,
       "positions_temp_sd1": 2.0
     },
@@ -5752,8 +5752,8 @@
       "change_type": "modified",
       "program_name": "GENERAL SUPPORT FOR SOCIAL SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 33.5,
-      "positions_sd1": 33.5,
+      "positions_hd1": 43.0,
+      "positions_sd1": 43.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -5771,8 +5771,8 @@
       "change_type": "modified",
       "program_name": "GENERAL SUPPORT FOR SOCIAL SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 33.5,
-      "positions_sd1": 33.5,
+      "positions_hd1": 43.0,
+      "positions_sd1": 43.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -5790,10 +5790,10 @@
       "change_type": "modified",
       "program_name": "GENERAL SUPPORT FOR HEALTH CARE PAYMENTS",
       "department_name": "Department of Human Services",
-      "positions_hd1": 162.13,
-      "positions_sd1": 162.13,
-      "positions_temp_hd1": 16.5,
-      "positions_temp_sd1": 16.5
+      "positions_hd1": 304.5,
+      "positions_sd1": 304.5,
+      "positions_temp_hd1": 21.0,
+      "positions_temp_sd1": 21.0
     },
     {
       "program_id": "HMS902",
@@ -5809,10 +5809,10 @@
       "change_type": "modified",
       "program_name": "GENERAL SUPPORT FOR HEALTH CARE PAYMENTS",
       "department_name": "Department of Human Services",
-      "positions_hd1": 162.13,
-      "positions_sd1": 162.13,
-      "positions_temp_hd1": 16.5,
-      "positions_temp_sd1": 16.5
+      "positions_hd1": 304.5,
+      "positions_sd1": 304.5,
+      "positions_temp_hd1": 21.0,
+      "positions_temp_sd1": 21.0
     },
     {
       "program_id": "HMS902",
@@ -5828,10 +5828,10 @@
       "change_type": "modified",
       "program_name": "GENERAL SUPPORT FOR HEALTH CARE PAYMENTS",
       "department_name": "Department of Human Services",
-      "positions_hd1": 162.13,
-      "positions_sd1": 162.13,
-      "positions_temp_hd1": 16.5,
-      "positions_temp_sd1": 16.5
+      "positions_hd1": 304.5,
+      "positions_sd1": 304.5,
+      "positions_temp_hd1": 21.0,
+      "positions_temp_sd1": 21.0
     },
     {
       "program_id": "HMS902",
@@ -5847,10 +5847,10 @@
       "change_type": "modified",
       "program_name": "GENERAL SUPPORT FOR HEALTH CARE PAYMENTS",
       "department_name": "Department of Human Services",
-      "positions_hd1": 162.13,
-      "positions_sd1": 162.13,
-      "positions_temp_hd1": 16.5,
-      "positions_temp_sd1": 16.5
+      "positions_hd1": 304.5,
+      "positions_sd1": 304.5,
+      "positions_temp_hd1": 21.0,
+      "positions_temp_sd1": 21.0
     },
     {
       "program_id": "HMS903",
@@ -5866,8 +5866,8 @@
       "change_type": "modified",
       "program_name": "GENERAL SUPPORT FOR SELF-SUFFICIENCY SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 51.3,
-      "positions_sd1": 51.3,
+      "positions_hd1": 98.0,
+      "positions_sd1": 98.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -5885,8 +5885,8 @@
       "change_type": "modified",
       "program_name": "GENERAL SUPPORT FOR SELF-SUFFICIENCY SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 51.3,
-      "positions_sd1": 51.3,
+      "positions_hd1": 98.0,
+      "positions_sd1": 98.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -5904,8 +5904,8 @@
       "change_type": "modified",
       "program_name": "GENERAL SUPPORT FOR SELF-SUFFICIENCY SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 51.3,
-      "positions_sd1": 51.3,
+      "positions_hd1": 98.0,
+      "positions_sd1": 98.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -5923,10 +5923,10 @@
       "change_type": "modified",
       "program_name": "GENERAL ADMINISTRATION - DHS",
       "department_name": "Department of Human Services",
-      "positions_hd1": 159.59,
-      "positions_sd1": 159.59,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 197.0,
+      "positions_sd1": 197.0,
+      "positions_temp_hd1": 14.0,
+      "positions_temp_sd1": 14.0
     },
     {
       "program_id": "HMS904",
@@ -5942,10 +5942,10 @@
       "change_type": "modified",
       "program_name": "GENERAL ADMINISTRATION - DHS",
       "department_name": "Department of Human Services",
-      "positions_hd1": 159.59,
-      "positions_sd1": 159.59,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 197.0,
+      "positions_sd1": 197.0,
+      "positions_temp_hd1": 14.0,
+      "positions_temp_sd1": 14.0
     },
     {
       "program_id": "HMS904",
@@ -5961,10 +5961,10 @@
       "change_type": "modified",
       "program_name": "GENERAL ADMINISTRATION - DHS",
       "department_name": "Department of Human Services",
-      "positions_hd1": 159.59,
-      "positions_sd1": 159.59,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 197.0,
+      "positions_sd1": 197.0,
+      "positions_temp_hd1": 14.0,
+      "positions_temp_sd1": 14.0
     },
     {
       "program_id": "HRD102",
@@ -5980,8 +5980,8 @@
       "change_type": "modified",
       "program_name": "WORKFORCE ATTRACTION, SELECTION, CLASSIFICATION, AND EFFECTIVENESS",
       "department_name": "Department of Human Resources Development",
-      "positions_hd1": 89.0,
-      "positions_sd1": 89.0,
+      "positions_hd1": 91.0,
+      "positions_sd1": 91.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -5999,8 +5999,8 @@
       "change_type": "modified",
       "program_name": "WORKFORCE ATTRACTION, SELECTION, CLASSIFICATION, AND EFFECTIVENESS",
       "department_name": "Department of Human Resources Development",
-      "positions_hd1": 89.0,
-      "positions_sd1": 89.0,
+      "positions_hd1": 91.0,
+      "positions_sd1": 91.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -6018,8 +6018,8 @@
       "change_type": "modified",
       "program_name": "WORKFORCE ATTRACTION, SELECTION, CLASSIFICATION, AND EFFECTIVENESS",
       "department_name": "Department of Human Resources Development",
-      "positions_hd1": 89.0,
-      "positions_sd1": 89.0,
+      "positions_hd1": 91.0,
+      "positions_sd1": 91.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -6056,10 +6056,10 @@
       "change_type": "modified",
       "program_name": "COMMUNICABLE DISEASE AND PUBLIC HEALTH NURSING",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 258.87,
-      "positions_sd1": 258.87,
-      "positions_temp_hd1": 23.5,
-      "positions_temp_sd1": 23.5
+      "positions_hd1": null,
+      "positions_sd1": null,
+      "positions_temp_hd1": null,
+      "positions_temp_sd1": null
     },
     {
       "program_id": "HTH100",
@@ -6075,10 +6075,10 @@
       "change_type": "modified",
       "program_name": "COMMUNICABLE DISEASE AND PUBLIC HEALTH NURSING",
       "department_name": "Department of Health",
-      "positions_hd1": 258.87,
-      "positions_sd1": 258.87,
-      "positions_temp_hd1": 23.5,
-      "positions_temp_sd1": 23.5
+      "positions_hd1": 297.37,
+      "positions_sd1": 297.37,
+      "positions_temp_hd1": 46.5,
+      "positions_temp_sd1": 46.5
     },
     {
       "program_id": "HTH100",
@@ -6094,10 +6094,10 @@
       "change_type": "modified",
       "program_name": "COMMUNICABLE DISEASE AND PUBLIC HEALTH NURSING",
       "department_name": "Department of Health",
-      "positions_hd1": 258.87,
-      "positions_sd1": 258.87,
-      "positions_temp_hd1": 23.5,
-      "positions_temp_sd1": 23.5
+      "positions_hd1": 297.37,
+      "positions_sd1": 297.37,
+      "positions_temp_hd1": 46.5,
+      "positions_temp_sd1": 46.5
     },
     {
       "program_id": "HTH100",
@@ -6113,10 +6113,10 @@
       "change_type": "modified",
       "program_name": "COMMUNICABLE DISEASE AND PUBLIC HEALTH NURSING",
       "department_name": "Department of Health",
-      "positions_hd1": 258.87,
-      "positions_sd1": 258.87,
-      "positions_temp_hd1": 23.5,
-      "positions_temp_sd1": 23.5
+      "positions_hd1": 297.37,
+      "positions_sd1": 297.37,
+      "positions_temp_hd1": 46.5,
+      "positions_temp_sd1": 46.5
     },
     {
       "program_id": "HTH100",
@@ -6132,10 +6132,10 @@
       "change_type": "modified",
       "program_name": "COMMUNICABLE DISEASE AND PUBLIC HEALTH NURSING",
       "department_name": "Department of Health",
-      "positions_hd1": 258.87,
-      "positions_sd1": 258.87,
-      "positions_temp_hd1": 23.5,
-      "positions_temp_sd1": 23.5
+      "positions_hd1": 297.37,
+      "positions_sd1": 297.37,
+      "positions_temp_hd1": 46.5,
+      "positions_temp_sd1": 46.5
     },
     {
       "program_id": "HTH131",
@@ -6151,10 +6151,10 @@
       "change_type": "modified",
       "program_name": "DISEASE OUTBREAK CONTROL",
       "department_name": "Department of Health",
-      "positions_hd1": 29.4,
-      "positions_sd1": 29.4,
-      "positions_temp_hd1": 21.5,
-      "positions_temp_sd1": 21.5
+      "positions_hd1": 78.5,
+      "positions_sd1": 78.5,
+      "positions_temp_hd1": 30.5,
+      "positions_temp_sd1": 30.5
     },
     {
       "program_id": "HTH131",
@@ -6170,10 +6170,10 @@
       "change_type": "modified",
       "program_name": "DISEASE OUTBREAK CONTROL",
       "department_name": "Department of Health",
-      "positions_hd1": 29.4,
-      "positions_sd1": 29.4,
-      "positions_temp_hd1": 21.5,
-      "positions_temp_sd1": 21.5
+      "positions_hd1": 78.5,
+      "positions_sd1": 78.5,
+      "positions_temp_hd1": 30.5,
+      "positions_temp_sd1": 30.5
     },
     {
       "program_id": "HTH131",
@@ -6189,10 +6189,10 @@
       "change_type": "modified",
       "program_name": "DISEASE OUTBREAK CONTROL",
       "department_name": "Department of Health",
-      "positions_hd1": 29.4,
-      "positions_sd1": 29.4,
-      "positions_temp_hd1": 21.5,
-      "positions_temp_sd1": 21.5
+      "positions_hd1": 78.5,
+      "positions_sd1": 78.5,
+      "positions_temp_hd1": 30.5,
+      "positions_temp_sd1": 30.5
     },
     {
       "program_id": "HTH210",
@@ -6436,10 +6436,10 @@
       "change_type": "modified",
       "program_name": "ADULT MENTAL HEALTH - OUTPATIENT",
       "department_name": "Department of Health",
-      "positions_hd1": 392.5,
-      "positions_sd1": 392.5,
-      "positions_temp_hd1": 49.5,
-      "positions_temp_sd1": 49.5
+      "positions_hd1": 394.5,
+      "positions_sd1": 394.5,
+      "positions_temp_hd1": 51.5,
+      "positions_temp_sd1": 51.5
     },
     {
       "program_id": "HTH420",
@@ -6455,10 +6455,10 @@
       "change_type": "modified",
       "program_name": "ADULT MENTAL HEALTH - OUTPATIENT",
       "department_name": "Department of Health",
-      "positions_hd1": 392.5,
-      "positions_sd1": 392.5,
-      "positions_temp_hd1": 49.5,
-      "positions_temp_sd1": 49.5
+      "positions_hd1": 394.5,
+      "positions_sd1": 394.5,
+      "positions_temp_hd1": 51.5,
+      "positions_temp_sd1": 51.5
     },
     {
       "program_id": "HTH420",
@@ -6474,10 +6474,10 @@
       "change_type": "modified",
       "program_name": "ADULT MENTAL HEALTH - OUTPATIENT",
       "department_name": "Department of Health",
-      "positions_hd1": 392.5,
-      "positions_sd1": 392.5,
-      "positions_temp_hd1": 49.5,
-      "positions_temp_sd1": 49.5
+      "positions_hd1": 394.5,
+      "positions_sd1": 394.5,
+      "positions_temp_hd1": 51.5,
+      "positions_temp_sd1": 51.5
     },
     {
       "program_id": "HTH420",
@@ -6493,10 +6493,10 @@
       "change_type": "modified",
       "program_name": "ADULT MENTAL HEALTH - OUTPATIENT",
       "department_name": "Department of Health",
-      "positions_hd1": 392.5,
-      "positions_sd1": 392.5,
-      "positions_temp_hd1": 49.5,
-      "positions_temp_sd1": 49.5
+      "positions_hd1": 394.5,
+      "positions_sd1": 394.5,
+      "positions_temp_hd1": 51.5,
+      "positions_temp_sd1": 51.5
     },
     {
       "program_id": "HTH430",
@@ -6512,10 +6512,10 @@
       "change_type": "modified",
       "program_name": "ADULT MENTAL HEALTH - INPATIENT",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 873.0,
-      "positions_sd1": 873.0,
-      "positions_temp_hd1": 20.0,
-      "positions_temp_sd1": 20.0
+      "positions_hd1": null,
+      "positions_sd1": null,
+      "positions_temp_hd1": null,
+      "positions_temp_sd1": null
     },
     {
       "program_id": "HTH430",
@@ -6550,8 +6550,8 @@
       "change_type": "modified",
       "program_name": "ALCOHOL AND DRUG ABUSE DIVISION",
       "department_name": "Department of Health",
-      "positions_hd1": 29.0,
-      "positions_sd1": 29.0,
+      "positions_hd1": 35.0,
+      "positions_sd1": 35.0,
       "positions_temp_hd1": 5.0,
       "positions_temp_sd1": 5.0
     },
@@ -6569,8 +6569,8 @@
       "change_type": "modified",
       "program_name": "ALCOHOL AND DRUG ABUSE DIVISION",
       "department_name": "Department of Health",
-      "positions_hd1": 29.0,
-      "positions_sd1": 29.0,
+      "positions_hd1": 35.0,
+      "positions_sd1": 35.0,
       "positions_temp_hd1": 5.0,
       "positions_temp_sd1": 5.0
     },
@@ -6588,8 +6588,8 @@
       "change_type": "modified",
       "program_name": "ALCOHOL AND DRUG ABUSE DIVISION",
       "department_name": "Department of Health",
-      "positions_hd1": 29.0,
-      "positions_sd1": 29.0,
+      "positions_hd1": 35.0,
+      "positions_sd1": 35.0,
       "positions_temp_hd1": 5.0,
       "positions_temp_sd1": 5.0
     },
@@ -6607,8 +6607,8 @@
       "change_type": "modified",
       "program_name": "ALCOHOL AND DRUG ABUSE DIVISION",
       "department_name": "Department of Health",
-      "positions_hd1": 29.0,
-      "positions_sd1": 29.0,
+      "positions_hd1": 35.0,
+      "positions_sd1": 35.0,
       "positions_temp_hd1": 5.0,
       "positions_temp_sd1": 5.0
     },
@@ -6626,10 +6626,10 @@
       "change_type": "modified",
       "program_name": "CHILD AND ADOLESCENT MENTAL HEALTH",
       "department_name": "Department of Health",
-      "positions_hd1": 167.5,
-      "positions_sd1": 167.5,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 203.5,
+      "positions_sd1": 203.5,
+      "positions_temp_hd1": 15.0,
+      "positions_temp_sd1": 15.0
     },
     {
       "program_id": "HTH460",
@@ -6645,10 +6645,10 @@
       "change_type": "modified",
       "program_name": "CHILD AND ADOLESCENT MENTAL HEALTH",
       "department_name": "Department of Health",
-      "positions_hd1": 167.5,
-      "positions_sd1": 167.5,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 203.5,
+      "positions_sd1": 203.5,
+      "positions_temp_hd1": 15.0,
+      "positions_temp_sd1": 15.0
     },
     {
       "program_id": "HTH460",
@@ -6664,10 +6664,10 @@
       "change_type": "modified",
       "program_name": "CHILD AND ADOLESCENT MENTAL HEALTH",
       "department_name": "Department of Health",
-      "positions_hd1": 167.5,
-      "positions_sd1": 167.5,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 203.5,
+      "positions_sd1": 203.5,
+      "positions_temp_hd1": 15.0,
+      "positions_temp_sd1": 15.0
     },
     {
       "program_id": "HTH460",
@@ -6683,10 +6683,10 @@
       "change_type": "modified",
       "program_name": "CHILD AND ADOLESCENT MENTAL HEALTH",
       "department_name": "Department of Health",
-      "positions_hd1": 167.5,
-      "positions_sd1": 167.5,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 203.5,
+      "positions_sd1": 203.5,
+      "positions_temp_hd1": 15.0,
+      "positions_temp_sd1": 15.0
     },
     {
       "program_id": "HTH495",
@@ -6721,8 +6721,8 @@
       "change_type": "modified",
       "program_name": "DEVELOPMENTAL DISABILITIES",
       "department_name": "Department of Health",
-      "positions_hd1": 212.0,
-      "positions_sd1": 212.0,
+      "positions_hd1": 217.0,
+      "positions_sd1": 217.0,
       "positions_temp_hd1": 1.0,
       "positions_temp_sd1": 1.0
     },
@@ -6740,8 +6740,8 @@
       "change_type": "modified",
       "program_name": "DEVELOPMENTAL DISABILITIES",
       "department_name": "Department of Health",
-      "positions_hd1": 212.0,
-      "positions_sd1": 212.0,
+      "positions_hd1": 217.0,
+      "positions_sd1": 217.0,
       "positions_temp_hd1": 1.0,
       "positions_temp_sd1": 1.0
     },
@@ -6759,8 +6759,8 @@
       "change_type": "modified",
       "program_name": "DISABILITY AND COMMUNICATIONS ACCESS BOARD",
       "department_name": "Department of Health",
-      "positions_hd1": 13.0,
-      "positions_sd1": 13.0,
+      "positions_hd1": 22.0,
+      "positions_sd1": 22.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -6778,8 +6778,8 @@
       "change_type": "modified",
       "program_name": "DISABILITY AND COMMUNICATIONS ACCESS BOARD",
       "department_name": "Department of Health",
-      "positions_hd1": 13.0,
-      "positions_sd1": 13.0,
+      "positions_hd1": 22.0,
+      "positions_sd1": 22.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -6797,8 +6797,8 @@
       "change_type": "modified",
       "program_name": "DISABILITY AND COMMUNICATIONS ACCESS BOARD",
       "department_name": "Department of Health",
-      "positions_hd1": 13.0,
-      "positions_sd1": 13.0,
+      "positions_hd1": 22.0,
+      "positions_sd1": 22.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -6816,10 +6816,10 @@
       "change_type": "modified",
       "program_name": "FAMILY HEALTH SERVICES",
       "department_name": "Department of Health",
-      "positions_hd1": 114.5,
-      "positions_sd1": 114.5,
-      "positions_temp_hd1": 14.0,
-      "positions_temp_sd1": 14.0
+      "positions_hd1": 266.5,
+      "positions_sd1": 266.5,
+      "positions_temp_hd1": 26.0,
+      "positions_temp_sd1": 26.0
     },
     {
       "program_id": "HTH560",
@@ -6835,10 +6835,10 @@
       "change_type": "modified",
       "program_name": "FAMILY HEALTH SERVICES",
       "department_name": "Department of Health",
-      "positions_hd1": 114.5,
-      "positions_sd1": 114.5,
-      "positions_temp_hd1": 14.0,
-      "positions_temp_sd1": 14.0
+      "positions_hd1": 266.5,
+      "positions_sd1": 266.5,
+      "positions_temp_hd1": 26.0,
+      "positions_temp_sd1": 26.0
     },
     {
       "program_id": "HTH560",
@@ -6854,10 +6854,10 @@
       "change_type": "modified",
       "program_name": "FAMILY HEALTH SERVICES",
       "department_name": "Department of Health",
-      "positions_hd1": 114.5,
-      "positions_sd1": 114.5,
-      "positions_temp_hd1": 14.0,
-      "positions_temp_sd1": 14.0
+      "positions_hd1": 266.5,
+      "positions_sd1": 266.5,
+      "positions_temp_hd1": 26.0,
+      "positions_temp_sd1": 26.0
     },
     {
       "program_id": "HTH560",
@@ -6873,10 +6873,10 @@
       "change_type": "modified",
       "program_name": "FAMILY HEALTH SERVICES",
       "department_name": "Department of Health",
-      "positions_hd1": 114.5,
-      "positions_sd1": 114.5,
-      "positions_temp_hd1": 14.0,
-      "positions_temp_sd1": 14.0
+      "positions_hd1": 266.5,
+      "positions_sd1": 266.5,
+      "positions_temp_hd1": 26.0,
+      "positions_temp_sd1": 26.0
     },
     {
       "program_id": "HTH560",
@@ -6892,10 +6892,10 @@
       "change_type": "modified",
       "program_name": "FAMILY HEALTH SERVICES",
       "department_name": "Department of Health",
-      "positions_hd1": 114.5,
-      "positions_sd1": 114.5,
-      "positions_temp_hd1": 14.0,
-      "positions_temp_sd1": 14.0
+      "positions_hd1": 266.5,
+      "positions_sd1": 266.5,
+      "positions_temp_hd1": 26.0,
+      "positions_temp_sd1": 26.0
     },
     {
       "program_id": "HTH590",
@@ -6911,10 +6911,10 @@
       "change_type": "modified",
       "program_name": "CHRONIC DISEASE PREVENTION AND HEALTH PROMOTION",
       "department_name": "Department of Health",
-      "positions_hd1": 48.5,
-      "positions_sd1": 48.5,
-      "positions_temp_hd1": 17.5,
-      "positions_temp_sd1": 17.5
+      "positions_hd1": 76.5,
+      "positions_sd1": 76.5,
+      "positions_temp_hd1": 19.5,
+      "positions_temp_sd1": 19.5
     },
     {
       "program_id": "HTH590",
@@ -6930,10 +6930,10 @@
       "change_type": "modified",
       "program_name": "CHRONIC DISEASE PREVENTION AND HEALTH PROMOTION",
       "department_name": "Department of Health",
-      "positions_hd1": 48.5,
-      "positions_sd1": 48.5,
-      "positions_temp_hd1": 17.5,
-      "positions_temp_sd1": 17.5
+      "positions_hd1": 76.5,
+      "positions_sd1": 76.5,
+      "positions_temp_hd1": 19.5,
+      "positions_temp_sd1": 19.5
     },
     {
       "program_id": "HTH590",
@@ -6949,10 +6949,10 @@
       "change_type": "modified",
       "program_name": "CHRONIC DISEASE PREVENTION AND HEALTH PROMOTION",
       "department_name": "Department of Health",
-      "positions_hd1": 48.5,
-      "positions_sd1": 48.5,
-      "positions_temp_hd1": 17.5,
-      "positions_temp_sd1": 17.5
+      "positions_hd1": 76.5,
+      "positions_sd1": 76.5,
+      "positions_temp_hd1": 19.5,
+      "positions_temp_sd1": 19.5
     },
     {
       "program_id": "HTH590",
@@ -6968,10 +6968,10 @@
       "change_type": "modified",
       "program_name": "CHRONIC DISEASE PREVENTION AND HEALTH PROMOTION",
       "department_name": "Department of Health",
-      "positions_hd1": 48.5,
-      "positions_sd1": 48.5,
-      "positions_temp_hd1": 17.5,
-      "positions_temp_sd1": 17.5
+      "positions_hd1": 76.5,
+      "positions_sd1": 76.5,
+      "positions_temp_hd1": 19.5,
+      "positions_temp_sd1": 19.5
     },
     {
       "program_id": "HTH595",
@@ -7006,8 +7006,8 @@
       "change_type": "modified",
       "program_name": "OFFICE OF MEDICAL CANNABIS CONTROL AND REGULATION",
       "department_name": "Department of Health",
-      "positions_hd1": 26.0,
-      "positions_sd1": 26.0,
+      "positions_hd1": 33.0,
+      "positions_sd1": 33.0,
       "positions_temp_hd1": 5.0,
       "positions_temp_sd1": 5.0
     },
@@ -7025,8 +7025,8 @@
       "change_type": "modified",
       "program_name": "OFFICE OF MEDICAL CANNABIS CONTROL AND REGULATION",
       "department_name": "Department of Health",
-      "positions_hd1": 26.0,
-      "positions_sd1": 26.0,
+      "positions_hd1": 33.0,
+      "positions_sd1": 33.0,
       "positions_temp_hd1": 5.0,
       "positions_temp_sd1": 5.0
     },
@@ -7044,8 +7044,8 @@
       "change_type": "modified",
       "program_name": "ENVIRONMENTAL HEALTH SERVICES",
       "department_name": "Department of Health",
-      "positions_hd1": 127.0,
-      "positions_sd1": 127.0,
+      "positions_hd1": 168.0,
+      "positions_sd1": 168.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -7063,8 +7063,8 @@
       "change_type": "modified",
       "program_name": "ENVIRONMENTAL HEALTH SERVICES",
       "department_name": "Department of Health",
-      "positions_hd1": 127.0,
-      "positions_sd1": 127.0,
+      "positions_hd1": 168.0,
+      "positions_sd1": 168.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -7082,8 +7082,8 @@
       "change_type": "modified",
       "program_name": "ENVIRONMENTAL HEALTH SERVICES",
       "department_name": "Department of Health",
-      "positions_hd1": 127.0,
-      "positions_sd1": 127.0,
+      "positions_hd1": 168.0,
+      "positions_sd1": 168.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -7101,8 +7101,8 @@
       "change_type": "modified",
       "program_name": "ENVIRONMENTAL HEALTH SERVICES",
       "department_name": "Department of Health",
-      "positions_hd1": 127.0,
-      "positions_sd1": 127.0,
+      "positions_hd1": 168.0,
+      "positions_sd1": 168.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -7120,8 +7120,8 @@
       "change_type": "modified",
       "program_name": "ENVIRONMENTAL HEALTH SERVICES",
       "department_name": "Department of Health",
-      "positions_hd1": 127.0,
-      "positions_sd1": 127.0,
+      "positions_hd1": 168.0,
+      "positions_sd1": 168.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -7139,10 +7139,10 @@
       "change_type": "modified",
       "program_name": "STATE LABORATORY SERVICES",
       "department_name": "Department of Health",
-      "positions_hd1": 69.0,
-      "positions_sd1": 69.0,
-      "positions_temp_hd1": 9.0,
-      "positions_temp_sd1": 9.0
+      "positions_hd1": 83.0,
+      "positions_sd1": 83.0,
+      "positions_temp_hd1": 13.0,
+      "positions_temp_sd1": 13.0
     },
     {
       "program_id": "HTH710",
@@ -7158,10 +7158,10 @@
       "change_type": "modified",
       "program_name": "STATE LABORATORY SERVICES",
       "department_name": "Department of Health",
-      "positions_hd1": 69.0,
-      "positions_sd1": 69.0,
-      "positions_temp_hd1": 9.0,
-      "positions_temp_sd1": 9.0
+      "positions_hd1": 83.0,
+      "positions_sd1": 83.0,
+      "positions_temp_hd1": 13.0,
+      "positions_temp_sd1": 13.0
     },
     {
       "program_id": "HTH710",
@@ -7177,10 +7177,10 @@
       "change_type": "modified",
       "program_name": "STATE LABORATORY SERVICES",
       "department_name": "Department of Health",
-      "positions_hd1": 69.0,
-      "positions_sd1": 69.0,
-      "positions_temp_hd1": 9.0,
-      "positions_temp_sd1": 9.0
+      "positions_hd1": 83.0,
+      "positions_sd1": 83.0,
+      "positions_temp_hd1": 13.0,
+      "positions_temp_sd1": 13.0
     },
     {
       "program_id": "HTH710",
@@ -7196,10 +7196,10 @@
       "change_type": "modified",
       "program_name": "STATE LABORATORY SERVICES",
       "department_name": "Department of Health",
-      "positions_hd1": 69.0,
-      "positions_sd1": 69.0,
-      "positions_temp_hd1": 9.0,
-      "positions_temp_sd1": 9.0
+      "positions_hd1": 83.0,
+      "positions_sd1": 83.0,
+      "positions_temp_hd1": 13.0,
+      "positions_temp_sd1": 13.0
     },
     {
       "program_id": "HTH710",
@@ -7215,10 +7215,10 @@
       "change_type": "modified",
       "program_name": "STATE LABORATORY SERVICES",
       "department_name": "Department of Health",
-      "positions_hd1": 69.0,
-      "positions_sd1": 69.0,
-      "positions_temp_hd1": 9.0,
-      "positions_temp_sd1": 9.0
+      "positions_hd1": 83.0,
+      "positions_sd1": 83.0,
+      "positions_temp_hd1": 13.0,
+      "positions_temp_sd1": 13.0
     },
     {
       "program_id": "HTH720",
@@ -7234,8 +7234,8 @@
       "change_type": "modified",
       "program_name": "HEALTH CARE ASSURANCE",
       "department_name": "Department of Health",
-      "positions_hd1": 24.55,
-      "positions_sd1": 24.55,
+      "positions_hd1": 49.0,
+      "positions_sd1": 49.0,
       "positions_temp_hd1": 2.0,
       "positions_temp_sd1": 2.0
     },
@@ -7253,8 +7253,8 @@
       "change_type": "modified",
       "program_name": "HEALTH CARE ASSURANCE",
       "department_name": "Department of Health",
-      "positions_hd1": 24.55,
-      "positions_sd1": 24.55,
+      "positions_hd1": 49.0,
+      "positions_sd1": 49.0,
       "positions_temp_hd1": 2.0,
       "positions_temp_sd1": 2.0
     },
@@ -7272,8 +7272,8 @@
       "change_type": "modified",
       "program_name": "HEALTH CARE ASSURANCE",
       "department_name": "Department of Health",
-      "positions_hd1": 24.55,
-      "positions_sd1": 24.55,
+      "positions_hd1": 49.0,
+      "positions_sd1": 49.0,
       "positions_temp_hd1": 2.0,
       "positions_temp_sd1": 2.0
     },
@@ -7291,10 +7291,10 @@
       "change_type": "modified",
       "program_name": "EMERGENCY MEDICAL SERVICES AND INJURY PREVENTION SYSTEM",
       "department_name": "Department of Health",
-      "positions_hd1": 16.0,
-      "positions_sd1": 16.0,
-      "positions_temp_hd1": 6.0,
-      "positions_temp_sd1": 6.0
+      "positions_hd1": 21.2,
+      "positions_sd1": 21.2,
+      "positions_temp_hd1": 11.2,
+      "positions_temp_sd1": 11.2
     },
     {
       "program_id": "HTH730",
@@ -7310,10 +7310,10 @@
       "change_type": "modified",
       "program_name": "EMERGENCY MEDICAL SERVICES AND INJURY PREVENTION SYSTEM",
       "department_name": "Department of Health",
-      "positions_hd1": 16.0,
-      "positions_sd1": 16.0,
-      "positions_temp_hd1": 6.0,
-      "positions_temp_sd1": 6.0
+      "positions_hd1": 21.2,
+      "positions_sd1": 21.2,
+      "positions_temp_hd1": 11.2,
+      "positions_temp_sd1": 11.2
     },
     {
       "program_id": "HTH730",
@@ -7329,10 +7329,10 @@
       "change_type": "modified",
       "program_name": "EMERGENCY MEDICAL SERVICES AND INJURY PREVENTION SYSTEM",
       "department_name": "Department of Health",
-      "positions_hd1": 16.0,
-      "positions_sd1": 16.0,
-      "positions_temp_hd1": 6.0,
-      "positions_temp_sd1": 6.0
+      "positions_hd1": 21.2,
+      "positions_sd1": 21.2,
+      "positions_temp_hd1": 11.2,
+      "positions_temp_sd1": 11.2
     },
     {
       "program_id": "HTH760",
@@ -7348,10 +7348,10 @@
       "change_type": "modified",
       "program_name": "HEALTH STATUS MONITORING",
       "department_name": "Department of Health",
-      "positions_hd1": 41.5,
-      "positions_sd1": 41.5,
-      "positions_temp_hd1": 3.0,
-      "positions_temp_sd1": 3.0
+      "positions_hd1": 48.5,
+      "positions_sd1": 48.5,
+      "positions_temp_hd1": 5.0,
+      "positions_temp_sd1": 5.0
     },
     {
       "program_id": "HTH760",
@@ -7367,10 +7367,10 @@
       "change_type": "modified",
       "program_name": "HEALTH STATUS MONITORING",
       "department_name": "Department of Health",
-      "positions_hd1": 41.5,
-      "positions_sd1": 41.5,
-      "positions_temp_hd1": 3.0,
-      "positions_temp_sd1": 3.0
+      "positions_hd1": 48.5,
+      "positions_sd1": 48.5,
+      "positions_temp_hd1": 5.0,
+      "positions_temp_sd1": 5.0
     },
     {
       "program_id": "HTH760",
@@ -7386,10 +7386,10 @@
       "change_type": "modified",
       "program_name": "HEALTH STATUS MONITORING",
       "department_name": "Department of Health",
-      "positions_hd1": 41.5,
-      "positions_sd1": 41.5,
-      "positions_temp_hd1": 3.0,
-      "positions_temp_sd1": 3.0
+      "positions_hd1": 48.5,
+      "positions_sd1": 48.5,
+      "positions_temp_hd1": 5.0,
+      "positions_temp_sd1": 5.0
     },
     {
       "program_id": "HTH840",
@@ -7405,10 +7405,10 @@
       "change_type": "modified",
       "program_name": "ENVIRONMENTAL MANAGEMENT",
       "department_name": "Department of Health",
-      "positions_hd1": 91.0,
-      "positions_sd1": 91.0,
-      "positions_temp_hd1": 4.0,
-      "positions_temp_sd1": 4.0
+      "positions_hd1": 244.75,
+      "positions_sd1": 244.75,
+      "positions_temp_hd1": 10.0,
+      "positions_temp_sd1": 10.0
     },
     {
       "program_id": "HTH840",
@@ -7424,10 +7424,10 @@
       "change_type": "modified",
       "program_name": "ENVIRONMENTAL MANAGEMENT",
       "department_name": "Department of Health",
-      "positions_hd1": 91.0,
-      "positions_sd1": 91.0,
-      "positions_temp_hd1": 4.0,
-      "positions_temp_sd1": 4.0
+      "positions_hd1": 244.75,
+      "positions_sd1": 244.75,
+      "positions_temp_hd1": 10.0,
+      "positions_temp_sd1": 10.0
     },
     {
       "program_id": "HTH840",
@@ -7443,10 +7443,10 @@
       "change_type": "modified",
       "program_name": "ENVIRONMENTAL MANAGEMENT",
       "department_name": "Department of Health",
-      "positions_hd1": 91.0,
-      "positions_sd1": 91.0,
-      "positions_temp_hd1": 4.0,
-      "positions_temp_sd1": 4.0
+      "positions_hd1": 244.75,
+      "positions_sd1": 244.75,
+      "positions_temp_hd1": 10.0,
+      "positions_temp_sd1": 10.0
     },
     {
       "program_id": "HTH840",
@@ -7462,10 +7462,10 @@
       "change_type": "modified",
       "program_name": "ENVIRONMENTAL MANAGEMENT",
       "department_name": "Department of Health",
-      "positions_hd1": 91.0,
-      "positions_sd1": 91.0,
-      "positions_temp_hd1": 4.0,
-      "positions_temp_sd1": 4.0
+      "positions_hd1": 244.75,
+      "positions_sd1": 244.75,
+      "positions_temp_hd1": 10.0,
+      "positions_temp_sd1": 10.0
     },
     {
       "program_id": "HTH840",
@@ -7481,10 +7481,10 @@
       "change_type": "modified",
       "program_name": "ENVIRONMENTAL MANAGEMENT",
       "department_name": "Department of Health",
-      "positions_hd1": 91.0,
-      "positions_sd1": 91.0,
-      "positions_temp_hd1": 4.0,
-      "positions_temp_sd1": 4.0
+      "positions_hd1": 244.75,
+      "positions_sd1": 244.75,
+      "positions_temp_hd1": 10.0,
+      "positions_temp_sd1": 10.0
     },
     {
       "program_id": "HTH840",
@@ -7500,10 +7500,10 @@
       "change_type": "modified",
       "program_name": "ENVIRONMENTAL MANAGEMENT",
       "department_name": "Department of Health",
-      "positions_hd1": 91.0,
-      "positions_sd1": 91.0,
-      "positions_temp_hd1": 4.0,
-      "positions_temp_sd1": 4.0
+      "positions_hd1": 244.75,
+      "positions_sd1": 244.75,
+      "positions_temp_hd1": 10.0,
+      "positions_temp_sd1": 10.0
     },
     {
       "program_id": "HTH840",
@@ -7519,10 +7519,10 @@
       "change_type": "modified",
       "program_name": "ENVIRONMENTAL MANAGEMENT",
       "department_name": "Department of Health",
-      "positions_hd1": 91.0,
-      "positions_sd1": 91.0,
-      "positions_temp_hd1": 4.0,
-      "positions_temp_sd1": 4.0
+      "positions_hd1": 244.75,
+      "positions_sd1": 244.75,
+      "positions_temp_hd1": 10.0,
+      "positions_temp_sd1": 10.0
     },
     {
       "program_id": "HTH840",
@@ -7538,10 +7538,10 @@
       "change_type": "modified",
       "program_name": "ENVIRONMENTAL MANAGEMENT",
       "department_name": "Department of Health",
-      "positions_hd1": 91.0,
-      "positions_sd1": 91.0,
-      "positions_temp_hd1": 4.0,
-      "positions_temp_sd1": 4.0
+      "positions_hd1": 244.75,
+      "positions_sd1": 244.75,
+      "positions_temp_hd1": 10.0,
+      "positions_temp_sd1": 10.0
     },
     {
       "program_id": "HTH849",
@@ -7557,10 +7557,10 @@
       "change_type": "modified",
       "program_name": "ENVIRONMENTAL HEALTH ADMINISTRATION",
       "department_name": "Department of Health",
-      "positions_hd1": 30.75,
-      "positions_sd1": 30.75,
-      "positions_temp_hd1": 2.15,
-      "positions_temp_sd1": 2.15
+      "positions_hd1": 58.6,
+      "positions_sd1": 58.6,
+      "positions_temp_hd1": 4.0,
+      "positions_temp_sd1": 4.0
     },
     {
       "program_id": "HTH849",
@@ -7576,10 +7576,10 @@
       "change_type": "modified",
       "program_name": "ENVIRONMENTAL HEALTH ADMINISTRATION",
       "department_name": "Department of Health",
-      "positions_hd1": 30.75,
-      "positions_sd1": 30.75,
-      "positions_temp_hd1": 2.15,
-      "positions_temp_sd1": 2.15
+      "positions_hd1": 58.6,
+      "positions_sd1": 58.6,
+      "positions_temp_hd1": 4.0,
+      "positions_temp_sd1": 4.0
     },
     {
       "program_id": "HTH849",
@@ -7595,10 +7595,10 @@
       "change_type": "modified",
       "program_name": "ENVIRONMENTAL HEALTH ADMINISTRATION",
       "department_name": "Department of Health",
-      "positions_hd1": 30.75,
-      "positions_sd1": 30.75,
-      "positions_temp_hd1": 2.15,
-      "positions_temp_sd1": 2.15
+      "positions_hd1": 58.6,
+      "positions_sd1": 58.6,
+      "positions_temp_hd1": 4.0,
+      "positions_temp_sd1": 4.0
     },
     {
       "program_id": "HTH849",
@@ -7614,10 +7614,10 @@
       "change_type": "modified",
       "program_name": "ENVIRONMENTAL HEALTH ADMINISTRATION",
       "department_name": "Department of Health",
-      "positions_hd1": 30.75,
-      "positions_sd1": 30.75,
-      "positions_temp_hd1": 2.15,
-      "positions_temp_sd1": 2.15
+      "positions_hd1": 58.6,
+      "positions_sd1": 58.6,
+      "positions_temp_hd1": 4.0,
+      "positions_temp_sd1": 4.0
     },
     {
       "program_id": "HTH904",
@@ -7633,10 +7633,10 @@
       "change_type": "modified",
       "program_name": "EXECUTIVE OFFICE ON AGING",
       "department_name": "Department of Health",
-      "positions_hd1": 20.950000000000003,
-      "positions_sd1": 20.950000000000003,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 37.35,
+      "positions_sd1": 37.35,
+      "positions_temp_hd1": 12.35,
+      "positions_temp_sd1": 12.35
     },
     {
       "program_id": "HTH904",
@@ -7652,10 +7652,10 @@
       "change_type": "modified",
       "program_name": "EXECUTIVE OFFICE ON AGING",
       "department_name": "Department of Health",
-      "positions_hd1": 20.950000000000003,
-      "positions_sd1": 20.950000000000003,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 37.35,
+      "positions_sd1": 37.35,
+      "positions_temp_hd1": 12.35,
+      "positions_temp_sd1": 12.35
     },
     {
       "program_id": "HTH904",
@@ -7671,10 +7671,10 @@
       "change_type": "modified",
       "program_name": "EXECUTIVE OFFICE ON AGING",
       "department_name": "Department of Health",
-      "positions_hd1": 20.950000000000003,
-      "positions_sd1": 20.950000000000003,
-      "positions_temp_hd1": 8.0,
-      "positions_temp_sd1": 8.0
+      "positions_hd1": 37.35,
+      "positions_sd1": 37.35,
+      "positions_temp_hd1": 12.35,
+      "positions_temp_sd1": 12.35
     },
     {
       "program_id": "HTH905",
@@ -7690,8 +7690,8 @@
       "change_type": "modified",
       "program_name": "DEVELOPMENTAL DISABILITIES COUNCIL",
       "department_name": "Department of Health",
-      "positions_hd1": 5.0,
-      "positions_sd1": 5.0,
+      "positions_hd1": 7.5,
+      "positions_sd1": 7.5,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -7709,8 +7709,8 @@
       "change_type": "modified",
       "program_name": "DEVELOPMENTAL DISABILITIES COUNCIL",
       "department_name": "Department of Health",
-      "positions_hd1": 5.0,
-      "positions_sd1": 5.0,
+      "positions_hd1": 7.5,
+      "positions_sd1": 7.5,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -7766,10 +7766,10 @@
       "change_type": "modified",
       "program_name": "GENERAL ADMINISTRATION",
       "department_name": "Department of Health",
-      "positions_hd1": 191.0,
-      "positions_sd1": 191.0,
-      "positions_temp_hd1": 20.0,
-      "positions_temp_sd1": 20.0
+      "positions_hd1": 223.0,
+      "positions_sd1": 223.0,
+      "positions_temp_hd1": 35.0,
+      "positions_temp_sd1": 35.0
     },
     {
       "program_id": "HTH907",
@@ -7785,10 +7785,10 @@
       "change_type": "modified",
       "program_name": "GENERAL ADMINISTRATION",
       "department_name": "Department of Health",
-      "positions_hd1": 191.0,
-      "positions_sd1": 191.0,
-      "positions_temp_hd1": 20.0,
-      "positions_temp_sd1": 20.0
+      "positions_hd1": 223.0,
+      "positions_sd1": 223.0,
+      "positions_temp_hd1": 35.0,
+      "positions_temp_sd1": 35.0
     },
     {
       "program_id": "HTH907",
@@ -7804,10 +7804,10 @@
       "change_type": "modified",
       "program_name": "GENERAL ADMINISTRATION",
       "department_name": "Department of Health",
-      "positions_hd1": 191.0,
-      "positions_sd1": 191.0,
-      "positions_temp_hd1": 20.0,
-      "positions_temp_sd1": 20.0
+      "positions_hd1": 223.0,
+      "positions_sd1": 223.0,
+      "positions_temp_hd1": 35.0,
+      "positions_temp_sd1": 35.0
     },
     {
       "program_id": "HTH908",
@@ -7842,8 +7842,8 @@
       "change_type": "modified",
       "program_name": "NARCOTICS ENFORCEMENT DIVISION",
       "department_name": "Department of Law Enforcement",
-      "positions_hd1": 14.0,
-      "positions_sd1": 14.0,
+      "positions_hd1": 22.0,
+      "positions_sd1": 22.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -7861,8 +7861,8 @@
       "change_type": "modified",
       "program_name": "NARCOTICS ENFORCEMENT DIVISION",
       "department_name": "Department of Law Enforcement",
-      "positions_hd1": 14.0,
-      "positions_sd1": 14.0,
+      "positions_hd1": 22.0,
+      "positions_sd1": 22.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -7880,8 +7880,8 @@
       "change_type": "modified",
       "program_name": "NARCOTICS ENFORCEMENT DIVISION",
       "department_name": "Department of Law Enforcement",
-      "positions_hd1": 14.0,
-      "positions_sd1": 14.0,
+      "positions_hd1": 22.0,
+      "positions_sd1": 22.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -7899,8 +7899,8 @@
       "change_type": "modified",
       "program_name": "SHERIFF",
       "department_name": "Department of Law Enforcement",
-      "positions_hd1": 318.0,
-      "positions_sd1": 318.0,
+      "positions_hd1": 468.0,
+      "positions_sd1": 468.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -7918,8 +7918,8 @@
       "change_type": "modified",
       "program_name": "SHERIFF",
       "department_name": "Department of Law Enforcement",
-      "positions_hd1": 318.0,
-      "positions_sd1": 318.0,
+      "positions_hd1": 468.0,
+      "positions_sd1": 468.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -7937,8 +7937,8 @@
       "change_type": "modified",
       "program_name": "SHERIFF",
       "department_name": "Department of Law Enforcement",
-      "positions_hd1": 318.0,
-      "positions_sd1": 318.0,
+      "positions_hd1": 468.0,
+      "positions_sd1": 468.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -7956,8 +7956,8 @@
       "change_type": "modified",
       "program_name": "SHERIFF",
       "department_name": "Department of Law Enforcement",
-      "positions_hd1": 318.0,
-      "positions_sd1": 318.0,
+      "positions_hd1": 468.0,
+      "positions_sd1": 468.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -7975,10 +7975,10 @@
       "change_type": "modified",
       "program_name": "CRIMINAL INVESTIGATION DIVISION",
       "department_name": "Department of Law Enforcement",
-      "positions_hd1": 22.0,
-      "positions_sd1": 22.0,
-      "positions_temp_hd1": 6.0,
-      "positions_temp_sd1": 6.0
+      "positions_hd1": 29.0,
+      "positions_sd1": 29.0,
+      "positions_temp_hd1": 11.0,
+      "positions_temp_sd1": 11.0
     },
     {
       "program_id": "LAW504",
@@ -7994,10 +7994,10 @@
       "change_type": "modified",
       "program_name": "CRIMINAL INVESTIGATION DIVISION",
       "department_name": "Department of Law Enforcement",
-      "positions_hd1": 22.0,
-      "positions_sd1": 22.0,
-      "positions_temp_hd1": 6.0,
-      "positions_temp_sd1": 6.0
+      "positions_hd1": 29.0,
+      "positions_sd1": 29.0,
+      "positions_temp_hd1": 11.0,
+      "positions_temp_sd1": 11.0
     },
     {
       "program_id": "LAW505",
@@ -8089,9 +8089,9 @@
       "change_type": "modified",
       "program_name": "OFFICE OF HOMELAND SECURITY",
       "department_name": "Department of Law Enforcement",
-      "positions_hd1": 12.5,
+      "positions_hd1": 21.5,
       "positions_sd1": 22.5,
-      "positions_temp_hd1": 4.0,
+      "positions_temp_hd1": 7.5,
       "positions_temp_sd1": 8.5
     },
     {
@@ -8108,8 +8108,8 @@
       "change_type": "modified",
       "program_name": "WORKFORCE DEVELOPMENT",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 91.2,
-      "positions_sd1": 91.2,
+      "positions_hd1": 105.0,
+      "positions_sd1": 105.0,
       "positions_temp_hd1": 34.0,
       "positions_temp_sd1": 34.0
     },
@@ -8127,8 +8127,8 @@
       "change_type": "modified",
       "program_name": "WORKFORCE DEVELOPMENT",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 91.2,
-      "positions_sd1": 91.2,
+      "positions_hd1": 105.0,
+      "positions_sd1": 105.0,
       "positions_temp_hd1": 34.0,
       "positions_temp_sd1": 34.0
     },
@@ -8146,8 +8146,8 @@
       "change_type": "modified",
       "program_name": "WORKFORCE DEVELOPMENT",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 91.2,
-      "positions_sd1": 91.2,
+      "positions_hd1": 105.0,
+      "positions_sd1": 105.0,
       "positions_temp_hd1": 34.0,
       "positions_temp_sd1": 34.0
     },
@@ -8165,8 +8165,8 @@
       "change_type": "modified",
       "program_name": "WORKFORCE DEVELOPMENT",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 91.2,
-      "positions_sd1": 91.2,
+      "positions_hd1": 105.0,
+      "positions_sd1": 105.0,
       "positions_temp_hd1": 34.0,
       "positions_temp_sd1": 34.0
     },
@@ -8184,8 +8184,8 @@
       "change_type": "modified",
       "program_name": "WORKFORCE DEVELOPMENT",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 91.2,
-      "positions_sd1": 91.2,
+      "positions_hd1": 105.0,
+      "positions_sd1": 105.0,
       "positions_temp_hd1": 34.0,
       "positions_temp_sd1": 34.0
     },
@@ -8241,8 +8241,8 @@
       "change_type": "modified",
       "program_name": "HAWAII OCCUPATIONAL SAFETY AND HEALTH PROGRAM",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 20.2,
-      "positions_sd1": 20.2,
+      "positions_hd1": 56.5,
+      "positions_sd1": 56.5,
       "positions_temp_hd1": 0.5,
       "positions_temp_sd1": 0.5
     },
@@ -8260,8 +8260,8 @@
       "change_type": "modified",
       "program_name": "HAWAII OCCUPATIONAL SAFETY AND HEALTH PROGRAM",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 20.2,
-      "positions_sd1": 20.2,
+      "positions_hd1": 56.5,
+      "positions_sd1": 56.5,
       "positions_temp_hd1": 0.5,
       "positions_temp_sd1": 0.5
     },
@@ -8279,8 +8279,8 @@
       "change_type": "modified",
       "program_name": "HAWAII OCCUPATIONAL SAFETY AND HEALTH PROGRAM",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 20.2,
-      "positions_sd1": 20.2,
+      "positions_hd1": 56.5,
+      "positions_sd1": 56.5,
       "positions_temp_hd1": 0.5,
       "positions_temp_sd1": 0.5
     },
@@ -8336,8 +8336,8 @@
       "change_type": "modified",
       "program_name": "HAWAII CIVIL RIGHTS COMMISSION",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 22.5,
-      "positions_sd1": 22.5,
+      "positions_hd1": 28.0,
+      "positions_sd1": 28.0,
       "positions_temp_hd1": 5.0,
       "positions_temp_sd1": 5.0
     },
@@ -8355,8 +8355,8 @@
       "change_type": "modified",
       "program_name": "HAWAII CIVIL RIGHTS COMMISSION",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 22.5,
-      "positions_sd1": 22.5,
+      "positions_hd1": 28.0,
+      "positions_sd1": 28.0,
       "positions_temp_hd1": 5.0,
       "positions_temp_sd1": 5.0
     },
@@ -8393,8 +8393,8 @@
       "change_type": "modified",
       "program_name": "UNEMPLOYMENT INSURANCE PROGRAM",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 187.5,
-      "positions_sd1": 187.5,
+      "positions_hd1": 197.5,
+      "positions_sd1": 197.5,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -8412,8 +8412,8 @@
       "change_type": "modified",
       "program_name": "UNEMPLOYMENT INSURANCE PROGRAM",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 187.5,
-      "positions_sd1": 187.5,
+      "positions_hd1": 197.5,
+      "positions_sd1": 197.5,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -8431,8 +8431,8 @@
       "change_type": "modified",
       "program_name": "UNEMPLOYMENT INSURANCE PROGRAM",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 187.5,
-      "positions_sd1": 187.5,
+      "positions_hd1": 197.5,
+      "positions_sd1": 197.5,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -8450,8 +8450,8 @@
       "change_type": "modified",
       "program_name": "UNEMPLOYMENT INSURANCE PROGRAM",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 187.5,
-      "positions_sd1": 187.5,
+      "positions_hd1": 197.5,
+      "positions_sd1": 197.5,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -8469,8 +8469,8 @@
       "change_type": "modified",
       "program_name": "DISABILITY COMPENSATION PROGRAM",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 77.0,
-      "positions_sd1": 77.0,
+      "positions_hd1": 93.0,
+      "positions_sd1": 93.0,
       "positions_temp_hd1": 5.0,
       "positions_temp_sd1": 5.0
     },
@@ -8488,8 +8488,8 @@
       "change_type": "modified",
       "program_name": "DISABILITY COMPENSATION PROGRAM",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 77.0,
-      "positions_sd1": 77.0,
+      "positions_hd1": 93.0,
+      "positions_sd1": 93.0,
       "positions_temp_hd1": 5.0,
       "positions_temp_sd1": 5.0
     },
@@ -8526,8 +8526,8 @@
       "change_type": "modified",
       "program_name": "RESEARCH AND STATISTICS",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 5.0,
-      "positions_sd1": 5.0,
+      "positions_hd1": 7.0,
+      "positions_sd1": 7.0,
       "positions_temp_hd1": 1.0,
       "positions_temp_sd1": 1.0
     },
@@ -8545,8 +8545,8 @@
       "change_type": "modified",
       "program_name": "RESEARCH AND STATISTICS",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 5.0,
-      "positions_sd1": 5.0,
+      "positions_hd1": 7.0,
+      "positions_sd1": 7.0,
       "positions_temp_hd1": 1.0,
       "positions_temp_sd1": 1.0
     },
@@ -8564,10 +8564,10 @@
       "change_type": "modified",
       "program_name": "GENERAL ADMINISTRATION",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 33.71,
-      "positions_sd1": 33.71,
-      "positions_temp_hd1": 3.46,
-      "positions_temp_sd1": 3.46
+      "positions_hd1": 56.0,
+      "positions_sd1": 56.0,
+      "positions_temp_hd1": 5.0,
+      "positions_temp_sd1": 5.0
     },
     {
       "program_id": "LBR902",
@@ -8583,10 +8583,10 @@
       "change_type": "modified",
       "program_name": "GENERAL ADMINISTRATION",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 33.71,
-      "positions_sd1": 33.71,
-      "positions_temp_hd1": 3.46,
-      "positions_temp_sd1": 3.46
+      "positions_hd1": 56.0,
+      "positions_sd1": 56.0,
+      "positions_temp_hd1": 5.0,
+      "positions_temp_sd1": 5.0
     },
     {
       "program_id": "LBR902",
@@ -8602,10 +8602,10 @@
       "change_type": "modified",
       "program_name": "GENERAL ADMINISTRATION",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 33.71,
-      "positions_sd1": 33.71,
-      "positions_temp_hd1": 3.46,
-      "positions_temp_sd1": 3.46
+      "positions_hd1": 56.0,
+      "positions_sd1": 56.0,
+      "positions_temp_hd1": 5.0,
+      "positions_temp_sd1": 5.0
     },
     {
       "program_id": "LBR903",
@@ -8621,10 +8621,10 @@
       "change_type": "modified",
       "program_name": "OFFICE OF COMMUNITY SERVICES",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 18.0,
-      "positions_sd1": 18.0,
-      "positions_temp_hd1": 5.0,
-      "positions_temp_sd1": 5.0
+      "positions_hd1": 22.0,
+      "positions_sd1": 22.0,
+      "positions_temp_hd1": 9.0,
+      "positions_temp_sd1": 9.0
     },
     {
       "program_id": "LBR903",
@@ -8640,10 +8640,10 @@
       "change_type": "modified",
       "program_name": "OFFICE OF COMMUNITY SERVICES",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 18.0,
-      "positions_sd1": 18.0,
-      "positions_temp_hd1": 5.0,
-      "positions_temp_sd1": 5.0
+      "positions_hd1": 22.0,
+      "positions_sd1": 22.0,
+      "positions_temp_hd1": 9.0,
+      "positions_temp_sd1": 9.0
     },
     {
       "program_id": "LBR903",
@@ -8659,10 +8659,10 @@
       "change_type": "modified",
       "program_name": "OFFICE OF COMMUNITY SERVICES",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 18.0,
-      "positions_sd1": 18.0,
-      "positions_temp_hd1": 5.0,
-      "positions_temp_sd1": 5.0
+      "positions_hd1": 22.0,
+      "positions_sd1": 22.0,
+      "positions_temp_hd1": 9.0,
+      "positions_temp_sd1": 9.0
     },
     {
       "program_id": "LBR903",
@@ -8678,10 +8678,10 @@
       "change_type": "modified",
       "program_name": "OFFICE OF COMMUNITY SERVICES",
       "department_name": "Department of Labor and Industrial Relations",
-      "positions_hd1": 18.0,
-      "positions_sd1": 18.0,
-      "positions_temp_hd1": 5.0,
-      "positions_temp_sd1": 5.0
+      "positions_hd1": 22.0,
+      "positions_sd1": 22.0,
+      "positions_temp_hd1": 9.0,
+      "positions_temp_sd1": 9.0
     },
     {
       "program_id": "LNR101",
@@ -8792,8 +8792,8 @@
       "change_type": "modified",
       "program_name": "WATER AND LAND DEVELOPMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 24.0,
-      "positions_sd1": 24.0,
+      "positions_hd1": 28.0,
+      "positions_sd1": 28.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -8811,8 +8811,8 @@
       "change_type": "modified",
       "program_name": "WATER AND LAND DEVELOPMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 24.0,
-      "positions_sd1": 24.0,
+      "positions_hd1": 28.0,
+      "positions_sd1": 28.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -8830,8 +8830,8 @@
       "change_type": "modified",
       "program_name": "WATER AND LAND DEVELOPMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 24.0,
-      "positions_sd1": 24.0,
+      "positions_hd1": 28.0,
+      "positions_sd1": 28.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -8849,8 +8849,8 @@
       "change_type": "modified",
       "program_name": "WATER AND LAND DEVELOPMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 24.0,
-      "positions_sd1": 24.0,
+      "positions_hd1": 28.0,
+      "positions_sd1": 28.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -8868,8 +8868,8 @@
       "change_type": "modified",
       "program_name": "FORESTRY - RESOURCE MANAGEMENT AND DEVELOPMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 34.0,
-      "positions_sd1": 34.0,
+      "positions_hd1": 35.0,
+      "positions_sd1": 35.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -8887,8 +8887,8 @@
       "change_type": "modified",
       "program_name": "FORESTRY - RESOURCE MANAGEMENT AND DEVELOPMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 34.0,
-      "positions_sd1": 34.0,
+      "positions_hd1": 35.0,
+      "positions_sd1": 35.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -8906,8 +8906,8 @@
       "change_type": "modified",
       "program_name": "FORESTRY - RESOURCE MANAGEMENT AND DEVELOPMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 34.0,
-      "positions_sd1": 34.0,
+      "positions_hd1": 35.0,
+      "positions_sd1": 35.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -8925,10 +8925,10 @@
       "change_type": "modified",
       "program_name": "ECOSYSTEM PROTECTION AND RESTORATION",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 64.5,
-      "positions_sd1": 64.5,
-      "positions_temp_hd1": 6.5,
-      "positions_temp_sd1": 6.5
+      "positions_hd1": 79.0,
+      "positions_sd1": 79.0,
+      "positions_temp_hd1": 9.0,
+      "positions_temp_sd1": 9.0
     },
     {
       "program_id": "LNR401",
@@ -8944,10 +8944,10 @@
       "change_type": "modified",
       "program_name": "ECOSYSTEM PROTECTION AND RESTORATION",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 64.5,
-      "positions_sd1": 64.5,
-      "positions_temp_hd1": 6.5,
-      "positions_temp_sd1": 6.5
+      "positions_hd1": 79.0,
+      "positions_sd1": 79.0,
+      "positions_temp_hd1": 9.0,
+      "positions_temp_sd1": 9.0
     },
     {
       "program_id": "LNR401",
@@ -8963,10 +8963,10 @@
       "change_type": "modified",
       "program_name": "ECOSYSTEM PROTECTION AND RESTORATION",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 64.5,
-      "positions_sd1": 64.5,
-      "positions_temp_hd1": 6.5,
-      "positions_temp_sd1": 6.5
+      "positions_hd1": 79.0,
+      "positions_sd1": 79.0,
+      "positions_temp_hd1": 9.0,
+      "positions_temp_sd1": 9.0
     },
     {
       "program_id": "LNR401",
@@ -8982,10 +8982,10 @@
       "change_type": "modified",
       "program_name": "ECOSYSTEM PROTECTION AND RESTORATION",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 64.5,
-      "positions_sd1": 64.5,
-      "positions_temp_hd1": 6.5,
-      "positions_temp_sd1": 6.5
+      "positions_hd1": 79.0,
+      "positions_sd1": 79.0,
+      "positions_temp_hd1": 9.0,
+      "positions_temp_sd1": 9.0
     },
     {
       "program_id": "LNR401",
@@ -9001,10 +9001,10 @@
       "change_type": "modified",
       "program_name": "ECOSYSTEM PROTECTION AND RESTORATION",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 64.5,
-      "positions_sd1": 64.5,
-      "positions_temp_hd1": 6.5,
-      "positions_temp_sd1": 6.5
+      "positions_hd1": 79.0,
+      "positions_sd1": 79.0,
+      "positions_temp_hd1": 9.0,
+      "positions_temp_sd1": 9.0
     },
     {
       "program_id": "LNR402",
@@ -9020,10 +9020,10 @@
       "change_type": "modified",
       "program_name": "NATIVE RESOURCES AND FIRE PROTECTION PROGRAM",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 73.5,
-      "positions_sd1": 73.5,
-      "positions_temp_hd1": 7.0,
-      "positions_temp_sd1": 7.0
+      "positions_hd1": 102.5,
+      "positions_sd1": 102.5,
+      "positions_temp_hd1": 8.0,
+      "positions_temp_sd1": 8.0
     },
     {
       "program_id": "LNR402",
@@ -9039,10 +9039,10 @@
       "change_type": "modified",
       "program_name": "NATIVE RESOURCES AND FIRE PROTECTION PROGRAM",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 73.5,
-      "positions_sd1": 73.5,
-      "positions_temp_hd1": 7.0,
-      "positions_temp_sd1": 7.0
+      "positions_hd1": 102.5,
+      "positions_sd1": 102.5,
+      "positions_temp_hd1": 8.0,
+      "positions_temp_sd1": 8.0
     },
     {
       "program_id": "LNR402",
@@ -9058,10 +9058,10 @@
       "change_type": "modified",
       "program_name": "NATIVE RESOURCES AND FIRE PROTECTION PROGRAM",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 73.5,
-      "positions_sd1": 73.5,
-      "positions_temp_hd1": 7.0,
-      "positions_temp_sd1": 7.0
+      "positions_hd1": 102.5,
+      "positions_sd1": 102.5,
+      "positions_temp_hd1": 8.0,
+      "positions_temp_sd1": 8.0
     },
     {
       "program_id": "LNR402",
@@ -9077,10 +9077,10 @@
       "change_type": "modified",
       "program_name": "NATIVE RESOURCES AND FIRE PROTECTION PROGRAM",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 73.5,
-      "positions_sd1": 73.5,
-      "positions_temp_hd1": 7.0,
-      "positions_temp_sd1": 7.0
+      "positions_hd1": 102.5,
+      "positions_sd1": 102.5,
+      "positions_temp_hd1": 8.0,
+      "positions_temp_sd1": 8.0
     },
     {
       "program_id": "LNR402",
@@ -9096,10 +9096,10 @@
       "change_type": "modified",
       "program_name": "NATIVE RESOURCES AND FIRE PROTECTION PROGRAM",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 73.5,
-      "positions_sd1": 73.5,
-      "positions_temp_hd1": 7.0,
-      "positions_temp_sd1": 7.0
+      "positions_hd1": 102.5,
+      "positions_sd1": 102.5,
+      "positions_temp_hd1": 8.0,
+      "positions_temp_sd1": 8.0
     },
     {
       "program_id": "LNR402",
@@ -9115,10 +9115,10 @@
       "change_type": "modified",
       "program_name": "NATIVE RESOURCES AND FIRE PROTECTION PROGRAM",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 73.5,
-      "positions_sd1": 73.5,
-      "positions_temp_hd1": 7.0,
-      "positions_temp_sd1": 7.0
+      "positions_hd1": 102.5,
+      "positions_sd1": 102.5,
+      "positions_temp_hd1": 8.0,
+      "positions_temp_sd1": 8.0
     },
     {
       "program_id": "LNR404",
@@ -9134,8 +9134,8 @@
       "change_type": "modified",
       "program_name": "WATER RESOURCES",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 28.0,
-      "positions_sd1": 28.0,
+      "positions_hd1": 33.0,
+      "positions_sd1": 33.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9153,8 +9153,8 @@
       "change_type": "modified",
       "program_name": "WATER RESOURCES",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 28.0,
-      "positions_sd1": 28.0,
+      "positions_hd1": 33.0,
+      "positions_sd1": 33.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9172,8 +9172,8 @@
       "change_type": "modified",
       "program_name": "WATER RESOURCES",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 28.0,
-      "positions_sd1": 28.0,
+      "positions_hd1": 33.0,
+      "positions_sd1": 33.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9191,8 +9191,8 @@
       "change_type": "modified",
       "program_name": "CONSERVATION AND RESOURCES ENFORCEMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 199.25,
-      "positions_sd1": 199.25,
+      "positions_hd1": 203.0,
+      "positions_sd1": 203.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9210,8 +9210,8 @@
       "change_type": "modified",
       "program_name": "CONSERVATION AND RESOURCES ENFORCEMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 199.25,
-      "positions_sd1": 199.25,
+      "positions_hd1": 203.0,
+      "positions_sd1": 203.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9229,8 +9229,8 @@
       "change_type": "modified",
       "program_name": "CONSERVATION AND RESOURCES ENFORCEMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 199.25,
-      "positions_sd1": 199.25,
+      "positions_hd1": 203.0,
+      "positions_sd1": 203.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9248,8 +9248,8 @@
       "change_type": "modified",
       "program_name": "CONSERVATION AND RESOURCES ENFORCEMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 199.25,
-      "positions_sd1": 199.25,
+      "positions_hd1": 203.0,
+      "positions_sd1": 203.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9267,8 +9267,8 @@
       "change_type": "modified",
       "program_name": "CONSERVATION AND RESOURCES ENFORCEMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 199.25,
-      "positions_sd1": 199.25,
+      "positions_hd1": 203.0,
+      "positions_sd1": 203.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9286,8 +9286,8 @@
       "change_type": "modified",
       "program_name": "CONSERVATION AND RESOURCES ENFORCEMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 199.25,
-      "positions_sd1": 199.25,
+      "positions_hd1": 203.0,
+      "positions_sd1": 203.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9305,8 +9305,8 @@
       "change_type": "modified",
       "program_name": "NATURAL AREA RESERVES AND WATERSHED MANAGEMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 73.5,
-      "positions_sd1": 73.5,
+      "positions_hd1": 74.0,
+      "positions_sd1": 74.0,
       "positions_temp_hd1": 4.0,
       "positions_temp_sd1": 4.0
     },
@@ -9324,8 +9324,8 @@
       "change_type": "modified",
       "program_name": "NATURAL AREA RESERVES AND WATERSHED MANAGEMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 73.5,
-      "positions_sd1": 73.5,
+      "positions_hd1": 74.0,
+      "positions_sd1": 74.0,
       "positions_temp_hd1": 4.0,
       "positions_temp_sd1": 4.0
     },
@@ -9343,8 +9343,8 @@
       "change_type": "modified",
       "program_name": "NATURAL AREA RESERVES AND WATERSHED MANAGEMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 73.5,
-      "positions_sd1": 73.5,
+      "positions_hd1": 74.0,
+      "positions_sd1": 74.0,
       "positions_temp_hd1": 4.0,
       "positions_temp_sd1": 4.0
     },
@@ -9362,8 +9362,8 @@
       "change_type": "modified",
       "program_name": "NATURAL AREA RESERVES AND WATERSHED MANAGEMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 73.5,
-      "positions_sd1": 73.5,
+      "positions_hd1": 74.0,
+      "positions_sd1": 74.0,
       "positions_temp_hd1": 4.0,
       "positions_temp_sd1": 4.0
     },
@@ -9381,8 +9381,8 @@
       "change_type": "modified",
       "program_name": "NATURAL AREA RESERVES AND WATERSHED MANAGEMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 73.5,
-      "positions_sd1": 73.5,
+      "positions_hd1": 74.0,
+      "positions_sd1": 74.0,
       "positions_temp_hd1": 4.0,
       "positions_temp_sd1": 4.0
     },
@@ -9400,8 +9400,8 @@
       "change_type": "modified",
       "program_name": "OCEAN-BASED RECREATION",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 124.0,
-      "positions_sd1": 124.0,
+      "positions_hd1": 131.0,
+      "positions_sd1": 131.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9419,8 +9419,8 @@
       "change_type": "modified",
       "program_name": "OCEAN-BASED RECREATION",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 124.0,
-      "positions_sd1": 124.0,
+      "positions_hd1": 131.0,
+      "positions_sd1": 131.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9438,8 +9438,8 @@
       "change_type": "modified",
       "program_name": "OCEAN-BASED RECREATION",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 124.0,
-      "positions_sd1": 124.0,
+      "positions_hd1": 131.0,
+      "positions_sd1": 131.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9457,8 +9457,8 @@
       "change_type": "modified",
       "program_name": "OCEAN-BASED RECREATION",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 124.0,
-      "positions_sd1": 124.0,
+      "positions_hd1": 131.0,
+      "positions_sd1": 131.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9476,8 +9476,8 @@
       "change_type": "modified",
       "program_name": "HISTORIC PRESERVATION",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 45.0,
-      "positions_sd1": 45.0,
+      "positions_hd1": 54.0,
+      "positions_sd1": 54.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9495,8 +9495,8 @@
       "change_type": "modified",
       "program_name": "HISTORIC PRESERVATION",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 45.0,
-      "positions_sd1": 45.0,
+      "positions_hd1": 54.0,
+      "positions_sd1": 54.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9514,8 +9514,8 @@
       "change_type": "modified",
       "program_name": "HISTORIC PRESERVATION",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 45.0,
-      "positions_sd1": 45.0,
+      "positions_hd1": 54.0,
+      "positions_sd1": 54.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9533,8 +9533,8 @@
       "change_type": "modified",
       "program_name": "FOREST AND OUTDOOR RECREATION",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 37.5,
-      "positions_sd1": 37.5,
+      "positions_hd1": 62.5,
+      "positions_sd1": 62.5,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9552,8 +9552,8 @@
       "change_type": "modified",
       "program_name": "FOREST AND OUTDOOR RECREATION",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 37.5,
-      "positions_sd1": 37.5,
+      "positions_hd1": 62.5,
+      "positions_sd1": 62.5,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9571,8 +9571,8 @@
       "change_type": "modified",
       "program_name": "FOREST AND OUTDOOR RECREATION",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 37.5,
-      "positions_sd1": 37.5,
+      "positions_hd1": 62.5,
+      "positions_sd1": 62.5,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9590,8 +9590,8 @@
       "change_type": "modified",
       "program_name": "FOREST AND OUTDOOR RECREATION",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 37.5,
-      "positions_sd1": 37.5,
+      "positions_hd1": 62.5,
+      "positions_sd1": 62.5,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9685,8 +9685,8 @@
       "change_type": "modified",
       "program_name": "PREVENTION OF NATURAL DISASTERS",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 8.0,
-      "positions_sd1": 8.0,
+      "positions_hd1": 9.0,
+      "positions_sd1": 9.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9704,8 +9704,8 @@
       "change_type": "modified",
       "program_name": "PREVENTION OF NATURAL DISASTERS",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 8.0,
-      "positions_sd1": 8.0,
+      "positions_hd1": 9.0,
+      "positions_sd1": 9.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9723,8 +9723,8 @@
       "change_type": "modified",
       "program_name": "PREVENTION OF NATURAL DISASTERS",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 8.0,
-      "positions_sd1": 8.0,
+      "positions_hd1": 9.0,
+      "positions_sd1": 9.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -9742,10 +9742,10 @@
       "change_type": "modified",
       "program_name": "LNR - NATURAL AND PHYSICAL ENVIRONMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 56.0,
-      "positions_sd1": 56.0,
-      "positions_temp_hd1": 1.0,
-      "positions_temp_sd1": 1.0
+      "positions_hd1": 78.0,
+      "positions_sd1": 78.0,
+      "positions_temp_hd1": 3.0,
+      "positions_temp_sd1": 3.0
     },
     {
       "program_id": "LNR906",
@@ -9761,10 +9761,10 @@
       "change_type": "modified",
       "program_name": "LNR - NATURAL AND PHYSICAL ENVIRONMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 56.0,
-      "positions_sd1": 56.0,
-      "positions_temp_hd1": 1.0,
-      "positions_temp_sd1": 1.0
+      "positions_hd1": 78.0,
+      "positions_sd1": 78.0,
+      "positions_temp_hd1": 3.0,
+      "positions_temp_sd1": 3.0
     },
     {
       "program_id": "LNR906",
@@ -9780,10 +9780,10 @@
       "change_type": "modified",
       "program_name": "LNR - NATURAL AND PHYSICAL ENVIRONMENT",
       "department_name": "Department of Land and Natural Resources",
-      "positions_hd1": 56.0,
-      "positions_sd1": 56.0,
-      "positions_temp_hd1": 1.0,
-      "positions_temp_sd1": 1.0
+      "positions_hd1": 78.0,
+      "positions_sd1": 78.0,
+      "positions_temp_hd1": 3.0,
+      "positions_temp_sd1": 3.0
     },
     {
       "program_id": "LNR907",
@@ -10255,8 +10255,8 @@
       "change_type": "modified",
       "program_name": "GENERAL ADMINISTRATION",
       "department_name": "Department of Corrections and Rehabilitation",
-      "positions_hd1": 149.0,
-      "positions_sd1": 149.0,
+      "positions_hd1": 153.0,
+      "positions_sd1": 153.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -10274,8 +10274,8 @@
       "change_type": "modified",
       "program_name": "GENERAL ADMINISTRATION",
       "department_name": "Department of Corrections and Rehabilitation",
-      "positions_hd1": 149.0,
-      "positions_sd1": 149.0,
+      "positions_hd1": 153.0,
+      "positions_sd1": 153.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -10293,8 +10293,8 @@
       "change_type": "modified",
       "program_name": "GENERAL ADMINISTRATION",
       "department_name": "Department of Corrections and Rehabilitation",
-      "positions_hd1": 149.0,
-      "positions_sd1": 149.0,
+      "positions_hd1": 153.0,
+      "positions_sd1": 153.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -10483,10 +10483,10 @@
       "change_type": "modified",
       "program_name": "SUPPORTING SERVICES - REVENUE COLLECTION",
       "department_name": "Department of Taxation",
-      "positions_hd1": 101.0,
-      "positions_sd1": 101.0,
-      "positions_temp_hd1": 15.0,
-      "positions_temp_sd1": 15.0
+      "positions_hd1": 108.0,
+      "positions_sd1": 108.0,
+      "positions_temp_hd1": 22.0,
+      "positions_temp_sd1": 22.0
     },
     {
       "program_id": "TAX107",
@@ -10502,10 +10502,10 @@
       "change_type": "modified",
       "program_name": "SUPPORTING SERVICES - REVENUE COLLECTION",
       "department_name": "Department of Taxation",
-      "positions_hd1": 101.0,
-      "positions_sd1": 101.0,
-      "positions_temp_hd1": 15.0,
-      "positions_temp_sd1": 15.0
+      "positions_hd1": 108.0,
+      "positions_sd1": 108.0,
+      "positions_temp_hd1": 22.0,
+      "positions_temp_sd1": 22.0
     },
     {
       "program_id": "TRN102",
@@ -12174,8 +12174,8 @@
       "change_type": "modified",
       "program_name": "HIGHWAYS SAFETY",
       "department_name": "Department of Transportation",
-      "positions_hd1": 32.2,
-      "positions_sd1": 32.2,
+      "positions_hd1": 39.0,
+      "positions_sd1": 39.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -12193,8 +12193,8 @@
       "change_type": "modified",
       "program_name": "HIGHWAYS SAFETY",
       "department_name": "Department of Transportation",
-      "positions_hd1": 32.2,
-      "positions_sd1": 32.2,
+      "positions_hd1": 39.0,
+      "positions_sd1": 39.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -12212,8 +12212,8 @@
       "change_type": "modified",
       "program_name": "HIGHWAYS SAFETY",
       "department_name": "Department of Transportation",
-      "positions_hd1": 32.2,
-      "positions_sd1": 32.2,
+      "positions_hd1": 39.0,
+      "positions_sd1": 39.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -12250,8 +12250,8 @@
       "change_type": "modified",
       "program_name": "GENERAL ADMINISTRATION",
       "department_name": "Department of Transportation",
-      "positions_hd1": 112.0,
-      "positions_sd1": 112.0,
+      "positions_hd1": 113.0,
+      "positions_sd1": 113.0,
       "positions_temp_hd1": 2.0,
       "positions_temp_sd1": 2.0
     },
@@ -12269,8 +12269,8 @@
       "change_type": "modified",
       "program_name": "GENERAL ADMINISTRATION",
       "department_name": "Department of Transportation",
-      "positions_hd1": 112.0,
-      "positions_sd1": 112.0,
+      "positions_hd1": 113.0,
+      "positions_sd1": 113.0,
       "positions_temp_hd1": 2.0,
       "positions_temp_sd1": 2.0
     },
@@ -12288,8 +12288,8 @@
       "change_type": "modified",
       "program_name": "GENERAL ADMINISTRATION",
       "department_name": "Department of Transportation",
-      "positions_hd1": 112.0,
-      "positions_sd1": 112.0,
+      "positions_hd1": 113.0,
+      "positions_sd1": 113.0,
       "positions_temp_hd1": 2.0,
       "positions_temp_sd1": 2.0
     },
@@ -12307,8 +12307,8 @@
       "change_type": "modified",
       "program_name": "GENERAL ADMINISTRATION",
       "department_name": "Department of Transportation",
-      "positions_hd1": 112.0,
-      "positions_sd1": 112.0,
+      "positions_hd1": 113.0,
+      "positions_sd1": 113.0,
       "positions_temp_hd1": 2.0,
       "positions_temp_sd1": 2.0
     },
@@ -12326,10 +12326,10 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, MANOA",
       "department_name": "University of Hawaii",
-      "positions_hd1": 3011.89,
-      "positions_sd1": 3011.89,
-      "positions_temp_hd1": 42.25,
-      "positions_temp_sd1": 42.25
+      "positions_hd1": 3485.2,
+      "positions_sd1": 3485.2,
+      "positions_temp_hd1": 44.25,
+      "positions_temp_sd1": 44.25
     },
     {
       "program_id": "UOH100",
@@ -12345,10 +12345,10 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, MANOA",
       "department_name": "University of Hawaii",
-      "positions_hd1": 3011.89,
-      "positions_sd1": 3011.89,
-      "positions_temp_hd1": 42.25,
-      "positions_temp_sd1": 42.25
+      "positions_hd1": 3485.2,
+      "positions_sd1": 3485.2,
+      "positions_temp_hd1": 44.25,
+      "positions_temp_sd1": 44.25
     },
     {
       "program_id": "UOH100",
@@ -12364,10 +12364,10 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, MANOA",
       "department_name": "University of Hawaii",
-      "positions_hd1": 3011.89,
-      "positions_sd1": 3011.89,
-      "positions_temp_hd1": 42.25,
-      "positions_temp_sd1": 42.25
+      "positions_hd1": 3485.2,
+      "positions_sd1": 3485.2,
+      "positions_temp_hd1": 44.25,
+      "positions_temp_sd1": 44.25
     },
     {
       "program_id": "UOH100",
@@ -12383,10 +12383,10 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, MANOA",
       "department_name": "University of Hawaii",
-      "positions_hd1": 3011.89,
-      "positions_sd1": 3011.89,
-      "positions_temp_hd1": 42.25,
-      "positions_temp_sd1": 42.25
+      "positions_hd1": 3485.2,
+      "positions_sd1": 3485.2,
+      "positions_temp_hd1": 44.25,
+      "positions_temp_sd1": 44.25
     },
     {
       "program_id": "UOH100",
@@ -12402,10 +12402,10 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, MANOA",
       "department_name": "University of Hawaii",
-      "positions_hd1": 3011.89,
-      "positions_sd1": 3011.89,
-      "positions_temp_hd1": 42.25,
-      "positions_temp_sd1": 42.25
+      "positions_hd1": 3485.2,
+      "positions_sd1": 3485.2,
+      "positions_temp_hd1": 44.25,
+      "positions_temp_sd1": 44.25
     },
     {
       "program_id": "UOH100",
@@ -12421,10 +12421,10 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, MANOA",
       "department_name": "University of Hawaii",
-      "positions_hd1": 3011.89,
-      "positions_sd1": 3011.89,
-      "positions_temp_hd1": 42.25,
-      "positions_temp_sd1": 42.25
+      "positions_hd1": 3485.2,
+      "positions_sd1": 3485.2,
+      "positions_temp_hd1": 44.25,
+      "positions_temp_sd1": 44.25
     },
     {
       "program_id": "UOH110",
@@ -12516,8 +12516,8 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, HILO",
       "department_name": "University of Hawaii",
-      "positions_hd1": 541.25,
-      "positions_sd1": 541.25,
+      "positions_hd1": 568.25,
+      "positions_sd1": 568.25,
       "positions_temp_hd1": 7.0,
       "positions_temp_sd1": 7.0
     },
@@ -12535,8 +12535,8 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, HILO",
       "department_name": "University of Hawaii",
-      "positions_hd1": 541.25,
-      "positions_sd1": 541.25,
+      "positions_hd1": 568.25,
+      "positions_sd1": 568.25,
       "positions_temp_hd1": 7.0,
       "positions_temp_sd1": 7.0
     },
@@ -12554,8 +12554,8 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, HILO",
       "department_name": "University of Hawaii",
-      "positions_hd1": 541.25,
-      "positions_sd1": 541.25,
+      "positions_hd1": 568.25,
+      "positions_sd1": 568.25,
       "positions_temp_hd1": 7.0,
       "positions_temp_sd1": 7.0
     },
@@ -12573,8 +12573,8 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, HILO",
       "department_name": "University of Hawaii",
-      "positions_hd1": 541.25,
-      "positions_sd1": 541.25,
+      "positions_hd1": 568.25,
+      "positions_sd1": 568.25,
       "positions_temp_hd1": 7.0,
       "positions_temp_sd1": 7.0
     },
@@ -12592,8 +12592,8 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, HILO",
       "department_name": "University of Hawaii",
-      "positions_hd1": 541.25,
-      "positions_sd1": 541.25,
+      "positions_hd1": 568.25,
+      "positions_sd1": 568.25,
       "positions_temp_hd1": 7.0,
       "positions_temp_sd1": 7.0
     },
@@ -12725,8 +12725,8 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, COMMUNITY COLLEGES",
       "department_name": "University of Hawaii",
-      "positions_hd1": 1871.5,
-      "positions_sd1": 1871.5,
+      "positions_hd1": 1906.0,
+      "positions_sd1": 1906.0,
       "positions_temp_hd1": 46.0,
       "positions_temp_sd1": 46.0
     },
@@ -12744,8 +12744,8 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, COMMUNITY COLLEGES",
       "department_name": "University of Hawaii",
-      "positions_hd1": 1871.5,
-      "positions_sd1": 1871.5,
+      "positions_hd1": 1906.0,
+      "positions_sd1": 1906.0,
       "positions_temp_hd1": 46.0,
       "positions_temp_sd1": 46.0
     },
@@ -12763,8 +12763,8 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, COMMUNITY COLLEGES",
       "department_name": "University of Hawaii",
-      "positions_hd1": 1871.5,
-      "positions_sd1": 1871.5,
+      "positions_hd1": 1906.0,
+      "positions_sd1": 1906.0,
       "positions_temp_hd1": 46.0,
       "positions_temp_sd1": 46.0
     },
@@ -12782,8 +12782,8 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, COMMUNITY COLLEGES",
       "department_name": "University of Hawaii",
-      "positions_hd1": 1871.5,
-      "positions_sd1": 1871.5,
+      "positions_hd1": 1906.0,
+      "positions_sd1": 1906.0,
       "positions_temp_hd1": 46.0,
       "positions_temp_sd1": 46.0
     },
@@ -12801,8 +12801,8 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, COMMUNITY COLLEGES",
       "department_name": "University of Hawaii",
-      "positions_hd1": 1871.5,
-      "positions_sd1": 1871.5,
+      "positions_hd1": 1906.0,
+      "positions_sd1": 1906.0,
       "positions_temp_hd1": 46.0,
       "positions_temp_sd1": 46.0
     },
@@ -12820,8 +12820,8 @@
       "change_type": "modified",
       "program_name": "AQUARIA",
       "department_name": "University of Hawaii",
-      "positions_hd1": 9.0,
-      "positions_sd1": 9.0,
+      "positions_hd1": 16.0,
+      "positions_sd1": 16.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -12839,8 +12839,8 @@
       "change_type": "modified",
       "program_name": "AQUARIA",
       "department_name": "University of Hawaii",
-      "positions_hd1": 9.0,
-      "positions_sd1": 9.0,
+      "positions_hd1": 16.0,
+      "positions_sd1": 16.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -12858,8 +12858,8 @@
       "change_type": "modified",
       "program_name": "AQUARIA",
       "department_name": "University of Hawaii",
-      "positions_hd1": 9.0,
-      "positions_sd1": 9.0,
+      "positions_hd1": 16.0,
+      "positions_sd1": 16.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -12877,8 +12877,8 @@
       "change_type": "modified",
       "program_name": "AQUARIA",
       "department_name": "University of Hawaii",
-      "positions_hd1": 9.0,
-      "positions_sd1": 9.0,
+      "positions_hd1": 16.0,
+      "positions_sd1": 16.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -12896,10 +12896,10 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, SYSTEMWIDE SUPPORT",
       "department_name": "University of Hawaii",
-      "positions_hd1": 425.0,
-      "positions_sd1": 425.0,
-      "positions_temp_hd1": 4.0,
-      "positions_temp_sd1": 4.0
+      "positions_hd1": 449.0,
+      "positions_sd1": 449.0,
+      "positions_temp_hd1": 5.0,
+      "positions_temp_sd1": 5.0
     },
     {
       "program_id": "UOH900",
@@ -12915,10 +12915,10 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, SYSTEMWIDE SUPPORT",
       "department_name": "University of Hawaii",
-      "positions_hd1": 425.0,
-      "positions_sd1": 425.0,
-      "positions_temp_hd1": 4.0,
-      "positions_temp_sd1": 4.0
+      "positions_hd1": 449.0,
+      "positions_sd1": 449.0,
+      "positions_temp_hd1": 5.0,
+      "positions_temp_sd1": 5.0
     },
     {
       "program_id": "UOH900",
@@ -12934,10 +12934,10 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, SYSTEMWIDE SUPPORT",
       "department_name": "University of Hawaii",
-      "positions_hd1": 425.0,
-      "positions_sd1": 425.0,
-      "positions_temp_hd1": 4.0,
-      "positions_temp_sd1": 4.0
+      "positions_hd1": 449.0,
+      "positions_sd1": 449.0,
+      "positions_temp_hd1": 5.0,
+      "positions_temp_sd1": 5.0
     },
     {
       "program_id": "UOH900",
@@ -12953,10 +12953,10 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, SYSTEMWIDE SUPPORT",
       "department_name": "University of Hawaii",
-      "positions_hd1": 425.0,
-      "positions_sd1": 425.0,
-      "positions_temp_hd1": 4.0,
-      "positions_temp_sd1": 4.0
+      "positions_hd1": 449.0,
+      "positions_sd1": 449.0,
+      "positions_temp_hd1": 5.0,
+      "positions_temp_sd1": 5.0
     },
     {
       "program_id": "UOH900",
@@ -12972,10 +12972,10 @@
       "change_type": "modified",
       "program_name": "UNIVERSITY OF HAWAII, SYSTEMWIDE SUPPORT",
       "department_name": "University of Hawaii",
-      "positions_hd1": 425.0,
-      "positions_sd1": 425.0,
-      "positions_temp_hd1": 4.0,
-      "positions_temp_sd1": 4.0
+      "positions_hd1": 449.0,
+      "positions_sd1": 449.0,
+      "positions_temp_hd1": 5.0,
+      "positions_temp_sd1": 5.0
     },
     {
       "program_id": "TRN195",
@@ -13010,9 +13010,9 @@
       "change_type": "modified",
       "program_name": "OFFICE OF HOMELAND SECURITY",
       "department_name": "Department of Law Enforcement",
-      "positions_hd1": 12.5,
+      "positions_hd1": 21.5,
       "positions_sd1": 22.5,
-      "positions_temp_hd1": 4.0,
+      "positions_temp_hd1": 7.5,
       "positions_temp_sd1": 8.5
     },
     {
@@ -13067,10 +13067,10 @@
       "change_type": "added",
       "program_name": "AGRIBUSINESS DEVELOPMENT AND RESEARCH",
       "department_name": "Department of Accounting and General Services",
-      "positions_hd1": 13.5,
-      "positions_sd1": 13.5,
-      "positions_temp_hd1": 6.0,
-      "positions_temp_sd1": 6.0
+      "positions_hd1": null,
+      "positions_sd1": null,
+      "positions_temp_hd1": null,
+      "positions_temp_sd1": null
     },
     {
       "program_id": "HMS503",
@@ -13105,8 +13105,8 @@
       "change_type": "modified",
       "program_name": "GENERAL ADMINISTRATION",
       "department_name": "Department of Corrections and Rehabilitation",
-      "positions_hd1": 149.0,
-      "positions_sd1": 149.0,
+      "positions_hd1": 153.0,
+      "positions_sd1": 153.0,
       "positions_temp_hd1": 0.0,
       "positions_temp_sd1": 0.0
     },
@@ -13162,8 +13162,8 @@
       "change_type": "added",
       "program_name": "RENTAL HOUSING SERVICES",
       "department_name": "Department of Human Services",
-      "positions_hd1": 195.5,
-      "positions_sd1": 195.5,
+      "positions_hd1": 217.5,
+      "positions_sd1": 217.5,
       "positions_temp_hd1": 4.5,
       "positions_temp_sd1": 4.5
     }

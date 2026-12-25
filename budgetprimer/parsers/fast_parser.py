@@ -186,13 +186,15 @@ class FastBudgetParser(BaseBudgetParser):
         """
         return {
             # --- permanent positions line (e.g., "  10.00*   10.00*") ---
+            # A column can be a bare sign ("  *   2.00*": none in FY1), and
+            # the first sign is sometimes missing ("  3.00   3.00#").
             'positions': re.compile(
-                r'^\s+([\d,.]+)\*\s+([\d,.]+)\*\s*$',
+                r'^\s+(?:([\d,.]+)\*?|\*)\s+([\d,.]*)\*\s*$',
             ),
 
             # --- temporary positions line (e.g., "  1.00#   1.00#") ---
             'positions_temp': re.compile(
-                r'^\s+([\d,.]+)#\s+([\d,.]+)#\s*$',
+                r'^\s+(?:([\d,.]+)#?|#)\s+([\d,.]*)#\s*$',
             ),
 
             # --- single-value ceiling amendment (3-column supplemental format) ---
@@ -593,8 +595,8 @@ class FastBudgetParser(BaseBudgetParser):
                 m = pat['positions'].match(raw_line)
                 if m:
                     try:
-                        state.positions_fy1 = float(m.group(1).replace(',', ''))
-                        state.positions_fy2 = float(m.group(2).replace(',', ''))
+                        state.positions_fy1 = float((m.group(1) or '0').replace(',', ''))
+                        state.positions_fy2 = float((m.group(2) or '0').replace(',', ''))
                     except ValueError:
                         pass
                     continue
@@ -603,8 +605,8 @@ class FastBudgetParser(BaseBudgetParser):
                 mt = pat['positions_temp'].match(raw_line)
                 if mt:
                     try:
-                        state.positions_temp_fy1 = float(mt.group(1).replace(',', ''))
-                        state.positions_temp_fy2 = float(mt.group(2).replace(',', ''))
+                        state.positions_temp_fy1 = float((mt.group(1) or '0').replace(',', ''))
+                        state.positions_temp_fy2 = float((mt.group(2) or '0').replace(',', ''))
                     except ValueError:
                         pass
                     continue

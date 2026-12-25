@@ -162,7 +162,7 @@
                 <td><button type="button" class="xr-toggle xr-prog-name" data-prog="${p.id}" aria-expanded="${open}"><span aria-hidden="true">${open ? '▾' : '▸'}</span> ${mark(p.name)}</button>
                     <span class="xr-does">${mark(x.does)}</span>
                     <span class="xr-prog-meta">${mark(p.id)} · ${p.funds.length > 1 ? 'FY28: ' : ''}${(p.funds.length > 1 ? p.funds.filter(([, v]) => v[1]) : p.funds).map(([n, v]) => `${escapeHtml(n)}${p.funds.length > 1 ? ` ${fmtHtml(v[1])}` : ''}`).join(', ') || 'none'}${p.page ? ` · <a href="${data.volumes[p.dept]}#page=${p.page}" target="_blank" rel="noopener">source</a>` : ''}</span></td>
-                ${cell(p.v[0], 0)}${cell(p.v[1], 1, staff(...(x.pos || []).slice(0, 2)))}${cell(p.v[2], 2, staff(...(x.pos || []).slice(2)))}${changeCell(p.v)}</tr>${open ? detailHTML(p) : ''}`;
+                ${p.v.map((n, i) => cell(n, i, staff(...(x.pos || []).slice(2 * i, 2 * i + 2)))).join('')}${changeCell(p.v)}</tr>${open ? detailHTML(p) : ''}`;
     }
 
     // Matches in the half of the budget that is not showing, as a button.
@@ -203,7 +203,7 @@
                 <dt>${TAGS.G}</dt><dd>Environment and climate projects paid for by the 2026 increase in the hotel room tax</dd>
                 <dt>${TAGS.M}</dt><dd>Money or positions moved from one program to another</dd>
                 <dt><span class="pos-sub"><span class="pos-perm">26<span class="pos-unit">perm</span></span></span></dt><dd>Permanent positions</dd>
-                <dt><span class="pos-sub"><span class="pos-temp">6<span class="pos-unit">temp</span></span></span></dt><dd>Temporary positions. The state counts FY27 positions differently, so only FY28 and FY29 are shown.</dd>
+                <dt><span class="pos-sub"><span class="pos-temp">6<span class="pos-unit">temp</span></span></span></dt><dd>Temporary positions</dd>
             </dl></div>
             <div class="rg-chips"><dl class="rg-chips-defs rg-funds-defs">
                 <dt><span class="fund-chip" data-fund-cat="General Funds">General</span></dt><dd>State tax money that can be used for any purpose</dd>
@@ -274,7 +274,7 @@
                 if (!r.ok) throw new Error(`HTTP ${r.status}`);
                 return r.json();
             };
-            [data, info] = await Promise.all([load('exec_biennium_fy2829.json?v=6'), load('exec_biennium_details_fy2829.json?v=1')]);
+            [data, info] = await Promise.all([load('exec_biennium_fy2829.json?v=6'), load('exec_biennium_details_fy2829.json?v=2')]);
         }
         Object.assign(ui, { section: 'O', fund: '', query: '', sort: 'size', open: new Set(), progs: new Set() });
         const sum = (section, fund) => [3, 4, 5].map(i => data.rows.reduce((s, r) =>
@@ -369,7 +369,7 @@
             department: d.name, program_id: p.id, program: p.name, what_it_does: info.programs[p.id].does,
             budget: ui.section === 'O' ? 'Operating' : 'Capital', funds: p.funds.map(f => f[0]).join('; '),
             fy2027_enacted: p.v[0], fy2028_request: p.v[1], fy2029_request: p.v[2],
-            ...(ui.section === 'O' && !ui.fund ? Object.fromEntries(['fy2028_permanent', 'fy2028_temporary', 'fy2029_permanent', 'fy2029_temporary'].map((k, i) => [k, info.programs[p.id].pos?.[i] ?? 0])) : {}),
+            ...(ui.section === 'O' && !ui.fund ? Object.fromEntries(['fy2027_permanent', 'fy2027_temporary', 'fy2028_permanent', 'fy2028_temporary', 'fy2029_permanent', 'fy2029_temporary'].map((k, i) => [k, info.programs[p.id].pos?.[i] ?? 0])) : {}),
             [ui.section === 'O' ? 'requests' : 'projects']: items(p.id).map(([label, , , amt]) => `${label} (${amt.length
                 ? amt.map(([f, v]) => `${data.funds[f]}: FY28 ${v[0]}, FY29 ${v[1]}`).join('; ') : 'no amount listed'})`).join(' | '),
         }))), 'governor-request-fy2028-29.csv'));
