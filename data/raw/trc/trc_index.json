@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-17T20:57:56+00:00",
+  "checked_at": "2026-12-25T09:06:53+00:00",
   "documents": {
     "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-01-15-TRC_Presentation-DOTAX-TRP.pdf": {
       "doc_type": "presentation",
@@ -266,12 +266,26 @@
       "text": "data/raw/trc/extracted/2026-12-11_TRC_Report-Draft-2026-12-9.txt",
       "title": "TRC Report Draft 2026-12-9"
     },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-18_TRC_Report-Draft-2026-12-18.pdf": {
+      "doc_type": "minutes_draft",
+      "meeting_date": "2026-12-18",
+      "pdf": "data/raw/trc/pdfs/2026-12-18_TRC_Report-Draft-2026-12-18.pdf",
+      "text": "data/raw/trc/extracted/2026-12-18_TRC_Report-Draft-2026-12-18.txt",
+      "title": "TRC Report Draft 2026-12-18"
+    },
     "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-12-3-TRC_Report-Draft.pdf": {
       "doc_type": "minutes_draft",
       "meeting_date": null,
       "pdf": "data/raw/trc/pdfs/2026-12-3-TRC_Report-Draft.pdf",
       "text": "data/raw/trc/extracted/2026-12-3-TRC_Report-Draft.txt",
       "title": "TRC Report Draft-2026-12-3"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/Appendix-A_2025-2027_TRC-UHERO_Report.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": null,
+      "pdf": "data/raw/trc/pdfs/Appendix-A_2025-2027_TRC-UHERO_Report.pdf",
+      "text": "data/raw/trc/extracted/Appendix-A_2025-2027_TRC-UHERO_Report.txt",
+      "title": "On Hawai\u02bbi\u2019s Tax System"
     },
     "https://files.hawaii.gov/tax/stats/trc/docs2025/HCR _82.pdf": {
       "doc_type": "presentation",
@@ -310,6 +324,13 @@
       "pdf": "data/raw/trc/pdfs/TRC_Report-Draft-2026-12-15.pdf",
       "text": "data/raw/trc/extracted/TRC_Report-Draft-2026-12-15.txt",
       "title": "TRC Report Draft 2026-12-15"
+    },
+    "https://files.hawaii.gov/tax/stats/trc/docs2025/TRC_Report_2027.pdf": {
+      "doc_type": "presentation",
+      "meeting_date": null,
+      "pdf": "data/raw/trc/pdfs/TRC_Report_2027.pdf",
+      "text": "data/raw/trc/extracted/TRC_Report_2027.txt",
+      "title": "Tax Review Commission 2025-2027 \u2013 Final Report"
     },
     "https://files.hawaii.gov/tax/stats/trc/docs2025/Testimony1_to_Tax_Review_Commission-2026-10-28-Hawaii_Tax_Fairness_Coalition.pdf": {
       "doc_type": "presentation",
@@ -554,27 +575,29 @@
       "meeting_date": "2026-12-11",
       "title": "December 11, 2026 at 2:00 P.M."
     },
-    "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-11_min_draft.pdf": {
-      "doc_type": "minutes_draft",
+    "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-11_min.pdf": {
+      "doc_type": "minutes_final",
       "meeting_date": "2026-12-11",
-      "pdf": "data/raw/trc/pdfs/2026trc12-11_min_draft.pdf",
-      "text": "data/raw/trc/extracted/2026trc12-11_min_draft.txt",
-      "title": "December 11, 2026 Minutes \u2013 Draft"
+      "pdf": "data/raw/trc/pdfs/2026trc12-11_min.pdf",
+      "text": "data/raw/trc/extracted/2026trc12-11_min.txt",
+      "title": "December 11, 2026 Minutes"
     },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-16.pdf": {
       "doc_type": "notice",
       "meeting_date": "2026-12-16",
       "title": "December 16, 2026 at 2:00 P.M."
     },
+    "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-16_min.pdf": {
+      "doc_type": "minutes_final",
+      "meeting_date": "2026-12-16",
+      "pdf": "data/raw/trc/pdfs/2026trc12-16_min.pdf",
+      "text": "data/raw/trc/extracted/2026trc12-16_min.txt",
+      "title": "December 16, 2026 Minutes"
+    },
     "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-18.pdf": {
       "doc_type": "notice",
       "meeting_date": "2026-12-18",
       "title": "December 18, 2026 at 2:00 P.M."
-    },
-    "https://files.hawaii.gov/tax/stats/trc/mins2025/2026trc12-21.pdf": {
-      "doc_type": "notice",
-      "meeting_date": "2026-12-21",
-      "title": "December 21, 2026 at 2:00 P.M."
     },
     "https://www.youtube.com/watch?v=-YIVfkYDMSE": {
       "doc_type": "video",
@@ -626,6 +649,11 @@
       "meeting_date": "2026-07-14",
       "title": "July 14, 2026 VIDEO"
     },
+    "https://youtu.be/3WKK-_sZpEw": {
+      "doc_type": "video",
+      "meeting_date": "2026-12-18",
+      "title": "December 18, 2026 VIDEO"
+    },
     "https://youtu.be/Jx5EZE6JsUM?si=vqvMVFyqJj1DALRh": {
       "doc_type": "video",
       "meeting_date": "2026-12-04",
@@ -676,11 +704,16 @@
       "meeting_date": "2026-10-28",
       "title": "October 28, 2026 VIDEO"
     },
+    "https://youtu.be/ozBesqCBSVU": {
+      "doc_type": "video",
+      "meeting_date": "2026-12-16",
+      "title": "December 16, 2026 VIDEO"
+    },
     "https://youtu.be/v7zeavWffq4": {
       "doc_type": "video",
       "meeting_date": "2026-09-01",
       "title": "September 1, 2026 VIDEO"
     }
   },
-  "page_last_updated": "December 15, 2026"
+  "page_last_updated": "December 21, 2026"
 }
