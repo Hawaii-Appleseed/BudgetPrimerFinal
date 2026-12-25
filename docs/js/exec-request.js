@@ -2,8 +2,8 @@
 // built and reconciled by scripts/parse_executive_biennium.py. Explanations (what
 // each program does, what each request pays for, capital projects, positions):
 // exec_biennium_details_fy2829.json, built by scripts/build_executive_details.py.
-// Uses the shared helpers in app.js (fmtHtml, fmtHtmlCard, fmtPct, posChip,
-// escapeHtml, downloadCSV, historicalTrendsData).
+// Uses the shared helpers in app.js (fmtHtml, fmtPct, posChip, escapeHtml,
+// textSwitch, toolSelect, CHART_COLORS, downloadCSV, historicalTrendsData).
 (function () {
     const BRIEF = 'https://budget.hawaii.gov/wp-content/uploads/2026/12/FB-27-29-BIB-rev.-12.21.26-v.4.6.pdf';
     const brief = (p) => `<a href="${BRIEF}#page=${p}" target="_blank" rel="noopener">Budget in Brief, p. ${p}</a>`;
@@ -159,7 +159,7 @@
         const pos = ui.section === 'O' && !ui.fund && x.pos;
         const staff = (perm, temp) => (pos ? posChip(perm + temp, temp) : '');
         return `<tr class="xr-prog${open ? ' is-open' : ''}" data-program="${p.id}" tabindex="-1">
-                <td><button type="button" class="xr-toggle xr-prog-name" data-prog="${p.id}" aria-expanded="${open}"><span aria-hidden="true">${open ? '▾' : '▸'}</span> ${mark(p.name)}</button>
+                <td><button type="button" class="row-toggle" data-prog="${p.id}" aria-expanded="${open}"><span class="dept-arrow${open ? ' open' : ''}" aria-hidden="true">▶</span><span>${mark(p.name)}</span></button>
                     <span class="xr-does">${mark(x.does)}</span>
                     <span class="xr-prog-meta">${mark(p.id)} · ${p.funds.length > 1 ? 'FY28: ' : ''}${(p.funds.length > 1 ? p.funds.filter(([, v]) => v[1]) : p.funds).map(([n, v]) => `${escapeHtml(n)}${p.funds.length > 1 ? ` ${fmtHtml(v[1])}` : ''}`).join(', ') || 'none'}${p.page ? ` · <a href="${data.volumes[p.dept]}#page=${p.page}" target="_blank" rel="noopener">source</a>` : ''}</span></td>
                 ${p.v.map((n, i) => cell(n, i, staff(...(x.pos || []).slice(2 * i, 2 * i + 2)))).join('')}${changeCell(p.v)}</tr>${open ? detailHTML(p) : ''}`;
@@ -183,27 +183,27 @@
         const body = list.map(d => {
             const open = searching || ui.open.has(d.code);
             const head = `<tr class="xr-dept">
-                <td><button type="button" class="xr-toggle" data-dept="${d.code}" aria-expanded="${open}"><span aria-hidden="true">${open ? '▾' : '▸'}</span> ${escapeHtml(d.name)}</button></td>
+                <td><button type="button" class="row-toggle" data-dept="${d.code}" aria-expanded="${open}"><span class="dept-arrow${open ? ' open' : ''}" aria-hidden="true">▶</span><span>${escapeHtml(d.name)}</span></button></td>
                 ${d.v.map((n, i) => cell(n, i)).join('')}${changeCell(d.v)}</tr>`;
             const about = info.departments[d.code];
             return head + (open ? `<tr class="xr-about"><td colspan="5">${about}${d.code === 'SUB' ? '' : ` <a href="#/department/${d.code.toLowerCase()}">See its FY27 budget</a>`}</td></tr>`
                 + d.programs.map(p => programHTML(p)).join('') : '');
         }).join('');
-        return `${searching ? otherHalf() : ''}<div class="xr-scroll"><table class="data-table xr-table">
+        return `${searching ? otherHalf() : ''}<table class="data-table xr-table">
             <thead><tr><th>Department and program</th><th class="amount-cell">FY27 enacted</th><th class="amount-cell">FY28 request</th><th class="amount-cell">FY29 request</th><th class="amount-cell">Change, FY27 to FY28</th></tr></thead>
-            <tbody>${body}<tr class="xr-total"><td>Total</td>${total.map((n, i) => cell(n, i)).join('')}${changeCell(total)}</tr></tbody></table></div>`;
+            <tbody>${body}<tr class="xr-total"><td>Total</td>${total.map((n, i) => cell(n, i)).join('')}${changeCell(total)}</tr></tbody></table>`;
     }
 
-    const GUIDE = `<span class="compare-info-icon reading-guide-pill" tabindex="0">
-        <svg class="rg-info-svg" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="4.6" r="0.95" fill="currentColor"/><rect x="7.15" y="6.8" width="1.7" height="5.2" rx="0.6" fill="currentColor"/></svg> How to read this
+    const GUIDE = `<span class="reading-guide-pill" tabindex="0">
+        How to read this
         <div class="reading-guide-panel">
             <p><strong>Base budget.</strong> The state starts with each program’s FY27 budget, adds negotiated pay raises and takes out one-time costs. New requests go on top of that.</p>
             <p><strong>Requests</strong> are our plain-language versions of the state’s descriptions. The amounts are the state’s.</p>
             <div class="rg-chips"><dl class="rg-chips-defs">
                 <dt>${TAGS.G}</dt><dd>Environment and climate projects paid for by the 2026 increase in the hotel room tax</dd>
                 <dt>${TAGS.M}</dt><dd>Money or positions moved from one program to another</dd>
-                <dt><span class="pos-sub"><span class="pos-perm">26<span class="pos-unit">perm</span></span></span></dt><dd>Permanent positions</dd>
-                <dt><span class="pos-sub"><span class="pos-temp">6<span class="pos-unit">temp</span></span></span></dt><dd>Temporary positions</dd>
+                <dt>26 perm</dt><dd>Permanent positions</dd>
+                <dt>6 temp</dt><dd>Temporary positions</dd>
             </dl></div>
             <div class="rg-chips"><dl class="rg-chips-defs rg-funds-defs">
                 <dt><span class="fund-chip" data-fund-cat="General Funds">General</span></dt><dd>State tax money that can be used for any purpose</dd>
@@ -220,11 +220,13 @@
     const years = () => [...historicalTrendsData.totals_by_fy.map(t => [t.fy, t.operating_nominal]), [2028, opTotal(4)], [2029, opTotal(5)]];
     const inBillions = (n) => `$${(n / 1e9).toFixed(1)}B`;
     const historyHTML = () => (typeof historicalTrendsData === 'undefined' || !historicalTrendsData ? '' : `
-            <h3 class="xr-h">How it compares with past budgets</h3>
+            <section>
+            <h3>How it compares with past budgets</h3>
             <p class="xr-key"><span><i class="is-past"></i>Enacted budget</span><span><i class="is-ask"></i>Governor’s request</span></p>
             <div class="xr-chart"><canvas id="xr-history" role="img" aria-label="Operating budget by fiscal year, from ${inBillions(years()[0][1])} in FY2016 to a requested ${inBillions(opTotal(5))} in FY2029"></canvas></div>
             <p class="xr-fine">Operating budget, all funds, not adjusted for inflation. Each year counts only the budget act, so money approved in other laws is left out.</p>
-            <details class="xr-years"><summary>Show the numbers</summary><ul>${years().map(([y, n]) => `<li>FY${y} <strong>${fmtHtml(n)}</strong></li>`).join('')}</ul></details>`);
+            <details class="xr-years"><summary>Show the numbers</summary><ul>${years().map(([y, n]) => `<li>FY${y} <strong>${fmtHtml(n)}</strong></li>`).join('')}</ul></details>
+            </section>`);
 
     let chart = null;
     function drawHistory() {
@@ -232,9 +234,6 @@
         if (!canvas || typeof Chart === 'undefined') return;
         if (chart) chart.destroy();
         const v = years();
-        const small = window.innerWidth < 600;
-        const labelled = new Set(small ? [2029] : [2016, 2027, 2028, 2029]); // more would collide on a phone
-        const ink = { color: '#4a5a52', font: { size: small ? 13 : 15 } };
         chart = new Chart(canvas.getContext('2d'), {
             type: 'bar',
             plugins: typeof ChartDataLabels === 'undefined' ? [] : [ChartDataLabels],
@@ -242,26 +241,26 @@
                 labels: v.map(([y]) => `FY${String(y).slice(2)}`),
                 datasets: [{
                     data: v.map(([, n]) => n),
-                    backgroundColor: v.map(([y]) => (y > 2027 ? '#3d5249' : '#8aa898')),
-                    borderRadius: 4, maxBarThickness: 40,
+                    backgroundColor: v.map(([y]) => (y > 2027 ? CHART_COLORS.operating : '#CAD2C5')),
+                    maxBarThickness: 40,
                 }],
             },
             options: {
                 maintainAspectRatio: false, responsive: true,
-                layout: { padding: { top: 24, right: small ? 16 : 0 } },
+                layout: { padding: { top: 24, right: 12 } },
                 interaction: { mode: 'index', intersect: false },
                 plugins: {
                     legend: { display: false },
                     tooltip: { callbacks: { label: (c) => `$${(c.parsed.y / 1e9).toFixed(2)}B ${v[c.dataIndex][0] > 2027 ? 'requested' : 'enacted'}` } },
                     datalabels: {
-                        display: (c) => labelled.has(v[c.dataIndex][0]),
-                        anchor: 'end', align: 'top', offset: 0, formatter: inBillions,
-                        color: '#2c3e35', font: { size: small ? 13 : 15, weight: 600 },
+                        display: (c) => c.dataIndex === 0 || c.dataIndex === v.length - 1,
+                        anchor: 'end', align: (c) => (c.dataIndex ? 'top' : -60), offset: 0, formatter: inBillions,
+                        color: CHART_COLORS.ink, font: { family: 'Manrope, Arial, sans-serif', size: 14, weight: 700 },
                     },
                 },
                 scales: {
-                    y: { beginAtZero: true, border: { display: false }, grid: { color: '#e6ece8' }, ticks: { ...ink, stepSize: 5e9, callback: (n) => `$${n / 1e9}B` } },
-                    x: { grid: { display: false }, ticks: { ...ink, maxRotation: 0, autoSkip: true } },
+                    y: { beginAtZero: true, border: { display: false }, ticks: { stepSize: 5e9, callback: (n) => (n ? `$${n / 1e9}B` : '$0') } },
+                    x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true } },
                 },
             },
         });
@@ -280,26 +279,27 @@
         const sum = (section, fund) => [3, 4, 5].map(i => data.rows.reduce((s, r) =>
             s + (r[1] === section && (!fund || r[2] === fund) ? r[i] : 0), 0));
         const card = (label, v) => `<div class="xr-card"><h3>${label}</h3><dl>${YEARS.map((y, i) =>
-            `<div><dt>${y}</dt><dd>${fmtHtml(v[i])}${i ? `<small>${fmtPct((v[i] / v[0] - 1) * 100)}</small>` : ''}</dd></div>`).join('')}</dl></div>`;
+            `<div><dt>${y}</dt><dd>${fmtHtml(v[i])}</dd><dd class="xr-pct">${i ? fmtPct((v[i] / v[0] - 1) * 100) : ''}</dd></div>`).join('')}</dl></div>`;
         const funds = [...new Set(data.rows.map(r => r[2]))].sort((a, b) => data.funds[a].localeCompare(data.funds[b]));
-        return `<section class="compare-page xr-page">
+        return `<section class="xr-page">
             <h2>The Governor’s FY2028–29 budget request</h2>
             <p class="xr-lead">These are proposals, not law. The Legislature takes up the request in the 2027 session and can change any of it.</p>
             <div class="xr-cards">${card('Operating budget, all funds', sum('O'))}${card('Operating budget, general funds', sum('O', 'A'))}${card('Capital projects', sum('C'))}</div>
             <p class="xr-fine">Percentages compare each year with the FY27 program amounts in the budget act, which leave out money approved separately.</p>
-            <h3 class="xr-h">Summary</h3>
-            <div class="xr-summary">${summary()}<p class="xr-fine">Links open the program in the table below. Sources are in the notes that follow and in each program’s row.</p></div>
-            ${historyHTML()}
+            <div class="xr-story">
+                <section class="xr-summary"><h3>Summary</h3>${summary()}<p class="xr-fine">Links open the program in the table below. Sources are in the notes that follow and in each program’s row.</p></section>
+                ${historyHTML()}
+            </div>
             <h3 class="xr-h">What stands out</h3>
             <div class="xr-notes">${notes(data).map(([t, n, body, src]) => `<details class="xr-note"><summary><span>${t}</span><strong>${n}</strong></summary><p>${body}</p><p class="xr-src">${src}</p></details>`).join('')}</div>
-            <div class="xr-h-row"><h3 class="xr-h">Every department and program</h3>${GUIDE}</div>
+            <div class="xr-h xr-h-row"><h3>Every department and program</h3>${GUIDE}</div>
             <p class="xr-hint">Open a department to see what its programs do, then open a program to see what the new money would pay for.</p>
-            <div class="xr-controls">
-                <div class="xr-seg" role="group" aria-label="Budget type"><button type="button" data-section="O" aria-pressed="true">Operating</button><button type="button" data-section="C" aria-pressed="false">Capital</button></div>
-                <input id="xr-search" type="search" placeholder="Search programs, requests and projects" aria-label="Search programs, requests and projects">
-                <select id="xr-fund" aria-label="Fund"><option value="">All funds</option>${funds.map(f => `<option value="${f}">${escapeHtml(data.funds[f])}</option>`).join('')}</select>
-                <select id="xr-sort" aria-label="Sort"><option value="size">Largest request</option><option value="up">Largest increase</option><option value="down">Largest decrease</option></select>
-                <button type="button" id="xr-csv">Download CSV</button>
+            <div class="tool-row">
+                ${textSwitch('xr-section', 'Budget type', [['O', 'Operating'], ['C', 'Capital']])}
+                <input id="xr-search" class="search-inline" type="search" placeholder="Search programs, requests and projects" aria-label="Search programs, requests and projects">
+                ${toolSelect('xr-fund', 'Fund', [['', 'All funds'], ...funds.map(f => [f, data.funds[f]])])}
+                ${toolSelect('xr-sort', 'Sort', [['size', 'Largest request'], ['up', 'Largest increase'], ['down', 'Largest decrease']])}
+                <button type="button" class="action-link" id="xr-csv">Download CSV</button>
             </div>
             <div id="xr-table">${tableHTML()}</div>
             <p class="xr-fine">FY27 is the enacted budget (Act 175) and does not include money approved separately. Capital amounts swing from year to year because projects are funded once. Each program is counted under its own department, so FY27 totals can differ from the By Department tab, which lists some projects under the agency that builds them. The FY28 and FY29 figures match the state’s printed totals for every department.</p>
@@ -310,8 +310,7 @@
         const table = document.getElementById('xr-table');
         const draw = () => { table.innerHTML = tableHTML(); };
         drawHistory();
-        const pressSection = () => document.querySelectorAll('.xr-seg button').forEach(b =>
-            b.setAttribute('aria-pressed', b.dataset.section === ui.section));
+        const pressSection = () => setTextSwitch('xr-section', ui.section);
         // A match inside a request or project opens that row, unless there are too many.
         const openFound = () => {
             const ids = build().flatMap(d => d.programs).filter(p => p.found).map(p => p.id);
@@ -323,7 +322,9 @@
             const id = q.get('program');
             if (!data.programs[id]) return;
             Object.assign(ui, { section: q.get('type') === 'C' ? 'C' : 'O', fund: '', query: '' });
-            document.getElementById('xr-fund').value = '';
+            const fund = document.getElementById('xr-fund');
+            fund.value = '';
+            fund.dispatchEvent(new Event('change', { bubbles: true }));
             document.getElementById('xr-search').value = '';
             ui.open.add(data.programs[id].dept);
             ui.progs.add(id);
@@ -347,18 +348,15 @@
         table.addEventListener('click', (e) => {
             const other = e.target.closest('.xr-other');
             if (other) { ui.section = other.dataset.section; pressSection(); openFound(); draw(); return; }
-            const { dept, prog } = e.target.closest('.xr-toggle')?.dataset || {};
+            const { dept, prog } = e.target.closest('.row-toggle')?.dataset || {};
             if (!prog && (!dept || query())) return;
             const [open, id] = prog ? [ui.progs, prog] : [ui.open, dept];
             open.has(id) ? open.delete(id) : open.add(id);
             draw();
             table.querySelector(prog ? `[data-prog="${id}"]` : `[data-dept="${id}"]`).focus({ preventScroll: true });
         });
-        document.querySelector('.xr-seg').addEventListener('click', (e) => {
-            const btn = e.target.closest('button');
-            if (!btn) return;
-            ui.section = btn.dataset.section;
-            pressSection();
+        initTextSwitch('xr-section', (section) => {
+            ui.section = section;
             if (query()) openFound();
             draw();
         });

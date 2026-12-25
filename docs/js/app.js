@@ -150,7 +150,7 @@ window.loadActuals = async function () {
 window.actualsPage = async function () {
     if (!actualsData || !actualsData.departments) {
         return `
-            <section class="compare-page">
+            <section class="actuals-page">
                 <h2>Actual Spending</h2>
                 <div class="empty-state">
                     <p>No actuals data available yet.</p>
@@ -160,94 +160,43 @@ window.actualsPage = async function () {
             </section>`;
     }
     const m = actualsData.metadata;
+    const spent = m.total_final_budget ? m.total_actual / m.total_final_budget * 100 : 0;
     return `
-        <section class="compare-page actuals-page">
-            <div class="summary-cards-grid" id="actuals-cards"></div>
-            <p class="actuals-caveat">FY2025 spending on a <strong>budgetary basis</strong>, combining the
+        <section class="actuals-page">
+            <div class="summary-cards-grid">
+                ${figure('Final Budget', fmtAmount(m.total_final_budget), 'FY2025')}
+                ${figure('Actually Spent', fmtAmount(m.total_actual), `${spent.toFixed(0)}% of budget`)}
+                ${figure('Left Unspent', fmtAmount(m.total_variance), 'under budget')}
+            </div>
+            <p class="page-note">FY2025 spending on a <strong>budgetary basis</strong>, combining the
                 General Fund and four special revenue funds — i.e. <strong>appropriated funds</strong> under
                 legislative budgetary control (excludes federal aid and most special funds). A completed year,
                 separate from the FY2026–27 bills. Source:
-                <a href="https://ags.hawaii.gov/wp-content/uploads/2026/02/acfr2025.pdf" target="_blank" rel="noopener">${_escHtml(m.source)}</a>.</p>
-            <div id="actuals-results"></div>
+                <a href="https://ags.hawaii.gov/wp-content/uploads/2026/02/acfr2025.pdf" target="_blank" rel="noopener">${escapeHtml(m.source)}</a>.</p>
+            <div id="actuals-table"></div>
         </section>`;
 };
 
 window.initActualsPage = function () {
-    if (!actualsData || !actualsData.departments) return;
-    const m = actualsData.metadata;
-    let sortCol = 'actual';
-    let sortDir = 'desc';
-
-    const arrow = (col) => sortCol === col
-        ? `<span class="sort-ind">${sortDir === 'asc' ? '▲' : '▼'}</span>` : '';
-    const varClass = (v) => v > 0 ? 'variance-under' : v < 0 ? 'variance-over' : '';
-    const varWord = (v) => v > 0 ? 'under' : v < 0 ? 'over' : '';
-
-    const render = () => {
-        const rows = [...actualsData.departments].sort((a, b) => {
-            let va, vb;
-            if (sortCol === 'dept') { va = (a.department_name || '').toLowerCase(); vb = (b.department_name || '').toLowerCase(); }
-            else { va = a[sortCol === 'final' ? 'final_budget' : sortCol] || 0; vb = b[sortCol === 'final' ? 'final_budget' : sortCol] || 0; }
-            if (typeof va === 'string') return sortDir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
-            return sortDir === 'asc' ? va - vb : vb - va;
-        });
-
-        // Summary cards
-        const pctSpent = m.total_final_budget ? (m.total_actual / m.total_final_budget * 100) : 0;
-        const cardsEl = document.getElementById('actuals-cards');
-        if (cardsEl) cardsEl.innerHTML = `
-            <div class="summary-card"><div class="amount">${fmtHtmlCard(m.total_final_budget)}</div><div class="label">Final Budget</div><div class="label-sub">FY2025</div></div>
-            <div class="summary-card"><div class="amount">${fmtHtmlCard(m.total_actual)}</div><div class="label">Actually Spent</div><div class="label-sub">${pctSpent.toFixed(0)}% of budget</div></div>
-            <div class="summary-card"><div class="amount">${fmtHtmlCard(m.total_variance)}</div><div class="label">Left Unspent</div><div class="label-sub">under budget</div></div>`;
-
-        let body = '<tbody>';
-        for (const r of rows) {
-            const v = r.variance || 0;
-            const chip = r.department_code
-                ? `<span class="dept-chip">${r.department_code}</span> ` : '';
-            body += `<tr>
-                <td>${chip}${highlight(r.department_name || '', '')}</td>
-                <td class="amount-cell"><span class="figure-chip">${fmtHtml(r.final_budget)}</span></td>
-                <td class="amount-cell"><span class="figure-chip">${fmtHtml(r.actual)}</span></td>
-                <td class="amount-cell ${varClass(v)}"><span class="figure-chip">${fmtHtml(Math.abs(v))}</span>${v ? `<span class="var-word">${varWord(v)}${r.pct_variance != null ? ` ${Math.abs(r.pct_variance).toFixed(0)}%` : ''}</span>` : ''}</td>
-            </tr>`;
-        }
-        body += '</tbody>';
-
-        // Totals row
-        const tv = m.total_variance || 0;
-        const totals = `<tbody class="totals-block"><tr class="totals-row">
-            <td>Total <span class="totals-meta">${rows.length} departments</span></td>
-            <td class="amount-cell"><span class="figure-chip">${fmtHtml(m.total_final_budget)}</span></td>
-            <td class="amount-cell"><span class="figure-chip">${fmtHtml(m.total_actual)}</span></td>
-            <td class="amount-cell ${varClass(tv)}"><span class="figure-chip">${fmtHtml(Math.abs(tv))}</span><span class="var-word">${varWord(tv)}</span></td>
-        </tr></tbody>`;
-
-        const el = document.getElementById('actuals-results');
-        if (el) el.innerHTML = `
-            <table class="data-table actuals-table">
-                <thead><tr>
-                    <th class="sortable" data-sort="dept">Department${arrow('dept')}</th>
-                    <th class="sortable amount-cell" data-sort="final">Final Budget${arrow('final')}</th>
-                    <th class="sortable amount-cell" data-sort="actual">Actually Spent${arrow('actual')}</th>
-                    <th class="sortable amount-cell" data-sort="variance">Variance${arrow('variance')}</th>
-                </tr></thead>
-                ${body}
-                ${totals}
-            </table>`;
-    };
-
-    render();
-
-    const resultsEl = document.getElementById('actuals-results');
-    resultsEl?.addEventListener('click', (e) => {
-        const th = e.target.closest('th.sortable');
-        if (!th) return;
-        const col = th.getAttribute('data-sort');
-        if (sortCol === col) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
-        else { sortCol = col; sortDir = col === 'dept' ? 'asc' : 'desc'; }
-        render();
+    const table = document.getElementById('actuals-table');
+    if (!table) return;
+    const m = actualsData.metadata, sort = { col: 'actual', dir: 'desc' };
+    // What was left over, or overspent, against the final budget
+    const row = (name, code, final, actual, variance, pct) => ({
+        name, code, final, actual, total: variance, amount: fmtAmount(Math.abs(variance)),
+        note: variance ? `<span class="change-pct ${variance > 0 ? 'positive' : 'negative'}">${variance > 0 ? 'under' : 'over'}${
+            pct == null ? '' : ` ${Math.abs(pct).toFixed(0)}%`}</span>` : '',
     });
+    const rows = actualsData.departments.map(d =>
+        row(escapeHtml(placeName(d.department_name)), d.department_code, d.final_budget, d.actual, d.variance || 0, d.pct_variance));
+    const foot = row(`Total <span class="totals-meta">${rows.length} departments</span>`, '', m.total_final_budget, m.total_actual, m.total_variance || 0);
+    const draw = () => {
+        table.innerHTML = moneyTable(sortRows(rows, sort), {
+            first: 'Department', cols: [moneyCol('final', 'Final Budget'), moneyCol('actual', 'Actually Spent')], last: 'Variance', sort, foot,
+        });
+    };
+    onSortHead(table, sort, draw);
+    draw();
 };
 
 // ---------------------------------------------------------------------------
@@ -268,10 +217,11 @@ window.loadSchoolFoodService = async function () {
 };
 
 window.schoolFoodServicePage = async function () {
+    const back = '<a href="#/department/edn" class="back-button">← Back to Department of Education</a>';
     if (!schoolFoodServiceData || !schoolFoodServiceData.rows) {
         return `
-            <section class="compare-page">
-                <a href="#/department/edn" class="back-button">← Back to Department of Education</a>
+            <section class="food-page">
+                <div class="page-top">${back}</div>
                 <h2>School Food Service</h2>
                 <div class="empty-state">
                     <p>No School Food Service data available yet.</p>
@@ -281,184 +231,87 @@ window.schoolFoodServicePage = async function () {
     }
     const m = schoolFoodServiceData.metadata;
     return `
-        <section class="compare-page sfs-page">
-            <a href="#/department/edn" class="back-button">← Back to Department of Education</a>
-            <div class="department-header">
-                <h2>School Food Service — Revenues vs. Expenditures</h2>
-                <p class="dept-desc">Hawaiʻi Department of Education school meal programs.</p>
-                <div class="sfs-source-card">
-                    <span class="sfs-source-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                    </span>
-                    <div class="sfs-source-body">
-                        <span class="sfs-source-label">Data Source</span>
-                        <a class="sfs-source-name" href="https://hawaiipublicschools.org/data-reports/fiscal/" target="_blank" rel="noopener">
-                            HIDOE School Food Services
-                            <svg class="sfs-source-ext" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                        </a>
-                        <div class="sfs-source-badges">
-                            <span class="sfs-badge">${_escHtml(m.fy_range)}</span>
-                            <span class="sfs-badge">Cash basis</span>
-                            <span class="sfs-badge">As of June 30, 2025</span>
-                        </div>
-                    </div>
-                </div>
+        <section class="food-page">
+            <div class="page-top">
+                ${back}
+                ${textSwitch('sfs-fund', 'Fund', [['All', 'All Funds'], ['General', 'General'], ['Federal', 'Federal'], ['Special', 'Special']])}
             </div>
+            <h2>School Food Service — Revenues vs. Expenditures</h2>
+            <p class="dept-desc">Hawaiʻi Department of Education school meal programs.</p>
+            <p class="page-note">Data Source: <a href="https://hawaiipublicschools.org/data-reports/fiscal/" target="_blank" rel="noopener">HIDOE School Food Services</a>
+                · ${escapeHtml(m.fy_range)} · Cash basis · As of June 30, 2025</p>
             <div class="summary-cards-grid" id="sfs-cards"></div>
-            <div class="seg-ctrl sfs-fund-ctrl" id="sfs-fund-ctrl">
-                <button class="active" data-fund="All">All Funds</button>
-                <button data-fund="General">General</button>
-                <button data-fund="Federal">Federal</button>
-                <button data-fund="Special">Special</button>
-            </div>
-            <div class="dept-history-chart-wrap"><canvas id="sfs-chart"></canvas></div>
+            <div class="chart-box"><canvas id="sfs-chart" role="img" aria-label="Revenues and expenditures by fiscal year; the table below has the amounts"></canvas></div>
             <div id="sfs-results"></div>
         </section>`;
 };
 
 window.initSchoolFoodServicePage = function () {
     if (!schoolFoodServiceData || !schoolFoodServiceData.rows) return;
-    const m = schoolFoodServiceData.metadata;
-    const years = schoolFoodServiceData.years;
-    let fund = 'All';
+    const { metadata: m, years, rows, cash_rollforward: cash = {} } = schoolFoodServiceData;
     let chart = null;
 
-    const row = (fy, fnd) => schoolFoodServiceData.rows.find(r => r.fy === fy && r.fund === fnd);
-    const subLine = (cell) => {
-        if (cell.payroll == null && cell.other == null) return '';
-        const p = cell.payroll || 0, o = cell.other || 0;
-        return `<span class="sfs-breakdown">
-            <span class="sfs-mini-badge"><span class="sfs-mini-label">Payroll</span><span class="sfs-mini-val">${fmt(p)}</span></span>
-            <span class="sfs-mini-badge"><span class="sfs-mini-label">Other</span><span class="sfs-mini-val">${fmt(o)}</span></span>
-        </span>`;
-    };
+    const minus = (n) => n < 0 ? `<span class="negative">${fmtAmount(n)}</span>` : fmtAmount(n);
+    // Payroll and other costs under a total, where the year has the split
+    const split = (c) => c.payroll == null && c.other == null ? ''
+        : `Payroll ${fmtAmount(c.payroll || 0)} · Other ${fmtAmount(c.other || 0)}`;
+    const splitCol = (key, label) => ({
+        label, cls: 'amount-cell part-cell',
+        show: (r) => fmtAmount(r[key].total || 0) + (split(r[key]) && `<span class="change-pct">${split(r[key])}</span>`),
+        line: (r) => `${label} ${fmtAmount(r[key].total || 0)}${split(r[key]) && ` (${split(r[key])})`}`,
+    });
 
-    const renderCards = () => {
-        const r = row(2025, fund);
-        const net = r.net.total || 0;
-        const netCls = net >= 0 ? 'positive' : 'negative';
-        const netLbl = net >= 0 ? 'surplus' : 'deficit';
-        document.getElementById('sfs-cards').innerHTML = `
-            <div class="summary-card"><div class="amount">${fmtHtmlCard(r.revenue.total)}</div><div class="label">Revenues</div><div class="label-sub">FY2025 · ${fund}</div></div>
-            <div class="summary-card"><div class="amount">${fmtHtmlCard(r.expenditure.total)}</div><div class="label">Expenditures</div><div class="label-sub">FY2025 · ${fund}</div></div>
-            <div class="summary-card sfs-net-card ${netCls}"><div class="amount">${fmtHtmlCard(net)}</div><div class="label">Net ${netLbl}</div><div class="label-sub">FY2025</div></div>`;
-    };
+    const draw = (fund) => {
+        const series = years.map(y => rows.find(r => r.fy === y && r.fund === fund));
 
-    const renderChart = () => {
+        const now = series[years.indexOf(2025)], net = now.net.total || 0;
+        document.getElementById('sfs-cards').innerHTML = figure('Revenues', fmtAmount(now.revenue.total || 0), `FY2025 · ${fund}`)
+            + figure('Expenditures', fmtAmount(now.expenditure.total || 0), `FY2025 · ${fund}`)
+            + figure(net >= 0 ? 'Net surplus' : 'Net deficit', minus(net), 'FY2025');
+
         const canvas = document.getElementById('sfs-chart');
-        if (!canvas) return;
-        if (chart) chart.destroy();
-        const labels = years.map(y => `FY${y}`);
-        const rev = years.map(y => row(y, fund).revenue.total || 0);
-        const exp = years.map(y => row(y, fund).expenditure.total || 0);
-        chart = new Chart(canvas.getContext('2d'), {
+        chart?.destroy();
+        if (typeof Chart !== 'undefined') chart = new Chart(canvas.getContext('2d'), {
             type: 'bar',
-            data: { labels, datasets: [
-                { label: 'Revenues', data: rev, backgroundColor: '#5a7b68', borderWidth: 0 },
-                { label: 'Expenditures', data: exp, backgroundColor: '#b07560', borderWidth: 0 },
-            ]},
+            data: { labels: years.map(y => `FY${y}`), datasets: [
+                { label: 'Revenues', data: series.map(r => r.revenue.total || 0), backgroundColor: CHART_COLORS.operating },
+                { label: 'Expenditures', data: series.map(r => r.expenditure.total || 0), backgroundColor: CHART_COLORS.ink },
+            ].map(d => ({ ...d, maxBarThickness: 64, categoryPercentage: 0.66, barPercentage: 0.96 })) },
             options: {
                 maintainAspectRatio: false, responsive: true,
                 interaction: { mode: 'index', intersect: false },
                 plugins: {
-                    legend: { display: true, position: 'top' },
-                    tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmt(ctx.parsed.y)}` } },
+                    tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtAmount(ctx.parsed.y)}` } },
                     datalabels: { display: false },
                 },
                 scales: {
                     x: { grid: { display: false } },
-                    y: { beginAtZero: true, ticks: { callback: (v) => `$${(v / 1e6).toFixed(0)}M` } },
+                    y: { beginAtZero: true, border: { display: false }, ticks: { maxTicksLimit: 7, callback: (v) => v ? `$${(v / 1e6).toFixed(0)}M` : '$0' } },
                 },
             },
         });
+
+        // Cash carried from year to year: the Federal and Special funds only
+        const funds = (fund === 'All' ? ['Federal', 'Special'] : [fund]).filter(f => cash[f]);
+        document.getElementById('sfs-results').innerHTML = moneyTable(series.map(r => ({
+            ...r, name: `FY${r.fy}`, amount: fmtAmount(r.net.total || 0),
+            note: (r.net.total || 0) >= 0 ? '<span class="change-pct positive">surplus</span>' : '<span class="change-pct negative">deficit</span>',
+        })), { first: 'Fiscal Year', cols: [splitCol('revenue', 'Revenues'), splitCol('expenditure', 'Expenditures')], last: 'Net' })
+        + (funds.length ? `
+            <section class="programs-section">
+                <h3>Cash Rollforward</h3>
+                <p class="page-note">Each year's net change carried forward into the year-end cash balance. <strong>Available cash</strong> is the FY2025 year-end balance net of encumbrances.</p>
+                <div class="cash-funds">${funds.map(f => `<div>
+                    <h4>${f} Fund</h4>
+                    <p>Available cash (FY2025) <strong>${minus(cash[f].available || 0)}</strong></p>
+                    ${moneyTable(cash[f].series.map(s => ({ name: `FY${s.fy}`, net: s.net, amount: minus(s.cash_end) })),
+                        { first: 'Year', cols: [moneyCol('net', 'Net change', fmtChange)], last: 'Year-end cash' })}
+                </div>`).join('')}</div>
+            </section>` : '')
+        + `<ul class="page-note">${(m.notes || []).map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ul>`;
     };
-
-    const renderTable = () => {
-        let body = '<tbody>';
-        for (const y of years) {
-            const r = row(y, fund);
-            const net = r.net.total || 0;
-            const netCls = net >= 0 ? 'variance-under' : 'variance-over';
-            body += `<tr>
-                <td><strong>FY${y}</strong></td>
-                <td class="amount-cell"><span class="figure-chip">${fmtHtml(r.revenue.total)}</span>${subLine(r.revenue)}</td>
-                <td class="amount-cell"><span class="figure-chip">${fmtHtml(r.expenditure.total)}</span>${subLine(r.expenditure)}</td>
-                <td class="amount-cell ${netCls}"><span class="figure-chip">${fmtHtml(net)}</span><span class="var-word">${net >= 0 ? 'surplus' : 'deficit'}</span></td>
-            </tr>`;
-        }
-        body += '</tbody>';
-
-        // Cash rollforward (Federal & Special) — only meaningful for those funds / All.
-        const cf = schoolFoodServiceData.cash_rollforward || {};
-        let cashHtml = '';
-        const cashFunds = fund === 'All' ? ['Federal', 'Special'] : (cf[fund] ? [fund] : []);
-        if (cashFunds.length) {
-            // Sign-prefixed formatter so negatives read "−$3.27 million"
-            // rather than the global fmt's "$-3.27 million".
-            const fmtSigned = (v) => (v < 0 ? '−' : '') + fmt(Math.abs(v));
-            const cards = cashFunds.map((cfn) => {
-                const data = cf[cfn];
-                const avail = data.available || 0;
-                const availCls = avail >= 0 ? 'positive' : 'negative';
-                const steps = data.series.map((s) => {
-                    const endCls = s.cash_end >= 0 ? 'positive' : 'negative';
-                    const netCls = s.net >= 0 ? 'positive' : 'negative';
-                    const netSign = s.net >= 0 ? '+' : '−';
-                    return `<div class="sfs-cf-step">
-                        <span class="sfs-cf-fy">FY${s.fy}</span>
-                        <span class="sfs-cf-net ${netCls}">${netSign}${fmt(Math.abs(s.net))}</span>
-                        <span class="sfs-cf-end ${endCls}">${fmtSigned(s.cash_end)}</span>
-                    </div>`;
-                }).join('');
-                return `<div class="sfs-cf-card">
-                    <div class="sfs-cf-card-head">
-                        <span class="sfs-cf-fund">${cfn} Fund</span>
-                        <span class="sfs-cf-avail-block">
-                            <span class="sfs-cf-avail-label">Available cash (FY2025)</span>
-                            <span class="sfs-cf-avail-val ${availCls}">${fmtSigned(avail)}</span>
-                        </span>
-                    </div>
-                    <div class="sfs-cf-steps-head">
-                        <span class="sfs-cf-fy">Year</span>
-                        <span class="sfs-cf-net">Net change</span>
-                        <span class="sfs-cf-end">Year-end cash</span>
-                    </div>
-                    <div class="sfs-cf-steps">${steps}</div>
-                </div>`;
-            }).join('');
-            cashHtml = `
-                <div class="sfs-cash-block">
-                    <h3 class="sfs-cash-head">Cash Rollforward</h3>
-                    <p class="sfs-cash-intro">Each year's net change carried forward into the year-end cash balance. <strong>Available cash</strong> is the FY2025 year-end balance net of encumbrances.</p>
-                    <div class="sfs-cf-grid">${cards}</div>
-                </div>`;
-        }
-
-        document.getElementById('sfs-results').innerHTML = `
-            <table class="data-table sfs-table">
-                <thead><tr>
-                    <th>Fiscal Year</th>
-                    <th class="amount-cell">Revenues</th>
-                    <th class="amount-cell">Expenditures</th>
-                    <th class="amount-cell">Net</th>
-                </tr></thead>
-                ${body}
-            </table>
-            ${cashHtml}
-            <ul class="sfs-notes">${(m.notes || []).map(n => `<li>${_escHtml(n)}</li>`).join('')}</ul>`;
-    };
-
-    const renderAll = () => { renderCards(); renderChart(); renderTable(); };
-    renderAll();
-
-    document.getElementById('sfs-fund-ctrl')?.addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-fund]');
-        if (!btn) return;
-        fund = btn.getAttribute('data-fund');
-        document.querySelectorAll('#sfs-fund-ctrl button').forEach(b => b.classList.toggle('active', b === btn));
-        document.getElementById('sfs-fund-ctrl').setAttribute('data-active', fund);
-        renderAll();
-    });
+    initTextSwitch('sfs-fund', draw);
+    draw('All');
 };
 
 // ---------------------------------------------------------------------------
@@ -478,7 +331,7 @@ const fmt = (amount) => {
 const fmtHtml = (amount) => {
     if (amount == null) return '<span class="fmt-num">$0</span>';
     const abs = Math.abs(amount);
-    const sign = amount < 0 ? '-' : '';
+    const sign = amount < 0 ? '−' : '';
     if (abs >= 1e9) return `<span class="fmt-num">${sign}$${(abs / 1e9).toFixed(2)}</span><span class="fmt-unit">B</span>`;
     if (abs >= 1e6) return `<span class="fmt-num">${sign}$${(abs / 1e6).toFixed(2)}</span><span class="fmt-unit">M</span>`;
     if (abs >= 1e3) return `<span class="fmt-num">${sign}$${(abs / 1e3).toFixed(0)}</span><span class="fmt-unit">K</span>`;
@@ -494,72 +347,427 @@ const posChip = (v, temp) => {
     const t = (temp == null || temp === '' || Number.isNaN(Number(temp))) ? 0 : Math.round(Number(temp));
     const perm = total - t;
     const fmtN = (n) => n.toLocaleString();
-    const permPart = `<span class="pos-perm">${fmtN(perm)}<span class="pos-unit">perm</span></span>`;
-    const tempPart = t > 0 ? `<span class="pos-sep">·</span><span class="pos-temp">${fmtN(t)}<span class="pos-unit">temp</span></span>` : '';
+    const permPart = `<span class="pos-perm">${fmtN(perm)} <span class="pos-unit">perm</span></span>`;
+    const tempPart = t > 0 ? ` <span class="pos-sep">·</span> <span class="pos-temp">${fmtN(t)} <span class="pos-unit">temp</span></span>` : '';
     return `<span class="pos-sub">${permPart}${tempPart}</span>`;
-};
-// Summary-card form: 1 decimal place, short unit (B/M/K)
-const fmtHtmlCard = (amount) => {
-    if (amount == null) return '<span class="fmt-num">$0</span>';
-    const abs = Math.abs(amount);
-    const sign = amount < 0 ? '-' : '';
-    if (abs >= 1e9) return `<span class="fmt-num">${sign}$${(abs / 1e9).toFixed(1)}</span><span class="fmt-unit">B</span>`;
-    if (abs >= 1e6) return `<span class="fmt-num">${sign}$${(abs / 1e6).toFixed(1)}</span><span class="fmt-unit">M</span>`;
-    if (abs >= 1e3) return `<span class="fmt-num">${sign}$${(abs / 1e3).toFixed(0)}</span><span class="fmt-unit">K</span>`;
-    return `<span class="fmt-num">${sign}$${abs.toLocaleString()}</span>`;
 };
 // Full-word form — used in summary cards
 const fmtHtmlFull = (amount) => {
     if (amount == null) return '<span class="fmt-num">$0</span>';
     const abs = Math.abs(amount);
-    const sign = amount < 0 ? '-' : '';
+    const sign = amount < 0 ? '−' : '';
     if (abs >= 1e9) return `<span class="fmt-num">${sign}$${(abs / 1e9).toFixed(2)}</span><span class="fmt-unit"> billion</span>`;
     if (abs >= 1e6) return `<span class="fmt-num">${sign}$${(abs / 1e6).toFixed(2)}</span><span class="fmt-unit"> million</span>`;
     if (abs >= 1e3) return `<span class="fmt-num">${sign}$${(abs / 1e3).toFixed(0)}</span><span class="fmt-unit">K</span>`;
     return `<span class="fmt-num">${sign}$${abs.toLocaleString()}</span>`;
 };
 
-const fmtPct = (v) => v != null ? `${v > 0 ? '+' : ''}${v.toFixed(1)}%` : '—';
+const fmtPct = (v, digits = 1) => v != null ? `${v > 0 ? '+' : ''}${v.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}%`.replace('-', '−') : '—';
 
 // Highlight occurrences of `query` within `text` by wrapping each match in
-// <mark>. Used to make table rows self-evidently match the current search.
-// Escapes HTML in the input AND in any literal regex meta characters in the
-// query so we never inject user-controlled markup.
+// <mark>, so table rows show why they match the current search. Everything is
+// escaped, so neither the data nor the query can inject markup.
 const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Search ignores case, ʻokina, apostrophes and macrons: "hawaii", "Hawaiʻi" and
+// "HAWAII" are the same word. `query` is already in this form.
+const searchable = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f\u02bb‘’'`]/g, '').toLowerCase();
 const highlight = (text, query) => {
-    const safe = escapeHtml(text);
-    if (!query) return safe;
-    const esc = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return safe.replace(new RegExp(esc, 'gi'), m => `<mark>${m}</mark>`);
+    const raw = String(text ?? '');
+    if (!query) return escapeHtml(raw);
+    const vowels = { a: '[aā]', e: '[eē]', i: '[iī]', o: '[oō]', u: '[uū]' };
+    const re = new RegExp([...query].map(c => vowels[c] || c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join("[\u02bb‘’'`]?"), 'gi');
+    let html = '', at = 0;
+    for (const m of raw.matchAll(re)) {
+        html += `${escapeHtml(raw.slice(at, m.index))}<mark>${escapeHtml(m[0])}</mark>`;
+        at = m.index + m[0].length;
+    }
+    return html + escapeHtml(raw.slice(at));
 };
 
-// Tiny SVG sparkline showing the Gov → HD1 → SD1 trajectory for a single row.
-// `values` is an array of 2 or 3 numbers. Width 52px, height 18px.
-// Colour reflects the delta sign of last vs first value.
-const sparklineSvg = (values) => {
-    const pts = values.filter(v => v != null && !Number.isNaN(v));
-    if (pts.length < 2) return '';
-    // Skip sparkline when all values are identical (no change to show)
-    if (pts.every(v => v === pts[0])) return '';
-    const min = Math.min(...pts);
-    const max = Math.max(...pts);
-    const range = max - min;
-    const w = 52, h = 18, padX = 2, padY = 3;
-    const innerW = w - padX * 2;
-    const innerH = h - padY * 2;
-    const xStep = pts.length > 1 ? innerW / (pts.length - 1) : 0;
-    const y = (v) => range === 0 ? h / 2 : padY + innerH - ((v - min) / range) * innerH;
-    const coords = pts.map((v, i) => [padX + i * xStep, y(v)]);
-    const path = coords.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
-    const delta = pts[pts.length - 1] - pts[0];
-    const colour = delta > 0 ? '#2e7d32' : delta < 0 ? '#c62828' : '#889';
-    const dots = coords.map(p =>
-        `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.6" fill="${colour}"/>`).join('');
-    return `<svg class="row-sparkline" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">`
-         + `<path d="${path}" fill="none" stroke="${colour}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>`
-         + dots + `</svg>`;
+const groupBy = (rows, keyOf) => {
+    const groups = new Map();
+    for (const r of rows) {
+        const key = keyOf(r);
+        if (groups.has(key)) groups.get(key).push(r);
+        else groups.set(key, [r]);
+    }
+    return groups;
 };
+
+// "$23.15B"; with `digits` 0 the caption form, "$42M".
+const fmtAmount = (n, digits = 2) => {
+    const abs = Math.abs(n), sign = n < 0 ? '−' : '';
+    if (abs >= 1e9) return `${sign}$${(abs / 1e9).toFixed(2)}B`;
+    if (abs >= 1e6) return `${sign}$${(abs / 1e6).toFixed(digits)}M`;
+    if (abs >= 1e3) return `${sign}$${(abs / 1e3).toFixed(0)}K`;
+    return `${sign}$${Math.round(abs).toLocaleString()}`;
+};
+const fmtChange = (n, digits = 2) => (Math.round(n) > 0 ? '+' : '') + fmtAmount(Math.round(n), digits);
+const fmtCount = (n) => n.toLocaleString(undefined, { maximumFractionDigits: 0 });
+
+// Column header that sorts. Clicking a new column starts with the largest first
+// (names A to Z), and clicking again reverses it. HB1800's Change column starts
+// out ordered by size in either direction, which has no arrow.
+const firstDir = (col) => col === 'change' ? 'abs' : /^(pro|name)/.test(col) ? 'asc' : 'desc';
+const nextDir = (col, dir) => ({ abs: 'desc', desc: 'asc', asc: col === 'change' ? 'abs' : 'desc' })[dir];
+const sortHead = (attr, col, on, dir, label, { cls = '', below = '', after = '' } = {}) => {
+    const aria = !on ? '' : ` aria-sort="${dir === 'abs' ? 'other' : dir === 'asc' ? 'ascending' : 'descending'}"`;
+    const arrow = !on ? '<span class="sort-hint">▲</span>'
+        : dir === 'abs' ? '' : `<span class="sort-ind">${dir === 'asc' ? '▲' : '▼'}</span>`;
+    // On the free side of the label, so the label lines up with its column
+    const text = cls === 'amount-cell' ? arrow + label : label + arrow;
+    return `<th class="sortable ${cls}" ${attr}="${col}"${aria}><button type="button">${text}${below}</button>${after}</th>`;
+};
+
+// "‹ FY2026 ›": a menu of years between two arrows, beside the page's lead
+// sentence. `years` runs newest first.
+const yearStep = (id, label, path) => `<button type="button" class="year-step" id="${id}" aria-label="${label}">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="${path}"/></svg>
+    </button>`;
+const yearPicker = (id, years, selected = 2026) => `
+    <div class="year-picker" id="${id}-picker" role="group" aria-label="Choose fiscal year">
+        <span class="compare-scope-label">Fiscal year</span>
+        ${yearStep(`${id}-prev`, 'Previous year', 'M10 3 5 8l5 5')}
+        <span class="tool-select"><span class="year-now" aria-hidden="true"></span>
+            <select id="${id}-select" aria-label="Fiscal year">${years.map(y =>
+                `<option value="${y}"${y === selected ? ' selected' : ''}>FY${y}</option>`).join('')}</select>
+        </span>
+        ${yearStep(`${id}-next`, 'Next year', 'm6 3 5 5-5 5')}
+    </div>`;
+function initYearPicker(id, onPick) {
+    const picker = document.getElementById(`${id}-picker`);
+    if (!picker) return;
+    const [older, newer] = picker.querySelectorAll('.year-step'), select = picker.querySelector('select');
+    const sync = () => {
+        picker.querySelector('.year-now').textContent = select.selectedOptions[0].textContent;
+        older.disabled = select.selectedIndex === select.options.length - 1;
+        newer.disabled = select.selectedIndex === 0;
+    };
+    const step = (by) => () => {
+        select.selectedIndex += by;
+        select.dispatchEvent(new Event('change'));
+    };
+    older.addEventListener('click', step(1));
+    newer.addEventListener('click', step(-1));
+    select.addEventListener('change', () => { sync(); onPick(Number(select.value)); });
+    sync();
+}
+
+// A menu that reads as bold text with a small triangle. options: [[value, text]]
+const toolSelect = (id, label, options) => `<span class="tool-select"><span class="tool-now" aria-hidden="true">${escapeHtml(options[0][1])}</span>
+        <select id="${id}" aria-label="${label}">${options.map(([value, text]) =>
+            `<option value="${escapeHtml(value)}">${escapeHtml(text)}</option>`).join('')}</select>
+    </span>`;
+document.addEventListener('change', (e) => {
+    const now = e.target.closest('.tool-select')?.querySelector('.tool-now');
+    if (now) now.textContent = e.target.selectedOptions[0].textContent;
+});
+
+// "Nominal $ | Real (FY2026 $)": a few choices as words, with the chosen one
+// underlined. options: [[value, text]]
+const textSwitch = (id, label, options, chosen = options[0][0]) => `<div class="hist-toggle" id="${id}" role="group" aria-label="${label}">
+        ${options.map(([value, text]) => `<button type="button" class="hist-toggle-btn${value === chosen ? ' active' : ''}" data-value="${value}" aria-pressed="${value === chosen}">${text}</button>`).join('')}
+    </div>`;
+const setTextSwitch = (id, value) => document.querySelectorAll(`#${id} button`).forEach(b => {
+    b.classList.toggle('active', b.dataset.value === value);
+    b.setAttribute('aria-pressed', b.dataset.value === value);
+});
+function initTextSwitch(id, onPick) {
+    document.getElementById(id)?.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn || btn.classList.contains('active')) return;
+        setTextSwitch(id, btn.dataset.value);
+        onPick(btn.dataset.value);
+    });
+}
+
+// One figure in a row of them: a name, the number, and a small line under it
+const figure = (name, amount, sub = '', key = '') => `<div class="summary-card">
+        <div class="label">${key ? `<i class="${key}"></i>` : ''}${name}</div>
+        <div class="amount">${amount}</div>
+        ${sub ? `<div class="label-sub">${sub}</div>` : ''}
+    </div>`;
+
+// Columns for moneyTable: `show` fills the cell, `line` says the same thing in
+// the line a phone puts under the row's name
+const moneyCol = (key, label, show = fmtAmount) => ({
+    key, label, cls: 'amount-cell part-cell',
+    show: (r) => r[key] ? show(r[key]) : '—',
+    line: (r) => r[key] ? `${label} ${show(r[key])}` : '',
+});
+const textCol = (key, label) => ({ key, label, cls: 'text-cell', show: (r) => r[key], line: (r) => r[key] });
+// The parts of a budget, without the ones no row has
+const budgetCols = (rows) => [
+    moneyCol('op', 'Operating'), moneyCol('cap', 'Capital'), moneyCol('ot', 'One-Time'),
+    { ...moneyCol('pos', 'Positions', fmtCount), line: (r) => r.pos ? `${fmtCount(r.pos)} positions` : '' },
+].filter(c => rows.some(r => r[c.key]));
+
+// Rows with a name at the left and an amount at the right.
+// rows and foot: { name, code, total, amount, note, attrs, … }; `amount` replaces
+// the plain total, and `note` is a small line under it.
+const moneyTable = (rows, { first, cols, last, sort, foot }) => {
+    const head = (key, label, cls = '') => sort && key ? sortHead('data-sort-money', key, sort.col === key, sort.dir, label, { cls })
+        : `<th${cls ? ` class="${cls}"` : ''}>${label}</th>`;
+    const cells = (r) => `
+            <td><div class="row-name">${r.name}</div>
+                <div class="row-meta">${r.code ? `<span>${r.code}</span> ` : ''}${cols.map(c => c.line?.(r)).filter(Boolean).map(text =>
+                    `<span class="row-part">${text}</span>`).join(' ')}</div></td>
+            ${cols.map(c => `<td class="${c.cls}">${c.show(r)}</td>`).join('')}
+            <td class="amount-cell">${r.amount ?? fmtAmount(r.total)}${r.note || ''}</td>`;
+    return `<table class="data-table money-table${rows.some(r => r.note) ? ' has-notes' : ''}">
+        <thead><tr>
+            ${head('name', first)}
+            ${cols.map(c => head(c.key, c.label, c.cls.split(' ')[0])).join('')}
+            ${head('total', last, 'amount-cell')}
+        </tr></thead>
+        <tbody>${rows.map(r => `<tr${r.attrs || ''}>${cells(r)}</tr>`).join('')}</tbody>
+        ${foot ? `<tbody class="totals-block"><tr class="totals-row">${cells(foot)}</tr></tbody>` : ''}
+    </table>`;
+};
+// A bar whose full width is `max`. parts: [[class, amount]]
+const shareBar = (parts, max) => `<span class="share-bar">${parts.filter(([, v]) => v > 0).map(([cls, v]) =>
+    `<i class="${cls}" style="width:${(v / max * 100).toFixed(2)}%"></i>`).join('')}</span>`;
+const sharePct = (amount, total) => {
+    const pct = total ? amount / total * 100 : 0;
+    return pct > 0 && pct < 0.05 ? '&lt;0.1%' : `${pct.toFixed(1)}%`;
+};
+// The parts of a total, largest first, each with a bar in its fund's color.
+// parts: [{ name, fund, amount }]
+const barList = (parts, total) => {
+    const rows = parts.filter(p => p.amount > 0).sort((a, b) => b.amount - a.amount);
+    return `<table class="data-table bar-list"><tbody>${rows.map(p => `<tr data-fund-cat="${escapeHtml(p.fund)}">
+        <td>${escapeHtml(p.name)}${shareBar([['fund', p.amount]], rows[0].amount)}</td>
+        <td class="amount-cell">${fmtAmount(p.amount)}<span class="change-pct">${sharePct(p.amount, total)}</span></td>
+    </tr>`).join('')}</tbody></table>`;
+};
+
+// Puts rows in the order the heads ask for, and redraws when one is clicked
+const sortRows = (rows, { col, dir }) => [...rows].sort((a, b) =>
+    (dir === 'asc' ? 1 : -1) * (col === 'name' ? a.name.localeCompare(b.name) : (a[col] || 0) - (b[col] || 0)));
+function onSortHead(table, sort, draw) {
+    table.addEventListener('click', (e) => {
+        const col = e.target.closest('[data-sort-money]')?.dataset.sortMoney;
+        if (!col) return;
+        sort.dir = sort.col === col ? nextDir(col, sort.dir) : firstDir(col);
+        sort.col = col;
+        draw();
+        table.querySelector(`[data-sort-money="${col}"] button`).focus();
+    });
+}
+
+// ---------------------------------------------------------------------------
+// The budget in blocks: each row's area is its total, with capital as the
+// lighter base
+// ---------------------------------------------------------------------------
+
+// Squarified treemap (Bruls, Huizing and van Wijk): lays the rows out in strips,
+// largest first, keeping each block as near to square as it can.
+// Returns [[row, x, y, width, height], ...].
+function squarify(rows, width, height) {
+    const out = [], sum = (list) => list.reduce((s, r) => s + r.total, 0);
+    const place = (items, x, y, w, h) => {
+        if (!items.length) return;
+        const scale = w * h / sum(items), side = Math.min(w, h);
+        const depthOf = (strip) => sum(strip) * scale / side;
+        let strip = [], best = Infinity;
+        for (const r of items) {
+            const next = [...strip, r], depth = depthOf(next);
+            const worst = Math.max(...next.map(n => {
+                const length = n.total * scale / depth;
+                return Math.max(depth / length, length / depth);
+            }));
+            if (worst > best) break;
+            best = worst;
+            strip = next;
+        }
+        const depth = depthOf(strip);
+        let at = 0;
+        for (const r of strip) {
+            const length = r.total * scale / depth;
+            out.push(w >= h ? [r, x, y + at, depth, length] : [r, x + at, y, length, depth]);
+            at += length;
+        }
+        const rest = items.slice(strip.length);
+        if (w >= h) place(rest, x + depth, y, w - depth, h);
+        else place(rest, x, y + depth, w, h - depth);
+    };
+    place(rows.filter(r => r.total > 0).sort((a, b) => b.total - a.total), 0, 0, width, height);
+    return out;
+}
+
+// Draws (or redraws, sliding the blocks to their new places) `rows` in `box`.
+// Labels step down from name and amount to the code alone to nothing as blocks
+// get smaller; the table on the page has every row.
+// rows: [{ code, name, label, total, cap, href, tip }]; a small block shows
+// `label`, or the code if there is none
+function drawBlocks(box, rows, tall) {
+    const GAP = 3, width = box.clientWidth, phone = width < 600, height = phone ? 470 : tall;
+    const old = new Map([...box.children].map(el => [el.dataset.code, el]));
+    box.style.height = `${height}px`;
+    for (const [r, x, y, w, h] of squarify(rows, width, height)) {
+        let el = old.get(r.code);
+        old.delete(r.code);
+        if (!el) {
+            el = document.createElement(r.href ? 'a' : 'div');
+            el.className = 'block';
+            el.dataset.code = r.code;
+            el.innerHTML = '<span class="block-label"></span><i></i>';
+            if (r.href) el.href = r.href;
+            else el.setAttribute('role', 'img');
+            box.append(el);
+        }
+        // The gap comes out of the block, but a sliver keeps at least a pixel
+        const [label, cap] = el.children, wide = Math.max(1, w - GAP), inner = Math.max(1, h - GAP);
+        const capHeight = Math.round(inner * r.cap / r.total), opHeight = inner - capHeight;
+        Object.assign(el.style, { left: `${x + (w - wide) / 2}px`, top: `${y + (h - inner) / 2}px`, width: `${wide}px`, height: `${inner}px` });
+        cap.style.height = `${capHeight}px`;
+        cap.className = capHeight && capHeight < inner - 1 ? 'split' : '';
+        el.setAttribute('aria-label', r.tip.join(', '));
+        el.tip = r.tip;
+
+        // The largest label that fits the operating part; if none does, one in
+        // dark type on the capital part
+        const short = r.name.replace(/^(Department of (the )?|Office of the )/, '');
+        const tiny = r.label || r.code;
+        const big = w * h > (phone ? 9000 : 26000), middling = w > (phone ? 86 : 104) && h > (phone ? 50 : 56);
+        const sizes = [
+            big && ['large', [short, tiny], opHeight],
+            middling && ['medium', [short, tiny], opHeight],
+            w > 46 && h > 28 && opHeight >= capHeight && ['small', [tiny], opHeight],
+            (big || middling) && ['medium on-capital', [short, tiny], capHeight],
+            w > 46 && h > 28 && ['small', [tiny], opHeight],
+        ].filter(Boolean);
+        label.style.width = `${wide - 4}px`; // so no word runs right up to the edge
+        const fits = sizes.some(([size, names, room]) => names.some(name => {
+            label.className = `block-label ${size}`;
+            label.innerHTML = `<span>${escapeHtml(name)}</span>${size === 'small' ? '' : `<strong>${fmtAmount(r.total)}</strong>`}`;
+            label.style.top = size.endsWith('capital') ? `${opHeight}px` : '';
+            return label.scrollWidth <= label.clientWidth && label.offsetHeight <= room;
+        }));
+        if (!fits) label.innerHTML = '';
+    }
+    old.forEach(el => el.remove());
+}
+
+// Draws the blocks and keeps them fitted to the page; `rows` is called at every
+// redraw. A tooltip names each block, small ones included.
+function initBlocks(box, rows, tall = 436) {
+    let width = 0;
+    const draw = () => { width = box.clientWidth; drawBlocks(box, rows(), tall); };
+    draw();
+    document.fonts?.ready.then(draw);
+    new ResizeObserver(() => { if (box.clientWidth && box.clientWidth !== width) draw(); }).observe(box);
+
+    const tip = box.nextElementSibling, area = box.parentElement;
+    const show = (el, x, y) => {
+        tip.innerHTML = el.tip.map((line, i) => i ? `<span>${escapeHtml(line)}</span>` : `<strong>${escapeHtml(line)}</strong>`).join('');
+        tip.hidden = false;
+        const right = area.clientWidth - tip.offsetWidth, below = y + 18 + tip.offsetHeight < box.clientHeight + 60;
+        tip.style.left = `${Math.max(0, Math.min(x + 14, right))}px`;
+        tip.style.top = `${below ? y + 18 : y - tip.offsetHeight - 12}px`;
+    };
+    const hide = () => { tip.hidden = true; };
+    box.addEventListener('pointermove', (e) => {
+        const el = e.target.closest('.block'), at = area.getBoundingClientRect();
+        if (el && e.pointerType !== 'touch') show(el, e.clientX - at.left, e.clientY - at.top);
+        else hide();
+    });
+    box.addEventListener('pointerleave', hide);
+    box.addEventListener('focusin', (e) => {
+        if (e.target.matches('.block:focus-visible')) show(e.target, e.target.offsetLeft, e.target.offsetTop + e.target.offsetHeight - 10);
+    });
+    box.addEventListener('focusout', hide);
+    return draw;
+}
+
+// ---------------------------------------------------------------------------
+// Chart.js in the page's fonts and colors
+// ---------------------------------------------------------------------------
+const CHART_COLORS = { operating: '#52796F', capital: '#84A98C', ink: '#2F3E46', muted: 'rgba(47, 62, 70, 0.78)', rule: 'rgba(53, 79, 82, 0.14)' };
+if (typeof Chart !== 'undefined') {
+    const d = Chart.defaults;
+    Object.assign(d.font, { family: 'OkinaPoppins, Poppins, Arial, sans-serif', size: 13 });
+    d.color = CHART_COLORS.muted;
+    d.scale.grid.color = CHART_COLORS.rule;
+    d.scale.border.color = CHART_COLORS.rule;
+    d.scale.grid.tickLength = 6;
+    d.plugins.legend.align = 'start';
+    Object.assign(d.plugins.legend.labels, { color: CHART_COLORS.ink, boxWidth: 13, boxHeight: 13, useBorderRadius: true, borderRadius: 3, padding: 14, font: { size: 14.5 } });
+    Object.assign(d.plugins.tooltip, { backgroundColor: CHART_COLORS.ink, padding: 12, cornerRadius: 6, boxWidth: 11, boxHeight: 11, boxPadding: 6, caretSize: 0, titleFont: { size: 14 }, bodyFont: { size: 14 }, footerFont: { size: 14 } });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.animation = false;
+    // Text drawn before the fonts arrive would keep the fallback face
+    document.fonts?.ready.then(() => Object.values(Chart.instances).forEach(c => c.update('none')));
+}
+
+// The selected year, and the one under the pointer: a dot on the total, drawn
+// last because Chart.js would lay the bottom area over it
+const yearDots = {
+    id: 'yearDots',
+    afterDatasetsDraw(chart, _args, { marked }) {
+        const top = chart.getDatasetMeta(chart.data.datasets.length - 1).data, { ctx, chartArea } = chart;
+        const hovered = chart.getActiveElements()[0]?.index;
+        for (const i of new Set([marked, hovered])) {
+            if (!top[i]) continue;
+            const { x, y } = top[i];
+            ctx.save();
+            if (i === hovered) {
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+                ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, chartArea.bottom); ctx.stroke();
+            }
+            ctx.beginPath(); ctx.arc(x, y, 6, 0, 2 * Math.PI);
+            ctx.fillStyle = CHART_COLORS.ink; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+            ctx.fill(); ctx.stroke();
+            ctx.restore();
+        }
+    },
+};
+
+// Areas stacked into a total, one point a year, with a white line between them.
+// layers: [{ label, data, color }], bottom first; `marked` is a year's position.
+function stackedYears(canvas, labels, layers, { money, axis, axisTitle, marked = -1, onPick }) {
+    return new Chart(canvas.getContext('2d'), {
+        type: 'line',
+        data: {
+            labels,
+            datasets: layers.map((l, i) => ({
+                label: l.label, data: l.data, tension: 0.25, fill: i ? '-1' : 'origin',
+                backgroundColor: l.color, borderColor: '#fff', borderWidth: 1.5, pointRadius: 0, pointHoverRadius: 0,
+            })),
+        },
+        plugins: [yearDots],
+        options: {
+            maintainAspectRatio: false,
+            responsive: true,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+                yearDots: { marked },
+                legend: { display: layers.length > 1, position: 'top' },
+                tooltip: {
+                    callbacks: {
+                        label: (ctx) => `${ctx.dataset.label}: ${money(ctx.parsed.y)}`,
+                        labelColor: (ctx) => ({ backgroundColor: ctx.dataset.backgroundColor, borderColor: ctx.dataset.backgroundColor, borderRadius: 2 }),
+                        footer: (items) => items.length < 2 ? '' : `Total: ${money(items.reduce((s, it) => s + (it.parsed.y || 0), 0))}`,
+                    },
+                },
+                datalabels: { display: false },
+            },
+            scales: {
+                y: {
+                    beginAtZero: true, stacked: true, border: { display: false },
+                    ticks: { callback: (v) => v ? axis(v) : '$0', maxTicksLimit: 7 },
+                    title: { display: !!axisTitle, text: axisTitle },
+                },
+                x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkipPadding: 10, callback(v) { return this.getLabelForValue(v).replace('FY20', 'FY'); } } },
+            },
+            onHover: onPick && ((e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : ''; }),
+            onClick: onPick && ((_e, els) => { if (els.length) onPick(els[0].index); }),
+        },
+    });
+}
+
+// The switch above a history chart
+const dollarSwitch = (baseFy) => textSwitch('dollar-switch', 'Display mode', [['nominal', 'Nominal $'], ['real', `Real (FY${baseFy} $)`]]);
 
 // Stacked horizontal bar showing top-N programs' share of a group total.
 // `segments` is an array of { label, value }. Renders up to 6 segments and
@@ -579,8 +787,8 @@ const stackedBarSvg = (segments, total) => {
     const restCount = sorted.length - 6;
     const parts = top.map(s => ({ label: s.label, value: Math.abs(s.value) }));
     if (restVal > 0) parts.push({ label: `+${restCount} more program${restCount === 1 ? '' : 's'}`, value: restVal });
-    // Muted sage-aligned palette
-    const palette = ['#5a7b68', '#7da48d', '#a5bfae', '#c8cfa8', '#c9a87b', '#a68c68', '#cdd3d8'];
+    // Largest first, dark to light; Ash for the rest
+    const palette = ['#2F3E46', '#405B5A', '#52796F', '#6B917D', '#84A98C', '#A9C3B3', '#CAD2C5'];
     const sumParts = parts.reduce((s, p) => s + p.value, 0) || 1;
 
     // Drawable width minus inter-segment gaps
@@ -651,11 +859,12 @@ const stackedBarSvg = (segments, total) => {
 // Title-case a program/department name while preserving parenthesized acronyms
 // like (HYCF), (DHS), and keeping short articles lowercase ("County of Kauai").
 const SMALL_WORDS = new Set(['of', 'and', 'the', 'for', 'to', 'in', 'on', 'at', 'a', 'an', 'or', 'by', 'with', 'from', 'vs']);
+const ACRONYMS = new Set(['DOE', 'UH', 'DHS', 'HHSC', 'KFH', 'LLC', 'LNR', 'CIP', 'EDN']);
 const prettyName = (name) => {
     if (!name) return '';
     return name.split(/(\s+|[-–—]|\s?&\s?)/).map((token, i, arr) => {
         if (!token.trim()) return token; // preserve whitespace/separators
-        if (/^\([A-Z]+\)$/.test(token)) return token; // preserve (AGS) style acronyms
+        if (/^\([A-Z]+\)\W*$/.test(token) || ACRONYMS.has(token)) return token; // (AGS), LLC
         if (/^[IVX]+$/i.test(token) && token.length <= 4) return token.toUpperCase(); // Roman numerals
         const lower = token.toLowerCase();
         // Keep articles lowercase unless they're the first token
@@ -664,6 +873,11 @@ const prettyName = (name) => {
         return lower.charAt(0).toUpperCase() + lower.slice(1);
     }).join('');
 };
+
+// Place names as Hawaiian spells them; the bill's data has none of the marks.
+const PLACES = { Hawaii: 'Hawaiʻi', Oahu: 'Oʻahu', Kauai: 'Kauaʻi', Molokai: 'Molokaʻi', Lanai: 'Lānaʻi', Kahoolawe: 'Kahoʻolawe', Manoa: 'Mānoa' };
+const placeName = (name) => String(name ?? '').replace(/\b(Hawaii|Oahu|Kauai|Molokai|Lanai|Kahoolawe|Manoa)\b/g, w => PLACES[w]);
+const displayName = (name) => placeName(prettyName(name));
 
 function sortDepartments(direction = 'desc') {
     if (!departmentsData?.length) return [];
@@ -707,61 +921,6 @@ function deptTotalsForFy(fy) {
     return out;
 }
 
-// State-wide totals row (operating/capital/total, both nominal and real)
-// for the given fiscal year, or null if the year is out of range.
-function stateTotalsForFy(fy) {
-    return (historicalTrendsData?.totals_by_fy || []).find(r => r.fy === fy) || null;
-}
-
-// Wider sparkline for the department cards / dropdown summary.
-// `points` is an array of { fy, value }. Renders a 12-year mini-trend with
-// a baseline, an end-marker, and a subtle gradient fill — sized for a
-// summary card (180×42). Returns '' if data is too sparse to be meaningful.
-function deptHistorySparkline(points, opts = {}) {
-    const pts = (points || []).filter(p => p && p.value != null && !Number.isNaN(p.value));
-    if (pts.length < 3) return '';
-    const W = opts.width  || 180;
-    const H = opts.height || 42;
-    const padX = 4, padY = 5;
-    const innerW = W - padX * 2;
-    const innerH = H - padY * 2;
-    const values = pts.map(p => p.value);
-    const min = Math.min(...values);
-    const max = Math.max(...values);
-    const range = max - min || 1;
-    const xStep = innerW / (pts.length - 1);
-    const y = (v) => padY + innerH - ((v - min) / range) * innerH;
-    const coords = pts.map((p, i) => [padX + i * xStep, y(p.value)]);
-    const path = coords
-        .map((c, i) => `${i === 0 ? 'M' : 'L'}${c[0].toFixed(1)} ${c[1].toFixed(1)}`)
-        .join(' ');
-    // Area fill anchored at baseline
-    const area = `${path} L${coords[coords.length - 1][0].toFixed(1)} ${(H - padY).toFixed(1)} `
-               + `L${coords[0][0].toFixed(1)} ${(H - padY).toFixed(1)} Z`;
-    const delta = values[values.length - 1] - values[0];
-    // Sage-aligned palette consistent with the rest of the dashboard
-    const colour = delta > 0 ? '#5a7b68' : delta < 0 ? '#a06868' : '#6a7370';
-    const fill   = delta > 0 ? 'rgba(90,123,104,0.16)'
-                 : delta < 0 ? 'rgba(160,104,104,0.16)'
-                 :             'rgba(106,115,112,0.12)';
-    const last = coords[coords.length - 1];
-    const firstFy = pts[0].fy;
-    const lastFy  = pts[pts.length - 1].fy;
-    return `
-        <svg class="dept-card-sparkline" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"
-             aria-label="Funding trend FY${firstFy}–FY${lastFy}" role="img">
-            <path d="${area}" fill="${fill}" stroke="none"/>
-            <path d="${path}" fill="none" stroke="${colour}" stroke-width="1.6"
-                  stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.4"
-                    fill="${colour}"/>
-        </svg>
-        <div class="dept-card-sparkline-legend">
-            <span>FY${String(firstFy).slice(-2)}</span>
-            <span>FY${String(lastFy).slice(-2)}</span>
-        </div>`;
-}
-
 // ---------------------------------------------------------------------------
 // Home Page
 // ---------------------------------------------------------------------------
@@ -771,135 +930,75 @@ window.homePage = async function () {
         return `<section class="home-page"><div class="loading"><div class="spinner"></div><p>Loading...</p></div></section>`;
     }
 
-    // ── Multi-year "By Department" page ──────────────────────────────────────
-    // Year dropdown over the enacted-budget history (FY2016–FY2027); FY2026–27
-    // carry the enacted supplemental (Act 175). Formerly gated behind ?dev.
-    // Year selector range — from historical_trends metadata when available,
-    // else fall back to FY2026 only.  "Current" detail year (operating /
-    // capital / positions / programs) is FY2026; older years show totals
-    // sourced from the historical series.
+    // Years come from the historical series, FY2016–FY2027; without it only
+    // FY2026 can be shown. FY2026–27 carry the enacted supplemental (Act 175).
     const meta   = historicalTrendsData?.metadata || null;
     const fyMin  = meta?.fy_range?.[0] ?? 2026;
     const fyMax  = meta?.fy_range?.[1] ?? 2026;
+    const years = [];
+    for (let y = fyMax; y >= fyMin; y--) years.push(y);
 
-    // FY options — newest first, one entry per year. FY2026–27 carry the
-    // enacted supplemental (Act 175) figures; earlier years are totals-only.
-    // Default = FY2026 (first year of the current biennium).
-    const yearOptions = [];
-    for (let y = fyMax; y >= fyMin; y--) {
-        yearOptions.push(`<option value="${y}"${y === 2026 ? ' selected' : ''}>FY${y}</option>`);
-    }
-
-    const html = `
+    return `
         <section class="home-page">
-            <div class="context-banner">
-                <strong>Enacted budgets by department.</strong> Pick a fiscal year below.
+            ${yearPicker('hb300-fy', years)}
+
+            <div class="summary-cards-grid" id="hb300-summary-cards"></div>
+            <div class="blocks-area">
+                <div class="blocks" id="budget-blocks"></div>
+                <div class="block-tip" hidden></div>
+            </div>
+            <p class="blocks-note" id="hb300-fy-help"></p>
+
+            <div class="chart-pair">
+                ${meta ? `
+                <section class="chart-section">
+                    <h3>State Appropriations · FY${fyMin}–FY${fyMax}</h3>
+                    <p>Operating + Capital combined across ${meta.acts.length} biennial appropriations acts.</p>
+                    <div class="chart-box">${dollarSwitch(meta.base_fy)}<canvas id="hb300-history-chart" role="img" aria-label="State operating and capital appropriations by fiscal year"></canvas></div>
+                </section>` : ''}
+                ${obligatedData ? `
+                <section class="chart-section">
+                    <h3>Obligated Costs · FY2018–FY2027</h3>
+                    <p>Non-negotiable general-fund “fixed” costs.</p>
+                    <div class="chart-box"><canvas id="obligated-chart" role="img" aria-label="Obligated general-fund costs by fiscal year"></canvas></div>
+                </section>` : ''}
+            </div>
+
+            <div class="controls-bar">
+                <div class="action-links">
+                    <a href="#/search" class="action-link">Search Programs</a>
+                    <a href="#/compare" class="action-link">FY Comparison</a>
+                </div>
+                <button class="action-link export-btn" id="export-depts">Export CSV</button>
+            </div>
+            <div id="dept-table"></div>
+
+            <p class="page-note">
+                <strong>Enacted budgets by department.</strong>
                 FY2016–FY2025 show department totals from each year's enacted appropriations act.
                 FY2026–27 reflect the enacted supplemental budget (Act 175, SLH 2026 — the same
                 figures the HB1800 tab tracks), with full program detail. For how HB1800 moved
                 from request to Act 175, see <a href="#/">HB1800 →</a>
-            </div>
-
-            <div class="year-picker-bar">
-                <span class="year-picker-label">Fiscal year</span>
-                <div class="year-picker" role="group" aria-label="Choose fiscal year">
-                    <button type="button" class="year-picker-step" id="hb300-fy-prev" aria-label="Previous year">
-                        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                            <path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                    <div class="year-picker-select-wrap">
-                        <select id="hb300-fy-select" class="year-picker-select">${yearOptions.join('')}</select>
-                        <svg class="year-picker-chev" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-                            <path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <button type="button" class="year-picker-step" id="hb300-fy-next" aria-label="Next year">
-                        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                            <path d="M6 3 L11 8 L6 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                </div>
-                <span class="year-picker-help" id="hb300-fy-help"></span>
-            </div>
-
-            <div class="summary-cards-grid" id="hb300-summary-cards"></div>
-
-            ${meta ? `
-            <div class="hb300-history-section">
-                <div class="hb300-history-head">
-                    <h3>State Appropriations · FY${fyMin}–FY${fyMax}</h3>
-                    <div class="hist-toggle" role="tablist" aria-label="Display mode">
-                        <button class="hist-toggle-btn active" data-mode="nominal" type="button">Nominal $</button>
-                        <button class="hist-toggle-btn" data-mode="real" type="button">Real (FY${meta.base_fy} $)</button>
-                    </div>
-                </div>
-                <p class="hb300-history-sub">Operating + Capital combined across ${meta.acts.length} biennial appropriations acts.</p>
-                <div class="hb300-history-chart-wrap"><canvas id="hb300-history-chart"></canvas></div>
-            </div>` : ''}
-
-            ${obligatedData ? `
-            <div class="hb300-history-section obligated-section">
-                <div class="hb300-history-head">
-                    <h3>Obligated Costs · FY2018–FY2027</h3>
-                </div>
-                <p class="hb300-history-sub">Non-negotiable general-fund “fixed” costs.</p>
-                <div class="hb300-history-chart-wrap"><canvas id="obligated-chart"></canvas></div>
-            </div>` : ''}
-
-            <div class="controls-bar">
-                <div class="sort-controls">
-                    <span>Sort: </span>
-                    <button class="sort-btn active" data-sort="desc">High→Low</button>
-                    <button class="sort-btn" data-sort="asc">Low→High</button>
-                </div>
-                <div class="action-links">
-                    <a href="#/search" class="action-link">🔍 Search Programs</a>
-                    <a href="#/compare" class="action-link">📊 FY Comparison</a>
-                    <button class="action-link export-btn" id="export-depts">⬇ Export CSV</button>
-                </div>
-            </div>
-
-            <div class="department-grid" id="dept-grid"></div>
+            </p>
         </section>`;
-
-    return html;
 };
 
 // ---------------------------------------------------------------------------
 // Department Detail Page (with program drill-down)
 // ---------------------------------------------------------------------------
 
-// Sage-aligned palette for the fund doughnut + legend (module scope so the
-// initial render and the per-year re-render use identical colors).
-const DEPT_FUND_PALETTE = [
-    '#5a7b68', '#a08e58', '#7d97a3', '#b07560', '#8b6c8e',
-    '#6f8d70', '#c2924a', '#5e7d96', '#a87575', '#8b8158',
-    '#789689', '#a39378', '#7e93a8', '#b58472', '#928298',
-];
-
-// Compute the swappable "detail" parts (program cards, fund legend, doughnut
-// data) for a department-detail object — the shape shared by departments.json
-// and the Act 175/250 datasets. Used for the initial render AND when the year
-// picker switches year, so the program/fund detail tracks the selection.
-window.buildDeptDetailParts = function (d) {
-    const programs = d.programs || [];
+// The parts of a department's page that follow the year picker: its programs, the
+// funds behind them, and a note on programs that belong to other departments.
+// `d` is a department from departments.json or an Act 175 dataset.
+function deptDetail(d) {
     const total = (d.operating_budget || 0) + (d.capital_budget || 0) + (d.one_time_appropriations || 0);
-
-    // Aggregate by program_id (combine sections/funds).
-    const byProg = {};
-    programs.forEach(p => {
-        if (!byProg[p.program_id]) {
-            byProg[p.program_id] = { id: p.program_id, name: p.program_name, total: 0, operating: 0, capital: 0, positions: null, funds: {} };
-        }
-        const bp = byProg[p.program_id];
-        bp.total += p.amount;
-        if (p.section === 'Operating') bp.operating += p.amount;
-        else if (p.section === 'Capital Improvement') bp.capital += p.amount;
-        if (p.positions) bp.positions = (bp.positions || 0) + p.positions;
-        bp.funds[p.fund_category] = (bp.funds[p.fund_category] || 0) + p.amount;
-    });
-    const progList = Object.values(byProg).sort((a, b) => b.total - a.total);
+    const programs = [...groupBy(d.programs || [], p => p.program_id)].map(([id, rows]) => {
+        const sum = (section) => rows.reduce((s, r) => s + (!section || r.section === section ? r.amount : 0), 0);
+        return {
+            id, name: rows[0].program_name, total: sum(), op: sum('Operating'), cap: sum('Capital Improvement'),
+            pos: rows.reduce((s, r) => s + (r.positions || 0), 0),
+        };
+    }).sort((a, b) => b.total - a.total);
 
     // The budget bill sometimes prints a DIFFERENT department as the one
     // spending a program's dollars than the department the program itself
@@ -907,65 +1006,24 @@ window.buildDeptDetailParts = function (d) {
     // of another department. departments.json groups programs by that
     // spending ("expending") agency, so a program here can carry a
     // program_id prefix that doesn't match this department's own code.
-    const foreignPrograms = progList.filter(p => p.id.slice(0, 3).toUpperCase() !== d.code);
-    const programsNoteHtml = foreignPrograms.length ? `
-        <p class="programs-note">Note: ${foreignPrograms.length === 1
-            ? `One program below (${foreignPrograms[0].id}) belongs`
-            : `${foreignPrograms.length} programs below (${foreignPrograms.map(p => p.id).join(', ')}) belong`}
+    const foreign = programs.filter(p => p.id.slice(0, 3).toUpperCase() !== d.code);
+    const note = foreign.length ? `Note: ${foreign.length === 1
+        ? `One program below (${foreign[0].id}) belongs`
+        : `${foreign.length} programs below (${foreign.map(p => p.id).join(', ')}) belong`}
         to another department, but the budget bill names ${d.code} as the agency spending its money —
         commonly capital construction one department builds on another's behalf. Amounts here reflect
-        the bill's own attribution, not the department the project ultimately serves.</p>` : '';
+        the bill's own attribution, not the department the project ultimately serves.` : '';
 
-    const fundEntries = Object.entries(d.fund_breakdown || {}).sort(([, a], [, b]) => b - a);
-    const fundLegendHtml = fundEntries.map(([fund, amt], i) => {
-        const pct = total ? (amt / total * 100) : 0;
-        const colour = DEPT_FUND_PALETTE[i % DEPT_FUND_PALETTE.length];
-        return `
-            <div class="fund-legend-row" data-fund-idx="${i}">
-                <span class="fund-legend-swatch" style="background:${colour}"></span>
-                <span class="fund-legend-name">${fund}</span>
-                <span class="fund-legend-amt">${fmt(amt)}</span>
-                <span class="fund-legend-pct">${pct.toFixed(1)}%</span>
-            </div>`;
-    }).join('');
-
-    // Program cards: id-chip, name, "share of dept" bar, op/cap/positions stats.
-    const programCardsHtml = progList.map(p => {
-        const sharePct = total ? (p.total / total * 100) : 0;
-        const opPct  = p.total ? (p.operating / p.total * 100) : 0;
-        const opWidth  = sharePct * (opPct / 100);
-        const capWidth = sharePct - opWidth;
-        const stats = [];
-        if (p.operating > 0) stats.push(`<span class="prog-stat"><span class="prog-stat-dot prog-stat-op"></span>Operating <strong>${fmt(p.operating)}</strong></span>`);
-        if (p.capital > 0)   stats.push(`<span class="prog-stat"><span class="prog-stat-dot prog-stat-cap"></span>Capital <strong>${fmt(p.capital)}</strong></span>`);
-        if (p.positions)     stats.push(`<span class="prog-stat"><span class="prog-stat-dot prog-stat-pos"></span><strong>${p.positions.toLocaleString(undefined,{maximumFractionDigits:0})}</strong> positions</span>`);
-        return `
-            <article class="program-card">
-                <div class="program-card-head">
-                    <span class="program-card-id">${p.id}</span>
-                    <span class="program-card-name">${prettyName(p.name)}</span>
-                    <span class="program-card-total">${fmt(p.total)}</span>
-                </div>
-                <div class="program-card-bar" title="${sharePct.toFixed(1)}% of department total">
-                    <div class="program-card-bar-track">
-                        <div class="program-card-bar-op"  style="width: ${opWidth.toFixed(2)}%"></div>
-                        <div class="program-card-bar-cap" style="width: ${capWidth.toFixed(2)}%"></div>
-                    </div>
-                    <span class="program-card-bar-label">${sharePct.toFixed(1)}% of dept</span>
-                </div>
-                <div class="program-card-stats">${stats.join('')}</div>
-            </article>`;
-    }).join('');
-
-    const fundData = {
-        labels: fundEntries.map(([f]) => f),
-        values: fundEntries.map(([, a]) => a),
-        colors: fundEntries.map((_, i) => DEPT_FUND_PALETTE[i % DEPT_FUND_PALETTE.length]),
-        total,
+    const funds = Object.entries(d.fund_breakdown || {}).map(([fund, amount]) => ({ name: fund, fund, amount }));
+    return {
+        total, programs, funds, note,
+        programTable: moneyTable(programs.map(p => ({
+            ...p, name: `<strong>${p.id}</strong> ${escapeHtml(displayName(p.name))}`,
+            extra: shareBar([['operating', p.op], ['capital', p.cap]], programs[0].total) + `<span class="share-note">${sharePct(p.total, total)} of dept</span>`,
+        })), { first: 'Program', last: 'Total', cols: [{ label: '', cls: 'extra-cell', show: (r) => r.extra }, ...budgetCols(programs)] }),
+        fundTable: barList(funds, total),
     };
-
-    return { total, progList, fundEntries, fundLegendHtml, programCardsHtml, programsNoteHtml, fundData };
-};
+}
 
 window.departmentDetailPage = async function (params) {
     const deptId = params?.id;
@@ -974,147 +1032,65 @@ window.departmentDetailPage = async function (params) {
     const dept = departmentsData.find(d => d.id === deptId);
     if (!dept) return window.notFoundPage();
 
-    // Default view = FY2026 enacted supplemental (Act 175). `dept` (from
-    // departmentsData) supplies the header metadata; the budget figures come
-    // from the Act 175 FY2026 dataset for this department.
-    const detailSrc = (byDeptDatasets['2026'] || []).find(d => d.code === dept.code) || dept;
-    const { total, progList, fundEntries, fundLegendHtml, programCardsHtml, programsNoteHtml, fundData } = window.buildDeptDetailParts(detailSrc);
-    // Stash fund data for initDepartmentDetailPage's doughnut chart.
-    window.__deptFundData = fundData;
-
-    // Historical context — pull this department's 12-yr series if available.
-    // The chart and year picker are dev-only; public page shows FY2026 only.
-    const histDept = (historicalTrendsData?.by_department || [])
-        .find(d => d.dept_code === dept.code);
-    const histSection = (histDept) ? `
-        <section class="dept-history-section">
-            <div class="dept-history-head">
-                <h3>Funding History · FY${histDept.series[0].fy}–FY${histDept.series[histDept.series.length-1].fy}</h3>
-                <div class="hist-toggle" role="tablist" aria-label="Display mode">
-                    <button class="hist-toggle-btn active" data-mode="nominal" type="button">Nominal $</button>
-                    <button class="hist-toggle-btn" data-mode="real" type="button">Real (FY${historicalTrendsData.metadata.base_fy} $)</button>
-                </div>
-            </div>
-            <p class="dept-history-sub">Combined operating + capital appropriations across each biennial budget act.</p>
-            <div class="dept-history-chart-wrap"><canvas id="dept-history-chart"></canvas></div>
-        </section>` : '';
-
-    // Year picker — same component as the home page, scoped to this dept's
-    // historical series.  When the user picks an earlier year we recompute
-    // the summary cards from historical_trends.json (the FY2026 detail
-    // sections below stay static — no dept-level program detail exists
-    // for older years).
-    const deptYearOptions = (histDept) ? (() => {
-        const opts = [];
-        const yrs = histDept.series.map(s => s.fy).sort((a, b) => b - a);
-        for (const y of yrs) {
-            opts.push(`<option value="${y}"${y === 2026 ? ' selected' : ''}>FY${y}</option>`);
-        }
-        return opts.join('');
-    })() : '';
-    const deptYearPicker = (histDept) ? `
-        <div class="year-picker-bar dept-year-bar">
-            <span class="year-picker-label">Fiscal year</span>
-            <div class="year-picker" role="group" aria-label="Choose fiscal year">
-                <button type="button" class="year-picker-step" id="dept-fy-prev" aria-label="Previous year">
-                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                        <path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </button>
-                <div class="year-picker-select-wrap">
-                    <select id="dept-fy-select" class="year-picker-select">${deptYearOptions}</select>
-                    <svg class="year-picker-chev" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-                        <path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </div>
-                <button type="button" class="year-picker-step" id="dept-fy-next" aria-label="Next year">
-                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                        <path d="M6 3 L11 8 L6 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </button>
-            </div>
-            <span class="year-picker-help" id="dept-fy-help"></span>
-        </div>` : '';
+    // The department's series runs FY2016–FY2027; without one there is no year
+    // to pick, and the page shows FY2026 alone.
+    const series = (historicalTrendsData?.by_department || []).find(d => d.dept_code === dept.code)?.series;
 
     return `
         <section class="department-detail">
-            <a href="#/enacted" class="back-button">← Back to By Department</a>
-            <div class="department-header">
-                <h2>${dept.name} (${dept.code})</h2>
-                ${dept.description ? `<p class="dept-desc">${dept.description}</p>` : ''}
+            <div class="page-top">
+                <a href="#/enacted" class="back-button">← Back to By Department</a>
+                ${series ? yearPicker('dept-fy', series.map(s => s.fy).sort((a, b) => b - a)) : ''}
             </div>
+            <h2>${placeName(dept.name)} (${dept.code})</h2>
+            ${dept.description ? `<p class="dept-desc">${dept.description}</p>` : ''}
 
             ${dept.code === 'EDN' ? `
-            <a href="#/school-food-service" class="sfs-link-card">
-                <span class="sfs-link-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="3" y1="21" x2="21" y2="21"/>
-                        <rect x="5" y="11" width="3.5" height="8"/>
-                        <rect x="10.25" y="6" width="3.5" height="13"/>
-                        <rect x="15.5" y="14" width="3.5" height="5"/>
-                    </svg>
-                </span>
-                <span class="sfs-link-text">
-                    <strong>School Food Service — Revenues vs. Expenditures</strong>
-                    <span class="sfs-link-sub">Cash-basis revenues, expenditures &amp; net by fund, FY2021–FY2025</span>
-                </span>
-                <span class="sfs-link-arrow">→</span>
-            </a>` : ''}
+            <p class="page-link"><a href="#/school-food-service">School Food Service — Revenues vs. Expenditures →</a>
+                Cash-basis revenues, expenditures &amp; net by fund, FY2021–FY2025</p>` : ''}
 
-            ${deptYearPicker}
+            <div class="summary-cards-grid" id="dept-summary-cards"></div>
+            <p class="blocks-note" id="dept-fy-help"></p>
 
-            <div class="summary-cards-grid" id="dept-summary-cards">
-                <div class="summary-card"><div class="amount">${fmtHtmlCard(total)}</div><div class="label">Total</div><div class="label-sub">${histDept ? 'FY2026 · Act 175' : 'FY2026'}</div></div>
-                <div class="summary-card"><div class="amount">${fmtHtmlCard(detailSrc.operating_budget)}</div><div class="label">Operating</div></div>
-                <div class="summary-card"><div class="amount">${fmtHtmlCard(detailSrc.capital_budget)}</div><div class="label">Capital</div></div>
-                ${detailSrc.positions ? `<div class="summary-card"><div class="amount">${detailSrc.positions.toLocaleString(undefined,{maximumFractionDigits:0})}</div><div class="label">Positions</div></div>` : ''}
+            <div class="chart-pair">
+                ${series ? `
+                <section class="chart-section">
+                    <h3>Funding History · FY${series[0].fy}–FY${series[series.length - 1].fy}</h3>
+                    <p>Combined operating + capital appropriations across each biennial budget act.</p>
+                    <div class="chart-box">${dollarSwitch(historicalTrendsData.metadata.base_fy)}<canvas id="dept-history-chart" role="img" aria-label="This department’s operating and capital appropriations by fiscal year"></canvas></div>
+                </section>` : ''}
+                <section class="chart-section">
+                    <h3>Fund Type Breakdown</h3>
+                    <p id="dept-fund-sub"></p>
+                    <div id="dept-funds"></div>
+                </section>
             </div>
 
-            ${histSection}
-
-            <section class="fund-breakdown-section">
-                <div class="fund-breakdown-head">
-                    <h3>Fund Type Breakdown</h3>
-                    <p class="fund-breakdown-sub" id="dept-fund-sub">Where ${dept.code}'s ${histDept ? 'FY2026 · Act 175' : 'FY2026'} budget comes from. ${fundEntries.length} fund type${fundEntries.length === 1 ? '' : 's'}.</p>
-                </div>
-                <div class="fund-breakdown-body">
-                    <div class="fund-doughnut-wrap">
-                        <canvas id="fund-doughnut-chart" width="240" height="240"></canvas>
-                        <div class="fund-doughnut-center">
-                            <span class="fund-doughnut-total" id="dept-fund-center-total">${fmt(total)}</span>
-                            <span class="fund-doughnut-total-lbl" id="dept-fund-center-label">Total · ${histDept ? 'FY2026 · Act 175' : 'FY2026'}</span>
-                        </div>
-                    </div>
-                    <div class="fund-legend-list" id="dept-fund-legend">${fundLegendHtml}</div>
-                </div>
-            </section>
-
             <section class="programs-section">
-                <div class="programs-head">
-                    <h3>Programs <span class="programs-count" id="dept-programs-count">${progList.length}</span></h3>
-                    <button class="action-link export-btn" id="export-programs">⬇ Export CSV</button>
+                <div class="controls-bar">
+                    <h3>Programs <span class="programs-count" id="dept-programs-count"></span></h3>
+                    <button class="action-link export-btn" id="export-programs">Export CSV</button>
                 </div>
-                <div class="programs-legend">
-                    <span class="prog-legend-item"><span class="prog-stat-dot prog-stat-op"></span>Operating</span>
-                    <span class="prog-legend-item"><span class="prog-stat-dot prog-stat-cap"></span>Capital</span>
-                    <span class="prog-legend-item"><span class="prog-stat-dot prog-stat-pos"></span>Positions</span>
-                </div>
-                <div id="dept-programs-note">${programsNoteHtml}</div>
-                <div class="programs-card-list" id="dept-programs-list">
-                    ${programCardsHtml}
-                </div>
+                <p class="page-note" id="dept-programs-note"></p>
+                <div id="dept-programs"></div>
             </section>
         </section>`;
 };
 
 window.initDepartmentDetailPage = async function () {
+    const deptId = window.location.hash.split('/').pop();
+    const dept = departmentsData.find(d => d.id === deptId);
+    if (!dept) return;
+    const series = (historicalTrendsData?.by_department || []).find(d => d.dept_code === dept.code)?.series || [];
+
+    // This department in the enacted supplemental (Act 175), which covers FY2026
+    // and FY2027. Earlier years have totals only, so program and fund detail
+    // stays at FY2026 for them.
+    const enacted = (fy) => (byDeptDatasets[String(fy)] || []).find(d => d.code === dept.code) || null;
+
     document.getElementById('export-programs')?.addEventListener('click', () => {
-        const deptId = window.location.hash.split('/').pop();
-        const dept = departmentsData.find(d => d.id === deptId);
-        if (!dept) return;
         // Export the FY2026 enacted supplemental (Act 175) program detail.
-        const src = (byDeptDatasets['2026'] || []).find(d => d.code === dept.code) || dept;
-        const rows = (src.programs || []).map(p => ({
+        const rows = ((enacted(2026) || dept).programs || []).map(p => ({
             program_id: p.program_id, program_name: p.program_name,
             section: p.section, fund_type: p.fund_type,
             fund_category: p.fund_category, amount: p.amount,
@@ -1123,364 +1099,114 @@ window.initDepartmentDetailPage = async function () {
         downloadCSV(rows, `${deptId}_programs_fy2026.csv`);
     });
 
-    // ---- Fund Type doughnut chart ---------------------------------------
-    // Rebuildable: the year picker can swap the program/fund detail to another year,
-    // so the doughnut + legend re-render from new fund data.
-    const fundCanvas = document.getElementById('fund-doughnut-chart');
-    const fmtFund = (v) => {
-        if (Math.abs(v) >= 1e9) return `$${(v / 1e9).toFixed(2)}B`;
-        if (Math.abs(v) >= 1e6) return `$${(v / 1e6).toFixed(1)}M`;
-        if (Math.abs(v) >= 1e3) return `$${(v / 1e3).toFixed(0)}K`;
-        return `$${v.toLocaleString()}`;
-    };
-    let fundChart = null;
-    // Legend-row → slice highlight; re-bound after each (re)render.
-    const bindFundLegendHover = () => {
-        document.querySelectorAll('#dept-fund-legend .fund-legend-row').forEach(row => {
-            row.addEventListener('mouseenter', () => {
-                if (!fundChart) return;
-                const idx = parseInt(row.dataset.fundIdx, 10);
-                fundChart.setActiveElements([{ datasetIndex: 0, index: idx }]);
-                fundChart.tooltip.setActiveElements([{ datasetIndex: 0, index: idx }],
-                    { x: fundCanvas.width / 2, y: fundCanvas.height / 2 });
-                fundChart.update();
-                document.querySelectorAll('.fund-legend-row.active').forEach(r => r.classList.remove('active'));
-                row.classList.add('active');
-            });
-            row.addEventListener('mouseleave', () => {
-                if (!fundChart) return;
-                fundChart.setActiveElements([]);
-                fundChart.tooltip.setActiveElements([], { x: 0, y: 0 });
-                fundChart.update();
-                row.classList.remove('active');
-            });
-        });
-    };
-    const renderFundChart = (fd) => {
-        if (!fundCanvas || typeof Chart === 'undefined' || !fd) return;
-        if (fundChart) fundChart.destroy();
-        fundChart = new Chart(fundCanvas.getContext('2d'), {
-            type: 'doughnut',
-            data: {
-                labels: fd.labels,
-                datasets: [{ data: fd.values, backgroundColor: fd.colors, borderColor: '#fff', borderWidth: 2, hoverOffset: 8 }],
-            },
-            options: {
-                cutout: '62%',
-                maintainAspectRatio: false,
-                responsive: true,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        callbacks: {
-                            label: (ctx) => {
-                                const pct = fd.total ? (ctx.parsed / fd.total * 100).toFixed(1) : 0;
-                                return `${ctx.label}: ${fmtFund(ctx.parsed)} (${pct}%)`;
-                            },
-                        },
-                    },
-                    datalabels: { display: false },
-                },
-                onHover: (evt, elements) => {
-                    document.querySelectorAll('.fund-legend-row.active').forEach(r => r.classList.remove('active'));
-                    if (elements?.length) {
-                        const idx = elements[0].index;
-                        document.querySelector(`.fund-legend-row[data-fund-idx="${idx}"]`)?.classList.add('active');
-                    }
-                },
-            },
-        });
-        bindFundLegendHover();
-    };
-    renderFundChart(window.__deptFundData);
+    const set = (id, text, prop = 'textContent') => { document.getElementById(id)[prop] = text; };
+    const render = (fy) => {
+        const now = enacted(fy), past = series.find(s => s.fy === fy);
+        const base = 'FY2026 · Act 175';
 
-    // ---- Historical chart + year picker --------------------------------
-    // Renders whenever this department has a historical series; bails cleanly
-    // (no chart, no picker) when the canvas or data is absent.
+        // Figures: the year picked
+        const row = now ? { total: deptDetail(now).total, op: now.operating_budget, cap: now.capital_budget, pos: now.positions }
+            : past ? { total: past.nominal, op: past.operating_nominal, cap: past.capital_nominal }
+            : { total: deptDetail(dept).total, op: dept.operating_budget, cap: dept.capital_budget, pos: dept.positions };
+        const share = (v) => row.total && v ? `${(v / row.total * 100).toFixed(0)}%` : '';
+        set('dept-summary-cards', figure('Total', fmtAmount(row.total || 0), now ? `FY${fy} · Act 175` : `FY${fy}`)
+            + figure('Operating', row.op ? fmtAmount(row.op) : '—', share(row.op), 'operating')
+            + figure('Capital', row.cap ? fmtAmount(row.cap) : '—', share(row.cap), 'capital')
+            + (row.pos ? figure('Positions', fmtCount(row.pos)) : ''), 'innerHTML');
+        set('dept-fy-help', now || !past ? ''
+            : `FY${fy} totals from the corresponding biennial appropriations act. Program and fund detail below reflect ${base}.`);
+
+        // Funds and programs
+        const detail = deptDetail(now || enacted(2026) || dept), n = detail.funds.length;
+        set('dept-fund-sub', `Where ${dept.code}'s ${now ? `FY${fy} · Act 175` : base} budget comes from. ${n} fund type${n === 1 ? '' : 's'}.`);
+        set('dept-funds', detail.fundTable, 'innerHTML');
+        set('dept-programs-count', detail.programs.length);
+        set('dept-programs-note', detail.note);
+        set('dept-programs', detail.programTable, 'innerHTML');
+    };
+
+    // ---- Funding history ---------------------------------------------------
     const canvas = document.getElementById('dept-history-chart');
-    if (!canvas || typeof Chart === 'undefined' || !historicalTrendsData) return;
-
-    const deptId = window.location.hash.split('/').pop();
-    const dept = departmentsData.find(d => d.id === deptId);
-    if (!dept) return;
-    const histDept = historicalTrendsData.by_department.find(d => d.dept_code === dept.code);
-    if (!histDept) return;
-
-    const baseFy = historicalTrendsData.metadata.base_fy;
-    const labels = histDept.series.map(s => `FY${s.fy}`);
-    const fmtBillions = (v) => Math.abs(v) >= 1e9
-        ? `$${(v / 1e9).toFixed(2)}B`
-        : `$${(v / 1e6).toFixed(0)}M`;
-    const fmtAxis = (v) => Math.abs(v) >= 1e9
-        ? `$${(v / 1e9).toFixed(1)}B`
-        : `$${(v / 1e6).toFixed(0)}M`;
-
-    let mode = 'nominal';
-    let chart = null;
-
+    let chart = null, dollars = 'nominal', selectedFy = 2026;
     const renderChart = () => {
-        if (chart) chart.destroy();
-        // Operating + capital filled areas, stacked.  Stack silhouette =
-        // total appropriation per FY for this department.
-        const opData  = histDept.series.map(s => mode === 'real'
-            ? s.operating_real  : s.operating_nominal);
-        const capData = histDept.series.map(s => mode === 'real'
-            ? s.capital_real    : s.capital_nominal);
-        const hasCapital = capData.some(v => v > 0);
-
-        const datasets = [
-            {
-                label: 'Operating',
-                data: opData,
-                borderColor: '#5a7b68',
-                backgroundColor: 'rgba(90, 123, 104, 0.55)',
-                tension: 0.25,
-                fill: 'origin',
-                borderWidth: 1.6,
-                pointRadius: 3, pointHoverRadius: 6,
-                pointBackgroundColor: '#5a7b68',
-            },
-        ];
-        if (hasCapital) {
-            datasets.push({
-                label: 'Capital',
-                data: capData,
-                borderColor: '#a08e58',
-                backgroundColor: 'rgba(160, 142, 88, 0.55)',
-                tension: 0.25,
-                fill: '-1',
-                borderWidth: 1.6,
-                pointRadius: 3, pointHoverRadius: 6,
-                pointBackgroundColor: '#a08e58',
-            });
-        }
-
-        chart = new Chart(canvas.getContext('2d'), {
-            type: 'line',
-            data: { labels, datasets },
-            options: {
-                maintainAspectRatio: false,
-                responsive: true,
-                interaction: { mode: 'index', intersect: false },
-                plugins: {
-                    legend: { display: hasCapital, position: 'top', labels: { boxWidth: 14 } },
-                    tooltip: {
-                        callbacks: {
-                            label: (ctx) => `${ctx.dataset.label}: ${fmtBillions(ctx.parsed.y)}`,
-                            footer: (items) => {
-                                if (items.length < 2) return '';
-                                const sum = items.reduce((s, it) => s + (it.parsed.y || 0), 0);
-                                return `Total: ${fmtBillions(sum)}`;
-                            },
-                        },
-                    },
-                    datalabels: { display: false },
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        stacked: true,
-                        ticks: { callback: fmtAxis },
-                        title: {
-                            display: true,
-                            text: mode === 'real' ? `Constant FY${baseFy} dollars` : 'Nominal dollars',
-                        },
-                    },
-                    x: { grid: { display: false } },
-                },
+        if (!canvas || typeof Chart === 'undefined') return;
+        chart?.destroy();
+        const layers = [{ label: 'Operating', data: series.map(s => s[`operating_${dollars}`]), color: CHART_COLORS.operating }];
+        const capital = series.map(s => s[`capital_${dollars}`]);
+        if (capital.some(v => v > 0)) layers.push({ label: 'Capital', data: capital, color: CHART_COLORS.capital });
+        const money = (billions, millions) => (v) => Math.abs(v) >= 1e9 ? `$${(v / 1e9).toFixed(billions)}B` : `$${(v / 1e6).toFixed(millions)}M`;
+        const largest = Math.max(...series.map(s => s[dollars]));
+        chart = stackedYears(canvas, series.map(s => `FY${s.fy}`), layers, {
+            money: money(2, 0), axis: money(1, largest < 1e7 ? 1 : 0), marked: series.findIndex(s => s.fy === selectedFy),
+            axisTitle: dollars === 'real' ? `Constant FY${historicalTrendsData.metadata.base_fy} dollars` : 'Nominal dollars',
+            onPick: (i) => {
+                const select = document.getElementById('dept-fy-select');
+                select.value = String(series[i].fy);
+                select.dispatchEvent(new Event('change'));
             },
         });
     };
-
-    document.querySelectorAll('.dept-history-section .hist-toggle-btn').forEach(btn => {
-        btn.addEventListener('click', function () {
-            const m = this.dataset.mode;
-            if (m === mode) return;
-            mode = m;
-            document.querySelectorAll('.dept-history-section .hist-toggle-btn').forEach(b =>
-                b.classList.toggle('active', b.dataset.mode === mode));
-            renderChart();
-        });
-    });
-
+    initTextSwitch('dollar-switch', (mode) => { dollars = mode; renderChart(); });
+    initYearPicker('dept-fy', (fy) => { selectedFy = fy; render(fy); renderChart(); });
+    render(selectedFy);
     renderChart();
-
-    // ---- Dept-page year picker -----------------------------------------
-    // Drives the summary cards.  FY2026 is the only year with the full
-    // operating/capital/positions detail (sourced from departments.json);
-    // earlier and projected years collapse to a Total card pulled from the
-    // historical series for this department.
-    const deptSel  = document.getElementById('dept-fy-select');
-    const deptPrev = document.getElementById('dept-fy-prev');
-    const deptNext = document.getElementById('dept-fy-next');
-    const deptHelp = document.getElementById('dept-fy-help');
-    const cardsWrap = document.getElementById('dept-summary-cards');
-    if (!deptSel || !cardsWrap) return;
-
-    // Locate this department inside a current-biennium (Act 175) dataset,
-    // keyed by fiscal year. baseDept = FY2026 Act 175 (the detail-section
-    // fallback for totals-only historical years).
-    const deptIn = (fy) => (byDeptDatasets[String(fy)] || []).find(d => d.code === dept.code) || null;
-    const baseDept = deptIn(2026) || dept;
-
-    const renderDeptCards = (fy) => {
-        const seriesEntry = histDept.series.find(s => s.fy === fy);
-        const detailDept = (fy === 2026 || fy === 2027) ? deptIn(fy) : null;
-        if (detailDept) {
-            const op  = detailDept.operating_budget || 0;
-            const cap = detailDept.capital_budget || 0;
-            const tot = op + cap + (detailDept.one_time_appropriations || 0);
-            const pos = detailDept.positions;
-            cardsWrap.innerHTML = `
-                <div class="summary-card"><div class="amount">${fmtHtmlCard(tot)}</div><div class="label">Total</div><div class="label-sub">FY${fy} · Act 175</div></div>
-                <div class="summary-card"><div class="amount">${fmtHtmlCard(op)}</div><div class="label">Operating</div></div>
-                <div class="summary-card"><div class="amount">${cap > 0 ? fmtHtmlCard(cap) : '<span class="fmt-num">—</span>'}</div><div class="label">Capital</div></div>
-                ${pos ? `<div class="summary-card"><div class="amount">${pos.toLocaleString(undefined,{maximumFractionDigits:0})}</div><div class="label">Positions</div></div>` : ''}`;
-            if (deptHelp) deptHelp.textContent = '';
-        } else if (seriesEntry) {
-            // Use historical op/cap split (added by the new aggregator)
-            const totalNom = seriesEntry.nominal;
-            const opNom = seriesEntry.operating_nominal;
-            const capNom = seriesEntry.capital_nominal;
-            cardsWrap.innerHTML = `
-                <div class="summary-card"><div class="amount">${fmtHtmlCard(totalNom)}</div><div class="label">Total</div><div class="label-sub">FY${fy}</div></div>
-                <div class="summary-card"><div class="amount">${fmtHtmlCard(opNom)}</div><div class="label">Operating</div></div>
-                <div class="summary-card"><div class="amount">${capNom > 0 ? fmtHtmlCard(capNom) : '<span class="fmt-num">—</span>'}</div><div class="label">Capital</div></div>`;
-            if (deptHelp) {
-                deptHelp.textContent = `FY${fy} totals from the corresponding biennial appropriations act. Program and fund detail below reflect FY2026 · Act 175.`;
-            }
-        } else {
-            cardsWrap.innerHTML = `
-                <div class="summary-card"><div class="amount">—</div><div class="label">Total</div><div class="label-sub">FY${fy}</div></div>`;
-            if (deptHelp) deptHelp.textContent = `No data for FY${fy}.`;
-        }
-    };
-
-    // Swap the program cards + fund breakdown to the selected year's data.
-    // FY2016–2025 have no per-year program detail, so they fall back to the
-    // FY2026 · Act 175 base (the summary card note explains this).
-    const updateDetailSections = (fy) => {
-        const dd = (fy === 2026 || fy === 2027) ? deptIn(fy) : null;
-        const detailDept = dd || baseDept;
-        const labelText = dd ? `FY${fy} · Act 175` : 'FY2026 · Act 175';
-        const parts = window.buildDeptDetailParts(detailDept);
-        const set = (id, html, prop = 'innerHTML') => { const el = document.getElementById(id); if (el) el[prop] = html; };
-        set('dept-fund-legend', parts.fundLegendHtml);
-        set('dept-programs-note', parts.programsNoteHtml);
-        set('dept-programs-list', parts.programCardsHtml);
-        set('dept-programs-count', String(parts.progList.length), 'textContent');
-        set('dept-fund-sub', `Where ${dept.code}'s ${labelText} budget comes from. ${parts.fundEntries.length} fund type${parts.fundEntries.length === 1 ? '' : 's'}.`, 'textContent');
-        set('dept-fund-center-total', fmt(parts.total), 'textContent');
-        set('dept-fund-center-label', `Total · ${labelText}`, 'textContent');
-        renderFundChart(parts.fundData);
-    };
-
-    const syncDeptStepperButtons = () => {
-        const idx = deptSel.selectedIndex;
-        const last = deptSel.options.length - 1;
-        if (deptPrev) deptPrev.disabled = idx <= 0;
-        if (deptNext) deptNext.disabled = idx >= last;
-    };
-
-    deptSel.addEventListener('change', () => {
-        const fy = parseInt(deptSel.value, 10);
-        if (!Number.isFinite(fy)) return;
-        renderDeptCards(fy);
-        updateDetailSections(fy);
-        syncDeptStepperButtons();
-    });
-    deptPrev?.addEventListener('click', () => {
-        if (deptSel.selectedIndex <= 0) return;
-        deptSel.selectedIndex -= 1;
-        deptSel.dispatchEvent(new Event('change'));
-    });
-    deptNext?.addEventListener('click', () => {
-        if (deptSel.selectedIndex >= deptSel.options.length - 1) return;
-        deptSel.selectedIndex += 1;
-        deptSel.dispatchEvent(new Event('change'));
-    });
-
-    syncDeptStepperButtons();
 };
 
 // ---------------------------------------------------------------------------
 // Search / Filter Page
 // ---------------------------------------------------------------------------
 
+// A program's line in the budget, as Search and the FY comparison list it
+const budgetLine = (r, q = '') => {
+    const id = r.program_id || '';
+    return {
+        ...r, name: highlight(displayName(r.program_name), q), section: escapeHtml(r.section),
+        code: `<a href="#/department/${id.slice(0, 3).toLowerCase()}">${highlight(id, q)}</a>`,
+        fund: r.fund_category ? `<span class="fund-chip" data-fund-cat="${escapeHtml(r.fund_category)}">${escapeHtml(r.fund_category)}</span>` : '',
+    };
+};
+
 window.searchPage = async function () {
     if (!programsData.length) await window.loadPrograms();
-
-    const fundTypes = [...new Set(programsData.map(p => p.fund_category))].filter(Boolean).sort();
-    const sections = [...new Set(programsData.map(p => p.section))].filter(Boolean).sort();
-    const deptCodes = [...new Set(programsData.map(p => p.program_id?.slice(0, 3)))].filter(Boolean).sort();
-
-    const fundOpts = fundTypes.map(f => `<option value="${f}">${f}</option>`).join('');
-    const secOpts = sections.map(s => `<option value="${s}">${s}</option>`).join('');
-    const deptOpts = deptCodes.map(d => `<option value="${d}">${d}</option>`).join('');
+    const options = (all, valueOf) => [['', all], ...[...new Set(programsData.map(valueOf))].filter(Boolean).sort().map(v => [v, v])];
 
     return `
         <section class="search-page">
-            <a href="#/" class="back-button">← Home</a>
-            <h2>Search & Filter Programs</h2>
-            <div class="filter-bar">
-                <input type="text" id="search-input" placeholder="Search by program name or ID..." class="search-input">
-                <select id="filter-fund" class="filter-select"><option value="">All Fund Types</option>${fundOpts}</select>
-                <select id="filter-section" class="filter-select"><option value="">All Sections</option>${secOpts}</select>
-                <select id="filter-dept" class="filter-select"><option value="">All Departments</option>${deptOpts}</select>
-                <button class="action-link export-btn" id="export-search">⬇ Export Results</button>
+            <div class="page-top"><a href="#/" class="back-button">← Home</a></div>
+            <h2>Search &amp; Filter Programs</h2>
+            <div class="tool-row">
+                <input type="text" id="search-input" class="search-inline" placeholder="Search by program name or ID..." aria-label="Search by program name or ID">
+                ${toolSelect('filter-fund', 'Fund type', options('All Fund Types', p => p.fund_category))}
+                ${toolSelect('filter-section', 'Section', options('All Sections', p => p.section))}
+                ${toolSelect('filter-dept', 'Department', options('All Departments', p => p.program_id?.slice(0, 3)))}
+                <button class="action-link export-btn" id="export-search">Export Results</button>
             </div>
-            <div class="search-summary" id="search-summary"></div>
-            <div class="search-results" id="search-results"></div>
+            <p class="tool-count" id="search-summary"></p>
+            <div id="search-results"></div>
         </section>`;
 };
 
 window.initSearchPage = async function () {
+    const value = (id) => document.getElementById(id).value;
+    let filtered = programsData;
     const render = () => {
-        const q = (document.getElementById('search-input')?.value || '').toLowerCase();
-        const fund = document.getElementById('filter-fund')?.value || '';
-        const sec = document.getElementById('filter-section')?.value || '';
-        const dept = document.getElementById('filter-dept')?.value || '';
+        const q = searchable(value('search-input').trim()), fund = value('filter-fund'), sec = value('filter-section'), dept = value('filter-dept');
+        filtered = programsData.filter(p =>
+            (!q || searchable(p.program_name).includes(q) || searchable(p.program_id).includes(q))
+            && (!fund || p.fund_category === fund) && (!sec || p.section === sec) && (!dept || p.program_id?.startsWith(dept)))
+            .sort((a, b) => (b.amount || 0) - (a.amount || 0));
 
-        let filtered = programsData;
-        if (q) filtered = filtered.filter(p =>
-            (p.program_name || '').toLowerCase().includes(q) ||
-            (p.program_id || '').toLowerCase().includes(q));
-        if (fund) filtered = filtered.filter(p => p.fund_category === fund);
-        if (sec) filtered = filtered.filter(p => p.section === sec);
-        if (dept) filtered = filtered.filter(p => p.program_id?.startsWith(dept));
-
-        const totalAmt = filtered.reduce((s, p) => s + (p.amount || 0), 0);
         document.getElementById('search-summary').innerHTML =
-            `<strong>${filtered.length}</strong> results — Total: <strong>${fmt(totalAmt)}</strong>`;
-
-        const top200 = filtered.sort((a, b) => (b.amount || 0) - (a.amount || 0)).slice(0, 200);
-        document.getElementById('search-results').innerHTML = `
-            <table class="data-table">
-                <thead><tr><th>ID</th><th>Program</th><th>Section</th><th>Fund</th><th>Amount</th><th>Positions</th></tr></thead>
-                <tbody>${top200.map(p => `
-                    <tr>
-                        <td><a href="#/department/${(p.program_id||'').slice(0,3).toLowerCase()}">${p.program_id}</a></td>
-                        <td>${p.program_name}</td>
-                        <td>${p.section}</td>
-                        <td>${p.fund_category}</td>
-                        <td class="amount-cell">${fmt(p.amount)}</td>
-                        <td class="amount-cell">${p.positions ? p.positions.toLocaleString(undefined,{maximumFractionDigits:0}) : '—'}</td>
-                    </tr>`).join('')}
-                </tbody>
-            </table>
-            ${filtered.length > 200 ? `<p class="muted">Showing top 200 of ${filtered.length} results</p>` : ''}`;
-
-        // Store for export
-        window._lastSearchResults = filtered;
+            `<strong>${filtered.length}</strong> results — Total: <strong>${fmtAmount(filtered.reduce((s, p) => s + (p.amount || 0), 0))}</strong>`;
+        document.getElementById('search-results').innerHTML = moneyTable(filtered.slice(0, 200).map(p => ({ ...budgetLine(p, q), amount: fmtAmount(p.amount || 0) })), {
+            first: 'Program', last: 'Amount',
+            cols: [textCol('section', 'Section'), textCol('fund', 'Fund'), { ...moneyCol('positions', 'Positions', fmtCount), line: (r) => r.positions ? `${fmtCount(r.positions)} positions` : '' }],
+        }) + (filtered.length > 200 ? `<p class="muted">Showing top 200 of ${filtered.length} results</p>` : '');
     };
+    ['search-input', 'filter-fund', 'filter-section', 'filter-dept'].forEach(id => document.getElementById(id).addEventListener('input', render));
 
-    ['search-input', 'filter-fund', 'filter-section', 'filter-dept'].forEach(id => {
-        document.getElementById(id)?.addEventListener('input', render);
-        document.getElementById(id)?.addEventListener('change', render);
-    });
-
-    document.getElementById('export-search')?.addEventListener('click', () => {
-        const rows = (window._lastSearchResults || programsData).map(p => ({
+    document.getElementById('export-search').addEventListener('click', () => {
+        const rows = filtered.map(p => ({
             program_id: p.program_id, program_name: p.program_name,
             section: p.section, fund_type: p.fund_type,
             fund_category: p.fund_category, amount: p.amount,
@@ -1500,77 +1226,50 @@ window.comparePage = async function () {
     if (!fyComparisonData.length) await window.loadFYComparison();
 
     return `
-        <section class="compare-page">
-            <a href="#/enacted" class="back-button">← Back to By Department</a>
+        <section class="fy-compare-page">
+            <div class="page-top"><a href="#/enacted" class="back-button">← Back to By Department</a></div>
             <h2>FY2026 vs FY2027 Comparison</h2>
-            <div class="filter-bar">
-                <select id="compare-filter" class="filter-select">
-                    <option value="all">All Changes</option>
-                    <option value="increases">Increases Only</option>
-                    <option value="decreases">Decreases Only</option>
-                    <option value="new">New in FY2027</option>
-                    <option value="removed">Removed in FY2027</option>
-                </select>
-                <select id="compare-section" class="filter-select">
-                    <option value="">All Sections</option>
-                    <option value="Operating">Operating</option>
-                    <option value="Capital Improvement">Capital Improvement</option>
-                </select>
-                <button class="action-link export-btn" id="export-compare">⬇ Export CSV</button>
+            <div class="tool-row">
+                ${toolSelect('compare-filter', 'Changes to show', [['all', 'All Changes'], ['increases', 'Increases Only'], ['decreases', 'Decreases Only'], ['new', 'New in FY2027'], ['removed', 'Removed in FY2027']])}
+                ${toolSelect('compare-section', 'Section', [['', 'All Sections'], ['Operating', 'Operating'], ['Capital Improvement', 'Capital Improvement']])}
+                <button class="action-link export-btn" id="export-compare">Export CSV</button>
             </div>
-            <div class="search-summary" id="compare-summary"></div>
+            <p class="tool-count" id="compare-summary"></p>
             <div id="compare-results"></div>
         </section>`;
 };
 
 window.initComparePage = async function () {
-    const render = () => {
-        const mode = document.getElementById('compare-filter')?.value || 'all';
-        const sec = document.getElementById('compare-section')?.value || '';
-
-        let data = [...fyComparisonData];
-        if (sec) data = data.filter(r => r.section === sec);
-
-        if (mode === 'increases') data = data.filter(r => r.delta > 0);
-        else if (mode === 'decreases') data = data.filter(r => r.delta < 0);
-        else if (mode === 'new') data = data.filter(r => (r.amount_fy2026 || 0) === 0 && (r.amount_fy2027 || 0) > 0);
-        else if (mode === 'removed') data = data.filter(r => (r.amount_fy2026 || 0) > 0 && (r.amount_fy2027 || 0) === 0);
-
-        data.sort((a, b) => (a.delta || 0) - (b.delta || 0));
-
-        const totalDelta = data.reduce((s, r) => s + (r.delta || 0), 0);
-        document.getElementById('compare-summary').innerHTML =
-            `<strong>${data.length}</strong> line items — Net change: <strong>${fmt(totalDelta)}</strong>`;
-
-        const top200 = data.slice(0, 200);
-        document.getElementById('compare-results').innerHTML = `
-            <table class="data-table">
-                <thead><tr><th>Program</th><th>Section</th><th>Fund</th><th>FY2026</th><th>FY2027</th><th>Change</th><th>%</th></tr></thead>
-                <tbody>${top200.map(r => {
-                    const delta = r.delta || 0;
-                    const cls = delta > 0 ? 'positive' : delta < 0 ? 'negative' : '';
-                    return `<tr>
-                        <td><a href="#/department/${(r.program_id||'').slice(0,3).toLowerCase()}">${r.program_id}</a> ${r.program_name || ''}</td>
-                        <td>${r.section || ''}</td>
-                        <td>${r.fund_category || ''}</td>
-                        <td class="amount-cell">${fmt(r.amount_fy2026)}</td>
-                        <td class="amount-cell">${fmt(r.amount_fy2027)}</td>
-                        <td class="amount-cell ${cls}">${fmt(delta)}</td>
-                        <td class="amount-cell ${cls}">${r.pct_change != null ? fmtPct(r.pct_change) : '—'}</td>
-                    </tr>`;
-                }).join('')}</tbody>
-            </table>
-            ${data.length > 200 ? `<p class="muted">Showing top 200 of ${data.length}</p>` : ''}`;
-
-        window._lastCompareResults = data;
+    let data = fyComparisonData;
+    const keep = {
+        all: () => true,
+        increases: (r) => r.delta > 0,
+        decreases: (r) => r.delta < 0,
+        new: (r) => !r.amount_fy2026 && r.amount_fy2027 > 0,
+        removed: (r) => r.amount_fy2026 > 0 && !r.amount_fy2027,
     };
+    const render = () => {
+        const sec = document.getElementById('compare-section').value;
+        data = fyComparisonData.filter(r => (!sec || r.section === sec) && keep[document.getElementById('compare-filter').value](r))
+            .sort((a, b) => (a.delta || 0) - (b.delta || 0));
 
-    ['compare-filter', 'compare-section'].forEach(id => {
-        document.getElementById(id)?.addEventListener('change', render);
-    });
+        document.getElementById('compare-summary').innerHTML =
+            `<strong>${data.length}</strong> line items — Net change: <strong>${fmtChange(data.reduce((s, r) => s + (r.delta || 0), 0))}</strong>`;
+        document.getElementById('compare-results').innerHTML = moneyTable(data.slice(0, 200).map(r => {
+            const delta = r.delta || 0, cls = delta > 0 ? 'positive' : delta < 0 ? 'negative' : '';
+            return {
+                ...budgetLine(r), amount: `<span class="${cls}">${fmtChange(delta)}</span>`,
+                note: `<span class="change-pct">${r.pct_change != null ? fmtPct(r.pct_change) : '—'}</span>`,
+            };
+        }), {
+            first: 'Program', last: 'Change',
+            cols: [textCol('section', 'Section'), textCol('fund', 'Fund'), moneyCol('amount_fy2026', 'FY2026'), moneyCol('amount_fy2027', 'FY2027')],
+        }) + (data.length > 200 ? `<p class="muted">Showing top 200 of ${data.length}</p>` : '');
+    };
+    ['compare-filter', 'compare-section'].forEach(id => document.getElementById(id).addEventListener('change', render));
 
-    document.getElementById('export-compare')?.addEventListener('click', () => {
-        const rows = (window._lastCompareResults || fyComparisonData).map(r => ({
+    document.getElementById('export-compare').addEventListener('click', () => {
+        const rows = data.map(r => ({
             program_id: r.program_id, program_name: r.program_name,
             section: r.section, fund_type: r.fund_type, fund_category: r.fund_category,
             amount_fy2026: r.amount_fy2026, amount_fy2027: r.amount_fy2027,
@@ -2021,20 +1720,17 @@ window.initHistoricalTrendsPage = async function () {
 window.aboutPage = async function () {
     return `
         <section class="about-page">
-            <div class="about-hero">
-                <h2>About This Tracker</h2>
-                <p class="about-lead">This dashboard tracks <strong>HB1800</strong>, Hawaiʻi's supplemental appropriations bill for the FY 2026–2027 biennium. It follows the bill from the Governor's request through the House Draft (HD1), Senate Draft (SD1), and Conference Draft (CD1) to show how proposed spending changed through the legislative process. On June 26, 2026 the Governor signed the bill into law as <strong>Act 175</strong> with no line-item vetoes, so the Enacted budget matches CD1.</p>
-                <p class="about-lead">The <strong>By Department</strong> tab shows enacted appropriations by department across fiscal years 2016–2027. A year picker steps through each year's enacted budget; FY2026–27 reflect the enacted supplemental (<strong>Act 175</strong>, SLH 2026 — the same figures the HB1800 tab tracks), with full program-level detail. It provides the multi-year context for what HB1800 changed.</p>
-                <p class="about-lead">The <strong>FY28–29</strong> tab shows the Governor's request for the next two fiscal years, released in December 2026, next to the enacted FY2027 budget. It is a proposal: the Legislature takes it up in the 2027 session.</p>
-                <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #ddd;">
-            </div>
+            <h2>About This Tracker</h2>
+            <p>This dashboard tracks <strong>HB1800</strong>, Hawaiʻi's supplemental appropriations bill for the FY 2026–2027 biennium. It follows the bill from the Governor's request through the House Draft (HD1), Senate Draft (SD1), and Conference Draft (CD1) to show how proposed spending changed through the legislative process. On June 26, 2026 the Governor signed the bill into law as <strong>Act 175</strong> with no line-item vetoes, so the Enacted budget matches CD1.</p>
+            <p>The <strong>By Department</strong> tab shows enacted appropriations by department across fiscal years 2016–2027. A year picker steps through each year's enacted budget; FY2026–27 reflect the enacted supplemental (<strong>Act 175</strong>, SLH 2026 — the same figures the HB1800 tab tracks), with full program-level detail. It provides the multi-year context for what HB1800 changed.</p>
+            <p>The <strong>FY28–29</strong> tab shows the Governor's request for the next two fiscal years, released in December 2026, next to the enacted FY2027 budget. It is a proposal: the Legislature takes it up in the 2027 session.</p>
 
-            <div class="about-section">
+            <section>
                 <h3>What are HD1, CD1, and Enacted?</h3>
                 <p><strong>HD1</strong> is the bill as amended by the House. <strong>SD1</strong> is the Senate's version. <strong>CD1</strong> is the Conference Committee's final version, passed by both chambers. <strong>Enacted</strong> is the bill as signed into law (Act 175, June 26, 2026) — the Governor signed CD1 without any line-item vetoes, so the enacted figures are identical to CD1. Comparing the stages reveals which programs gained or lost funding along the way.</p>
-            </div>
+            </section>
 
-            <div class="about-section">
+            <section>
                 <h3>Features</h3>
                 <ul>
                     <li>HD1 vs CD1 draft comparison with Operating/Capital breakdown</li>
@@ -2043,9 +1739,9 @@ window.aboutPage = async function () {
                     <li>Sortable columns and full-text search across programs</li>
                     <li>Export filtered data as CSV</li>
                 </ul>
-            </div>
+            </section>
 
-            <div class="about-section about-section-process">
+            <section>
                 <h3>Hawaiʻi's Budget Process</h3>
                 <p>Hawaiʻi's budget bill is a <strong><a href="https://lrb.hawaii.gov/par/overview-of-the-legislative-process/the-budget-process/" target="_blank" rel="noopener">biennial process</a></strong>: the governor prepares a two-year executive budget, the Legislature reviews and amends it, and then it must pass both chambers and be signed into law. In odd-numbered years the governor submits the main budget for the next two fiscal years, and in even-numbered years a supplemental budget can adjust the current biennium.</p>
 
@@ -2062,9 +1758,9 @@ window.aboutPage = async function () {
                 <p>After the Legislature passes the bill, it goes to the governor for approval. If the governor signs it, it becomes law; if the governor vetoes it, the Legislature may try to override or revise it under the state's constitutional process.</p>
 
                 <p class="about-summary"><strong>Departments request → the governor proposes → lawmakers revise → the governor signs or vetoes</strong></p>
-            </div>
+            </section>
 
-            <a href="#/" class="button primary">← Back to Home</a>
+            <a href="#/" class="back-button">← Back to Home</a>
         </section>`;
 };
 
@@ -2073,7 +1769,7 @@ window.notFoundPage = async function () {
         <section class="not-found-page">
             <h2>Page Not Found</h2>
             <p>The page you're looking for doesn't exist.</p>
-            <a href="#/" class="button primary">← Back to Home</a>
+            <a href="#/" class="back-button">← Back to Home</a>
         </section>`;
 };
 
@@ -2218,7 +1914,7 @@ function _buildPurposePopoverHtml(el) {
     const body = _structurePurposeText(raw);
     const header = `<div class="reason-pop-header purpose-pop-header">
         <strong>${_escHtml(programId)}</strong>
-        <span class="reason-pop-prog-name">${_escHtml(programName)}</span>
+        <span class="reason-pop-prog-name">${_escHtml(displayName(programName))}</span>
     </div>`;
     const truncNote = isTruncated
         ? `<p class="purpose-truncated">See official budget documents for full text.</p>` : '';
@@ -2402,7 +2098,7 @@ function _bulletizeReason(text) {
 function _fmtShort(amount) {
     if (amount == null) return '$0';
     const abs = Math.abs(amount);
-    const sign = amount < 0 ? '-' : '';
+    const sign = amount < 0 ? '−' : '';
     if (abs >= 1e9) return `${sign}$${(abs / 1e9).toFixed(2)}B`;
     if (abs >= 1e6) return `${sign}$${(abs / 1e6).toFixed(2)}M`;
     if (abs >= 1e3) return `${sign}$${(abs / 1e3).toFixed(0)}K`;
@@ -2473,7 +2169,7 @@ function _buildReasonPopoverHtml(cell) {
     const header = programId
         ? `<div class="reason-pop-header">
              <strong>${_escHtml(programId)}</strong>
-             <span class="reason-pop-prog-name">${_escHtml(programName)}</span>
+             <span class="reason-pop-prog-name">${_escHtml(displayName(programName))}</span>
            </div>` : '';
 
     const hdSection = buildSection('House', hd, hdAmt, 'house', hdDelta);
@@ -2499,7 +2195,7 @@ function _buildGovPopoverHtml(cell) {
     const header = programId
         ? `<div class="reason-pop-header">
              <strong>${_escHtml(programId)}</strong>
-             <span class="reason-pop-prog-name">${_escHtml(programName)}</span>
+             <span class="reason-pop-prog-name">${_escHtml(displayName(programName))}</span>
            </div>` : '';
     return `${header}<div class="reason-section reason-gov">
         <div class="reason-chamber-label">Governor's Request</div>
@@ -2522,7 +2218,7 @@ function _buildGovCutPopoverHtml(cell) {
     const header = programId
         ? `<div class="reason-pop-header">
              <strong>${_escHtml(programId)}</strong>
-             <span class="reason-pop-prog-name">${_escHtml(programName)}</span>
+             <span class="reason-pop-prog-name">${_escHtml(displayName(programName))}</span>
            </div>` : '';
     return `${header}<div class="reason-section reason-govcut">
         <div class="reason-chamber-label gov-cut-label">Crossed out in CD1</div>
@@ -2664,6 +2360,24 @@ function initReasonPopoverHandlers() {
 // Department Breakdown Hover Card
 // ---------------------------------------------------------------------------
 
+// Pieces of the breakdown card, shared by the program and project tables.
+// `kind` is the bar color a section goes with: add, cut, add-moved, cut-moved.
+const bdHeader = (code, name, desc = '') => `<div class="dept-bd-header">
+        <span class="dept-chip">${_escHtml(code)}</span><span>${_escHtml(name)}</span>
+    </div>${desc ? `<p class="dept-bd-desc">${_escHtml(desc)}</p>` : ''}`;
+const bdSection = (label, kind, total, rows) => `<div class="dept-bd-section">
+        <div class="dept-bd-section-head"><i class="${kind}"></i><span>${label}</span><span class="dept-bd-amt">${total}</span></div>
+        ${rows}
+    </div>`;
+const bdRow = (id, name, amount, { attrs = '', dest = '', badge = '' } = {}) => `<div class="dept-bd-row"${attrs}>
+        <span class="dept-bd-pid">${_escHtml(id)}</span>
+        <span class="dept-bd-name">${_escHtml(name)}${badge}${dest ? ` <span class="dept-bd-dest">${_escHtml(dest)}</span>` : ''}</span>
+        <span class="dept-bd-amt">${amount}</span>
+    </div>`;
+const bdNet = (amount, note = '') => `<div class="dept-bd-net">
+        <span>Net Change${note ? ` <span class="dept-bd-dest">${note}</span>` : ''}</span><span class="dept-bd-amt">${amount}</span>
+    </div>`;
+
 // Build the inner HTML for the dept-level change breakdown card.
 // Groups programs into Transfers / Increases / Reductions; skips unchanged.
 // Pre-computed at render time and stored in data-dept-bd="..." so the card
@@ -2721,110 +2435,38 @@ function buildDeptBreakdownHTML(deptCode, deptName, programs, splitProgramsMap) 
         return entries;
     };
 
-    // Single row: PID chip · name · amount (right-rail, tabular) · destination.
-    // Transfer rows pick up a directional class (`-xfer-out` / `-xfer-in`) so the
-    // CSS can paint a colored left edge — peripheral cue that mirrors the prose
-    // "to/from DEPT" label. Rows carry data-jump-* attributes so a click jumps
-    // to the matching row in the main table (handler in init...CardHandlers).
-    const renderRow = (p, cls, opts = {}) => {
+    // A click on a row jumps to the program in the main table (data-jump-*,
+    // handled in initDeptBreakdownCardHandlers).
+    const renderRow = (p, { hideDest } = {}) => {
         const splitMap = splitProgramsMap ? splitProgramsMap.get(p.program_id) : null;
         const dest = splitMap ? [...splitMap.keys()].filter(d => d !== deptCode) : [];
-        const isXfer = !!p.isTransfer;
-        const xferDir = isXfer ? (p.change < 0 ? 'out' : 'in') : '';
-        const destPrefix = xferDir === 'out' ? 'to' : xferDir === 'in' ? 'from' : '';
-        // Hide dest in grouped transfer sections — counterpart already shown in subgroup head.
-        const destStr = (!opts.hideDest && dest.length)
-            ? `${destPrefix ? destPrefix + ' ' : ''}${dest.join(', ')}`
-            : '';
-        const rawName = p.program_name || '';
-        const shortName = rawName.length > 40 ? rawName.slice(0, 38) + '…' : rawName;
-        const rowCls = xferDir      ? `dept-bd-row dept-bd-row-xfer-${xferDir}`
-                     : cls === 'positive' ? 'dept-bd-row dept-bd-row-pos'
-                     : cls === 'negative' ? 'dept-bd-row dept-bd-row-neg'
-                     : 'dept-bd-row';
-        return `<div class="${rowCls} dept-bd-row-clickable" role="button" tabindex="0"
-                     data-jump-dept="${_escAttr(deptCode)}"
-                     data-jump-prog="${_escAttr(p.program_id)}"
-                     aria-label="Jump to ${_escAttr(p.program_id)} in the table">
-            <span class="dept-bd-pid">${_escHtml(p.program_id)}</span>
-            <span class="dept-bd-name" title="${_escAttr(rawName)}">${_escHtml(shortName)}</span>
-            <span class="dept-bd-amt ${cls}">${fmt(p.change)}</span>
-            ${destStr ? `<span class="dept-bd-dest">${_escHtml(destStr)}</span>` : '<span></span>'}
-        </div>`;
+        const word = !p.isTransfer ? '' : p.change < 0 ? 'to ' : 'from ';
+        return bdRow(p.program_id, displayName(p.program_name), fmt(p.change), {
+            // Grouped transfer rows already have the department above them
+            dest: hideDest || !dest.length ? '' : word + dest.join(', '),
+            attrs: ` role="button" tabindex="0" data-jump-dept="${_escAttr(deptCode)}" data-jump-prog="${_escAttr(p.program_id)}" aria-label="Jump to ${_escAttr(p.program_id)} in the table"`,
+        });
     };
+    const sum = (bucket) => bucket.reduce((s, p) => s + (p.change || 0), 0);
+    const changes = (label, kind, bucket) => bucket.length
+        ? bdSection(label, kind, fmt(sum(bucket)), bucket.map(p => renderRow(p)).join('')) : '';
+    // Moved money is grouped by the department at the other end
+    const transfersBy = (label, kind, bucket, word) => bucket.length
+        ? bdSection(label, kind, fmtAbs(sum(bucket)), groupByCounterpart(bucket).map(([other, progs]) =>
+            `<div class="dept-bd-group"><span>${word} <strong>${_escHtml(other)}</strong></span>${
+                progs.length > 1 ? `<span>${fmtAbs(sum(progs))} · ${progs.length} programs</span>` : ''}</div>`
+            + progs.map(p => renderRow(p, { hideDest: true })).join('')).join('')) : '';
 
-    // Section: header (icon + label + subtotal) followed by rows. Used for
-    // Increases and Reductions — straight list, no counterpart grouping.
-    const ICONS = { up: '▲', down: '▼', xferOut: '↗', xferIn: '↙' };
-    const renderSection = (label, iconKey, bucket, cls) => {
-        if (!bucket.length) return '';
-        const subtotal = bucket.reduce((s, p) => s + (p.change || 0), 0);
-        return `<div class="dept-bd-section">
-            <div class="dept-bd-section-head">
-                <span class="dept-bd-section-icon dept-bd-icon-${iconKey}">${ICONS[iconKey]}</span>
-                <span class="dept-bd-section-label">${label}</span>
-                <span class="dept-bd-section-total ${cls}">${fmt(subtotal)}</span>
-            </div>
-            ${bucket.map(p => renderRow(p, cls)).join('')}
-        </div>`;
-    };
-
-    // Transfer section: section header + counterpart sub-groups + rows.
-    // `prefix` is the prose label ("to" / "from") shown on each subgroup head.
-    const renderTransferSection = (label, iconKey, bucket, prefix) => {
-        if (!bucket.length) return '';
-        const grossTotal = bucket.reduce((s, p) => s + Math.abs(p.change || 0), 0);
-        let html = `<div class="dept-bd-section dept-bd-section-xfer-${iconKey === 'xferOut' ? 'out' : 'in'}">
-            <div class="dept-bd-section-head">
-                <span class="dept-bd-section-icon dept-bd-icon-${iconKey}">${ICONS[iconKey]}</span>
-                <span class="dept-bd-section-label">${label}</span>
-                <span class="dept-bd-section-total transferred">${fmtAbs(grossTotal)}</span>
-            </div>`;
-        for (const [counterpart, progs] of groupByCounterpart(bucket)) {
-            const groupTotal = progs.reduce((s, p) => s + Math.abs(p.change || 0), 0);
-            const word = progs.length === 1 ? 'program' : 'programs';
-            html += `<div class="dept-bd-subgroup">
-                <div class="dept-bd-subgroup-head">
-                    <span class="dept-bd-subgroup-label">${_escHtml(prefix)} <span class="dept-bd-subgroup-dept">${_escHtml(counterpart)}</span></span>
-                    <span class="dept-bd-subgroup-meta">${fmtAbs(groupTotal)} · ${progs.length} ${word}</span>
-                </div>
-                ${progs.map(p => renderRow(p, 'transferred', { hideDest: true })).join('')}
-            </div>`;
-        }
-        html += `</div>`;
-        return html;
-    };
-
-    // Header: dept chip + dept name, then the department's description (same copy
-    // the detail page shows at line ~1004). Empty for county pass-throughs and the
-    // few departments without a description — omit the line in that case.
-    const deptDesc = (departmentsData.find(d => d.code === deptCode) || {}).description || '';
-    let html = `<div class="dept-bd-header">
-        <span class="dept-bd-dept-chip">${_escHtml(deptCode)}</span>
-        <span class="dept-bd-dept-name" title="${_escAttr(deptName)}">${_escHtml(deptName)}</span>
-    </div>`;
-    if (deptDesc) html += `<p class="dept-bd-desc">${_escHtml(deptDesc)}</p>`;
-
-    // Body: real changes first, then transfers split into OUT and IN sections.
-    let body = '';
-    body += renderSection('Increases', 'up', increases, 'positive');
-    body += renderSection('Reductions', 'down', reductions, 'negative');
-    body += renderTransferSection('Moving OUT', 'xferOut', transfersOut, 'to');
-    body += renderTransferSection('Moving IN',  'xferIn',  transfersIn,  'from');
-    if (!body) {
-        body = `<div class="dept-bd-empty">No program-level changes</div>`;
-    }
-    html += `<div class="dept-bd-body">${body}</div>`;
-
-    // Sticky footer: net change (excl. transfers)
-    const realNet = programs.reduce((s, p) => s + (p.isTransfer ? 0 : (p.change || 0)), 0);
-    const netCls = realNet > 0 ? 'positive' : realNet < 0 ? 'negative' : '';
-    html += `<div class="dept-bd-net">
-        <span class="dept-bd-net-label">Net Change</span>
-        <span class="dept-bd-net-value ${netCls}">${fmt(realNet)}</span>
-    </div>`;
-
-    return html;
+    // The department's description is the copy its own page shows; county
+    // pass-throughs and a few departments have none.
+    const desc = (departmentsData.find(d => d.code === deptCode) || {}).description || '';
+    const body = changes('Increases', 'add', increases)
+        + changes('Reductions', 'cut', reductions)
+        + transfersBy('Moving out', 'cut-moved', transfersOut, 'to')
+        + transfersBy('Moving in', 'add-moved', transfersIn, 'from');
+    return bdHeader(deptCode, deptName, desc)
+        + (body || '<p class="dept-bd-desc">No program-level changes</p>')
+        + bdNet(fmt(sum(programs.filter(p => !p.isTransfer))), transfers.length ? 'apart from money moved' : '');
 }
 
 function _ensureDeptBreakdownCard() {
@@ -2936,6 +2578,15 @@ function initDeptBreakdownCardHandlers() {
 // Draft Comparison Page
 // ---------------------------------------------------------------------------
 
+// The five stages of the bill, in order. `tip` explains each one on hover.
+const BILL_STAGES = [
+    { id: 'gov', label: 'Gov.', tip: 'The original budget proposed by the Governor' },
+    { id: 'hd1', label: 'HD1', tip: 'The House version of the budget bill' },
+    { id: 'sd1', label: 'SD1', tip: 'The Senate version of the budget bill' },
+    { id: 'cd1', label: 'CD1', tip: 'The budget agreed on by the House and Senate.' },
+    { id: 'enacted', label: 'Enacted', tip: 'Signed into law by the Governor as Act 175 on June 26, 2026 — identical to CD1 (no line-item vetoes).' },
+];
+
 window.draftComparePage = async function () {
     const hasData = (draftComparisonData && draftComparisonData.comparisons) ||
                     (draftComparisonDataFY27 && draftComparisonDataFY27.comparisons);
@@ -2953,14 +2604,13 @@ python scripts/compare_drafts.py --draft1 HD1 --draft2 SD1 --fy 2027 --output do
             </section>`;
     }
 
-    const initData = draftComparisonData || draftComparisonDataFY27;
-    const meta = initData.metadata;
+    const years = [draftComparisonData && 26, draftComparisonDataFY27 && 27].filter(Boolean);
+    const fyToggle = `<div class="fy-seg-ctrl">${years.map(y =>
+        `<button type="button" id="fy-btn-${y}" data-fy="${y}">FY20${y}</button>`).join('')}</div>`;
 
-    const fyToggle = (draftComparisonData && draftComparisonDataFY27) ? `
-        <div class="fy-seg-ctrl" data-active="26">
-            <button id="fy-btn-26" data-fy="26" class="active">FY2026</button>
-            <button id="fy-btn-27" data-fy="27">FY2027</button>
-        </div>` : (draftComparisonDataFY27 ? '<div class="fy-seg-ctrl" data-active="27"><button class="active" data-fy="27">FY2027</button></div>' : '');
+    // One cell per stage, plus the net, for each row of the breakdown.
+    const cells = (id) => [...BILL_STAGES.map(s => s.id), 'net'].map(col =>
+        `<span class="stage-bd" id="${id}-${col}" data-col="${col}"></span>`).join('');
 
     return `
         <section class="compare-page">
@@ -2968,128 +2618,98 @@ python scripts/compare_drafts.py --draft1 HD1 --draft2 SD1 --fy 2027 --output do
                 <span class="compare-scope-label">Viewing</span>
                 ${fyToggle}
             </div>
-            <div class="compare-controls-bar">
-                <!-- Mobile-only stage picker. Hidden ≥640px (the dots are the
-                     toggle on desktop). Pinned via position:sticky so it stays
-                     put while the timeline scrolls horizontally beneath it.
-                     Each chip proxies the matching hidden #tl-* checkbox, so
-                     all downstream state (col-*-inactive, captions, URL
-                     persistence, scroll fades) flows from the existing change
-                     event — no separate state machine. -->
-                <div class="tl-stage-picker" role="group" aria-label="Choose which budget stages to compare">
-                    <button type="button" class="tl-stage-chip" data-node="gov">Gov.</button>
-                    <button type="button" class="tl-stage-chip" data-node="hd1">HD1</button>
-                    <button type="button" class="tl-stage-chip" data-node="sd1">SD1</button>
-                    <button type="button" class="tl-stage-chip" data-node="cd1">CD1</button>
-                    <button type="button" class="tl-stage-chip" data-node="enacted">Enacted</button>
+
+            <!-- The bill's stages. Each one is a switch: the stages that are on
+                 are the ones the table compares, first to last. The wave shows
+                 each total against the Governor's request. -->
+            <div class="stage-strip" id="stage-strip" role="group" aria-label="Choose which budget stages to compare">
+                ${BILL_STAGES.map(s => `<button type="button" class="stage has-tooltip" data-node="${s.id}" data-col="${s.id}" data-tooltip="${s.tip}">
+                    <span class="stage-name">${s.label}</span>
+                    <span class="stage-amt" id="tl-amt-${s.id}"></span>
+                    <span class="stage-sub" id="tl-sub-${s.id}"></span>
+                </button>`).join('')}
+                <div class="stage-net">
+                    <span class="stage-net-name">Net Change</span>
+                    <button type="button" class="stage-more" id="tl-expand-btn" aria-expanded="false" aria-label="Operating and capital breakdown">Breakdown</button>
+                    <span class="stage-amt" id="tl-amt-net"></span>
+                    <span class="stage-sub" id="tl-sub-net"></span>
                 </div>
-                <div class="compare-timeline" id="compare-timeline">
-                    <!-- Row 1: column labels -->
-                    <div class="tl-corner tl-corner-labels"></div>
-                    <span class="tl-label has-tooltip" data-col="gov" data-row="labels" data-tooltip="The original budget proposed by the Governor">Gov.</span>
-                    <span class="tl-label has-tooltip" data-col="hd1" data-row="labels" data-tooltip="The House version of the budget bill">HD1</span>
-                    <span class="tl-label has-tooltip" data-col="sd1" data-row="labels" data-tooltip="The Senate version of the budget bill">SD1</span>
-                    <span class="tl-label has-tooltip" data-col="cd1" data-row="labels" data-tooltip="The budget agreed on by the House and Senate.">CD1</span>
-                    <span class="tl-label has-tooltip" data-col="enacted" data-row="labels" data-tooltip="Signed into law by the Governor as Act 175 on June 26, 2026 — identical to CD1 (no line-item vetoes).">Enacted</span>
-                    <span class="tl-label" data-col="net" data-row="labels">Net Change</span>
-
-                    <!-- Row 2: dots and sparkline -->
-                    <div class="tl-corner tl-corner-dots"></div>
-                    <div class="tl-dot-row" data-col="gov" data-row="dots">
-                        <span class="tl-seg tl-seg-before"></span>
-                        <label class="tl-dot-lbl" for="tl-gov"><span class="tl-dot"></span></label>
-                        <span class="tl-seg tl-seg-after"></span>
-                    </div>
-                    <div class="tl-dot-row" data-col="hd1" data-row="dots">
-                        <span class="tl-seg tl-seg-before"></span>
-                        <label class="tl-dot-lbl" for="tl-hd1"><span class="tl-dot"></span></label>
-                        <span class="tl-seg tl-seg-after"></span>
-                    </div>
-                    <div class="tl-dot-row" data-col="sd1" data-row="dots">
-                        <span class="tl-seg tl-seg-before"></span>
-                        <label class="tl-dot-lbl" for="tl-sd1"><span class="tl-dot"></span></label>
-                        <span class="tl-seg tl-seg-after"></span>
-                    </div>
-                    <div class="tl-dot-row" data-col="cd1" data-row="dots">
-                        <span class="tl-seg tl-seg-before"></span>
-                        <label class="tl-dot-lbl" for="tl-cd1"><span class="tl-dot"></span></label>
-                        <span class="tl-seg tl-seg-after"></span>
-                    </div>
-                    <div class="tl-dot-row" data-col="enacted" data-row="dots">
-                        <span class="tl-seg tl-seg-before"></span>
-                        <label class="tl-dot-lbl" for="tl-enacted"><span class="tl-dot"></span></label>
-                        <span class="tl-seg tl-seg-after"></span>
-                    </div>
-                    <div class="tl-net-spark-row" data-col="net" data-row="dots">
-                        <svg class="tl-net-spark" id="tl-net-spark" viewBox="0 0 60 20" aria-hidden="true"></svg>
-                    </div>
-
-                    <!-- Row 3: total amounts; caret sits in the left rail -->
-                    <div class="tl-corner tl-corner-caret">
-                        <button class="tl-expand-btn" id="tl-expand-btn" aria-expanded="false" aria-label="Show operating and capital breakdown">
-                            <span class="tl-expand-kicker">Breakdown</span>
-                            <span class="tl-expand-caret" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                        </button>
-                    </div>
-                    <span class="tl-amt" id="tl-amt-gov" data-col="gov" data-row="totals"></span>
-                    <span class="tl-amt" id="tl-amt-hd1" data-col="hd1" data-row="totals"></span>
-                    <span class="tl-amt" id="tl-amt-sd1" data-col="sd1" data-row="totals"></span>
-                    <span class="tl-amt" id="tl-amt-cd1" data-col="cd1" data-row="totals"></span>
-                    <span class="tl-amt" id="tl-amt-enacted" data-col="enacted" data-row="totals"></span>
-                    <span class="tl-amt tl-net-chip" id="tl-amt-net" data-col="net" data-row="totals"></span>
-
-                    <!-- Row 4: context captions — the totals all round to the same
-                         $23.1B, so the captions carry the story (anchor word /
-                         stage-to-stage delta / destination word / net scope). -->
-                    <span class="tl-sub" id="tl-sub-gov" data-col="gov" data-row="subs"></span>
-                    <span class="tl-sub" id="tl-sub-hd1" data-col="hd1" data-row="subs"></span>
-                    <span class="tl-sub" id="tl-sub-sd1" data-col="sd1" data-row="subs"></span>
-                    <span class="tl-sub" id="tl-sub-cd1" data-col="cd1" data-row="subs"></span>
-                    <span class="tl-sub" id="tl-sub-enacted" data-col="enacted" data-row="subs"></span>
-                    <span class="tl-sub" id="tl-sub-net" data-col="net" data-row="subs"></span>
-
-                    <!-- Row 4: Operating breakdown (toggled).
-                         The .tl-band spans all columns and paints the
-                         zebra tint as one continuous rectangle regardless
-                         of per-cell width. Values sit above it via z-index. -->
-                    <div class="tl-band" data-row="op" hidden></div>
-                    <div class="tl-bd-label has-tooltip" data-row="op" data-tooltip="The operating budget pays for the state&rsquo;s ongoing, day-to-day services like salaries, programs, and utilities each year." hidden><span class="tl-bd-name-full">Operating</span><span class="tl-bd-name-abbr">Op.</span><span class="tl-bd-share" id="tl-bd-share-op"></span></div>
-                    <span class="tl-bd-cell" id="tl-bd-op-gov" data-col="gov" data-row="op" hidden></span>
-                    <span class="tl-bd-cell" id="tl-bd-op-hd1" data-col="hd1" data-row="op" hidden></span>
-                    <span class="tl-bd-cell" id="tl-bd-op-sd1" data-col="sd1" data-row="op" hidden></span>
-                    <span class="tl-bd-cell" id="tl-bd-op-cd1" data-col="cd1" data-row="op" hidden></span>
-                    <span class="tl-bd-cell" id="tl-bd-op-enacted" data-col="enacted" data-row="op" hidden></span>
-                    <span class="tl-bd-cell" id="tl-bd-op-net" data-col="net" data-row="op" hidden></span>
-
-                    <!-- Row 5: Capital breakdown (toggled) -->
-                    <div class="tl-band" data-row="cap" hidden></div>
-                    <div class="tl-bd-label has-tooltip" data-row="cap" data-tooltip="The capital budget pays for building and fixing long-term physical projects like schools, roads, and other facilities." hidden><span class="tl-bd-name-full">Capital</span><span class="tl-bd-name-abbr">Cap.</span><span class="tl-bd-share" id="tl-bd-share-cap"></span></div>
-                    <span class="tl-bd-cell" id="tl-bd-cap-gov" data-col="gov" data-row="cap" hidden></span>
-                    <span class="tl-bd-cell" id="tl-bd-cap-hd1" data-col="hd1" data-row="cap" hidden></span>
-                    <span class="tl-bd-cell" id="tl-bd-cap-sd1" data-col="sd1" data-row="cap" hidden></span>
-                    <span class="tl-bd-cell" id="tl-bd-cap-cd1" data-col="cd1" data-row="cap" hidden></span>
-                    <span class="tl-bd-cell" id="tl-bd-cap-enacted" data-col="enacted" data-row="cap" hidden></span>
-                    <span class="tl-bd-cell" id="tl-bd-cap-net" data-col="net" data-row="cap" hidden></span>
-
-                    <!-- Hidden checkboxes (state toggles; labels for these are the dots above) -->
-                    <input type="checkbox" class="tl-cb" id="tl-gov" checked>
-                    <input type="checkbox" class="tl-cb" id="tl-hd1">
-                    <input type="checkbox" class="tl-cb" id="tl-sd1">
-                    <input type="checkbox" class="tl-cb" id="tl-cd1">
-                    <input type="checkbox" class="tl-cb" id="tl-enacted" checked>
-                </div>
+                <svg class="stage-wave" id="stage-wave" aria-hidden="true"></svg>
+                <div class="stage-bd-label"><span class="has-tooltip" data-tooltip="The operating budget pays for the state&rsquo;s ongoing, day-to-day services like salaries, programs, and utilities each year.">Operating <span id="tl-bd-share-op"></span></span></div>
+                ${cells('tl-bd-op')}
+                <div class="stage-bd-label"><span class="has-tooltip" data-tooltip="The capital budget pays for building and fixing long-term physical projects like schools, roads, and other facilities.">Capital <span id="tl-bd-share-cap"></span></span></div>
+                ${cells('tl-bd-cap')}
             </div>
 
-            <div id="draft-cards"></div>
-
             <div class="search-row">
-                <div class="search-summary" id="draft-summary"></div>
+                <span class="tool-select">
+                    <span id="draft-count"></span>
+                    <select id="draft-filter" aria-label="Which programs to show">
+                        <option value="all">All Changes</option>
+                        <option value="modified">Modified Only</option>
+                    </select>
+                </span>
+                <input type="text" id="draft-search" class="search-inline" placeholder="Search..." aria-label="Search programs and departments">
+                ${['Section', 'Fund'].map(name => `<div class="tool-menu" id="filter-${name.toLowerCase()}">
+                    <button type="button" class="tool-menu-btn" aria-expanded="false">${name}</button>
+                    <div class="tool-menu-panel"></div>
+                </div>`).join('')}
+                <div class="change-key">
+                    <span><i class="key-cut"></i>Reductions</span>
+                    <span><i class="key-add"></i>Increases</span>
+                    <span><i class="key-moved"></i>Moved</span>
+                </div>
+                <span class="reading-guide-pill" id="reading-guide-box" tabindex="0">
+                    How to read this
+                    <div class="reading-guide-panel">
+                        <p class="reading-guide-summary">Some changes are real cuts/increases; others are <strong>funds reshuffled between depts</strong>.</p>
+                        <div class="rg-chips">
+                            <p class="rg-chips-title">Chips on a program row</p>
+                            <dl class="rg-chips-defs">
+                                <dt><span class="pair-chip pair-chip-out">→ AGS</span></dt>
+                                <dd>moved <em>to</em> that dept</dd>
+                                <dt><span class="pair-chip pair-chip-in">← BED</span></dt>
+                                <dd>moved <em>from</em> that dept</dd>
+                                <dt><span class="pair-chip pair-chip-neutral">↔ EDN</span></dt>
+                                <dd>also under that dept</dd>
+                                <dt><span class="data-note">⚠</span></dt>
+                                <dd>data anomaly (hover)</dd>
+                            </dl>
+                            <p class="rg-chips-help">Hover a chip to highlight; click to jump.</p>
+                        </div>
+                        <details class="rg-chips rg-funds">
+                            <summary>Fund-chip colors</summary>
+                            <dl class="rg-chips-defs rg-funds-defs">
+                                <dt><span class="fund-chip" data-fund-cat="General Funds">A</span></dt>
+                                <dd>State General (tax revenue)</dd>
+                                <dt><span class="fund-chip" data-fund-cat="Special Funds">B T W</span></dt>
+                                <dd>State Dedicated</dd>
+                                <dt><span class="fund-chip" data-fund-cat="Federal Funds">N P</span></dt>
+                                <dd>Federal</dd>
+                                <dt><span class="fund-chip" data-fund-cat="General Obligation Bond Fund">C E</span></dt>
+                                <dd>Borrowed (bond debt)</dd>
+                                <dt><span class="fund-chip" data-fund-cat="Interdepartmental Transfers">U S R X</span></dt>
+                                <dd>Transfers / Other</dd>
+                            </dl>
+                        </details>
+                        <details class="rg-chips rg-funds rg-positions">
+                            <summary>Position counts</summary>
+                            <dl class="rg-chips-defs rg-positions-defs">
+                                <dt>26 perm</dt>
+                                <dd><strong>Permanent</strong> — ongoing established jobs (FTE)</dd>
+                                <dt>6 temp</dt>
+                                <dd><strong>Temporary</strong> — time-limited, often grant-funded</dd>
+                            </dl>
+                            <p class="rg-chips-help">Shown under each stage's dollars, so headcount changes track Gov → CD1.</p>
+                        </details>
+                    </div>
+                </span>
             </div>
             <div id="draft-results"></div>
 
             <div id="projects-section" class="projects-section">
                 <h3>Capital Projects</h3>
-                <p class="section-desc">Project-level detail for capital appropriations. Click a <span class="section-chip section-chip-link" style="pointer-events:none;">Capital Improvement →</span> chip on any program row to jump to that program's projects.</p>
+                <p class="section-desc">Project-level detail for capital appropriations. Click a <span class="section-chip section-chip-link">Capital Improvement →</span> chip on any program row to jump to that program's projects.</p>
                 <div id="projects-list"></div>
             </div>
 
@@ -3108,13 +2728,21 @@ window.initDraftComparePage = async function () {
                     (draftComparisonDataFY27 && draftComparisonDataFY27.comparisons);
     if (!hasData) return;
 
+    // The router has no teardown hook, and this runs on every visit to the tab.
+    // Listeners on document and window are tied to this signal, so the last
+    // visit's are dropped before new ones go on.
+    window._draftVisit?.abort();
+    window._draftVisit = new AbortController();
+    const { signal } = window._draftVisit;
+    const comparePage = document.querySelector('.compare-page');
+
     let activeData = draftComparisonData || draftComparisonDataFY27;
     let activeProjects = draftComparisonData ? projectsDataFY26 : projectsDataFY27;
     let expandedProjectPrograms = new Set();
     let sortCol = 'change';
-    let sortDir = 'asc';
+    let sortDir = 'abs';        // 'asc', 'desc', or 'abs': biggest change first, up or down
     let projSortCol = 'change'; // capital projects table sort
-    let projSortDir = 'desc';
+    let projSortDir = 'abs';
     // Frozen order — captured on FY toggle so rows don't reshuffle around the
     // anchor. Cleared when the user explicitly clicks a sort column header.
     let frozenDeptOrder = null;        // Array<string> | null — dept codes, main table
@@ -3127,72 +2755,64 @@ window.initDraftComparePage = async function () {
     let expandedFundTypes = new Set();
     let expandedPrograms = new Set();
     let expandedFunds = new Set();
-    // Timeline state: defaults to just the endpoints (Gov → Enacted) so the
-    // summary bar is uncluttered; HD1/SD1/CD1 are off by default but easy to
-    // toggle on via the dots. The Enacted stage (Act 175, signed 6/26/2026)
-    // is CD1 signed into law with no line-item vetoes, so it reuses the
-    // amount_cd1 figures throughout — there is no separate enacted dataset.
-    let govActive = true;
-    let hd1Active = false;
-    let sd1Active = false;
-    let cd1Active = false;
-    let enactedActive = true;
-    let showBreakdown = false; // whether Op/Cap sub-chips are visible under each node
+    // Which stages are being compared. The default is the two ends (Gov →
+    // Enacted); the middle stages are off until switched on in the strip.
+    // Enacted (Act 175, signed 6/26/2026) is CD1 signed into law with no
+    // line-item vetoes, so it reuses the amount_cd1 figures throughout: there
+    // is no separate enacted dataset.
+    const stageOn = { gov: true, hd1: false, sd1: false, cd1: false, enacted: true };
+    const activeStages = () => BILL_STAGES.map(s => s.id).filter(id => stageOn[id]);
+    let showBreakdown = false; // whether the Operating/Capital rows show under the stages
 
     // --- URL state persistence ---
     // Key filter state is encoded into the hash query string so views can be shared.
     // Example: #/?fy=27&q=airport&mode=decreases&sort=change&dir=desc
     // Uses history.replaceState (no popstate fired) so router never re-navigates.
+    const defaultDir = (col) => col === 'change' ? 'abs' : 'asc';
     const readUrlState = () => {
         const qs = (typeof window._routeQueryString !== 'undefined')
             ? window._routeQueryString
             : (window.location.hash.split('?')[1] || '');
         const p = new URLSearchParams(qs);
+        const sort = p.get('sort') || 'change';
         return {
             fy:    p.get('fy')    || '26',
-            q:     p.get('q')    || '',
-            mode:  p.get('mode') || 'all',
-            sort:  p.get('sort') || 'change',
-            dir:   p.get('dir')  || 'asc',
+            q:     p.get('q')     || '',
+            mode:  p.get('mode')  || 'all',
+            sort,
+            dir:   p.get('dir')   || defaultDir(sort),
             nodes: p.get('nodes') || 'gov,enacted',
         };
     };
+    const draftFilterEl = document.getElementById('draft-filter');
+    const draftSearchEl = document.getElementById('draft-search');
     const syncUrlState = () => {
         const fy = activeData === draftComparisonDataFY27 ? '27' : '26';
-        const q    = document.getElementById('draft-search')?.value || '';
-        const mode = document.getElementById('draft-filter')?.value || 'all';
-        const activeNodes = [govActive && 'gov', hd1Active && 'hd1', sd1Active && 'sd1', cd1Active && 'cd1', enactedActive && 'enacted']
-            .filter(Boolean).join(',');
+        const nodes = activeStages().join(',');
         const p = new URLSearchParams();
-        if (fy   !== '26')               p.set('fy',    fy);
-        if (q)                           p.set('q',     q);
-        if (mode !== 'all')              p.set('mode',  mode);
-        if (sortCol !== 'change')        p.set('sort',  sortCol);
-        if (sortDir !== 'asc')           p.set('dir',   sortDir);
-        if (activeNodes !== 'gov,enacted') p.set('nodes', activeNodes);
+        if (fy !== '26')                      p.set('fy',    fy);
+        if (draftSearchEl.value)              p.set('q',     draftSearchEl.value);
+        if (draftFilterEl.value !== 'all')    p.set('mode',  draftFilterEl.value);
+        if (sortCol !== 'change')             p.set('sort',  sortCol);
+        if (sortDir !== defaultDir(sortCol))  p.set('dir',   sortDir);
+        if (nodes !== 'gov,enacted')          p.set('nodes', nodes);
         const qs = p.toString();
         history.replaceState(null, '', '#/' + (qs ? '?' + qs : ''));
     };
-    // Read URL on init; pending values applied on the first render call
+    // Apply what the link carries before the first render
     const _initState = readUrlState();
-    let pendingQ    = _initState.q;
-    let pendingMode = _initState.mode !== 'all' ? _initState.mode : '';
-    // Apply URL sort state immediately
+    draftSearchEl.value = _initState.q;
+    draftFilterEl.value = _initState.mode;
+    if (draftFilterEl.selectedIndex < 0) draftFilterEl.value = 'all';
     sortCol = _initState.sort;
     sortDir = _initState.dir;
-    // Apply URL FY state
     if (_initState.fy === '27' && draftComparisonDataFY27) {
         activeData    = draftComparisonDataFY27;
         activeProjects = projectsDataFY27;
     }
-    // Apply URL timeline nodes
     {
-        const ns = new Set(_initState.nodes.split(','));
-        govActive = ns.has('gov');
-        hd1Active = ns.has('hd1');
-        sd1Active = ns.has('sd1');
-        cd1Active = ns.has('cd1');
-        enactedActive = ns.has('enacted');
+        const nodes = _initState.nodes.split(',').filter(id => id in stageOn);
+        if (nodes.length >= 2) for (const id in stageOn) stageOn[id] = nodes.includes(id);
     }
 
     // Build baseline lookup from governorRequestData.
@@ -3277,42 +2897,51 @@ window.initDraftComparePage = async function () {
     if (draftComparisonData) injectOrphans(draftComparisonData);
     if (draftComparisonDataFY27) injectOrphans(draftComparisonDataFY27);
 
+    // A department's name as the bill spells it. The Governor's request, where
+    // the rows added above come from, shortens some ("Budget & Finance").
+    const billNames = new Map();
+    for (const dataset of [draftComparisonData, draftComparisonDataFY27]) {
+        for (const r of dataset?.comparisons || []) {
+            if (!r._govOrphan && r.department_name) billNames.set(r.department_code, r.department_name);
+        }
+    }
+    const deptName = (code, other) => placeName(billNames.get(code) || other || code);
+
     // Derived getters: leftmost active = d1, rightmost active = d2.
     // The five-stage timeline (Gov → HD1 → SD1 → CD1 → Enacted) means the
     // rightmost active node falls back through Enacted → CD1 → SD1 → HD1 as
     // columns are toggled off. The Enacted stage has no dataset of its own —
     // Act 175 was signed with no line-item vetoes, so it maps to amount_cd1.
     const getD1Key = () => {
-        if (govActive) return 'amount_baseline';
-        if (hd1Active) return 'amount_hd1';
-        if (sd1Active) return 'amount_sd1';
+        if (stageOn.gov) return 'amount_baseline';
+        if (stageOn.hd1) return 'amount_hd1';
+        if (stageOn.sd1) return 'amount_sd1';
         return 'amount_cd1'; // CD1 or Enacted — same figures
     };
     const getD2Key = () => {
-        if (enactedActive) return 'amount_cd1'; // Enacted == CD1
-        if (cd1Active) return 'amount_cd1';
-        if (sd1Active) return 'amount_sd1';
-        if (hd1Active) return 'amount_hd1';
+        if (stageOn.enacted) return 'amount_cd1'; // Enacted == CD1
+        if (stageOn.cd1) return 'amount_cd1';
+        if (stageOn.sd1) return 'amount_sd1';
+        if (stageOn.hd1) return 'amount_hd1';
         return 'amount_baseline';
     };
     const getD1Label = () => {
-        if (govActive) return "Gov's Request";
-        if (hd1Active) return 'HD1';
-        if (sd1Active) return 'SD1';
-        return cd1Active ? 'CD1' : 'Enacted';
+        if (stageOn.gov) return "Gov's Request";
+        if (stageOn.hd1) return 'HD1';
+        if (stageOn.sd1) return 'SD1';
+        return stageOn.cd1 ? 'CD1' : 'Enacted';
     };
     const getD2Label = () => {
-        if (enactedActive) return 'Enacted';
-        if (cd1Active) return 'CD1';
-        if (sd1Active) return 'SD1';
-        if (hd1Active) return 'HD1';
+        if (stageOn.enacted) return 'Enacted';
+        if (stageOn.cd1) return 'CD1';
+        if (stageOn.sd1) return 'SD1';
+        if (stageOn.hd1) return 'HD1';
         return "Gov's Request";
     };
-    const getChangeLabel = (sortArrowHtml = '') => {
-        const from = getD1Label() === "Gov's Request" ? 'Gov.' : getD1Label();
-        const to = getD2Label() === "Gov's Request" ? 'Gov.' : getD2Label();
-        return `Change${sortArrowHtml}<span class="th-sub">${from} → ${to}</span>`;
-    };
+    const shortLabel = (label) => label === "Gov's Request" ? 'Gov.' : label;
+    // Under "Change", once middle columns make its two ends less obvious
+    const changeSpan = () => showHD1Col() || showSD1Col()
+        ? `<span class="th-sub">${shortLabel(getD1Label())} → ${shortLabel(getD2Label())}</span>` : '';
     // Position counts (perm+temp) parallel the dollar columns. Each amount key
     // has a matching positions key on the comparison records.
     const POS_KEY = {
@@ -3330,11 +2959,11 @@ window.initDraftComparePage = async function () {
     const posKeyFor = (amountKey) => POS_KEY[amountKey] || null;
 
     // Governor's Message detail belongs to the Gov's Request column. These
-    // helpers only fire when Gov is the d1 column (govActive) and the program
+    // helpers only fire when Gov is the d1 column (stageOn.gov) and the program
     // has detail. govCellAttrs returns a SINGLE merged class + data-* block
     // (consumed by the .has-gov popover); govFlag renders the in-cell hint and
     // the "not funded" chip.
-    const govShows = (p) => !!(p && govActive && getD1Key() === 'amount_baseline' && p.reason_gov);
+    const govShows = (p) => !!(p && stageOn.gov && getD1Key() === 'amount_baseline' && p.reason_gov);
     const govCellAttrs = (p, baseClass) => {
         if (!govShows(p)) return baseClass ? ` class="${baseClass}"` : '';
         return ` class="${baseClass} has-gov"`
@@ -3351,7 +2980,7 @@ window.initDraftComparePage = async function () {
     // CD1 column: the items the Governor requested that the Legislature crossed
     // out (gov_not_concur). Shows a "✗ cut" hint + a hover listing those items
     // struck through. Only when CD1 is the active d2 column.
-    const cd1CutShows = (p) => !!(p && (cd1Active || enactedActive) && getD2Key() === 'amount_cd1'
+    const cd1CutShows = (p) => !!(p && (stageOn.cd1 || stageOn.enacted) && getD2Key() === 'amount_cd1'
         && p.gov_not_concur && p.reason_gov);
     const cd1CutCellAttrs = (p, baseClass) => {
         if (!cd1CutShows(p)) return baseClass ? ` class="${baseClass}"` : '';
@@ -3366,9 +2995,9 @@ window.initDraftComparePage = async function () {
         ? `<span class="gov-cut-hint" aria-hidden="true">✗ cut</span>` : '';
 
     // HD1 is a visible middle column only when it is active AND is not itself an endpoint
-    const showHD1Col = () => hd1Active && getD1Label() !== 'HD1' && getD2Label() !== 'HD1';
+    const showHD1Col = () => stageOn.hd1 && getD1Label() !== 'HD1' && getD2Label() !== 'HD1';
     // SD1 is a visible middle column when it is active AND is not itself an endpoint
-    const showSD1Col = () => sd1Active && getD1Label() !== 'SD1' && getD2Label() !== 'SD1';
+    const showSD1Col = () => stageOn.sd1 && getD1Label() !== 'SD1' && getD2Label() !== 'SD1';
     // CD1 never renders as a middle column: the only stage after it is Enacted,
     // which carries identical figures (Act 175 = CD1 signed with no vetoes), so
     // a CD1 column beside an Enacted endpoint would duplicate every value.
@@ -3393,339 +3022,136 @@ window.initDraftComparePage = async function () {
         return map[cat] || cat.replace(/ Funds?$/, '');
     };
 
-    // --- Summary cards ---
+    // --- The bill's stages: five totals, and the wave under them ---
 
-    // Animated count-up for the summary-bar money chips: on value change the
-    // number ticks from its previous value to the new one (ease-out cubic,
-    // ~550ms) instead of snapping. Keyed per element id so each chip animates
-    // independently; an in-flight tick is cancelled when a newer value lands.
-    // First paint counts up from $0 as a page-load entrance.
-    //
-    // `prev` (the last-shown values) persists across page visits on window so
-    // the entrance plays once — on the very first load and whenever a value
-    // genuinely changes (e.g. the FY toggle) — instead of replaying the
-    // $0 → $23B count-up every time the user switches back to this tab, which
-    // read as lag. raf/tmo stay per-init so a stale in-flight tick from a prior
-    // visit can never blank a freshly rendered chip.
-    const _amtAnim = { prev: (window._draftAmtPrev ||= {}), raf: {}, tmo: {} };
-    const _reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const setAnimatedAmount = (id, val, toHTML) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const from = _amtAnim.prev[id] ?? 0;
-        if (from === val) {
-            // Same value: leave a running entrance tick alone; otherwise
-            // re-render directly (formatting may have changed, e.g. the
-            // phone-breakpoint decimal count).
-            if (!(id in _amtAnim.raf)) el.innerHTML = toHTML(val);
-            return;
+    const stageIds = BILL_STAGES.map(s => s.id);
+    const stageLabel = (id) => BILL_STAGES.find(s => s.id === id).label;
+    const strip = document.getElementById('stage-strip');
+    const stageWave = document.getElementById('stage-wave');
+
+    // Operating, capital and overall totals at each stage, for one year's data
+    const stageTotals = (dataset) => {
+        const fy = dataset.metadata.fiscal_year;
+        const bySection = (section) => {
+            const rows = dataset.comparisons.filter(r => r.section === section);
+            const sum = (key) => rows.reduce((s, r) => s + (r[key] || 0), 0);
+            // The full request rather than the joined rows, so no program is
+            // missed. Includes the Governor's Message mid-session amendments.
+            const gov = (governorRequestData || []).filter(r => r.section === section)
+                .reduce((s, r) => s + (r[`amount_fy${fy}`] || 0) + (r[`gm_delta_fy${fy}`] || 0), 0);
+            const cd1 = sum('amount_cd1');
+            // Act 175 == CD1 (signed with no line-item vetoes)
+            return { gov, hd1: sum('amount_hd1'), sd1: sum('amount_sd1'), cd1, enacted: cd1 };
+        };
+        const op = bySection('Operating'), cap = bySection('Capital Improvement');
+        return { op, cap, all: Object.fromEntries(stageIds.map(id => [id, op[id] + cap[id]])) };
+    };
+    const totalsByYear = new Map([draftComparisonData, draftComparisonDataFY27].filter(Boolean)
+        .map(d => [d, stageTotals(d)]));
+
+    // The wave is the difference from the Governor's request at every stage:
+    // above the line is more, below it is less. Both years share one scale, so
+    // a wave twice as tall is twice the money.
+    const waveRange = Math.max(...[...totalsByYear.values()].map(({ all }) => {
+        const v = Object.values(all);
+        return Math.max(...v) - Math.min(...v);
+    }), 1);
+    const drawWave = (all) => {
+        const W = stageWave.clientWidth, H = stageWave.clientHeight, pad = 13;
+        if (!H) return; // the reader has already moved to another tab
+        const left = stageWave.getBoundingClientRect().left;
+        const x = [...strip.querySelectorAll('.stage')].map(b => b.getBoundingClientRect().left - left + 9);
+        const diff = stageIds.map(id => all[id] - all.gov);
+        const px = (H - 2 * pad) / waveRange;
+        const base = H / 2 + (Math.max(...diff) + Math.min(...diff)) / 2 * px;
+        const y = diff.map(d => base - d * px);
+        const at = (i) => `${x[i].toFixed(1)} ${y[i].toFixed(1)}`;
+        let line = `M0 ${y[0].toFixed(1)}L${at(0)}`;
+        for (let i = 1; i < x.length; i++) {
+            const mid = ((x[i - 1] + x[i]) / 2).toFixed(1);
+            line += `C${mid} ${y[i - 1].toFixed(1)} ${mid} ${y[i].toFixed(1)} ${at(i)}`;
         }
-        _amtAnim.prev[id] = val;
-        if (id in _amtAnim.raf) cancelAnimationFrame(_amtAnim.raf[id]);
-        clearTimeout(_amtAnim.tmo[id]);
-        const finish = () => {
-            delete _amtAnim.raf[id];
-            clearTimeout(_amtAnim.tmo[id]);
-            delete _amtAnim.tmo[id];
-            el.innerHTML = toHTML(val);
-        };
-        if (_reducedMotion.matches) { finish(); return; }
-        const t0 = performance.now(), dur = 550;
-        const tick = (t) => {
-            const p = Math.min((t - t0) / dur, 1);
-            if (p >= 1) { finish(); return; }
-            const eased = 1 - Math.pow(1 - p, 3);
-            el.innerHTML = toHTML(from + (val - from) * eased);
-            _amtAnim.raf[id] = requestAnimationFrame(tick);
-        };
-        _amtAnim.raf[id] = requestAnimationFrame(tick);
-        // rAF never fires while the tab is hidden/backgrounded — without this
-        // backstop the chip would sit on its stale value until the next frame.
-        _amtAnim.tmo[id] = setTimeout(() => {
-            if (id in _amtAnim.raf) { cancelAnimationFrame(_amtAnim.raf[id]); finish(); }
-        }, dur + 200);
+        line += `L${W} ${y[y.length - 1].toFixed(1)}`;
+        const area = `${line}L${W} ${base}L0 ${base}Z`;
+        const on = (i) => stageOn[stageIds[i]] ? ' class="on"' : '';
+        stageWave.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        stageWave.innerHTML = `
+            <clipPath id="wave-above"><rect width="${W}" height="${base}"/></clipPath>
+            <clipPath id="wave-below"><rect y="${base}" width="${W}" height="${H}"/></clipPath>
+            <path class="wave-add" d="${area}" clip-path="url(#wave-above)"/>
+            <path class="wave-cut" d="${area}" clip-path="url(#wave-below)"/>
+            ${x.map((_, i) => `<path${on(i)} d="M${x[i].toFixed(1)} 0V${y[i].toFixed(1)}"/>`).join('')}
+            <path class="wave-line" d="${line}"/>
+            ${x.map((_, i) => `<circle${on(i)} cx="${x[i].toFixed(1)}" cy="${y[i].toFixed(1)}" r="${stageOn[stageIds[i]] ? 8 : 5.5}"/>`).join('')}`;
     };
 
-    const updateSummaryCards = () => {
-        const meta = activeData.metadata;
-        const d2Key = getD2Key();
-        const d2Label = getD2Label();
-        const recs = activeData.comparisons;
-        const fyKey = meta.fiscal_year === 2026 ? 'amount_fy2026' : 'amount_fy2027';
-        const gmKey = meta.fiscal_year === 2026 ? 'gm_delta_fy2026' : 'gm_delta_fy2027';
-
-        const sumBy = (section) => {
-            const sr = recs.filter(r => r.section === section);
-            const hd1 = sr.reduce((s, r) => s + (r.amount_hd1 || 0), 0);
-            const sd1 = sr.reduce((s, r) => s + (r.amount_sd1 || 0), 0);
-            const cd1 = sr.reduce((s, r) => s + (r.amount_cd1 || 0), 0);
-            const d2 = sr.reduce((s, r) => s + (r[d2Key] || 0), 0);
-            // Baseline totals from governorRequestData (full, not joined — avoids missing programs).
-            // Includes the Governor's Message mid-session amendments (gm_delta).
-            const baseline = (governorRequestData || [])
-                .filter(r => r.section === section)
-                .reduce((s, r) => s + (r[fyKey] || 0) + (r[gmKey] || 0), 0);
-            // d1 is the leftmost active stage's total
-            const d1 = govActive ? baseline : (hd1Active ? hd1 : (sd1Active ? sd1 : cd1));
-            return { d1, d2, delta: d2 - d1, baseline, hd1, sd1, cd1 };
-        };
-        const op  = sumBy('Operating');
-        const cap = sumBy('Capital Improvement');
-
-        // Totals (always shown in main chips)
-        const totGov = op.baseline + cap.baseline;
-        const totHD1 = op.hd1 + cap.hd1;
-        const totSD1 = op.sd1 + cap.sd1;
-        const totCD1 = op.cd1 + cap.cd1;
-        const totEnacted = totCD1; // Act 175 == CD1 (signed with no line-item vetoes)
-        const totD2  = op.d2 + cap.d2;
-        const totD1  = op.d1 + cap.d1;
-        const totNet = totD2 - totD1;
-        const netCls = totNet > 0 ? 'positive' : totNet < 0 ? 'negative' : '';
-        const netPct = totD1 !== 0 ? (totNet / Math.abs(totD1)) * 100 : (totNet !== 0 ? 100 : 0);
-
-        // Keep aliases so the rest of the function (Net node, etc.) stays readable
-        const tabNet = totNet;
-
-        const cardsEl = document.getElementById('draft-cards');
-        if (!cardsEl) return;
-
-        // Build node list with total values
-        const nodes = [];
-        if (govActive) nodes.push({ val: totGov, label: "Gov's Request" });
-        if (hd1Active) nodes.push({ val: totHD1, label: 'HD1' });
-        if (sd1Active) nodes.push({ val: totSD1, label: 'SD1' });
-        if (cd1Active) nodes.push({ val: totCD1, label: 'CD1' });
-        if (enactedActive) nodes.push({ val: totEnacted, label: 'Enacted' });
-
-        // Compact format for amounts shown directly under each timeline dot.
-        // Phones get one decimal — the second decimal is what pushes the
-        // pill row past 375px (a matchMedia listener re-renders on change).
-        const dec = window.matchMedia('(max-width: 640px)').matches ? 1 : 2;
-        const fmtShort = (n) => {
-            if (n == null) return '';
-            const abs = Math.abs(n);
-            const sign = n < 0 ? '-' : '';
-            if (abs >= 1e9) return `${sign}$${(abs / 1e9).toFixed(dec)}B`;
-            if (abs >= 1e6) return `${sign}$${(abs / 1e6).toFixed(dec)}M`;
-            if (abs >= 1e3) return `${sign}$${(abs / 1e3).toFixed(0)}K`;
-            return `${sign}$${abs.toFixed(0)}`;
-        };
-
-        // Two-tone HTML rendering: prominent number + smaller, dimmer
-        // currency suffix (B / M / K). Visual hero is the number itself.
-        const fmtShortHTML = (n) => {
-            const s = fmtShort(n);
-            if (!s) return '';
-            const m = s.match(/^([-−]?\$[0-9.]+)([BMK]?)$/);
-            if (!m) return s;
-            const [, num, suffix] = m;
-            return `<span class="tl-amt-num">${num}</span>` +
-                (suffix ? `<span class="tl-amt-suffix">${suffix}</span>` : '');
-        };
-
-        // Update main Total amounts directly under each dot
-        [
-            { id: 'tl-amt-gov', val: totGov },
-            { id: 'tl-amt-hd1', val: totHD1 },
-            { id: 'tl-amt-sd1', val: totSD1 },
-            { id: 'tl-amt-cd1', val: totCD1 },
-            { id: 'tl-amt-enacted', val: totEnacted },
-        ].forEach(({ id, val }) => setAnimatedAmount(id, val, fmtShortHTML));
-
-        // Context captions under each pill. Whole millions are enough
-        // precision for a caption — the exact figures live in the chips.
-        const fmtCaption = (n) => {
-            const abs = Math.abs(n), sign = n < 0 ? '−' : '+';
-            if (abs >= 1e9) return `${sign}$${(abs / 1e9).toFixed(2)}B`;
-            if (abs >= 1e6) return `${sign}$${(abs / 1e6).toFixed(0)}M`;
-            if (abs >= 1e3) return `${sign}$${(abs / 1e3).toFixed(0)}K`;
-            return `${sign}$${abs.toFixed(0)}`;
-        };
-        const setSub = (id, text, cls = '') => {
-            const el = document.getElementById(id);
-            if (el) { el.textContent = text; el.className = 'tl-sub' + (cls ? ' ' + cls : ''); }
-        };
-        const subCls = (n) => n > 0 ? 'tl-sub-up' : n < 0 ? 'tl-sub-down' : '';
-
-        // ── Connector deltas ──────────────────────────────────────────────
-        // Stage-to-stage changes render as dimension lines spanning the gap
-        // between consecutive ACTIVE pills (line from pill-center to
-        // pill-center, arrowhead into the destination, amount + "Gov. → HD1"
-        // kicker breaking the line). The geometry + kicker make the basis of
-        // each delta explicit. A muted (toggled-off) stage is skipped — the
-        // line passes over its column, spanning the two stages actually being
-        // compared. With fewer than 3 active stages the single delta would
-        // duplicate the Net Change pill, so no connectors are drawn.
-        const stageVals = { gov: totGov, hd1: totHD1, sd1: totSD1, cd1: totCD1, enacted: totEnacted };
-        const stageCols = { gov: 3, hd1: 4, sd1: 5, cd1: 6, enacted: 7 };
-        const stageLbls = { gov: 'Gov.', hd1: 'HD1', sd1: 'SD1', cd1: 'CD1', enacted: 'Enacted' };
-        const tlEl = document.getElementById('compare-timeline');
-        tlEl?.querySelectorAll('.tl-delta').forEach(el => el.remove());
-        const activeStages = ['gov', 'hd1', 'sd1', 'cd1', 'enacted']
-            .filter(n => document.getElementById(`tl-${n}`)?.checked);
-        const showDeltas = activeStages.length >= 3;
-
-        // Anchor captions ("baseline" / "final budget") share the subs row with
-        // the connector deltas, so they only render when NO deltas are drawn —
-        // otherwise the gov/cd1 anchors collide with the first/last delta chips.
-        // In the multi-stage view the delta progression IS the caption row.
-        setSub('tl-sub-gov', showDeltas ? '' : 'baseline');
-        setSub('tl-sub-hd1', '');
-        setSub('tl-sub-sd1', '');
-        // The "destination" anchor sits under the rightmost active stage:
-        // Enacted when it's on, otherwise CD1.
-        setSub('tl-sub-cd1', (showDeltas || enactedActive) ? '' : 'final budget', (showDeltas || enactedActive) ? '' : 'tl-sub-final');
-        setSub('tl-sub-enacted', (showDeltas || !enactedActive) ? '' : 'became law', (showDeltas || !enactedActive) ? '' : 'tl-sub-final');
-
-        if (tlEl && showDeltas) {
-            for (let i = 1; i < activeStages.length; i++) {
-                const a = activeStages[i - 1], b = activeStages[i];
-                const d = stageVals[b] - stageVals[a];
-                const span = document.createElement('span');
-                span.className = 'tl-delta';
-                span.dataset.row = 'subs';
-                const c1 = stageCols[a], c2 = stageCols[b];
-                span.style.gridColumn = `${c1} / ${c2 + 1}`;
-                // Inset so the hairline runs pill-center to pill-center.
-                span.style.setProperty('--tl-ins', `${100 / (2 * (c2 - c1 + 1))}%`);
-                const amt = d === 0 ? 'no change' : fmtCaption(d);
-                span.innerHTML =
-                    `<span class="tl-delta-chip">` +
-                    `<span class="tl-delta-amt ${subCls(d)}">${amt}</span>` +
-                    `<span class="tl-delta-kicker">${stageLbls[a]} → ${stageLbls[b]}</span>` +
-                    `</span>`;
-                span.title = `${stageLbls[b]} is ${amt === 'no change' ? 'unchanged' : amt} vs ${stageLbls[a]}`;
-                tlEl.appendChild(span);
-            }
+    // Moves the amounts and the wave together from the figures last shown to the
+    // new ones: up from $0 the first time, from one year to the other after that.
+    // The last figures live on window, so coming back to this tab stays still.
+    let painted = null;
+    const paintTotals = (all) => {
+        painted = all;
+        for (const id in all) {
+            document.getElementById(`tl-amt-${id}`).textContent = (id === 'net' ? fmtChange : fmtAmount)(all[id]);
         }
-
-        // Net caption: percent + scope, stacked in the same chip language as
-        // the connector deltas (amount over a "from → to" kicker).
-        const fromLbl = getD1Label() === "Gov's Request" ? 'Gov.' : getD1Label();
-        const toLbl = getD2Label() === "Gov's Request" ? 'Gov.' : getD2Label();
-        const absPct = Math.abs(netPct);
-        const pctStr = tabNet === 0 ? '0%'
-            : `${tabNet > 0 ? '+' : '−'}${absPct >= 0.01 ? absPct.toFixed(2) : absPct.toFixed(3)}%`;
-        const netSubEl = document.getElementById('tl-sub-net');
-        if (netSubEl) {
-            netSubEl.className = 'tl-sub';
-            netSubEl.innerHTML =
-                `<span class="tl-delta-chip tl-delta-chip-net">` +
-                `<span class="tl-delta-amt">${pctStr}</span>` +
-                `<span class="tl-delta-kicker">${fromLbl} → ${toLbl}</span>` +
-                `</span>`;
-        }
-
-        // Populate per-cell Operating / Capital breakdown values (grid layout).
-        // IDs follow the pattern tl-bd-{op|cap}-{gov|hd1|sd1|cd1|net}.
-        const signed = (n) => (n > 0 ? '+' : '') + fmtShort(n);
-        const cells = [
-            { col: 'gov', opV: op.baseline,         capV: cap.baseline,         fmt: fmtShort },
-            { col: 'hd1', opV: op.hd1,              capV: cap.hd1,              fmt: fmtShort },
-            { col: 'sd1', opV: op.sd1,              capV: cap.sd1,              fmt: fmtShort },
-            { col: 'cd1', opV: op.cd1,              capV: cap.cd1,              fmt: fmtShort },
-            { col: 'enacted', opV: op.cd1,          capV: cap.cd1,              fmt: fmtShort },
-            { col: 'net', opV: op.d2 - op.d1,       capV: cap.d2 - cap.d1,      fmt: signed   },
-        ];
-        // Two-tone suffix for breakdown values, matching the totals pills.
-        // Net cells stay single-tone so the direction color isn't diluted.
-        const twoTone = (s) => {
-            const m = s.match(/^(-?\$[0-9.]+)([BMK])$/);
-            return m ? `${m[1]}<span class="tl-bd-suffix">${m[2]}</span>` : s;
+        drawWave(all);
+    };
+    let tween = 0, tweenEnd = 0;
+    const showTotals = (to) => {
+        const from = window._draftTotalsShown || Object.fromEntries(Object.keys(to).map(id => [id, 0]));
+        window._draftTotalsShown = to;
+        cancelAnimationFrame(tween);
+        clearTimeout(tweenEnd);
+        const still = Object.keys(to).every(id => from[id] === to[id]);
+        if (still || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return paintTotals(to);
+        const t0 = performance.now(), dur = 550;
+        const tick = (t) => {
+            const p = Math.min(Math.max(t - t0, 0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+            paintTotals(p < 1 ? Object.fromEntries(Object.keys(to).map(id => [id, from[id] + (to[id] - from[id]) * eased])) : to);
+            if (p < 1) tween = requestAnimationFrame(tick);
         };
-        cells.forEach(({ col, opV, capV, fmt }) => {
-            const opEl  = document.getElementById(`tl-bd-op-${col}`);
-            const capEl = document.getElementById(`tl-bd-cap-${col}`);
-            if (opEl)  opEl.innerHTML  = col === 'net' ? fmt(opV) : twoTone(fmt(opV));
-            if (capEl) capEl.innerHTML = col === 'net' ? fmt(capV) : twoTone(fmt(capV));
-            // Net cells color by their own sign — Operating can rise while
-            // the overall net falls, so the container-level direction class
-            // can't drive these.
-            if (col === 'net') {
-                if (opEl) {
-                    opEl.classList.toggle('bd-net-pos', opV > 0);
-                    opEl.classList.toggle('bd-net-neg', opV < 0);
-                }
-                if (capEl) {
-                    capEl.classList.toggle('bd-net-pos', capV > 0);
-                    capEl.classList.toggle('bd-net-neg', capV < 0);
-                }
-            }
-        });
-        // Share-of-total chips on the Operating/Capital row labels, based
-        // on the current comparison endpoint (d2).
-        const shareTot = op.d2 + cap.d2;
-        const opShareEl = document.getElementById('tl-bd-share-op');
-        const capShareEl = document.getElementById('tl-bd-share-cap');
-        if (opShareEl)  opShareEl.textContent  = shareTot ? `${Math.round(op.d2 / shareTot * 100)}%` : '';
-        if (capShareEl) capShareEl.textContent = shareTot ? `${Math.round(cap.d2 / shareTot * 100)}%` : '';
-        // Toggle the .show-breakdown class on the timeline; CSS animates the
-        // breakdown rows in/out via max-height + opacity transitions on each
-        // cell.  We strip the legacy `hidden` attribute that the page HTML
-        // ships with so the rows participate in the transition (display:none
-        // can't be transitioned).
-        const tlCmpForBreakdown = document.getElementById('compare-timeline');
-        if (tlCmpForBreakdown) {
-            tlCmpForBreakdown.querySelectorAll('[data-row="op"][hidden], [data-row="cap"][hidden]')
-                .forEach(el => el.removeAttribute('hidden'));
-            tlCmpForBreakdown.classList.toggle('show-breakdown', showBreakdown);
-        }
+        tween = requestAnimationFrame(tick);
+        // Frames stop while the page is hidden or scrolled out of an embed;
+        // this makes sure the real figures are in place either way.
+        tweenEnd = setTimeout(() => { cancelAnimationFrame(tween); paintTotals(to); }, dur + 200);
+    };
 
-        // Net-direction state — lives on .compare-timeline and cascades
-        // to all [data-col="net"] cells (sparkline + chip + breakdown).
-        const tlCmp = document.getElementById('compare-timeline');
-        if (tlCmp) {
-            tlCmp.classList.toggle('net-positive', netCls === 'positive');
-            tlCmp.classList.toggle('net-negative', netCls === 'negative');
-        }
-        // Inline arrow + amount + percentage inside a single chip.
-        // The arrow replaces the old circle-in-dot-row marker.
-        const netHTML = (n) => {
-            const sign = n > 0 ? '+' : '';
-            const m = fmtShort(n).match(/^(-?\$[0-9.]+)([BMK]?)$/);
-            return m
-                ? `<span class="tl-net-val">${sign}${m[1]}</span>` +
-                  (m[2] ? `<span class="tl-net-suffix">${m[2]}</span>` : '')
-                : `<span class="tl-net-val">${sign}${fmtShort(n)}</span>`;
-        };
-        setAnimatedAmount('tl-amt-net', tabNet, netHTML);
-        // Sparkline: one dot per ACTIVE stage with the last highlighted, so the
-        // spark always matches the journey being compared (muted stages don't
-        // add phantom kinks). Vertically scales to the range of the plotted
-        // totals so visually-tiny deltas still show a slope.
-        const spark = document.getElementById('tl-net-spark');
-        if (spark) {
-            const stageTotals = { gov: totGov, hd1: totHD1, sd1: totSD1, cd1: totCD1, enacted: totEnacted };
-            const sparkStages = activeStages.length >= 2 ? activeStages : ['gov', 'enacted'];
-            const vs = sparkStages.map(n => stageTotals[n]);
-            const mn = Math.min(...vs), mx = Math.max(...vs);
-            const range = mx - mn || 1;
-            const y = v => (15 - ((v - mn) / range) * 10).toFixed(1);
-            const xs = vs.map((_, i) => (6 + 48 * i / (vs.length - 1)).toFixed(1));
-            const pts = vs.map((v, i) => `${xs[i]},${y(v)}`).join(' ');
-            // pathLength=100 normalizes the polyline for the CSS draw-on
-            // animation (stroke-dasharray 100 → dashoffset 100 → 0). Each dot
-            // fades in as the line's drawing edge reaches it.
-            spark.innerHTML =
-                `<polyline class="tl-spark-line" pathLength="100" points="${pts}"/>` +
-                vs.map((v, i) => {
-                    const end = i === vs.length - 1;
-                    const delay = (0.05 + 0.5 * i / (vs.length - 1)).toFixed(2);
-                    return `<circle class="tl-spark-dot${end ? ' tl-spark-dot-end' : ''}" cx="${xs[i]}" cy="${y(v)}" r="${end ? 2.7 : 1.7}" style="animation-delay:${delay}s"/>`;
-                }).join('');
-        }
-        // Update expand caret on Gov amount row
-        const expandBtn = document.getElementById('tl-expand-btn');
-        if (expandBtn) {
-            expandBtn.classList.toggle('open', showBreakdown);
-            expandBtn.setAttribute('aria-expanded', showBreakdown ? 'true' : 'false');
-            expandBtn.setAttribute('aria-label',
-                `${showBreakdown ? 'Hide' : 'Show'} operating and capital breakdown`);
-        }
+    const updateStageStrip = () => {
+        const { op, cap, all } = totalsByYear.get(activeData);
+        const on = activeStages();
+        const first = on[0], last = on[on.length - 1];
+        const change = (by) => by[last] - by[first];
+        const set = (id, text) => { document.getElementById(id).textContent = text; };
 
-        // draft-cards is now empty (toggle lives on the Net Change label)
-        cardsEl.innerHTML = '';
+        for (const id of stageIds) {
+            set(`tl-sub-${id}`, { gov: 'baseline', enacted: 'became law' }[id] || fmtChange(all[id] - all.gov, 0));
+            set(`tl-bd-op-${id}`, fmtAmount(op[id]));
+            set(`tl-bd-cap-${id}`, fmtAmount(cap[id]));
+        }
+        set('tl-bd-op-net', fmtChange(change(op)));
+        set('tl-bd-cap-net', fmtChange(change(cap)));
+
+        const net = change(all), pct = Math.abs(net / all[first]) * 100;
+        set('tl-sub-net', `${net === 0 ? '0' : (net > 0 ? '+' : '−') + pct.toFixed(pct >= 0.01 ? 2 : 3)}%, `
+            + `${stageLabel(first)} → ${stageLabel(last)}`);
+
+        // Operating and capital shares of the last stage being compared
+        set('tl-bd-share-op', `${Math.round(op[last] / all[last] * 100)}%`);
+        set('tl-bd-share-cap', `${Math.round(cap[last] / all[last] * 100)}%`);
+
+        for (const el of strip.querySelectorAll('[data-col]')) {
+            el.classList.toggle('is-off', el.dataset.col in stageOn && !stageOn[el.dataset.col]);
+        }
+        for (const btn of strip.querySelectorAll('.stage')) {
+            const id = btn.dataset.node;
+            btn.setAttribute('aria-pressed', stageOn[id]);
+            // Two stages always stay on: there is nothing to compare with one.
+            btn.setAttribute('aria-disabled', stageOn[id] && on.length <= 2);
+        }
+        strip.classList.toggle('show-breakdown', showBreakdown);
+        document.getElementById('tl-expand-btn').setAttribute('aria-expanded', showBreakdown);
+
+        showTotals({ ...all, net });
     };
 
     // --- Build checkbox options from data ---
@@ -3733,173 +3159,157 @@ window.initDraftComparePage = async function () {
     const getAllSections = () => [...new Set(activeData.comparisons.map(r => r.section))].filter(Boolean).sort();
     const getAllFunds = () => [...new Set(activeData.comparisons.map(r => r.fund_category))].filter(Boolean).sort();
 
-    // --- Main render: flat table with header dropdowns ---
+    // --- Main table: the pieces every row is built from ---
+
+    // Amount columns shown, first stage to last.
+    const amountCols = () => [
+        ['d1', getD1Label()],
+        ...(showHD1Col() ? [['hd1', 'HD1']] : []),
+        ...(showSD1Col() ? [['sd1', 'SD1']] : []),
+        ['d2', getD2Label()],
+    ];
+
+    // One cell per amount column. `row` holds the amounts, `under` what goes
+    // below a number, `attrs` a cell's own class and data attributes; all three
+    // are keyed d1, hd1, sd1, d2.
+    const amountCells = (row, under = {}, attrs = {}) => amountCols().map(([key]) =>
+        `<td${attrs[key] || ' class="amount-cell"'}>${fmtHtml(row[key])}${under[key] || ''}</td>`).join('');
+
+    const positionsUnder = (row) => ({
+        d1: posChip(row.posD1, row.posTempD1),
+        hd1: posChip(row.posHD1, row.posTempHD1),
+        sd1: posChip(row.posSD1, row.posTempSD1),
+        d2: posChip(row.posD2, row.posTempD2),
+    });
+
+    // The Change cell is the chart. Dark is money really added or cut and sits
+    // against the axis; pale is money moved between departments and sits outside
+    // it. The two can point opposite ways, so each side of the axis is stacked on
+    // its own. Lengths are in $M; the table's --k (barScale) turns them into width.
+    const changeCell = ({ real = 0, moved = 0 }, attrs = ' class="change-bar"', bar = true) => {
+        const net = real + moved;
+        const reach = { add: 0, cut: 0 };
+        const bars = [];
+        for (const [value, kind] of bar ? [[real, ''], [moved, ' moved']] : []) {
+            if (!value) continue;
+            const side = value > 0 ? 'add' : 'cut';
+            const size = Math.abs(value) / 1e6;
+            bars.push({ side, kind, size, at: reach[side] });
+            reach[side] += size;
+        }
+        const html = bars.map(b => `<i class="${b.side}${b.kind}${b.at ? ' next' : ''}`
+            + `${b.at + b.size === reach[b.side] ? ' end' : ''}" style="--v:${b.size};--at:${b.at}"></i>`).join('');
+        // The number goes on the empty side of the axis, past any bar there.
+        const dir = net > 0 ? 'up' : net < 0 ? 'down' : 'none';
+        const past = net > 0 ? reach.cut : reach.add;
+        return `<td${attrs}>${html}`
+            + `<span class="change-num ${dir}"${past ? ` style="--at:${past}"` : ''}>${fmtChange(net)}</span></td>`;
+    };
+    const asChange = (delta, isMoved) => isMoved ? { moved: delta } : { real: delta };
+
+    // A change without a bar, for the fund and project tables
+    const trendCell = (delta, base, attrs = ' class="amount-cell"') => {
+        const pct = base ? delta / base * 100 : 100;
+        return `<td${attrs}>${fmtChange(delta)}${delta ? `<span class="change-pct">${fmtPct(pct, Math.abs(pct) < 0.05 ? 3 : 1)}</span>` : ''}</td>`;
+    };
+
+    // Bars mean the same amount at every level of the table, so the scale comes
+    // from the widest department, program, section or fund. --k is the width of
+    // $1M and --x0 the axis: as wide as the cell allows once each side has room
+    // for its longest bar, or for its number where the number is what sits there.
+    const barScale = (changes) => {
+        let lo = 0, hi = 0, pastLo = 0, pastHi = 0;
+        for (const { real = 0, moved = 0 } of changes) {
+            const right = (Math.max(real, 0) + Math.max(moved, 0)) / 1e6;
+            const left = (Math.max(-real, 0) + Math.max(-moved, 0)) / 1e6;
+            lo = Math.max(lo, left);
+            hi = Math.max(hi, right);
+            if (right > left) pastLo = Math.max(pastLo, left);
+            else pastHi = Math.max(pastHi, right);
+        }
+        const per = (n) => Math.max(n, 0.01).toFixed(3);
+        return `--lo:${lo};--past-lo:${pastLo};--s1:${per(lo + hi)};--s2:${per(lo + pastHi)};`
+            + `--s3:${per(pastLo + hi)};--s4:${per(pastLo + pastHi)}`;
+    };
+
+    const arrowBtn = (open, label) => `<button type="button" class="dept-arrow${open ? ' open' : ''}" `
+        + `aria-expanded="${open}" aria-label="${escapeHtml(label)}">▶</button>`;
+    const setRowOpen = (row, open) => {
+        row.classList.toggle('open', open);
+        const arrow = row.querySelector('.dept-arrow');
+        arrow.classList.toggle('open', open);
+        arrow.setAttribute('aria-expanded', open);
+    };
+
+    const nameCell = (cls, name, meta = '') => `<td${cls ? ` class="${cls}"` : ''}><div class="row-name">${name}</div>`
+        + `${meta ? `<div class="row-meta">${meta}</div>` : ''}</td>`;
+
+    // "General", or "3 funds" with the names on hover
+    const fundChip = (funds) => {
+        const names = [...funds];
+        if (!names.length) return '';
+        return names.length > 1
+            ? `<span class="fund-chip fund-chip-multi" data-funds="${escapeHtml(names.join(' · '))}">${names.length} funds</span>`
+            : `<span class="fund-chip" data-fund-cat="${escapeHtml(names[0])}">${shortFund(names[0])}</span>`;
+    };
+
+    // A section's name. Capital Improvement links down to its projects.
+    const sectionChip = (section, programId, deptCode) =>
+        section === 'Capital Improvement' && activeProjects?.projects_by_program?.[programId]?.length
+            ? `<a class="section-chip section-chip-link" href="javascript:void(0)" data-scroll-projects="${deptCode}">${section} →</a>`
+            : `<span class="section-chip">${section}</span>`;
+
+    // Orders departments, and the programs inside each one, by the sorted column.
+    // An order frozen by a year switch comes first, so an open row keeps its place.
+    const sortRows = (rows, valueOf, frozen, idOf) => {
+        const sign = sortDir === 'asc' ? 1 : -1;
+        const compare = (a, b) => typeof a === 'string' ? a.localeCompare(b)
+            : sortDir === 'abs' ? Math.abs(a) - Math.abs(b) : a - b;
+        return rows.sort((a, b) => (frozen ? rankIn(frozen, idOf(a)) - rankIn(frozen, idOf(b)) : 0)
+            || sign * compare(valueOf(a), valueOf(b)));
+    };
+
+    // --- Main render ---
 
     const render = () => {
         const meta = activeData.metadata;
         const d1Key = getD1Key(), d2Key = getD2Key();
         const hd1Key = 'amount_' + meta.draft1.toLowerCase(); // always 'amount_hd1'
-        // On first render, use URL-persisted values before the DOM elements exist
-        const _pq = pendingQ; const _pm = pendingMode;
-        pendingQ = ''; pendingMode = '';
-        const mode = document.getElementById('draft-filter')?.value || _pm || 'all';
-        const q = (document.getElementById('draft-search')?.value || _pq || '').toLowerCase();
+        const mode = draftFilterEl.value;
+        const q = searchable(draftSearchEl.value);
 
-        let data = [...activeData.comparisons];
+        // Section and Fund menus (null = all), then the change filter
+        let data = activeData.comparisons.filter(r =>
+            (!checkedSections || checkedSections.has(r.section))
+            && (!checkedFunds || checkedFunds.has(r.fund_category))
+            && (mode !== 'modified' || (r.change_type === 'modified' && r.change !== 0)));
 
-        // Checkbox filters (null = all selected)
-        if (checkedSections) data = data.filter(r => checkedSections.has(r.section));
-        if (checkedFunds) data = data.filter(r => checkedFunds.has(r.fund_category));
-
-        // Change type filter (applied before search so totalBeforeSearch = post-mode count)
-        if (mode === 'modified') data = data.filter(r => r.change_type === 'modified' && r.change !== 0);
-        else if (mode === 'increases') data = data.filter(r => (r.change || 0) > 0);
-        else if (mode === 'decreases') data = data.filter(r => (r.change || 0) < 0);
-        else if (mode === 'added') data = data.filter(r => r.change_type === 'added');
-        else if (mode === 'removed') data = data.filter(r => r.change_type === 'removed');
-
-        // Search — applied after mode filter so we can show "X of Y" count
+        // Search comes last so the count can read "12 of 704"
         const totalBeforeSearch = data.length;
         if (q) data = data.filter(r =>
-            (r.program_name || '').toLowerCase().includes(q) ||
-            (r.program_id || '').toLowerCase().includes(q) ||
-            (r.department_name || '').toLowerCase().includes(q));
+            [r.program_name, r.program_id, r.department_name].some(s => searchable(s).includes(q)));
 
-        // Sort
-        const resolveSort = (r) => {
-            if (sortCol === 'd1') return r[d1Key] || 0;
-            if (sortCol === 'd2') return r[d2Key] || 0;
-            if (sortCol === 'hd1') return r[hd1Key] || 0;
-            if (sortCol === 'sd1') return r.amount_sd1 || 0;
-            if (sortCol === 'program_name') return (r.program_name || '').toLowerCase();
-            return r[sortCol] ?? 0;
-        };
-        data.sort((a, b) => {
-            if (frozenDeptOrder) {
-                const ra = rankIn(frozenDeptOrder, a.department_code);
-                const rb = rankIn(frozenDeptOrder, b.department_code);
-                if (ra !== rb) return ra - rb;
-            }
-            if (frozenProgOrder && a.department_code === b.department_code) {
-                const ord = frozenProgOrder.get(a.department_code);
-                if (ord && ord.length) {
-                    const ra = rankIn(ord, a.program_id);
-                    const rb = rankIn(ord, b.program_id);
-                    if (ra !== rb) return ra - rb;
-                }
-            }
-            const va = resolveSort(a), vb = resolveSort(b);
-            if (typeof va === 'string') return sortDir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
-            return sortDir === 'asc' ? va - vb : vb - va;
-        });
+        document.getElementById('draft-count').innerHTML =
+            `<strong>${data.length}</strong>${q ? ` of ${totalBeforeSearch}` : ''} program${data.length === 1 && !q ? '' : 's'}`;
+        syncFilterMenus();
 
-        // Summary line
-        const totalDelta = data.reduce((s, r) => s + (r.change || 0), 0);
-        const netCls2 = totalDelta > 0 ? 'positive' : totalDelta < 0 ? 'negative' : '';
-        const filterVal = document.getElementById('draft-filter')?.value || _pm || 'all';
-        const searchVal = document.getElementById('draft-search')?.value || _pq || '';
-        const searchWasFocused = document.activeElement?.id === 'draft-search';
-        const searchSelStart = document.getElementById('draft-search')?.selectionStart;
-        const searchSelEnd = document.getElementById('draft-search')?.selectionEnd;
-        document.getElementById('draft-summary').innerHTML =
-            `<span class="stat-tag stat-tag-neutral items-filter-tag">
-                ${q ? `<strong>${data.length}</strong> of ${totalBeforeSearch}` : `<strong>${data.length}</strong>`} programs ▾
-                <select id="draft-filter" class="items-filter-select">
-                    <option value="all"${filterVal==='all'?' selected':''}>All Changes</option>
-                    <option value="modified"${filterVal==='modified'?' selected':''}>Modified Only</option>
-                </select>
-             </span>`
-            + `<input type="text" id="draft-search" class="search-input search-inline" placeholder="Search..." value="${searchVal.replace(/"/g, '&quot;')}">
-             <span class="compare-info-icon reading-guide-pill" id="reading-guide-box" tabindex="0">
-                 <svg class="rg-info-svg" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="4.6" r="0.95" fill="currentColor"/><rect x="7.15" y="6.8" width="1.7" height="5.2" rx="0.6" fill="currentColor"/></svg> How to read this
-                 <div class="reading-guide-panel">
-                     <p class="reading-guide-summary">Some changes are real cuts/increases; others are <strong>funds reshuffled between depts</strong>.</p>
-                     <div class="rg-chips">
-                         <p class="rg-chips-title">Chips on a program row</p>
-                         <dl class="rg-chips-defs">
-                             <dt><span class="pair-chip pair-chip-out" style="pointer-events:none;">→ AGS</span></dt>
-                             <dd>moved <em>to</em> that dept</dd>
-                             <dt><span class="pair-chip pair-chip-in" style="pointer-events:none;">← BED</span></dt>
-                             <dd>moved <em>from</em> that dept</dd>
-                             <dt><span class="pair-chip pair-chip-neutral" style="pointer-events:none;">↔ EDN</span></dt>
-                             <dd>also under that dept</dd>
-                             <dt><span class="data-note" style="pointer-events:none;">⚠</span></dt>
-                             <dd>data anomaly (hover)</dd>
-                         </dl>
-                         <p class="rg-chips-help">Hover a chip to highlight; click to jump.</p>
-                     </div>
-                     <details class="rg-chips rg-funds">
-                         <summary>Fund-chip colors</summary>
-                         <dl class="rg-chips-defs rg-funds-defs">
-                             <dt><span class="fund-chip" data-fund-cat="General Funds" style="pointer-events:none;">A</span></dt>
-                             <dd>State General (tax revenue)</dd>
-                             <dt><span class="fund-chip" data-fund-cat="Special Funds" style="pointer-events:none;">B T W</span></dt>
-                             <dd>State Dedicated</dd>
-                             <dt><span class="fund-chip" data-fund-cat="Federal Funds" style="pointer-events:none;">N P</span></dt>
-                             <dd>Federal</dd>
-                             <dt><span class="fund-chip" data-fund-cat="General Obligation Bond Fund" style="pointer-events:none;">C E</span></dt>
-                             <dd>Borrowed (bond debt)</dd>
-                             <dt><span class="fund-chip" data-fund-cat="Interdepartmental Transfers" style="pointer-events:none;">U S R X</span></dt>
-                             <dd>Transfers / Other</dd>
-                         </dl>
-                     </details>
-                     <details class="rg-chips rg-funds rg-positions">
-                         <summary>Position counts</summary>
-                         <dl class="rg-chips-defs rg-positions-defs">
-                             <dt><span class="pos-sub" style="margin-top:0;"><span class="pos-perm">26<span class="pos-unit">perm</span></span></span></dt>
-                             <dd><strong>Permanent</strong> — ongoing established jobs (FTE)</dd>
-                             <dt><span class="pos-sub" style="margin-top:0;"><span class="pos-temp">6<span class="pos-unit">temp</span></span></span></dt>
-                             <dd><strong>Temporary</strong> — time-limited, often grant-funded</dd>
-                         </dl>
-                         <p class="rg-chips-help">Shown under each stage's dollars, so headcount changes track Gov → CD1.</p>
-                     </details>
-                 </div>
-             </span>`;
-        // Re-attach filter/search listeners after re-render
-        document.getElementById('draft-filter')?.addEventListener('change', render);
-        document.getElementById('draft-search')?.addEventListener('input', render);
-        // Restore focus and cursor position if search was active before re-render
-        if (searchWasFocused) {
-            const newSearch = document.getElementById('draft-search');
-            newSearch?.focus();
-            newSearch?.setSelectionRange(searchSelStart, searchSelEnd);
-        }
+        const delta = (r) => (r[d2Key] || 0) - (r[d1Key] || 0);
+        const amountOf = { d1: d1Key, d2: d2Key, hd1: hd1Key, sd1: 'amount_sd1' };
+        sortRows(data, r => sortCol === 'program_name' ? (r.program_name || '')
+            : amountOf[sortCol] ? r[amountOf[sortCol]] || 0 : delta(r));
 
-        // Build Section header checkbox dropdown
-        const allSecs = getAllSections();
-        const secChecks = allSecs.map(s => {
-            const checked = !checkedSections || checkedSections.has(s) ? ' checked' : '';
-            return `<label><input type="checkbox" value="${s}"${checked}> ${s}</label>`;
-        }).join('');
-        const secLabel = !checkedSections ? 'Section ▾' : `Section (${checkedSections.size}/${allSecs.length}) ▾`;
-
-        // Build Fund header checkbox dropdown
-        const allFds = getAllFunds();
-        const fundChecks = allFds.map(f => {
-            const checked = !checkedFunds || checkedFunds.has(f) ? ' checked' : '';
-            return `<label><input type="checkbox" value="${f}"${checked}> ${f}</label>`;
-        }).join('');
-        const fundLabel = !checkedFunds ? 'Fund ▾' : `Fund (${checkedFunds.size}/${allFds.length}) ▾`;
-
-        const sortArrow = (col) => {
-            if (sortCol === col) {
-                return `<span class="sort-ind">${sortDir === 'asc' ? '▲' : '▼'}</span>`;
-            }
-            // Faint hint that appears on header hover
-            return `<span class="sort-hint">▲</span>`;
+        const totals = (rows) => {
+            const t = { d1: 0, hd1: 0, sd1: 0, d2: 0 };
+            for (const r of rows) for (const key in t) t[key] += r[amountOf[key]] || 0;
+            t.delta = t.d2 - t.d1;
+            return t;
         };
 
         // Group by department
-        const deptMap = new Map();
-        for (const r of data) {
-            const key = r.department_code || 'OTHER';
-            if (!deptMap.has(key)) deptMap.set(key, { code: key, name: r.department_name || key, rows: [] });
-            deptMap.get(key).rows.push(r);
-        }
+        const deptRows = [...groupBy(data, r => r.department_code || 'OTHER')].map(([code, rows]) =>
+            ({ code, name: deptName(code, rows[0].department_name), rows }));
 
         // Build cross-reference map: program_id → Map<deptCode, {d1, d2, delta}>
-        // Must be built before depts sort so realDelta (excl. transfers) can
-        // power the change-column sort consistently with the displayed value.
         const splitPrograms = new Map();
         for (const r of activeData.comparisons) {
             const pid = r.program_id;
@@ -3918,9 +3328,6 @@ window.initDraftComparePage = async function () {
             for (const vals of sm.values()) vals.delta = vals.d2 - vals.d1;
         }
 
-        // Pre-compute dept aggregates, then sort by active sortCol/sortDir.
-        // Change sort uses the full dept delta so per-dept rankings match the
-        // headline-total reconciliation (sum of dept rows = headline total).
         // Department position total for a stage: dedupe each program's count
         // (positions repeat across a program's fund rows) then sum across the
         // department's programs. Returns null when no program has positions.
@@ -3940,39 +3347,23 @@ window.initDraftComparePage = async function () {
             for (const v of byProg.values()) sum += v;
             return sum;
         };
-        const depts = [...deptMap.values()].map(d => {
-            d.d1 = d.rows.reduce((s, r) => s + (r[d1Key] || 0), 0);
-            d.d2 = d.rows.reduce((s, r) => s + (r[d2Key] || 0), 0);
-            d.hd1 = d.rows.reduce((s, r) => s + (r[hd1Key] || 0), 0);
-            d.sd1 = d.rows.reduce((s, r) => s + (r.amount_sd1 || 0), 0);
-            d.posD1  = deptStagePositions(d.rows, posKeyFor(d1Key));
-            d.posD2  = deptStagePositions(d.rows, posKeyFor(d2Key));
-            d.posHD1 = deptStagePositions(d.rows, 'positions_hd1');
-            d.posSD1 = deptStagePositions(d.rows, 'positions_sd1');
-            d.posTempD1  = deptStagePositions(d.rows, POS_TEMP_KEY[d1Key]);
-            d.posTempD2  = deptStagePositions(d.rows, POS_TEMP_KEY[d2Key]);
-            d.posTempHD1 = deptStagePositions(d.rows, 'positions_temp_hd1');
-            d.posTempSD1 = deptStagePositions(d.rows, 'positions_temp_sd1');
-            d.delta = d.d2 - d.d1;
-            return d;
-        }).sort((a, b) => {
-            if (frozenDeptOrder) {
-                const ra = rankIn(frozenDeptOrder, a.code);
-                const rb = rankIn(frozenDeptOrder, b.code);
-                if (ra !== rb) return ra - rb;
-            }
-            let va, vb;
-            if (sortCol === 'program_name') { va = a.code.toLowerCase(); vb = b.code.toLowerCase(); }
-            else if (sortCol === 'd1') { va = a.d1; vb = b.d1; }
-            else if (sortCol === 'd2') { va = a.d2; vb = b.d2; }
-            else { va = a.delta; vb = b.delta; } // change sort uses full dept delta
-            if (typeof va === 'string') return sortDir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
-            return sortDir === 'asc' ? va - vb : vb - va;
-        });
+        const depts = sortRows(deptRows.map(d => ({
+            ...d,
+            ...totals(d.rows),
+            posD1: deptStagePositions(d.rows, posKeyFor(d1Key)),
+            posD2: deptStagePositions(d.rows, posKeyFor(d2Key)),
+            posHD1: deptStagePositions(d.rows, 'positions_hd1'),
+            posSD1: deptStagePositions(d.rows, 'positions_sd1'),
+            posTempD1: deptStagePositions(d.rows, POS_TEMP_KEY[d1Key]),
+            posTempD2: deptStagePositions(d.rows, POS_TEMP_KEY[d2Key]),
+            posTempHD1: deptStagePositions(d.rows, 'positions_temp_hd1'),
+            posTempSD1: deptStagePositions(d.rows, 'positions_temp_sd1'),
+        })), d => sortCol === 'program_name' ? d.name.replace('Department of the ', 'Department of ')
+            : amountOf[sortCol] ? d[sortCol] : d.delta, frozenDeptOrder, d => d.code);
 
         // Per-section and per-fund transfer lookups — same shape as splitPrograms
-        // but keyed by "pid|section" and "pid|section|fund" so pair chips and the
-        // amber "transferred" style can appear on section rows and fund sub-rows.
+        // but keyed by "pid|section" and "pid|section|fund", so section and fund rows
+        // can carry pair chips and pale "moved" bars too.
         const splitBySection = new Map();
         const splitByFund    = new Map();
         for (const r of activeData.comparisons) {
@@ -4000,41 +3391,22 @@ window.initDraftComparePage = async function () {
             for (const v of m.values()) v.delta = v.d2 - v.d1;
         }
 
-        // Reusable pair-chip builder for program, section, and fund levels.
-        // splitMap: Map<dept_code, {delta}> with 2+ entries.
+        // Chips naming the other departments a program (or one of its sections or
+        // funds) also sits under. `splitMap`: Map<dept_code, {delta}>, 2+ entries.
+        // Hovering a chip highlights the paired rows; clicking jumps to them.
         const buildPairChips = (pid, thisDept, splitMap) => {
             if (!splitMap || splitMap.size < 2) return '';
             const thisDelta = splitMap.get(thisDept)?.delta || 0;
-            const SIG = 100_000;
-            return [...splitMap.keys()]
-                .filter(d => d !== thisDept)
-                .map(d => {
-                    const od = splitMap.get(d)?.delta || 0;
-                    const abs = Math.abs(od);
-                    let arrow, cls;
-                    if (Math.abs(thisDelta) > SIG && abs > SIG && (thisDelta < 0) !== (od < 0)) {
-                        arrow = thisDelta < 0 ? '→' : '←';
-                        cls   = thisDelta < 0 ? 'pair-chip-out' : 'pair-chip-in';
-                    } else {
-                        arrow = '↔'; cls = 'pair-chip-neutral';
-                    }
-                    const odStr = abs >= 1e9 ? `${od<0?'−':'+'}$${(abs/1e9).toFixed(1)}B`
-                                : abs >= 1e6 ? `${od<0?'−':'+'}$${(abs/1e6).toFixed(1)}M`
-                                : abs >= 1e3 ? `${od<0?'−':'+'}$${Math.round(abs/1e3)}K`
-                                : `${od<0?'−':'+'}$${abs}`;
-                    const tip = (`Also under ${d} (${odStr}). Hover to highlight; click to jump.`)
-                        .replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-                    return `<a class="pair-chip ${cls}" href="javascript:void(0)" data-scroll-dept="${d}" data-pair-key="${pid}" title="${tip}">${arrow}&nbsp;${d}</a>`;
-                }).join(' ');
-        };
-
-        // "→ AGS" annotation rendered below the delta chip for transferred rows.
-        const transferAnnotation = (pid, thisDept, splitMap, deptScopedDelta) => {
-            if (!splitMap || splitMap.size < 2 || deptScopedDelta === 0) return '';
-            const others = [...splitMap.keys()].filter(d => d !== thisDept);
-            if (!others.length) return '';
-            const arrow = deptScopedDelta < 0 ? '→' : '←';
-            return `<span class="change-transfer-dest">${arrow} ${others.join(', ')}</span>`;
+            const SIG = 100_000; // $100K significance threshold per side
+            return [...splitMap.keys()].filter(d => d !== thisDept).map(d => {
+                const other = splitMap.get(d)?.delta || 0;
+                // This dept LOST while the other GAINED → outgoing (→), the reverse
+                // → incoming (←), both the same way or near zero → neutral (↔)
+                const paired = Math.abs(thisDelta) > SIG && Math.abs(other) > SIG && (thisDelta < 0) !== (other < 0);
+                const [arrow, cls] = !paired ? ['↔', 'neutral'] : thisDelta < 0 ? ['→', 'out'] : ['←', 'in'];
+                const tip = `Also under ${d} (${fmtChange(other)}). Hover to highlight; click to jump.`;
+                return `<a class="pair-chip pair-chip-${cls}" href="javascript:void(0)" data-scroll-dept="${d}" data-pair-key="${pid}" title="${tip}">${arrow}&nbsp;${d}</a>`;
+            }).join('');
         };
 
         // Auto-expand departments when searching
@@ -4069,7 +3441,7 @@ window.initDraftComparePage = async function () {
             // rather than counting both. Our totals reflect the bill's
             // actual line items.
             'AGS820': {
-                any: 'AGS820 (Hawaii Broadband and Digital Equity Office) is a new HD1-introduced program at $360K/year (fund A). The Senate Money Committee Report\'s published SD1 FY26 Operating total appears to net AGS820\'s addition against AGS901\'s offsetting $360K reduction rather than counting both — so our line-by-line total will run $360K higher than the Senate report\'s aggregate.'
+                any: 'AGS820 (Hawaiʻi Broadband and Digital Equity Office) is a new HD1-introduced program at $360K/year (fund A). The Senate Money Committee Report\'s published SD1 FY26 Operating total appears to net AGS820\'s addition against AGS901\'s offsetting $360K reduction rather than counting both — so our line-by-line total will run $360K higher than the Senate report\'s aggregate.'
             },
             // EDN407 FY27 Capital: Section 13 program total ($30M EDN dept
             // fund C) exceeds the sum of Section 14 itemized projects ($25M
@@ -4165,7 +3537,6 @@ window.initDraftComparePage = async function () {
                 p.hd1DeptScope = p.hd1;
                 p.sd1DeptScope = p.sd1;
                 const mySections = new Set(p.rawRows.map(r => r.section));
-                p.crossDeptAugmented = new Set(); // other depts pulled in
                 for (const r of activeData.comparisons) {
                     if (r.program_id !== p.program_id) continue;
                     if (r.department_code === p.department_code) continue;
@@ -4184,7 +3555,6 @@ window.initDraftComparePage = async function () {
                     p.posTempCd1 = maxPos(p.posTempCd1, r.positions_temp_cd1);
                     if (r.fund_category) p.funds.add(r.fund_category);
                     p.rawRows.push(r);
-                    p.crossDeptAugmented.add(r.department_code);
                 }
             }
             return [...pMap.values()].map(p => {
@@ -4196,12 +3566,6 @@ window.initDraftComparePage = async function () {
                 p.change = isSplit
                     ? (p.d2DeptScope  - p.d1DeptScope)
                     : (p.d2 - p.d1);
-                p.pct_change = (() => {
-                    const base = isSplit ? p.d1DeptScope : p.d1;
-                    return base !== 0
-                        ? (p.change / Math.abs(base)) * 100
-                        : (p.change !== 0 ? 100 : 0);
-                })();
                 // Display columns: show dept-scoped slice for split programs so the
                 // Gov/HD1/SD1 cells are arithmetically consistent with the change cell.
                 p.displayD1  = isSplit ? p.d1DeptScope  : p.d1;
@@ -4240,17 +3604,14 @@ window.initDraftComparePage = async function () {
                 // Use dept-scoped values so split programs that are 100%
                 // transferred OUT of this dept (d2DeptScope === 0 here even
                 // though augmented p.d2 picked up sibling-dept rows) are
-                // correctly tagged 'removed' — drives the badge in the
-                // change cell. Non-split programs are unaffected
+                // correctly tagged 'removed' — drives the badge under the
+                // program's name. Non-split programs are unaffected
                 // (displayD1/D2 === d1/d2).
                 p.change_type = p.hasAdded   && p.displayD1 === 0 ? 'added'
                               : p.hasRemoved && p.displayD2 === 0 ? 'removed'
                               : 'modified';
                 p.isMixed = p.sections.size > 1;
                 p.section = p.isMixed ? 'Mixed' : [...p.sections][0] || '';
-                p.fundLabel = p.funds.size === 1 ? [...p.funds][0] : `${p.funds.size} funds`;
-                p.fundShort = p.funds.size === 1 ? shortFund([...p.funds][0]) : `${p.funds.size} funds`;
-                p.fundTitle = p.funds.size > 1 ? [...p.funds].join(' · ') : '';
                 return p;
             });
         };
@@ -4264,442 +3625,210 @@ window.initDraftComparePage = async function () {
             return '';
         };
 
-        let bodyHtml = '';
-        for (const dept of depts) {
-            bodyHtml += `<tbody class="dept-block" data-dept-block="${dept.code}">`;
-            const deptD1 = dept.d1;
-            const deptD2 = dept.d2;
-            const deptDelta = dept.delta;
-            const isOpen = autoExpand || expandedDepts.has(dept.code);
-            const arrow = isOpen ? ' open' : '';
+        // --- Rows ---
 
-            const programs = aggregatePrograms(dept.rows);
+        // Fund rows, the innermost level: one per fund among `rows`
+        const fundRows = (rows, p, section, { deep, shown, attrs }) => {
+            return [...groupBy(rows, r => r.fund_category || '(unknown)')].map(([fund, fundRecords]) => {
+                const f = totals(fundRecords);
+                const split = splitByFund.get(`${p.program_id}|${section}|${fund}`);
+                return `<tr class="prog-fund-row${shown ? '' : ' hidden'}" data-dept="${p.department_code}" ${attrs}>
+                    ${nameCell(`fund-indent${deep ? ' fund-indent-deep' : ''}`, `<span class="fund-chip" data-fund-cat="${escapeHtml(fund)}">${escapeHtml(fund)}</span>`
+                        + buildPairChips(p.program_id, p.department_code, split) + subRowBadge(f.d1, f.d2))}
+                    ${amountCells(f)}
+                    ${changeCell(asChange(f.delta, split))}
+                </tr>`;
+            }).join('');
+        };
 
-            // Show the FULL dept-level delta on the change cell so per-dept rows
-            // sum to the headline total — this matches the Senate Money Committee
-            // Report's per-dept "definitive decreases". Earlier we used a "real
-            // net" (excluding split/transferred programs), but that hid genuine
-            // cuts to depts whose appropriations were redirected to AGS bond
-            // financing or county codes (e.g. PSD -$49.75M, BUF -$43M). The
-            // hover-card breakdown still itemizes Increases / Reductions /
-            // Moved between depts so transfer context isn't lost.
-            const xferDelta  = programs.reduce((s, p) => s + (p.isTransfer ? (p.change || 0) : 0), 0);
-            const xferGross  = programs.reduce((s, p) => s + (p.isTransfer ? Math.abs(p.change || 0) : 0), 0);
-            const deptCls    = deptDelta > 0 ? 'positive' : deptDelta < 0 ? 'negative' : '';
-            // If there are transfers, show a small amber badge below the chip
-            // (gross moved through this dept; not double-counted in the main number).
-            const deptXferNote = xferGross !== 0
-                ? `<div><span class="dept-xfer-note">⇄ ${_fmtShort(xferGross)} moved</span></div>`
-                : '';
+        const programRows = (p, dept, deptOpen) => {
+            // A split program pulls in its sibling departments' records (see
+            // aggregatePrograms); the rows below it show this department's only.
+            const own = p.rawRows.filter(r => r.department_code === p.department_code);
+            const split = splitPrograms.get(p.program_id);
+            const progKey = `${dept.code}:${p.program_id}`;
+            const fundKey = `${progKey}:${p.section}`;
+            const hasFunds = !p.isMixed && p.funds.size > 1;
+            const open = p.isMixed ? autoExpand || expandedPrograms.has(progKey) : hasFunds && expandedFunds.has(fundKey);
+            const badge = p.change_type === 'added' ? ' <span class="badge badge-add">new</span>'
+                : p.change_type === 'removed' ? ' <span class="badge badge-remove">removed</span>' : '';
+            const under = positionsUnder(p);
+            under.d1 += govFlag(p);
+            under.d2 += cd1CutFlag(p);
 
-            bodyHtml += `<tr class="dept-group-row${isOpen ? ' open' : ''}" data-dept="${dept.code}">
-                <td><span class="dept-arrow${arrow}">▶</span> <span class="dept-chip">${highlight(dept.code, q)}</span> ${highlight(dept.name, q)} <span class="dept-count">(${programs.length} programs)</span></td>
-                <td></td><td></td>
-                <td class="amount-cell"><span class="figure-chip">${fmtHtml(deptD1)}</span>${posChip(dept.posD1, dept.posTempD1)}</td>
-                ${showHD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(dept.hd1)}</span>${posChip(dept.posHD1, dept.posTempHD1)}</td>` : ''}
-                ${showSD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(dept.sd1)}</span>${posChip(dept.posSD1, dept.posTempSD1)}</td>` : ''}
-                <td class="amount-cell"><span class="figure-chip">${fmtHtml(deptD2)}</span>${posChip(dept.posD2, dept.posTempD2)}</td>
-                <td class="amount-cell ${deptCls}" data-dept-bd="${_escAttr(buildDeptBreakdownHTML(dept.code, dept.name, programs, splitPrograms))}"><span class="figure-chip">${fmtHtml(deptDelta)}</span>${deptXferNote}</td>
+            let html = `<tr class="dept-detail-row${p.isMixed ? ' prog-group-row' : hasFunds ? ' prog-fund-group' : ''}${open ? ' open' : ''}${deptOpen ? '' : ' hidden'}" data-dept="${dept.code}" data-prog="${progKey}"${hasFunds ? ` data-fund-key="${fundKey}"` : ''}${split ? ` data-pair-key="${p.program_id}"` : ''}>
+                ${nameCell('detail-indent', `<strong${purposeTooltipAttrs(p.program_id)}>${highlight(p.program_id, q)}</strong> ${highlight(displayName(p.program_name), q)}${buildDataNote(p.program_id, activeYear)}${badge}`,
+                    (p.isMixed || hasFunds ? arrowBtn(open, `${p.isMixed ? 'Sections' : 'Funds'} in ${p.program_id}`) : '')
+                    + (p.isMixed ? '<span class="section-chip">Mixed</span>' : sectionChip(p.section, p.program_id, dept.code))
+                    + fundChip(p.funds) + buildPairChips(p.program_id, dept.code, split) + divergenceChipHtml(p))}
+                ${amountCells({ d1: p.displayD1, hd1: p.displayHD1, sd1: p.displaySD1, d2: p.displayD2 }, under,
+                    { d1: govCellAttrs(p, 'amount-cell'), d2: cd1CutCellAttrs(p, 'amount-cell') })}
+                ${changeCell(asChange(p.change, p.isTransfer), changeReasonCellAttrs(p, 'change-bar'))}
             </tr>`;
 
-            for (const p of programs) {
-                const cls = p.isTransfer ? 'transferred'
-                    : p.change > 0 ? 'positive' : p.change < 0 ? 'negative' : '';
-                const progTransferAnnotation = p.isTransfer
-                    ? transferAnnotation(p.program_id, dept.code, splitPrograms.get(p.program_id), p.change)
-                    : '';
-                const typeBadge = p.change_type === 'added' ? '<span class="badge badge-add">new</span>'
-                    : p.change_type === 'removed' ? '<span class="badge badge-remove">removed</span>' : '';
-                const progKey = `${dept.code}:${p.program_id}`;
-                const progOpen = autoExpand || expandedPrograms.has(progKey);
-
-                // Paired-dept chips: a unified signal that replaces the older
-                // "also in EDN" cross-ref note, the "→ Moved to AGS" transfer
-                // badge, and the "↔ routed through this dept" dept-level note.
-                // Renders one compact chip per sibling dept where the same
-                // program_id also appears. Hovering a chip (or the row itself)
-                // highlights the paired row(s) across the table. Clicking
-                // scrolls to the sibling dept.
-                const splitDeptMap = splitPrograms.get(p.program_id);
-                let pairChips = '';
-                if (splitDeptMap) {
-                    const otherDepts = [...splitDeptMap.keys()].filter(d => d !== dept.code);
-                    if (otherDepts.length > 0) {
-                        const thisDelta = splitDeptMap.get(dept.code)?.delta || 0;
-                        const fmtShort = (v) => {
-                            const sign = v < 0 ? '−' : v > 0 ? '+' : '';
-                            const abs = Math.abs(v);
-                            if (abs >= 1e9) return `${sign}$${(abs / 1e9).toFixed(1)}B`;
-                            if (abs >= 1e6) return `${sign}$${(abs / 1e6).toFixed(1)}M`;
-                            if (abs >= 1e3) return `${sign}$${Math.round(abs / 1e3)}K`;
-                            return `${sign}$${abs}`;
-                        };
-                        pairChips = ' ' + otherDepts.map(d => {
-                            const od = splitDeptMap.get(d)?.delta || 0;
-                            // Direction: this dept LOST while other GAINED → outgoing (→)
-                            //            this dept GAINED while other LOST → incoming (←)
-                            //            both same sign or near-zero → neutral (↔)
-                            let arrow, cls;
-                            const SIG = 100000; // $100K significance threshold per side
-                            if (Math.abs(thisDelta) > SIG && Math.abs(od) > SIG && ((thisDelta < 0) !== (od < 0))) {
-                                arrow = thisDelta < 0 ? '→' : '←';
-                                cls = thisDelta < 0 ? 'pair-chip-out' : 'pair-chip-in';
-                            } else {
-                                arrow = '↔';
-                                cls = 'pair-chip-neutral';
-                            }
-                            const tip = `This program also appears under ${d}. ${d}'s change on this program: ${fmtShort(od)}. Hover to highlight the paired row; click to jump there.`;
-                            const tipEsc = tip.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-                            return `<a class="pair-chip ${cls}" href="javascript:void(0)" data-scroll-dept="${d}" data-pair-key="${p.program_id}" title="${tipEsc}">${arrow}&nbsp;${d}</a>`;
-                        }).join('');
-                    }
-                }
-                const pairKeyAttr = splitDeptMap ? ` data-pair-key="${p.program_id}"` : '';
-                const dataNoteHtml = buildDataNote(p.program_id, activeYear);
-
-                if (p.isMixed) {
-                    const progArrow = progOpen ? ' open' : '';
-                    bodyHtml += `<tr class="dept-detail-row prog-group-row change-${p.change_type}${isOpen ? '' : ' hidden'}" data-dept="${dept.code}" data-prog="${progKey}"${pairKeyAttr}>
-                        <td class="detail-indent"><span class="dept-arrow${progArrow}">▶</span> <strong${purposeTooltipAttrs(p.program_id)}>${highlight(p.program_id, q)}</strong> ${highlight(p.program_name, q)}${sparklineSvg([p.displayD1, p.displayHD1, p.displayD2])}${pairChips}${dataNoteHtml}</td>
-                        <td><span class="section-chip">Mixed</span></td>
-                        <td>${p.fundShort ? `<span class="fund-chip${p.fundTitle ? ' fund-chip-multi' : ''}"${p.fundTitle ? ` data-funds="${p.fundTitle}"` : ''}${p.funds.size === 1 ? ` data-fund-cat="${[...p.funds][0]}"` : ''}>${p.fundShort}</span>` : ''}</td>
-                        <td${govCellAttrs(p, 'amount-cell')}><span class="figure-chip">${fmtHtml(p.displayD1)}</span>${posChip(p.posD1, p.posTempD1)}${govFlag(p)}</td>
-                        ${showHD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(p.displayHD1)}</span>${posChip(p.posHD1, p.posTempHD1)}</td>` : ''}
-                        ${showSD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(p.displaySD1)}</span>${posChip(p.posSD1, p.posTempSD1)}</td>` : ''}
-                        <td${cd1CutCellAttrs(p, 'amount-cell')}><span class="figure-chip">${fmtHtml(p.displayD2)}</span>${posChip(p.posD2, p.posTempD2)}${cd1CutFlag(p)}</td>
-                        <td${changeReasonCellAttrs(p, `amount-cell ${cls}`)}><span class="figure-chip">${fmtHtml(p.change)}</span>${typeBadge}${divergenceChipHtml(p)}${progTransferAnnotation}</td>
-                    </tr>`;
-                    for (const sec of [...p.sections].sort()) {
-                        // For split programs rawRows includes sibling-dept rows (pulled in
-                        // by the augmentation loop). Filter to this dept only so the section
-                        // sub-row shows the dept-scoped amounts, matching the program row.
-                        const secRows = p.rawRows.filter(r => r.section === sec && r.department_code === p.department_code);
-                        const secD1 = secRows.reduce((s, r) => s + (r[d1Key] || 0), 0);
-                        const secD2 = secRows.reduce((s, r) => s + (r[d2Key] || 0), 0);
-                        const secHD1 = secRows.reduce((s, r) => s + (r[hd1Key] || 0), 0);
-                        const secSD1 = secRows.reduce((s, r) => s + (r.amount_sd1 || 0), 0);
-                        const secDelta = secD2 - secD1;
-                        const secCls = secDelta > 0 ? 'positive' : secDelta < 0 ? 'negative' : '';
-                        const secPct = secD1 !== 0 ? ((secD2 - secD1) / Math.abs(secD1)) * 100 : (secD2 !== 0 ? 100 : 0);
-                        const secFunds = new Set(secRows.map(r => r.fund_category).filter(Boolean));
-                        const secFundLabel = secFunds.size === 1 ? shortFund([...secFunds][0]) : (secFunds.size > 1 ? `${secFunds.size} funds` : '');
-                        const secFundTitle = secFunds.size > 1 ? [...secFunds].join(' · ') : '';
-                        const secHasProjects = sec === 'Capital Improvement'
-                            && activeProjects?.projects_by_program?.[p.program_id]?.length > 0;
-                        const secChipHtml = secHasProjects
-                            ? `<a class="section-chip section-chip-link" href="javascript:void(0)" data-scroll-projects="${dept.code}">${sec} →</a>`
-                            : `<span class="section-chip">${sec}</span>`;
-                        const isSecFundGroup = secFunds.size > 1;
-                        const secFundKey = `${dept.code}:${p.program_id}:${sec}`;
-                        const secFundOpen = expandedFunds.has(secFundKey);
-                        const secFundArrow = secFundOpen ? ' open' : '';
-                        // Section-level transfer detection
-                        const secSplitMap = splitBySection.get(`${p.program_id}|${sec}`);
-                        const secIsTransfer = !!secSplitMap && secDelta !== 0;
-                        const secTransferCls = secIsTransfer ? 'transferred'
-                            : secDelta > 0 ? 'positive' : secDelta < 0 ? 'negative' : '';
-                        const secPairChips = secSplitMap
-                            ? buildPairChips(p.program_id, dept.code, secSplitMap) : '';
-                        const secTransferNote = secIsTransfer
-                            ? transferAnnotation(p.program_id, dept.code, secSplitMap, secDelta) : '';
-                        bodyHtml += `<tr class="prog-section-row${isSecFundGroup ? ' prog-fund-group' : ''}${isOpen && progOpen ? '' : ' hidden'}" data-dept="${dept.code}" data-prog="${progKey}"${isSecFundGroup ? ` data-fund-key="${secFundKey}"` : ''}>
-                            <td class="section-indent">${isSecFundGroup ? `<span class="dept-arrow${secFundArrow}">▶</span> ` : ''}${secChipHtml}${secPairChips}</td>
-                            <td></td>
-                            <td>${secFundLabel ? `<span class="fund-chip${secFundTitle ? ' fund-chip-multi' : ''}"${secFundTitle ? ` data-funds="${secFundTitle}"` : ''}>${secFundLabel}</span>` : ''}</td>
-                            <td class="amount-cell"><span class="figure-chip">${fmtHtml(secD1)}</span></td>
-                            ${showHD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(secHD1)}</span></td>` : ''}
-                            ${showSD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(secSD1)}</span></td>` : ''}
-                            <td class="amount-cell"><span class="figure-chip">${fmtHtml(secD2)}</span></td>
-                            <td class="amount-cell ${secTransferCls}"><span class="figure-chip">${fmtHtml(secDelta)}</span>${subRowBadge(secD1, secD2)}${secTransferNote}</td>
-                        </tr>`;
-                        if (isSecFundGroup) {
-                            const byFund = new Map();
-                            for (const r of secRows) {
-                                const fc = r.fund_category || '(unknown)';
-                                if (!byFund.has(fc)) byFund.set(fc, { d1: 0, d2: 0, hd1: 0, sd1: 0 });
-                                const f = byFund.get(fc);
-                                f.d1  += r[d1Key]  || 0;
-                                f.d2  += r[d2Key]  || 0;
-                                f.hd1 += r[hd1Key] || 0;
-                                f.sd1 += r.amount_sd1 || 0;
-                            }
-                            for (const [fc, f] of byFund) {
-                                const fDelta = f.d2 - f.d1;
-                                const fPct = f.d1 !== 0 ? ((f.d2 - f.d1) / Math.abs(f.d1)) * 100 : (f.d2 !== 0 ? 100 : 0);
-                                const fSplitMap = splitByFund.get(`${p.program_id}|${sec}|${fc}`);
-                                const fIsTransfer = !!fSplitMap && fDelta !== 0;
-                                const fCls = fIsTransfer ? 'transferred'
-                                    : fDelta > 0 ? 'positive' : fDelta < 0 ? 'negative' : '';
-                                const fPairChips = fSplitMap
-                                    ? buildPairChips(p.program_id, dept.code, fSplitMap) : '';
-                                const fTransferNote = fIsTransfer
-                                    ? transferAnnotation(p.program_id, dept.code, fSplitMap, fDelta) : '';
-                                bodyHtml += `<tr class="prog-fund-row${isOpen && progOpen && secFundOpen ? '' : ' hidden'}" data-dept="${dept.code}" data-prog="${progKey}" data-fund-key="${secFundKey}">
-                                    <td class="fund-indent fund-indent-deep"><span class="fund-chip" data-fund-cat="${fc}">${shortFund(fc)}</span> <span class="fund-name-full">${fc}</span>${fPairChips}</td>
-                                    <td></td><td></td>
-                                    <td class="amount-cell"><span class="figure-chip">${fmtHtml(f.d1)}</span></td>
-                                    ${showHD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(f.hd1)}</span></td>` : ''}
-                                    ${showSD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(f.sd1)}</span></td>` : ''}
-                                    <td class="amount-cell"><span class="figure-chip">${fmtHtml(f.d2)}</span></td>
-                                    <td class="amount-cell ${fCls}"><span class="figure-chip">${fmtHtml(fDelta)}</span>${subRowBadge(f.d1, f.d2)}${fTransferNote}</td>
-                                </tr>`;
-                            }
-                        }
-                    }
-                } else if (p.funds.size > 1) {
-                    // Non-mixed multi-fund: render as expandable fund-group with fund sub-rows nested inside
-                    const progHasProjects = p.section === 'Capital Improvement'
-                        && activeProjects?.projects_by_program?.[p.program_id]?.length > 0;
-                    const progChipHtml = progHasProjects
-                        ? `<a class="section-chip section-chip-link" href="javascript:void(0)" data-scroll-projects="${dept.code}">${p.section} →</a>`
-                        : `<span class="section-chip">${p.section}</span>`;
-                    const fundKey = `${dept.code}:${p.program_id}:${p.section}`;
-                    const fundOpen = expandedFunds.has(fundKey);
-                    const fundArrow = fundOpen ? ' open' : '';
-                    bodyHtml += `<tr class="dept-detail-row prog-fund-group change-${p.change_type}${isOpen ? '' : ' hidden'}" data-dept="${dept.code}" data-fund-key="${fundKey}"${pairKeyAttr}>
-                        <td class="detail-indent"><span class="dept-arrow${fundArrow}">▶</span> <strong${purposeTooltipAttrs(p.program_id)}>${highlight(p.program_id, q)}</strong> ${highlight(p.program_name, q)}${sparklineSvg([p.displayD1, p.displayHD1, p.displayD2])}${pairChips}${dataNoteHtml}</td>
-                        <td>${progChipHtml}</td>
-                        <td><span class="fund-chip fund-chip-multi" data-funds="${p.fundTitle}">${p.fundShort}</span></td>
-                        <td${govCellAttrs(p, 'amount-cell')}><span class="figure-chip">${fmtHtml(p.displayD1)}</span>${posChip(p.posD1, p.posTempD1)}${govFlag(p)}</td>
-                        ${showHD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(p.displayHD1)}</span>${posChip(p.posHD1, p.posTempHD1)}</td>` : ''}
-                        ${showSD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(p.displaySD1)}</span>${posChip(p.posSD1, p.posTempSD1)}</td>` : ''}
-                        <td${cd1CutCellAttrs(p, 'amount-cell')}><span class="figure-chip">${fmtHtml(p.displayD2)}</span>${posChip(p.posD2, p.posTempD2)}${cd1CutFlag(p)}</td>
-                        <td${changeReasonCellAttrs(p, `amount-cell ${cls}`)}><span class="figure-chip">${fmtHtml(p.change)}</span>${typeBadge}${divergenceChipHtml(p)}${progTransferAnnotation}</td>
-                    </tr>`;
-                    const byFund = new Map();
-                    // Filter to this dept's rows so cross-dept augmentation rows
-                    // don't inflate fund sub-row amounts for split programs.
-                    for (const r of p.rawRows.filter(r => r.department_code === p.department_code)) {
-                        const fc = r.fund_category || '(unknown)';
-                        if (!byFund.has(fc)) byFund.set(fc, { d1: 0, d2: 0, hd1: 0, sd1: 0 });
-                        const f = byFund.get(fc);
-                        f.d1  += r[d1Key]  || 0;
-                        f.d2  += r[d2Key]  || 0;
-                        f.hd1 += r[hd1Key] || 0;
-                        f.sd1 += r.amount_sd1 || 0;
-                    }
-                    for (const [fc, f] of byFund) {
-                        const fDelta = f.d2 - f.d1;
-                        const fPct = f.d1 !== 0 ? ((f.d2 - f.d1) / Math.abs(f.d1)) * 100 : (f.d2 !== 0 ? 100 : 0);
-                        const fSplitMap = splitByFund.get(`${p.program_id}|${p.section}|${fc}`);
-                        const fIsTransfer = !!fSplitMap && fDelta !== 0;
-                        const fCls = fIsTransfer ? 'transferred'
-                            : fDelta > 0 ? 'positive' : fDelta < 0 ? 'negative' : '';
-                        const fPairChips = fSplitMap
-                            ? buildPairChips(p.program_id, dept.code, fSplitMap) : '';
-                        const fTransferNote = fIsTransfer
-                            ? transferAnnotation(p.program_id, dept.code, fSplitMap, fDelta) : '';
-                        bodyHtml += `<tr class="prog-fund-row${isOpen && fundOpen ? '' : ' hidden'}" data-dept="${dept.code}" data-fund-key="${fundKey}">
-                            <td class="fund-indent"><span class="fund-chip" data-fund-cat="${fc}">${shortFund(fc)}</span> <span class="fund-name-full">${fc}</span>${fPairChips}</td>
-                            <td></td><td></td>
-                            <td class="amount-cell"><span class="figure-chip">${fmtHtml(f.d1)}</span></td>
-                            ${showHD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(f.hd1)}</span></td>` : ''}
-                            ${showSD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(f.sd1)}</span></td>` : ''}
-                            <td class="amount-cell"><span class="figure-chip">${fmtHtml(f.d2)}</span></td>
-                            <td class="amount-cell ${fCls}"><span class="figure-chip">${fmtHtml(fDelta)}</span>${subRowBadge(f.d1, f.d2)}${fTransferNote}</td>
-                        </tr>`;
-                    }
-                } else {
-                    // Single-fund: plain leaf row
-                    const progHasProjects = p.section === 'Capital Improvement'
-                        && activeProjects?.projects_by_program?.[p.program_id]?.length > 0;
-                    const progChipHtml = progHasProjects
-                        ? `<a class="section-chip section-chip-link" href="javascript:void(0)" data-scroll-projects="${dept.code}">${p.section} →</a>`
-                        : `<span class="section-chip">${p.section}</span>`;
-                    bodyHtml += `<tr class="dept-detail-row change-${p.change_type}${isOpen ? '' : ' hidden'}" data-dept="${dept.code}"${pairKeyAttr}>
-                        <td class="detail-indent"><strong${purposeTooltipAttrs(p.program_id)}>${highlight(p.program_id, q)}</strong> ${highlight(p.program_name, q)}${sparklineSvg([p.displayD1, p.displayHD1, p.displayD2])}${pairChips}${dataNoteHtml}</td>
-                        <td>${progChipHtml}</td>
-                        <td>${p.fundShort ? `<span class="fund-chip${p.fundTitle ? ' fund-chip-multi' : ''}"${p.fundTitle ? ` data-funds="${p.fundTitle}"` : ''}${p.funds.size === 1 ? ` data-fund-cat="${[...p.funds][0]}"` : ''}>${p.fundShort}</span>` : ''}</td>
-                        <td${govCellAttrs(p, 'amount-cell')}><span class="figure-chip">${fmtHtml(p.displayD1)}</span>${posChip(p.posD1, p.posTempD1)}${govFlag(p)}</td>
-                        ${showHD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(p.displayHD1)}</span>${posChip(p.posHD1, p.posTempHD1)}</td>` : ''}
-                        ${showSD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(p.displaySD1)}</span>${posChip(p.posSD1, p.posTempSD1)}</td>` : ''}
-                        <td${cd1CutCellAttrs(p, 'amount-cell')}><span class="figure-chip">${fmtHtml(p.displayD2)}</span>${posChip(p.posD2, p.posTempD2)}${cd1CutFlag(p)}</td>
-                        <td${changeReasonCellAttrs(p, `amount-cell ${cls}`)}><span class="figure-chip">${fmtHtml(p.change)}</span>${typeBadge}${divergenceChipHtml(p)}${progTransferAnnotation}</td>
-                    </tr>`;
-                }
+            if (hasFunds) {
+                html += fundRows(own, p, p.section, { shown: deptOpen && open, attrs: `data-fund-key="${fundKey}"` });
+            } else if (p.isMixed) for (const section of [...p.sections].sort()) {
+                const rows = own.filter(r => r.section === section);
+                const s = totals(rows);
+                const funds = new Set(rows.map(r => r.fund_category).filter(Boolean));
+                const secSplit = splitBySection.get(`${p.program_id}|${section}`);
+                const secKey = `${progKey}:${section}`;
+                const secOpen = expandedFunds.has(secKey);
+                const isGroup = funds.size > 1;
+                html += `<tr class="prog-section-row${isGroup ? ' prog-fund-group' : ''}${isGroup && secOpen ? ' open' : ''}${deptOpen && open ? '' : ' hidden'}" data-dept="${dept.code}" data-prog="${progKey}"${isGroup ? ` data-fund-key="${secKey}"` : ''}>
+                    ${nameCell('section-indent', (isGroup ? arrowBtn(secOpen, `Funds in ${p.program_id}, ${section}`) : '')
+                        + sectionChip(section, p.program_id, dept.code) + fundChip(funds)
+                        + buildPairChips(p.program_id, dept.code, secSplit) + subRowBadge(s.d1, s.d2))}
+                    ${amountCells(s)}
+                    ${changeCell(asChange(s.delta, secSplit))}
+                </tr>`;
+                if (isGroup) html += fundRows(rows, p, section, {
+                    deep: true, shown: deptOpen && open && secOpen, attrs: `data-prog="${progKey}" data-fund-key="${secKey}"`,
+                });
             }
-            bodyHtml += `</tbody>`;
-        }
+            return html;
+        };
 
-        // Grand totals row for main table
-        {
-            const gD1 = depts.reduce((s, d) => s + d.d1, 0);
-            const gD2 = depts.reduce((s, d) => s + d.d2, 0);
-            const gHD1 = depts.reduce((s, d) => s + d.hd1, 0);
-            const gSD1 = depts.reduce((s, d) => s + (d.sd1 || 0), 0);
-            const sumPos = (k) => { let s = null; for (const d of depts) { if (d[k] != null) s = (s || 0) + d[k]; } return s; };
-            const gPosD1 = sumPos('posD1'), gPosD2 = sumPos('posD2'), gPosHD1 = sumPos('posHD1'), gPosSD1 = sumPos('posSD1');
-            const gPosTempD1 = sumPos('posTempD1'), gPosTempD2 = sumPos('posTempD2'), gPosTempHD1 = sumPos('posTempHD1'), gPosTempSD1 = sumPos('posTempSD1');
-            const gDelta = gD2 - gD1;
-            const gCls = gDelta > 0 ? 'positive' : gDelta < 0 ? 'negative' : '';
-            const gArrow = gDelta > 0 ? '▲' : gDelta < 0 ? '▼' : '';
-            const gPct = gD1 !== 0 ? ((gDelta / Math.abs(gD1)) * 100) : (gDelta !== 0 ? 100 : 0);
-            const gPctStr = fmtPct(gPct).replace(/^\+/, '');
+        let bodyHtml = '';
+        for (const dept of depts) {
+            const isOpen = autoExpand || expandedDepts.has(dept.code);
+            const programs = sortRows(aggregatePrograms(dept.rows), p => sortCol === 'program_name' ? p.program_name
+                : { d1: p.displayD1, hd1: p.displayHD1, sd1: p.displaySD1, d2: p.displayD2 }[sortCol] ?? p.change,
+                frozenProgOrder?.get(dept.code), p => p.program_id);
+
+            // The department's number is its FULL change, so the rows sum to the
+            // headline total and match the Senate Money Committee Report's
+            // per-department figures. The bar splits it into what was really
+            // added or cut and what moved to or from another department; the
+            // hover card lists the programs behind each.
+            const moved = programs.filter(p => p.isTransfer);
+            const movedNet = moved.reduce((s, p) => s + p.change, 0);
+            const movedGross = moved.reduce((s, p) => s + Math.abs(p.change), 0);
+
+            bodyHtml += `<tbody class="dept-block" data-dept-block="${dept.code}">
+            <tr class="dept-group-row${isOpen ? ' open' : ''}" data-dept="${dept.code}">
+                ${nameCell('', highlight(dept.name, q), arrowBtn(isOpen, `Programs in ${dept.name}`)
+                    + `<span>${highlight(dept.code, q)} · ${programs.length} program${programs.length === 1 ? '' : 's'}${movedGross ? ` · ${fmtAmount(movedGross)} moved` : ''}</span>`)}
+                ${amountCells(dept, positionsUnder(dept))}
+                ${changeCell({ real: dept.delta - movedNet, moved: movedNet },
+                    ` class="change-bar" data-dept-bd="${_escAttr(buildDeptBreakdownHTML(dept.code, dept.name, programs, splitPrograms))}"`)}
+            </tr>
+            ${programs.map(p => programRows(p, dept, isOpen)).join('')}
+            </tbody>`;
+        }
+        if (!depts.length) {
+            bodyHtml = `<tbody><tr><td class="empty-row" colspan="${amountCols().length + 2}">No programs match the current filter.</td></tr></tbody>`;
+        } else {
+            // Positions add up across departments; null where none has any
+            const sum = (key) => depts.reduce((s, d) => d[key] == null ? s : (s || 0) + d[key], null);
+            const all = { d1: sum('d1'), hd1: sum('hd1'), sd1: sum('sd1'), d2: sum('d2') };
+            for (const key of ['D1', 'HD1', 'SD1', 'D2']) {
+                all[`pos${key}`] = sum(`pos${key}`);
+                all[`posTemp${key}`] = sum(`posTemp${key}`);
+            }
             bodyHtml += `<tbody class="totals-block"><tr class="totals-row">
-                <td>Total <span class="totals-meta">${depts.length} depts</span></td>
-                <td></td><td></td>
-                <td class="amount-cell"><span class="figure-chip">${fmtHtml(gD1)}</span>${posChip(gPosD1, gPosTempD1)}</td>
-                ${showHD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(gHD1)}</span>${posChip(gPosHD1, gPosTempHD1)}</td>` : ''}
-                ${showSD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(gSD1)}</span>${posChip(gPosSD1, gPosTempSD1)}</td>` : ''}
-                <td class="amount-cell"><span class="figure-chip">${fmtHtml(gD2)}</span>${posChip(gPosD2, gPosTempD2)}</td>
-                <td class="amount-cell change-cell ${gCls}">
-                    <span class="change-main">${gArrow ? `<span class="change-arrow">${gArrow}</span>` : ''}<span class="figure-chip">${fmtHtml(gDelta)}</span></span>
-                    ${gArrow ? `<span class="change-pct">${gPctStr}</span>` : ''}
-                </td>
+                ${nameCell('', 'Total', `${depts.length} dept${depts.length === 1 ? '' : 's'}`)}
+                ${amountCells(all, positionsUnder(all))}
+                ${changeCell({ real: all.d2 - all.d1 }, undefined, false)}
             </tr></tbody>`;
         }
 
-        // Fund detail table — grouped by fund type
-        const fundTypeMap = new Map();
-        for (const r of data) {
-            const ft = r.fund_type || '?';
-            if (!fundTypeMap.has(ft)) fundTypeMap.set(ft, { type: ft, category: r.fund_category || ft, rows: [] });
-            fundTypeMap.get(ft).rows.push(r);
-        }
-        const fundGroups = [...fundTypeMap.values()].sort((a, b) => {
-            if (frozenFundOrder) {
-                const ra = rankIn(frozenFundOrder, a.type);
-                const rb = rankIn(frozenFundOrder, b.type);
-                if (ra !== rb) return ra - rb;
+        // Every change the table can show, for the bar scale: the whole year,
+        // so the bars keep their size while the reader filters, plus the rows
+        // in view, where a filter can leave a department with a bigger change.
+        const changes = [];
+        for (const rows of [activeData.comparisons, data]) {
+            const parts = new Map(), wholes = new Map();
+            for (const r of rows) {
+                const inProgram = r.program_id, inSection = `${inProgram}|${r.section || ''}`, inFund = `${inSection}|${r.fund_category || ''}`;
+                for (const [key, split] of [[inProgram, splitPrograms], [inSection, splitBySection], [inFund, splitByFund]]) {
+                    const id = `${r.department_code}:${key}`;
+                    if (!parts.has(id)) parts.set(id, { real: 0, moved: 0 });
+                    parts.get(id)[split.has(key) ? 'moved' : 'real'] += delta(r);
+                }
+                if (!wholes.has(r.department_code)) wholes.set(r.department_code, { real: 0, moved: 0 });
+                wholes.get(r.department_code)[splitPrograms.has(inProgram) ? 'moved' : 'real'] += delta(r);
             }
-            const aTotal = a.rows.reduce((s, r) => s + Math.abs(r.change || 0), 0);
-            const bTotal = b.rows.reduce((s, r) => s + Math.abs(r.change || 0), 0);
-            return bTotal - aTotal;
-        });
+            changes.push(...parts.values(), ...wholes.values());
+        }
 
-        const autoExpandFunds = q.length > 0;
+        // Fund detail table, grouped by fund type
+        const fundGroups = [...groupBy(data, r => r.fund_type || '?')].map(([type, rows]) => ({
+            type, rows, category: rows[0].fund_category || type, ...totals(rows),
+            churn: rows.reduce((s, r) => s + Math.abs(r.change || 0), 0),
+        })).sort((a, b) => (frozenFundOrder ? rankIn(frozenFundOrder, a.type) - rankIn(frozenFundOrder, b.type) : 0)
+            || b.churn - a.churn);
+
         let fundHtml = '';
         for (const fg of fundGroups) {
-            fundHtml += `<tbody class="fund-block" data-fund-block="${fg.type}">`;
-            const fgD1 = fg.rows.reduce((s, r) => s + (r[d1Key] || 0), 0);
-            const fgD2 = fg.rows.reduce((s, r) => s + (r[d2Key] || 0), 0);
-            const fgHD1 = fg.rows.reduce((s, r) => s + (r[hd1Key] || 0), 0);
-            const fgSD1 = fg.rows.reduce((s, r) => s + (r.amount_sd1 || 0), 0);
-            const fgDelta = fgD2 - fgD1;
-            const fgCls = fgDelta > 0 ? 'positive' : fgDelta < 0 ? 'negative' : '';
-            const isOpen = autoExpandFunds || expandedFundTypes.has(fg.type);
-            const arrow = isOpen ? ' open' : '';
-
+            const isOpen = autoExpand || expandedFundTypes.has(fg.type);
             const fundNote = fg.type === 'C'
                 ? ` <span class="fund-note" title="General obligation bonds are loans the state repays over time. Changes here reflect shifts in which capital projects get bond financing — not cuts to the underlying programs.">ℹ bond-financed capital projects</span>`
                 : '';
-            const fgArrowSign = fgDelta > 0 ? '▲' : fgDelta < 0 ? '▼' : '';
-            const fgDynPct = fgD1 !== 0 ? ((fgDelta / Math.abs(fgD1)) * 100) : (fgDelta !== 0 ? 100 : 0);
-            const fgPctStr = fmtPct(fgDynPct).replace(/^\+/, '');
-            // Build stacked bar: each program's share of this fund's d2 total
-            const fgStackSegs = fg.rows.map(r => ({
-                label: `${r.program_id || ''} ${r.program_name || ''}`.trim(),
+            // Each program's share of this fund's total in the last stage
+            const shares = stackedBarSvg(fg.rows.map(r => ({
+                label: `${r.program_id || ''} ${displayName(r.program_name)}`.trim(),
                 value: Math.abs(r[d2Key] || 0),
-            }));
-            const fgStackBar = stackedBarSvg(fgStackSegs, fgD2);
-            fundHtml += `<tr class="fund-group-row${isOpen ? ' open' : ''}" data-fund-type="${fg.type}">
-                <td><span class="dept-arrow${arrow}">▶</span> <span class="fund-chip" data-fund-cat="${fg.category}">${fg.type}</span> ${fg.category}${fundNote} <span class="dept-count">(${fg.rows.length})</span>${fgStackBar ? ` ${fgStackBar}` : ''}</td>
-                <td class="amount-cell"><span class="figure-chip">${fmtHtml(fgD1)}</span></td>
-                ${showHD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(fgHD1)}</span></td>` : ''}
-                ${showSD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(fgSD1)}</span></td>` : ''}
-                <td class="amount-cell"><span class="figure-chip">${fmtHtml(fgD2)}</span></td>
-                <td class="amount-cell change-cell ${fgCls}">
-                    <span class="change-main">${fgArrowSign ? `<span class="change-arrow">${fgArrowSign}</span>` : ''}<span class="figure-chip">${fmtHtml(fgDelta)}</span></span>
-                    ${fgArrowSign ? `<span class="change-pct">${fgPctStr}</span>` : ''}
-                </td>
-            </tr>`;
-
-            for (const r of fg.rows) {
-                const delta = r[d2Key] - r[d1Key];
-                const cls = delta > 0 ? 'positive' : delta < 0 ? 'negative' : '';
-                const dynPct = r[d1Key] !== 0 ? ((delta / Math.abs(r[d1Key])) * 100) : (delta !== 0 ? 100 : 0);
-                const arrow = delta > 0 ? '▲' : delta < 0 ? '▼' : '';
-                const pctStr = fmtPct(dynPct).replace(/^\+/, '');
-                fundHtml += `<tr class="fund-detail-row${isOpen ? '' : ' hidden'}" data-fund-type="${fg.type}">
-                    <td class="detail-indent"><strong${purposeTooltipAttrs(r.program_id)}>${highlight(r.program_id || '', q)}</strong> ${highlight(r.program_name || '', q)}</td>
-                    <td class="amount-cell"><span class="figure-chip">${fmtHtml(r[d1Key])}</span></td>
-                    ${showHD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(r[hd1Key] || 0)}</span></td>` : ''}
-                    ${showSD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(r.amount_sd1 || 0)}</span></td>` : ''}
-                    <td class="amount-cell"><span class="figure-chip">${fmtHtml(r[d2Key])}</span></td>
-                    <td${changeReasonCellAttrs(delta !== 0 ? r : null, `amount-cell change-cell ${cls}`)}>
-                        <span class="change-main">${arrow ? `<span class="change-arrow">${arrow}</span>` : ''}<span class="figure-chip">${fmtHtml(delta)}</span></span>
-                        ${arrow ? `<span class="change-pct">${pctStr}</span>` : ''}
-                        ${divergenceChipHtml(r)}
-                    </td>
+            })), fg.d2);
+            fundHtml += `<tbody class="fund-block" data-fund-block="${fg.type}">
+            <tr class="fund-group-row${isOpen ? ' open' : ''}" data-fund-type="${fg.type}">
+                ${nameCell('', `<span class="fund-chip" data-fund-cat="${fg.category}">${fg.type}</span> ${fg.category}${fundNote}`,
+                    `${arrowBtn(isOpen, `Programs paid from ${fg.category}`)}<span>${fg.rows.length} program${fg.rows.length === 1 ? '' : 's'}</span>${shares}`)}
+                ${amountCells(fg)}
+                ${trendCell(fg.delta, fg.d1)}
+            </tr>
+            ${fg.rows.map(r => {
+                const row = totals([r]);
+                return `<tr class="fund-detail-row${isOpen ? '' : ' hidden'}" data-fund-type="${fg.type}">
+                    ${nameCell('detail-indent', `<strong${purposeTooltipAttrs(r.program_id)}>${highlight(r.program_id || '', q)}</strong> ${highlight(displayName(r.program_name), q)}`, divergenceChipHtml(r))}
+                    ${amountCells(row)}
+                    ${trendCell(row.delta, row.d1, changeReasonCellAttrs(row.delta !== 0 ? r : null, 'amount-cell'))}
                 </tr>`;
-            }
-            fundHtml += `</tbody>`;
+            }).join('')}
+            </tbody>`;
         }
-
-        // Grand totals row for fund detail table
-        {
-            const fgD1 = data.reduce((s, r) => s + (r[d1Key] || 0), 0);
-            const fgD2 = data.reduce((s, r) => s + (r[d2Key] || 0), 0);
-            const fgHD1 = data.reduce((s, r) => s + (r[hd1Key] || 0), 0);
-            const fgSD1 = data.reduce((s, r) => s + (r.amount_sd1 || 0), 0);
-            const fgDelta = fgD2 - fgD1;
-            const fgCls = fgDelta > 0 ? 'positive' : fgDelta < 0 ? 'negative' : '';
-            const fgArrow = fgDelta > 0 ? '▲' : fgDelta < 0 ? '▼' : '';
-            const fgPct = fgD1 !== 0 ? ((fgDelta / Math.abs(fgD1)) * 100) : (fgDelta !== 0 ? 100 : 0);
-            const fgPctStr = fmtPct(fgPct).replace(/^\+/, '');
+        if (fundGroups.length) {
+            const all = totals(data);
             fundHtml += `<tbody class="totals-block"><tr class="totals-row">
-                <td>Total <span class="totals-meta">${fundGroups.length} fund types</span></td>
-                <td class="amount-cell"><span class="figure-chip">${fmtHtml(fgD1)}</span></td>
-                ${showHD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(fgHD1)}</span></td>` : ''}
-                ${showSD1Col() ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(fgSD1)}</span></td>` : ''}
-                <td class="amount-cell"><span class="figure-chip">${fmtHtml(fgD2)}</span></td>
-                <td class="amount-cell change-cell ${fgCls}">
-                    <span class="change-main">${fgArrow ? `<span class="change-arrow">${fgArrow}</span>` : ''}<span class="figure-chip">${fmtHtml(fgDelta)}</span></span>
-                    ${fgArrow ? `<span class="change-pct">${fgPctStr}</span>` : ''}
-                </td>
+                ${nameCell('', 'Total', `${fundGroups.length} fund type${fundGroups.length === 1 ? '' : 's'}`)}
+                ${amountCells(all)}
+                ${trendCell(all.delta, all.d1)}
             </tr></tbody>`;
         }
 
+        const cols = amountCols();
+        const head = (col, label, opts) => sortHead('data-sort', col, sortCol === col, sortDir, label, opts);
+        const yearToggle = draftComparisonData && draftComparisonDataFY27
+            ? `<span class="fy-inline-toggle" id="fy-inline-toggle">${[26, 27].map(y =>
+                `<button type="button" class="fy-inline-btn${activeYear === y ? ' active' : ''}" data-fy-inline="${y}">20${y}</button>`).join('')}</span>` : '';
+
         document.getElementById('draft-results').innerHTML = `
             <div class="table-scroll">
-            <table class="data-table" id="draft-table">
+            <table class="data-table bar-table stack-table" id="draft-table" data-cols="${cols.length}" style="${barScale(changes)}">
                 <thead><tr>
-                    <th class="sortable th-program-col" data-sort="program_name"><div class="th-program-inner"><span class="th-program-label">Program${sortArrow('program_name')}</span>${(draftComparisonData && draftComparisonDataFY27) ? `<span class="fy-inline-toggle" id="fy-inline-toggle"><button class="fy-inline-btn${activeYear === 26 ? ' active' : ''}" data-fy-inline="26">2026</button><button class="fy-inline-btn${activeYear === 27 ? ' active' : ''}" data-fy-inline="27">2027</button></span>` : ''}</div></th>
-                    <th class="th-dropdown" id="th-section"><span class="th-dropdown-btn${checkedSections ? ' th-filtered' : ''}">${secLabel}</span>
-                        <div class="th-dropdown-menu">${secChecks}</div></th>
-                    <th class="th-dropdown" id="th-fund"><span class="th-dropdown-btn${checkedFunds ? ' th-filtered' : ''}">${fundLabel}</span>
-                        <div class="th-dropdown-menu">${fundChecks}</div></th>
-                    <th class="sortable amount-cell" data-sort="d1">${getD1Label()}${sortArrow('d1')}</th>
-                    ${showHD1Col() ? `<th class="sortable amount-cell" data-sort="hd1">HD1${sortArrow('hd1')}</th>` : ''}
-                    ${showSD1Col() ? `<th class="sortable amount-cell" data-sort="sd1">SD1${sortArrow('sd1')}</th>` : ''}
-                    <th class="sortable amount-cell" data-sort="d2">${getD2Label()}${sortArrow('d2')}</th>
-                    <th class="sortable amount-cell" data-sort="change">${getChangeLabel(sortArrow('change'))}</th>
+                    ${head('program_name', 'Program', { cls: 'th-program-col', after: yearToggle })}
+                    ${cols.map(([key, label]) => head(key, label, { cls: 'amount-cell' })).join('')}
+                    ${head('change', 'Change', { cls: 'change-bar', below: changeSpan() })}
                 </tr></thead>
                 ${bodyHtml}
             </table>
             </div>
-            <div class="table-export-row"><button class="action-link export-btn" id="export-drafts">⬇ Export CSV</button></div>`;
+            <div class="table-export-row"><button class="action-link export-btn" id="export-drafts">Export CSV</button></div>`;
 
-        document.getElementById('fund-detail-section').innerHTML = `
+        document.getElementById('fund-detail-section').innerHTML = !fundGroups.length ? '' : `
             <h3 class="fund-detail-heading"><span class="has-tooltip" data-tooltip="Chip color = where the money comes from:&#10;&#10;● State General — A (general fund tax revenue)&#10;● State Dedicated — B, T, W (state funds set aside for a purpose)&#10;● Federal — N, P (US government money)&#10;● Borrowed — C, E (state takes on bond debt)&#10;● Transfers / Other — U, S, R, X&#10;&#10;Letter codes:&#10;A — General funds for everyday state spending&#10;B — Special funds set aside for specific purposes&#10;C — General obligation bond funds for public projects&#10;E — Revenue bond funds repaid from project earnings&#10;N/P — Federal aid from the U.S. government&#10;S — County funds from county governments&#10;T — Trust funds held for specific long-term purposes&#10;U — Interdepartmental transfers between state agencies&#10;W — Revolving funds replenished by program revenue&#10;R — Private contributions and grants&#10;X — Miscellaneous other funds">Fund Detail</span></h3>
-            <table class="data-table" id="fund-detail-table">
+            <div class="table-scroll">
+            <table class="data-table stack-table" id="fund-detail-table" data-cols="${cols.length}">
                 <thead><tr>
                     <th>Fund / Program</th>
-                    <th class="amount-cell">${getD1Label()}</th>
-                    ${showHD1Col() ? '<th class="amount-cell">HD1</th>' : ''}
-                    ${showSD1Col() ? '<th class="amount-cell">SD1</th>' : ''}
-                    <th class="amount-cell">${getD2Label()}</th>
-                    <th class="amount-cell">${getChangeLabel()}</th>
+                    ${cols.map(([, label]) => `<th class="amount-cell">${label}</th>`).join('')}
+                    <th class="amount-cell">Change${changeSpan()}</th>
                 </tr></thead>
                 ${fundHtml}
             </table>
-            <div class="table-export-row"><button class="action-link export-btn" id="export-fund-detail">⬇ Export CSV</button></div>`;
-
-        // Re-attach header dropdown events after render
-        attachHeaderDropdowns();
-
-        // Stagger the entrance fade of the first screenful of rows (the CSS
-        // row-enter animation reads --ri for its delay). Rows beyond the cap
-        // keep the default --ri of 0 and fade in together — staggering a
-        // long tail would just make deep tables feel slow.
-        {
-            let ri = 0;
-            for (const tr of document.querySelectorAll('#draft-results tbody tr')) {
-                if (tr.classList.contains('hidden')) continue;
-                tr.style.setProperty('--ri', ri);
-                if (++ri >= 15) break;
-            }
-        }
+            </div>
+            <div class="table-export-row"><button class="action-link export-btn" id="export-fund-detail">Export CSV</button></div>`;
 
         window._lastDraftResults = data;
         window._lastDraftMeta = meta;
@@ -4776,12 +3905,12 @@ window.initDraftComparePage = async function () {
         const govFyKey = activeData.metadata.fiscal_year === 2026 ? 'amount_fy2026' : 'amount_fy2027';
 
         // Build gov lookup: "(program_id):(normed_name):(fund_category)" → gov amount
-        // Only populated when govActive and governor_projects data is loaded.
+        // Only populated when stageOn.gov and governor_projects data is loaded.
         const govMap = new Map();
         // Secondary lookup: "(program_id):(normed_name)" → {fund_category → amount}
         // Used as fallback when fund_category differs between gov and HD1.
         const govByProgName = new Map();
-        if (govActive && governorProjectsData && governorProjectsData.projects_by_program) {
+        if (stageOn.gov && governorProjectsData && governorProjectsData.projects_by_program) {
             for (const projs of Object.values(governorProjectsData.projects_by_program)) {
                 for (const p of projs) {
                     const nm = normProjectName(p.project_name);
@@ -4797,11 +3926,11 @@ window.initDraftComparePage = async function () {
         }
 
         // Program-level Gov CIP totals from governor_request.json.
-        // Used as the authoritative d1 for dept-level summary rows when govActive,
+        // Used as the authoritative d1 for dept-level summary rows when stageOn.gov,
         // because project-name mismatches (abbreviations, truncation) cause govMap
         // lookups to return null for many projects, making the summed total show $0.
         const govCipProgTotals = new Map(); // program_id → total for govFyKey
-        if (govActive && governorRequestData) {
+        if (stageOn.gov && governorRequestData) {
             for (const r of governorRequestData) {
                 if (r.section !== 'Capital Improvement') continue;
                 govCipProgTotals.set(r.program_id,
@@ -4810,20 +3939,9 @@ window.initDraftComparePage = async function () {
         }
 
         // Determine the effective d1/d2 labels matching the program-level comparison table
-        const projD1Label = govActive ? "Gov's Req." : meta.draft1;
-        const projD2Label = sd1Active ? meta.draft2 : meta.draft1;
-        const showProjHD1 = govActive && hd1Active && sd1Active; // middle HD1 column
-        // Total colspan for dept summary row
-        // Columns: Program + # + Project + Fund + [1 "d1" col: Gov or HD1] + [optional HD1 middle] + d2 + Change
-        const totalCols = 4 + 1 + (showProjHD1 ? 1 : 0) + 2;
-
-        // Build dept name lookup from comparison data
-        const deptNameMap = new Map();
-        for (const r of activeData.comparisons) {
-            if (r.department_code && !deptNameMap.has(r.department_code)) {
-                deptNameMap.set(r.department_code, r.department_name || r.department_code);
-            }
-        }
+        const projD1Label = stageOn.gov ? "Gov's Req." : meta.draft1;
+        const projD2Label = stageOn.sd1 ? meta.draft2 : meta.draft1;
+        const showProjHD1 = stageOn.gov && stageOn.hd1 && stageOn.sd1; // middle HD1 column
 
         // Flatten all projects and group by department_code
         const deptMap = new Map(); // deptCode → { code, name, projects[] }
@@ -4833,7 +3951,7 @@ window.initDraftComparePage = async function () {
                 if (!deptMap.has(dc)) {
                     deptMap.set(dc, {
                         code: dc,
-                        name: deptNameMap.get(dc) || pr.department_name || dc,
+                        name: deptName(dc, pr.department_name),
                         projects: [],
                     });
                 }
@@ -4843,7 +3961,7 @@ window.initDraftComparePage = async function () {
 
         // Helper functions hoisted before loop so they can be used for dept-level sorting
         const getGovAmt = (pr) => {
-            if (!govActive || govMap.size === 0) return null;
+            if (!stageOn.gov || govMap.size === 0) return null;
             const hName = normProjectName(pr.project_name);
             const k = `${pr.program_id}:${hName}:${pr.fund_category}`;
             if (govMap.has(k)) return govMap.get(k);
@@ -4874,8 +3992,8 @@ window.initDraftComparePage = async function () {
         // Note: getD1Amt is used for per-project sorting before the fallback
         // map is populated, so it falls back to 0 on unmatched projects.
         // The render loop uses resolveGovAmt() below for the actual display value.
-        const getD1Amt = (pr) => govActive ? (getGovAmt(pr) ?? 0) : (pr[hd1Key] || 0);
-        const getD2Amt = (pr) => sd1Active ? (pr[sd1Key] || 0) : (pr[hd1Key] || 0);
+        const getD1Amt = (pr) => stageOn.gov ? (getGovAmt(pr) ?? 0) : (pr[hd1Key] || 0);
+        const getD2Amt = (pr) => stageOn.sd1 ? (pr[sd1Key] || 0) : (pr[hd1Key] || 0);
 
         // Helper: program-level gov total for a set of projects (uses govCipProgTotals)
         const govD1ForProjects = (projects) => {
@@ -4897,7 +4015,7 @@ window.initDraftComparePage = async function () {
         // preserves program totals and surfaces a Gov figure for every row
         // instead of showing "—" on nearly every project in a program.
         const govFallback = new Map(); // pr → fallback amount
-        if (govActive && govCipProgTotals.size > 0) {
+        if (stageOn.gov && govCipProgTotals.size > 0) {
             const byProg = new Map();
             for (const d of deptMap.values()) {
                 for (const pr of d.projects) {
@@ -4944,7 +4062,7 @@ window.initDraftComparePage = async function () {
         // are invisible at the project level — every row shows $0 change while
         // the summary shows e.g. −$1.5M (AGR141 Wahiawa Dam dropped in HD1).
         // Parallels injectOrphans() in the main comparison table.
-        if (govActive && governorProjectsData && governorProjectsData.projects_by_program) {
+        if (stageOn.gov && governorProjectsData && governorProjectsData.projects_by_program) {
             // Track which govMap keys were "consumed" by an existing HD1 project.
             // Use the same direct + fuzzy logic as getGovAmt so we don't inject
             // a duplicate for a project the fuzzy matcher already handled.
@@ -4992,7 +4110,7 @@ window.initDraftComparePage = async function () {
                     if (!deptMap.has(dc)) {
                         deptMap.set(dc, {
                             code: dc,
-                            name: deptNameMap.get(dc) || gp.department_name || dc,
+                            name: deptName(dc, gp.department_name),
                             projects: [],
                         });
                     }
@@ -5020,7 +4138,7 @@ window.initDraftComparePage = async function () {
         const depts = [...deptMap.values()].map(d => {
             // Use program-level gov totals for d1 so sorting is correct even when
             // individual project names don't match govMap (abbreviations, truncation)
-            const d1  = govActive ? govD1ForProjects(d.projects)
+            const d1  = stageOn.gov ? govD1ForProjects(d.projects)
                                   : d.projects.reduce((s, pr) => s + (pr[hd1Key] || 0), 0);
             const d2  = d.projects.reduce((s, pr) => s + getD2Amt(pr), 0);
             const hd1 = d.projects.reduce((s, pr) => s + (pr[hd1Key] || 0), 0);
@@ -5040,16 +4158,16 @@ window.initDraftComparePage = async function () {
             };
             const va = getVal(a), vb = getVal(b);
             if (typeof va === 'string') return projSortDir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
-            return projSortDir === 'asc' ? va - vb : vb - va;
+            return projSortDir === 'abs' ? Math.abs(vb) - Math.abs(va) : projSortDir === 'asc' ? va - vb : vb - va;
         });
 
         // Filter by current search query
-        const q = (document.getElementById('draft-search')?.value || '').toLowerCase();
+        const q = searchable(draftSearchEl.value);
 
         let bodyRows = '';
         let visibleCount = 0;
         let totalsD1 = 0, totalsD2 = 0, totalsHD1 = 0, totalsProjCount = 0;
-        // For govActive footer: programs may appear under multiple depts (e.g.
+        // For stageOn.gov footer: programs may appear under multiple depts (e.g.
         // BED170 → BED+AGS). Per-dept d1Total uses program-level rollup, so
         // summing it across depts double-counts cross-dept programs. Track which
         // programs we've already counted globally to dedupe the footer total.
@@ -5059,11 +4177,7 @@ window.initDraftComparePage = async function () {
             // Apply search filter per project
             const filteredProjects = q
                 ? dept.projects.filter(pr =>
-                    dept.code.toLowerCase().includes(q) ||
-                    dept.name.toLowerCase().includes(q) ||
-                    (pr.program_id || '').toLowerCase().includes(q) ||
-                    (pr.program_name || '').toLowerCase().includes(q) ||
-                    (pr.project_name || '').toLowerCase().includes(q))
+                    [dept.code, dept.name, pr.program_id, pr.program_name, pr.project_name].some(s => searchable(s).includes(q)))
                 : [...dept.projects];
 
             if (filteredProjects.length === 0) continue;
@@ -5072,7 +4186,7 @@ window.initDraftComparePage = async function () {
 
             // Sort by user-selected column. For Gov d1, use the resolved
             // amount (incl. pro-rata fallback) so sort order matches display.
-            const sortD1 = (pr) => govActive ? (resolveGovAmt(pr) ?? 0) : (pr[hd1Key] || 0);
+            const sortD1 = (pr) => stageOn.gov ? (resolveGovAmt(pr) ?? 0) : (pr[hd1Key] || 0);
             filteredProjects.sort((a, b) => {
                 const getVal = (pr) => {
                     if (projSortCol === 'd1')      return sortD1(pr);
@@ -5086,19 +4200,19 @@ window.initDraftComparePage = async function () {
                 const va = getVal(a), vb = getVal(b);
                 if (typeof va === 'string')
                     return projSortDir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
-                return projSortDir === 'asc' ? va - vb : vb - va;
+                return projSortDir === 'abs' ? Math.abs(vb) - Math.abs(va) : projSortDir === 'asc' ? va - vb : vb - va;
             });
 
             // Gov d1 uses program-level governor_request.json totals so the dept summary
             // row is correct even when individual project names don't match govMap.
-            const d1Total = govActive ? govD1ForProjects(filteredProjects)
+            const d1Total = stageOn.gov ? govD1ForProjects(filteredProjects)
                                       : filteredProjects.reduce((s, pr) => s + (pr[hd1Key] || 0), 0);
             const d2Total  = filteredProjects.reduce((s, pr) => s + getD2Amt(pr), 0);
             const hd1Total = filteredProjects.reduce((s, pr) => s + (pr[hd1Key] || 0), 0);
-            // For govActive, dedupe program_id GLOBALLY across depts in the
+            // For stageOn.gov, dedupe program_id GLOBALLY across depts in the
             // footer total — three CIP programs (BED170, PSD900, HMS220) own
             // projects under multiple depts and would otherwise be summed twice.
-            if (govActive) {
+            if (stageOn.gov) {
                 for (const pr of filteredProjects) {
                     if (!globalProgsSeenForD1.has(pr.program_id)) {
                         globalProgsSeenForD1.add(pr.program_id);
@@ -5112,388 +4226,241 @@ window.initDraftComparePage = async function () {
             totalsHD1 += hd1Total;
             totalsProjCount += filteredProjects.length;
             const delta = d2Total - d1Total;
-            const deltaCls = delta > 0 ? 'positive' : delta < 0 ? 'negative' : '';
             const isOpen = expandedProjectPrograms.has(dept.code);
-            const arrow = isOpen ? ' open' : '';
 
-            // Pre-build breakdown HTML for the dept change cell hover card.
-            // Uses the same data-dept-bd attribute + initDeptBreakdownCardHandlers
+            // Hover card for the dept change cell: the projects behind it.
+            // Same data-dept-bd attribute + initDeptBreakdownCardHandlers
             // infrastructure as the program-level comparison table.
             const projDeptBdHtml = (() => {
-                const fmt = (v) => {
-                    const sign = v < 0 ? '−' : v > 0 ? '+' : '';
-                    const abs = Math.abs(v);
-                    if (abs >= 1e9) return `${sign}$${(abs/1e9).toFixed(2)}B`;
-                    if (abs >= 1e6) return `${sign}$${(abs/1e6).toFixed(2)}M`;
-                    if (abs >= 1e3) return `${sign}$${Math.round(abs/1e3)}K`;
-                    return `${sign}$${abs.toLocaleString()}`;
-                };
                 const rows = filteredProjects
-                    .map(pr => {
-                        const d1 = govActive ? (resolveGovAmt(pr) ?? 0) : (pr[hd1Key] || 0);
-                        return { pr, change: getD2Amt(pr) - d1 };
-                    })
+                    .map(pr => ({ pr, change: getD2Amt(pr) - sortD1(pr) }))
                     .filter(r => r.change !== 0)
                     .sort((a, b) => Math.abs(b.change) - Math.abs(a.change));
                 if (!rows.length) return '';
-                const increases  = rows.filter(r => r.change > 0);
-                const reductions = rows.filter(r => r.change < 0);
-                const renderRow = ({ pr, change }) => {
-                    const cls = change > 0 ? 'positive' : 'negative';
-                    const rawName = pr.project_name || '';
-                    const shortName = rawName.length > 46 ? rawName.slice(0, 44) + '…' : rawName;
-                    const typeBadge = pr.change_type === 'added'
-                        ? `<span style="font-size:0.68rem;background:#c8f5da;color:#1a6b3a;border-radius:3px;padding:0 4px;flex-shrink:0">new</span>`
-                        : pr.change_type === 'removed'
-                        ? `<span style="font-size:0.68rem;background:#ffdde0;color:#8b1a1a;border-radius:3px;padding:0 4px;flex-shrink:0">gone</span>`
-                        : '';
-                    return `<div class="dept-bd-row">
-                        <span class="dept-bd-pid">#${_escHtml(String(pr.project_id))}</span>
-                        <span class="dept-bd-name" title="${_escAttr(rawName)}">${_escHtml(shortName)}</span>
-                        ${typeBadge}
-                        <span class="dept-bd-chip ${cls}">${fmt(change)}</span>
-                    </div>`;
-                };
-                const renderSection = (label, bucket) =>
-                    bucket.length ? `<div class="dept-bd-section-label">${label}</div>` + bucket.map(renderRow).join('') : '';
-                let html = `<div class="dept-bd-header">
-                    <span class="dept-bd-dept-chip">${_escHtml(dept.code)}</span>
-                    <span class="dept-bd-dept-name" title="${_escAttr(dept.name)}">${_escHtml(dept.name)}</span>
-                </div>`;
-                if (dept.description) html += `<p class="dept-bd-desc">${_escHtml(dept.description)}</p>`;
-                html += renderSection('Increases', increases);
-                html += renderSection('Reductions', reductions);
-                const netCls = delta > 0 ? 'positive' : delta < 0 ? 'negative' : '';
-                html += `<div class="dept-bd-net">Net <span class="dept-bd-chip ${netCls}">${fmt(delta)}</span></div>`;
-                return html;
+                const section = (label, kind, bucket) => !bucket.length ? ''
+                    : bdSection(label, kind, fmtChange(bucket.reduce((s, r) => s + r.change, 0)), bucket.map(({ pr, change }) =>
+                        bdRow(`#${pr.project_id}`, pr.project_name || '', fmtChange(change), {
+                            badge: pr.change_type === 'added' ? ' <span class="badge badge-add">new</span>'
+                                : pr.change_type === 'removed' ? ' <span class="badge badge-remove">removed</span>' : '',
+                        })).join(''));
+                return bdHeader(dept.code, dept.name)
+                    + section('Increases', 'add', rows.filter(r => r.change > 0))
+                    + section('Reductions', 'cut', rows.filter(r => r.change < 0))
+                    + bdNet(fmtChange(delta));
             })();
 
-            // Dept group row — individual cells matching first table's dept row pattern
             bodyRows += `<tr class="dept-group-row project-dept-row${isOpen ? ' open' : ''}" data-project-dept="${dept.code}">
-                <td colspan="3"><span class="dept-arrow${arrow}">▶</span> <span class="dept-chip">${highlight(dept.code, q)}</span> ${highlight(dept.name, q)} <span class="dept-count">(${filteredProjects.length} project${filteredProjects.length === 1 ? '' : 's'})</span></td>
-                <td></td>
-                <td class="amount-cell"><span class="figure-chip">${fmtHtml(d1Total)}</span></td>
-                ${showProjHD1 ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(hd1Total)}</span></td>` : ''}
-                <td class="amount-cell"><span class="figure-chip">${fmtHtml(d2Total)}</span></td>
-                <td class="amount-cell ${deltaCls}"${projDeptBdHtml ? ` data-dept-bd="${_escAttr(projDeptBdHtml)}"` : ''}><span class="figure-chip">${fmtHtml(delta)}</span></td>
+                <td colspan="4"><div class="row-name">${highlight(dept.name, q)}</div>
+                    <div class="row-meta">${arrowBtn(isOpen, `Projects in ${dept.name}`)}<span>${highlight(dept.code, q)} · ${filteredProjects.length} project${filteredProjects.length === 1 ? '' : 's'}</span></div></td>
+                <td class="amount-cell">${fmtHtml(d1Total)}</td>
+                ${showProjHD1 ? `<td class="amount-cell">${fmtHtml(hd1Total)}</td>` : ''}
+                <td class="amount-cell">${fmtHtml(d2Total)}</td>
+                <td class="amount-cell"${projDeptBdHtml ? ` data-dept-bd="${_escAttr(projDeptBdHtml)}"` : ''}>${fmtChange(delta)}</td>
             </tr>`;
 
             // Individual project rows (hidden until dept expanded)
             for (const pr of filteredProjects) {
                 const govAmt = resolveGovAmt(pr);
-                const d1Amt = govActive ? (govAmt ?? 0) : (pr[hd1Key] || 0);
-                const d2Amt = getD2Amt(pr);
-                const hd1Amt = pr[hd1Key] || 0;
-                const change = d2Amt - d1Amt;
-                const cls = change > 0 ? 'positive' : change < 0 ? 'negative' : '';
-                const badge = pr.change_type === 'added' ? '<span class="badge badge-add">new</span>'
-                    : pr.change_type === 'removed' ? '<span class="badge badge-remove">removed</span>' : '';
-                const scope = pr.scope ? `<div class="project-scope">${pr.scope}</div>` : '';
-                const progName = pr.program_name || '';
-                const govCell = govActive
-                    ? `<td class="amount-cell"><span class="figure-chip${govAmt === null ? ' fig-na' : ''}">${govAmt !== null ? fmtHtml(govAmt) : '—'}</span></td>`
-                    : '';
-                const hd1Cell = showProjHD1
-                    ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(hd1Amt)}</span></td>`
-                    : '';
-                bodyRows += `<tr class="project-row change-${pr.change_type}${isOpen ? '' : ' hidden'}" data-project-dept="${dept.code}">
-                    <td class="project-program-cell"><strong${purposeTooltipAttrs(pr.program_id)}>${highlight(pr.program_id, q)}</strong><div class="project-prog-name">${highlight(progName, q)}</div></td>
+                const change = getD2Amt(pr) - sortD1(pr);
+                const badge = pr.change_type === 'added' ? ' <span class="badge badge-add">new</span>'
+                    : pr.change_type === 'removed' ? ' <span class="badge badge-remove">removed</span>' : '';
+                bodyRows += `<tr class="project-row${isOpen ? '' : ' hidden'}" data-project-dept="${dept.code}">
+                    <td class="project-program-cell"><strong${purposeTooltipAttrs(pr.program_id)}>${highlight(pr.program_id, q)}</strong><div class="project-prog-name">${highlight(displayName(pr.program_name), q)}</div></td>
                     <td class="project-num">${pr.project_id}</td>
-                    <td><div class="project-name">${highlight(pr.project_name, q)}</div>${scope}</td>
+                    <td class="project-title"><div class="project-name">${highlight(pr.project_name, q)}${badge}</div>${pr.scope ? `<div class="project-scope">${pr.scope}</div>` : ''}</td>
                     <td><span class="fund-chip" data-fund-cat="${pr.fund_category || ''}">${shortFund(pr.fund_category)}</span></td>
-                    ${govCell}
-                    ${hd1Cell}
-                    <td class="amount-cell"><span class="figure-chip">${fmtHtml(d2Amt)}</span></td>
-                    <td class="amount-cell ${cls}"><span class="figure-chip">${fmtHtml(change)}</span> ${badge}</td>
+                    <td class="amount-cell">${stageOn.gov ? (govAmt === null ? '—' : fmtHtml(govAmt)) : fmtHtml(pr[hd1Key] || 0)}</td>
+                    ${showProjHD1 ? `<td class="amount-cell">${fmtHtml(pr[hd1Key] || 0)}</td>` : ''}
+                    <td class="amount-cell">${fmtHtml(getD2Amt(pr))}</td>
+                    <td class="amount-cell">${fmtChange(change)}</td>
                 </tr>`;
             }
             bodyRows += `</tbody>`;
         }
 
-        // Grand totals row for projects table
-        if (visibleCount > 0) {
-            const tDelta = totalsD2 - totalsD1;
-            const tCls = tDelta > 0 ? 'positive' : tDelta < 0 ? 'negative' : '';
-            const tArrow = tDelta > 0 ? '▲' : tDelta < 0 ? '▼' : '';
-            const tPct = totalsD1 !== 0 ? ((tDelta / Math.abs(totalsD1)) * 100) : (tDelta !== 0 ? 100 : 0);
-            const tPctStr = fmtPct(tPct).replace(/^\+/, '');
-            const govCell = govActive ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(totalsD1)}</span></td>` : '';
-            const d1Cell = govActive ? '' : `<td class="amount-cell"><span class="figure-chip">${fmtHtml(totalsD1)}</span></td>`;
-            const hd1Cell = showProjHD1 ? `<td class="amount-cell"><span class="figure-chip">${fmtHtml(totalsHD1)}</span></td>` : '';
-            bodyRows += `<tbody class="totals-block"><tr class="totals-row">
-                <td colspan="3">Total <span class="totals-meta">${totalsProjCount} project${totalsProjCount === 1 ? '' : 's'} · ${visibleCount} dept${visibleCount === 1 ? '' : 's'}</span></td>
-                <td></td>
-                ${d1Cell}
-                ${govCell}
-                ${hd1Cell}
-                <td class="amount-cell"><span class="figure-chip">${fmtHtml(totalsD2)}</span></td>
-                <td class="amount-cell change-cell ${tCls}">
-                    <span class="change-main">${tArrow ? `<span class="change-arrow">${tArrow}</span>` : ''}<span class="figure-chip">${fmtHtml(tDelta)}</span></span>
-                    ${tArrow ? `<span class="change-pct">${tPctStr}</span>` : ''}
-                </td>
-            </tr></tbody>`;
-        }
-
-        let html;
         if (visibleCount === 0) {
-            html = `<div class="empty-state"><p>No capital projects match the current filter.</p></div>`;
-        } else {
-            const projSortArrow = (col) => {
-                if (projSortCol === col) {
-                    return `<span class="sort-ind">${projSortDir === 'asc' ? '▲' : '▼'}</span>`;
-                }
-                return `<span class="sort-hint">▲</span>`;
-            };
-            const govTh = govActive ? `<th class="sortable amount-cell" data-sort-proj="d1">${projD1Label}${projSortArrow('d1')}</th>` : '';
-            const hd1Th = showProjHD1 ? `<th class="sortable amount-cell" data-sort-proj="hd1">HD1${projSortArrow('hd1')}</th>` : '';
-            const d2Th = `<th class="sortable amount-cell" data-sort-proj="d2">${projD2Label}${projSortArrow('d2')}</th>`;
-            const changeTh = `<th class="sortable amount-cell" data-sort-proj="change">Change<span class="th-sub">${projD1Label} → ${projD2Label}</span>${projSortArrow('change')}</th>`;
-            const activeProjYear = (activeProjects === projectsDataFY26) ? 26 : 27;
-            const projFyToggle = (projectsDataFY26 && projectsDataFY27)
-                ? `<span class="fy-inline-toggle" id="fy-inline-toggle-proj"><button class="fy-inline-btn${activeProjYear === 26 ? ' active' : ''}" data-fy-inline="26">2026</button><button class="fy-inline-btn${activeProjYear === 27 ? ' active' : ''}" data-fy-inline="27">2027</button></span>`
-                : '';
-            html = `<table class="data-table project-table">
-                <thead><tr>
-                    <th class="sortable th-program-col" data-sort-proj="program"><div class="th-program-inner"><span class="th-program-label">Program${projSortArrow('program')}</span>${projFyToggle}</div></th>
-                    <th>#</th>
-                    <th class="sortable" data-sort-proj="project">Project${projSortArrow('project')}</th>
-                    <th>Fund</th>
-                    ${govActive ? '' : `<th class="sortable amount-cell" data-sort-proj="d1">${meta.draft1}${projSortArrow('d1')}</th>`}
-                    ${govTh}
-                    ${hd1Th}
-                    ${d2Th}
-                    ${changeTh}
-                </tr></thead>
-                ${bodyRows}
-            </table>`;
-        }
-
-        listEl.innerHTML = html;
-    };
-
-    // --- Header dropdown logic (inside table headers) ---
-
-    const attachHeaderDropdowns = () => {
-        document.querySelectorAll('.th-dropdown-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const th = btn.closest('.th-dropdown');
-                document.querySelectorAll('.th-dropdown.open').forEach(el => {
-                    if (el !== th) el.classList.remove('open');
-                });
-                th.classList.toggle('open');
-            });
-        });
-        document.querySelectorAll('.th-dropdown-menu').forEach(menu => {
-            menu.addEventListener('click', (e) => e.stopPropagation());
-            menu.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-                cb.addEventListener('change', () => {
-                    const th = cb.closest('.th-dropdown');
-                    const allBoxes = th.querySelectorAll('input[type="checkbox"]');
-                    const checked = [...allBoxes].filter(c => c.checked).map(c => c.value);
-                    if (th.id === 'th-section') {
-                        checkedSections = checked.length === allBoxes.length ? null : new Set(checked);
-                    } else if (th.id === 'th-fund') {
-                        checkedFunds = checked.length === allBoxes.length ? null : new Set(checked);
-                    }
-                    render();
-                });
-            });
-        });
-    };
-
-    // Close header dropdowns on outside click
-    document.addEventListener('click', () => {
-        document.querySelectorAll('.th-dropdown.open').forEach(el => el.classList.remove('open'));
-    });
-
-    // --- Sortable column headers + department expand/collapse ---
-
-    // --- Project section: scroll-to-projects chips + panel toggles ---
-
-    document.addEventListener('click', (e) => {
-        // FY year toggle inside capital projects table header
-        const fyProjBtn = e.target.closest('[data-fy-inline]');
-        if (fyProjBtn && fyProjBtn.closest('#projects-list')) {
-            e.stopPropagation();
-            const fy = fyProjBtn.dataset.fyInline;
-            document.getElementById(`fy-btn-${fy}`)?.click();
+            listEl.innerHTML = `<div class="empty-state"><p>No capital projects match the current filter.</p></div>`;
             return;
         }
-        // Capital projects table — sortable column headers
-        const projTh = e.target.closest('th.sortable[data-sort-proj]');
-        if (projTh) {
-            const col = projTh.dataset.sortProj;
-            if (projSortCol === col) { projSortDir = projSortDir === 'asc' ? 'desc' : 'asc'; }
-            else { projSortCol = col; projSortDir = (col === 'program' || col === 'project') ? 'asc' : 'desc'; }
-            frozenProjDeptOrder = null;
-            renderProjects();
-            return;
-        }
-        const chip = e.target.closest('[data-scroll-projects]');
-        if (chip) {
-            e.preventDefault();
-            e.stopPropagation();
-            const deptCode = chip.dataset.scrollProjects;
-            expandedProjectPrograms.add(deptCode);
-            renderProjects();
-            requestAnimationFrame(() => {
-                const row = document.querySelector(`.project-dept-row[data-project-dept="${deptCode}"]`);
-                if (row) row.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
-            return;
-        }
-        const deptRow = e.target.closest('.project-dept-row');
-        if (deptRow) {
-            const deptCode = deptRow.dataset.projectDept;
-            if (expandedProjectPrograms.has(deptCode)) expandedProjectPrograms.delete(deptCode);
-            else expandedProjectPrograms.add(deptCode);
-            const isOpen = expandedProjectPrograms.has(deptCode);
-            const arrow = deptRow.querySelector('.dept-arrow');
-            if (arrow) { arrow.textContent = '▶'; arrow.classList.toggle('open', isOpen); }
-            deptRow.classList.toggle('open', isOpen);
-            document.querySelectorAll(`.project-row[data-project-dept="${deptCode}"]`)
-                .forEach(r => r.classList.toggle('hidden', !isOpen));
-        }
-    });
+        bodyRows += `<tbody class="totals-block"><tr class="totals-row">
+            <td colspan="4"><div class="row-name">Total</div><div class="row-meta">${totalsProjCount} project${totalsProjCount === 1 ? '' : 's'} · ${visibleCount} dept${visibleCount === 1 ? '' : 's'}</div></td>
+            <td class="amount-cell">${fmtHtml(totalsD1)}</td>
+            ${showProjHD1 ? `<td class="amount-cell">${fmtHtml(totalsHD1)}</td>` : ''}
+            <td class="amount-cell">${fmtHtml(totalsD2)}</td>
+            <td class="amount-cell">${fmtChange(totalsD2 - totalsD1)}</td>
+        </tr></tbody>`;
 
-    // Hover highlight: light up all rows that share a data-pair-key. Works
-    // whether the user hovers the chip itself or the row it lives on.
-    const draftResultsEl = document.getElementById('draft-results');
-    const clearPairHighlight = () => {
-        document.querySelectorAll('.pair-highlight').forEach(el => el.classList.remove('pair-highlight'));
+        const head = (col, label, opts) => sortHead('data-sort-proj', col, projSortCol === col, projSortDir, label, opts);
+        const projYear = activeProjects === projectsDataFY26 ? 26 : 27;
+        const yearToggle = projectsDataFY26 && projectsDataFY27
+            ? `<span class="fy-inline-toggle">${[26, 27].map(y =>
+                `<button type="button" class="fy-inline-btn${projYear === y ? ' active' : ''}" data-fy-inline="${y}">20${y}</button>`).join('')}</span>` : '';
+        listEl.innerHTML = `<table class="data-table project-table stack-table">
+            <thead><tr>
+                ${head('program', 'Program', { cls: 'th-program-col', after: yearToggle })}
+                <th>#</th>
+                ${head('project', 'Project')}
+                <th>Fund</th>
+                ${head('d1', stageOn.gov ? projD1Label : meta.draft1, { cls: 'amount-cell' })}
+                ${showProjHD1 ? head('hd1', 'HD1', { cls: 'amount-cell' }) : ''}
+                ${head('d2', projD2Label, { cls: 'amount-cell' })}
+                ${head('change', 'Change', { cls: 'amount-cell', below: `<span class="th-sub">${projD1Label} → ${projD2Label}</span>` })}
+            </tr></thead>
+            ${bodyRows}
+        </table>`;
     };
-    const applyPairHighlight = (pairKey) => {
-        if (!pairKey) return;
-        document.querySelectorAll(`[data-pair-key="${pairKey}"]`).forEach(el => {
-            // Apply to rows only (skip the chip itself to avoid self-glow)
-            if (el.tagName === 'TR') el.classList.add('pair-highlight');
+
+    // --- Toolbar: which programs, search, and the Section and Fund menus ---
+
+    const filterMenus = [
+        { id: 'filter-section', name: 'Section', options: getAllSections, picked: () => checkedSections, pick: (set) => { checkedSections = set; } },
+        { id: 'filter-fund', name: 'Fund', options: getAllFunds, picked: () => checkedFunds, pick: (set) => { checkedFunds = set; } },
+    ].map(m => ({ ...m, el: document.getElementById(m.id) }));
+
+    // Button text and ticks follow the state. The boxes are rebuilt only when
+    // the choices change, so an open menu stays put while the reader ticks.
+    const syncFilterMenus = () => {
+        for (const { el, name, options, picked } of filterMenus) {
+            const all = options(), on = picked();
+            el.querySelector('.tool-menu-btn').textContent = on ? `${name} (${on.size}/${all.length})` : name;
+            const panel = el.querySelector('.tool-menu-panel');
+            if (panel.dataset.options !== all.join('|')) {
+                panel.dataset.options = all.join('|');
+                panel.innerHTML = all.map(o =>
+                    `<label><input type="checkbox" value="${escapeHtml(o)}"> ${escapeHtml(o)}</label>`).join('');
+            }
+            for (const box of panel.querySelectorAll('input')) box.checked = !on || on.has(box.value);
+        }
+    };
+    const openMenu = (menu) => {
+        for (const { el } of filterMenus) {
+            el.classList.toggle('open', el === menu);
+            el.querySelector('.tool-menu-btn').setAttribute('aria-expanded', el === menu);
+        }
+        if (!menu) return;
+        // Slide the list left when it would run off a narrow screen
+        const panel = menu.querySelector('.tool-menu-panel');
+        panel.style.left = '0';
+        const over = panel.getBoundingClientRect().right - (document.documentElement.clientWidth - 20);
+        if (over > 0) panel.style.left = `${-over}px`;
+    };
+    for (const { el, pick } of filterMenus) {
+        const btn = el.querySelector('.tool-menu-btn');
+        btn.addEventListener('click', () => openMenu(el.classList.contains('open') ? null : el));
+        el.querySelector('.tool-menu-panel').addEventListener('change', () => {
+            const boxes = [...el.querySelectorAll('input')];
+            const on = boxes.filter(b => b.checked).map(b => b.value);
+            pick(on.length === boxes.length ? null : new Set(on));
+            render();
         });
-    };
-    draftResultsEl?.addEventListener('mouseover', (e) => {
-        const chip = e.target.closest('.pair-chip');
-        if (chip) {
-            clearPairHighlight();
-            applyPairHighlight(chip.dataset.pairKey);
+        el.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            openMenu(null);
+            btn.focus();
+        });
+    }
+    document.addEventListener('click', (e) => { if (!e.target.closest('.tool-menu')) openMenu(null); }, { signal });
+    draftFilterEl.addEventListener('change', () => render());
+    draftSearchEl.addEventListener('input', () => render());
+
+    // --- Clicks and hovers inside the tables ---
+
+    const resultsEl = document.getElementById('draft-results');
+
+    // Opens or closes a row of the main table, then walks down its department:
+    // a row shows when every row above it, up to the department, is open.
+    const toggleRow = (row, openSet, key) => {
+        const open = !row.classList.contains('open');
+        openSet[open ? 'add' : 'delete'](key);
+        setRowOpen(row, open);
+        let dept = false, prog = false, group = false;
+        for (const tr of row.parentElement.rows) {
+            const is = (cls) => tr.classList.contains(cls);
+            const show = (shown) => { tr.classList.toggle('hidden', !shown); return shown && is('open'); };
+            if (is('dept-group-row')) dept = is('open');
+            else if (is('dept-detail-row')) prog = group = show(dept);
+            else if (is('prog-section-row')) group = show(prog);
+            else show(group);
         }
-    });
-    draftResultsEl?.addEventListener('mouseout', (e) => {
-        const chip = e.target.closest('.pair-chip');
-        if (chip) clearPairHighlight();
+    };
+    // The other two tables have one level: a group row and the rows under it.
+    const toggleGroup = (row, openSet, key) => {
+        const open = !row.classList.contains('open');
+        openSet[open ? 'add' : 'delete'](key);
+        setRowOpen(row, open);
+        for (const tr of row.parentElement.rows) if (tr !== row) tr.classList.toggle('hidden', !open);
+    };
+    const scrollToRow = (selector) => requestAnimationFrame(() => {
+        comparePage.querySelector(selector)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    draftResultsEl?.addEventListener('click', (e) => {
-        // Paired-dept chip: scroll to sibling dept and expand it
-        const pairChip = e.target.closest('.pair-chip');
+    comparePage.addEventListener('click', (e) => {
+        const hit = (selector) => e.target.closest(selector);
+
+        // Year switch inside a table head
+        const year = hit('[data-fy-inline]');
+        if (year) return setYear(Number(year.dataset.fyInline));
+
+        // Paired-department chip: open that department and go to it
+        const pairChip = hit('.pair-chip');
         if (pairChip) {
-            e.preventDefault();
-            e.stopPropagation();
-            const targetDept = pairChip.dataset.scrollDept;
-            if (targetDept) {
-                expandedDepts.add(targetDept);
-                render();
-                requestAnimationFrame(() => {
-                    const row = document.querySelector(`.dept-group-row[data-dept="${targetDept}"]`);
-                    if (row) row.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                });
-            }
-            return;
+            const dept = pairChip.dataset.scrollDept;
+            expandedDepts.add(dept);
+            render();
+            return scrollToRow(`.dept-group-row[data-dept="${dept}"]`);
         }
-        // Cross-reference split-dept link (legacy .split-link — now unused but kept for safety)
-        const splitLink = e.target.closest('.split-link');
-        if (splitLink) {
-            e.preventDefault();
-            const targetDept = splitLink.dataset.scrollDept;
-            if (targetDept) {
-                expandedDepts.add(targetDept);
-                render();
-                // Scroll to the target dept row after render
-                requestAnimationFrame(() => {
-                    const row = document.querySelector(`.dept-group-row[data-dept="${targetDept}"]`);
-                    if (row) row.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                });
-            }
-            return;
+        // "Capital Improvement →": open that department's projects and go to them
+        const projectsChip = hit('[data-scroll-projects]');
+        if (projectsChip) {
+            const dept = projectsChip.dataset.scrollProjects;
+            expandedProjectPrograms.add(dept);
+            renderProjects();
+            return scrollToRow(`.project-dept-row[data-project-dept="${dept}"]`);
         }
-        // Inline year toggle inside Program header
-        const fyInlineBtn = e.target.closest('[data-fy-inline]');
-        if (fyInlineBtn) {
-            e.stopPropagation();
-            const fy = fyInlineBtn.dataset.fyInline;
-            document.getElementById(`fy-btn-${fy}`)?.click();
-            return;
-        }
-        // Sortable headers
-        const th = e.target.closest('th.sortable');
+
+        // Column heads. A fresh render replaces the button, so focus is put back.
+        const th = hit('th[data-sort]');
         if (th) {
             const col = th.dataset.sort;
-            if (sortCol === col) { sortDir = sortDir === 'asc' ? 'desc' : 'asc'; }
-            else { sortCol = col; sortDir = col === 'program_name' ? 'asc' : 'desc'; }
+            sortDir = sortCol === col ? nextDir(col, sortDir) : firstDir(col);
+            sortCol = col;
             frozenDeptOrder = null;
             frozenProgOrder = null;
             render();
-            return;
+            return resultsEl.querySelector(`th[data-sort="${col}"] button`).focus({ preventScroll: true });
         }
-        // Department group row expand/collapse
-        const groupRow = e.target.closest('.dept-group-row:not(.prog-group-row)');
-        if (groupRow) {
-            const dept = groupRow.dataset.dept;
-            if (expandedDepts.has(dept)) expandedDepts.delete(dept);
-            else expandedDepts.add(dept);
-            const arrow = groupRow.querySelector('.dept-arrow');
-            const isOpen = expandedDepts.has(dept);
-            if (arrow) { arrow.textContent = '▶'; arrow.classList.toggle('open', isOpen); }
-            groupRow.classList.toggle('open', isOpen);
-            document.querySelectorAll(`.dept-detail-row[data-dept="${dept}"]`).forEach(row => {
-                row.classList.toggle('hidden', !isOpen);
-            });
-            if (!isOpen) {
-                document.querySelectorAll(`.prog-section-row[data-dept="${dept}"]`).forEach(row => row.classList.add('hidden'));
-                document.querySelectorAll(`.prog-fund-row[data-dept="${dept}"]`).forEach(row => row.classList.add('hidden'));
-            } else {
-                document.querySelectorAll(`.prog-section-row[data-dept="${dept}"]`).forEach(row => {
-                    row.classList.toggle('hidden', !expandedPrograms.has(row.dataset.prog));
-                });
-                document.querySelectorAll(`.prog-fund-row[data-dept="${dept}"]`).forEach(row => {
-                    const fkOpen = expandedFunds.has(row.dataset.fundKey);
-                    const pgOpen = row.dataset.prog ? expandedPrograms.has(row.dataset.prog) : true;
-                    row.classList.toggle('hidden', !(fkOpen && pgOpen));
-                });
-            }
-            return;
+        const projTh = hit('th[data-sort-proj]');
+        if (projTh) {
+            const col = projTh.dataset.sortProj;
+            projSortDir = projSortCol === col ? nextDir(col, projSortDir) : firstDir(col);
+            projSortCol = col;
+            frozenProjDeptOrder = null;
+            renderProjects();
+            return comparePage.querySelector(`th[data-sort-proj="${col}"] button`).focus({ preventScroll: true });
         }
-        // Fund group row expand/collapse (multi-fund program or section rows)
-        const fundGroupRow = e.target.closest('.prog-fund-group');
-        if (fundGroupRow) {
-            const fk = fundGroupRow.dataset.fundKey;
-            if (expandedFunds.has(fk)) expandedFunds.delete(fk);
-            else expandedFunds.add(fk);
-            const arrow = fundGroupRow.querySelector('.dept-arrow');
-            const isOpen = expandedFunds.has(fk);
-            if (arrow) { arrow.textContent = '▶'; arrow.classList.toggle('open', isOpen); }
-            document.querySelectorAll(`.prog-fund-row[data-fund-key="${fk}"]`).forEach(row => {
-                row.classList.toggle('hidden', !isOpen);
-            });
-            return;
-        }
-        // Program group row expand/collapse (mixed section)
-        const progRow = e.target.closest('.prog-group-row');
-        if (progRow) {
-            const progKey = progRow.dataset.prog;
-            if (expandedPrograms.has(progKey)) expandedPrograms.delete(progKey);
-            else expandedPrograms.add(progKey);
-            const arrow = progRow.querySelector('.dept-arrow');
-            const isOpen = expandedPrograms.has(progKey);
-            if (arrow) { arrow.textContent = '▶'; arrow.classList.toggle('open', isOpen); }
-            document.querySelectorAll(`.prog-section-row[data-prog="${progKey}"]`).forEach(row => {
-                row.classList.toggle('hidden', !isOpen);
-            });
-            // Also cascade to fund sub-rows under this program's sections
-            document.querySelectorAll(`.prog-fund-row[data-prog="${progKey}"]`).forEach(row => {
-                row.classList.toggle('hidden', !isOpen || !expandedFunds.has(row.dataset.fundKey));
-            });
-            return;
-        }
+
+        // Rows that open
+        const row = hit('tr');
+        if (!row) return;
+        const { dept, prog, fundKey, projectDept, fundType } = row.dataset;
+        if (row.matches('.project-dept-row')) toggleGroup(row, expandedProjectPrograms, projectDept);
+        else if (row.matches('.fund-group-row')) toggleGroup(row, expandedFundTypes, fundType);
+        else if (row.matches('.dept-group-row')) toggleRow(row, expandedDepts, dept);
+        else if (row.matches('.prog-fund-group')) toggleRow(row, expandedFunds, fundKey);
+        else if (row.matches('.prog-group-row')) toggleRow(row, expandedPrograms, prog);
+    });
+
+    // Hovering a paired-department chip lights up every row for that program
+    const highlightPair = (key) => {
+        for (const tr of resultsEl.querySelectorAll('tr.pair-highlight')) tr.classList.remove('pair-highlight');
+        if (key) for (const tr of resultsEl.querySelectorAll(`tr[data-pair-key="${key}"]`)) tr.classList.add('pair-highlight');
+    };
+    resultsEl.addEventListener('mouseover', (e) => {
+        const chip = e.target.closest('.pair-chip');
+        if (chip) highlightPair(chip.dataset.pairKey);
+    });
+    resultsEl.addEventListener('mouseout', (e) => {
+        if (e.target.closest('.pair-chip')) highlightPair(null);
     });
 
     // Jump-to-row from the dept change-cell breakdown card. Opens the dept,
@@ -5503,15 +4470,11 @@ window.initDraftComparePage = async function () {
     window._deptBdJumpToRow = (deptCode, programId) => {
         if (!deptCode) return;
         expandedDepts.add(deptCode);
-        // Re-run the page-level render that draws the table.
-        if (typeof render === 'function') render();
+        render();
         requestAnimationFrame(() => {
             // Prefer the program row; fall back to the dept group row.
-            const sel = programId
-                ? `.dept-detail-row[data-prog="${deptCode}:${programId}"]`
-                : `.dept-group-row[data-dept="${deptCode}"]`;
-            const row = document.querySelector(sel)
-                     || document.querySelector(`.dept-group-row[data-dept="${deptCode}"]`);
+            const row = resultsEl.querySelector(`.dept-detail-row[data-prog="${deptCode}:${programId}"]`)
+                || resultsEl.querySelector(`.dept-group-row[data-dept="${deptCode}"]`);
             if (!row) return;
             row.scrollIntoView({ behavior: 'smooth', block: 'center' });
             row.classList.add('row-flash');
@@ -5519,58 +4482,19 @@ window.initDraftComparePage = async function () {
         });
     };
 
-    // --- Fund detail section: expand/collapse + export ---
-    document.getElementById('fund-detail-section')?.addEventListener('click', (e) => {
-        const fundRow = e.target.closest('.fund-group-row');
-        if (fundRow) {
-            const ft = fundRow.dataset.fundType;
-            if (expandedFundTypes.has(ft)) expandedFundTypes.delete(ft);
-            else expandedFundTypes.add(ft);
-            const arrow = fundRow.querySelector('.dept-arrow');
-            const isOpen = expandedFundTypes.has(ft);
-            if (arrow) { arrow.textContent = '▶'; arrow.classList.toggle('open', isOpen); }
-            fundRow.classList.toggle('open', isOpen);
-            document.querySelectorAll(`.fund-detail-row[data-fund-type="${ft}"]`).forEach(row => {
-                row.classList.toggle('hidden', !isOpen);
-            });
-        }
-    });
+    // --- Year switch ---
 
-    // --- FY toggle ---
-
-    // Capture the topmost expanded parent row currently in the viewport so
-    // we can re-anchor scroll position after the cross-FY re-render. Without
-    // this the user loses their place because row heights / ordering change
-    // between FY26 and FY27. Expanded-state Sets are intentionally NOT reset
-    // on FY toggle — their keys (dept code, program id, fund key, fund type)
-    // are stable across years.
-    // Capture current row order from the DOM so we can freeze it across the
-    // FY toggle. Order is preserved until the user explicitly re-sorts by
-    // clicking a column header (see the sort-click handlers below, which
-    // call clearFrozenOrder).
+    // Expanded-state Sets are intentionally NOT reset when the year changes:
+    // their keys (dept code, program id, fund key, fund type) are stable across
+    // years. A reader with a row open keeps it where it is on screen, and the
+    // rows keep their order, until a column head is clicked.
     const captureFrozenOrder = () => {
-        frozenDeptOrder = Array.from(
-            document.querySelectorAll('#draft-table .dept-group-row[data-dept]')
-        ).map(r => r.dataset.dept);
-        frozenProgOrder = new Map();
-        for (const code of frozenDeptOrder) {
-            const seen = new Set();
-            const order = [];
-            const rows = document.querySelectorAll(
-                `#draft-table .dept-detail-row[data-dept="${code}"]`);
-            for (const r of rows) {
-                const pid = r.querySelector('.detail-indent strong')?.textContent.trim()
-                         || r.querySelector('strong')?.textContent.trim();
-                if (pid && !seen.has(pid)) { seen.add(pid); order.push(pid); }
-            }
-            frozenProgOrder.set(code, order);
-        }
-        frozenProjDeptOrder = Array.from(
-            document.querySelectorAll('.project-table .project-dept-row[data-project-dept]')
-        ).map(r => r.dataset.projectDept);
-        frozenFundOrder = Array.from(
-            document.querySelectorAll('.fund-group-row[data-fund-type]')
-        ).map(r => r.dataset.fundType);
+        const order = (selector, key) => [...comparePage.querySelectorAll(selector)].map(r => r.dataset[key]);
+        frozenDeptOrder = order('#draft-table .dept-group-row', 'dept');
+        frozenProgOrder = new Map(frozenDeptOrder.map(code =>
+            [code, order(`#draft-table .dept-detail-row[data-dept="${code}"]`, 'prog').map(key => key.split(':')[1])]));
+        frozenProjDeptOrder = order('.project-dept-row', 'projectDept');
+        frozenFundOrder = order('.fund-group-row', 'fundType');
     };
     const clearFrozenOrder = () => {
         frozenDeptOrder = null;
@@ -5585,242 +4509,71 @@ window.initDraftComparePage = async function () {
         return i < 0 ? Infinity : i;
     };
 
+    // The topmost open row on screen
     const captureFYAnchor = () => {
-        const rows = document.querySelectorAll(
-            '.dept-group-row.open, .project-dept-row.open, .fund-group-row.open');
-        let anchor = null;
-        for (const r of rows) {
-            const top = r.getBoundingClientRect().top;
-            if (top >= 0) { anchor = r; break; }
+        for (const row of comparePage.querySelectorAll('.dept-group-row.open, .fund-group-row.open')) {
+            const top = row.getBoundingClientRect().top;
+            if (top < 0 || top > window.innerHeight) continue;
+            const { dept, projectDept, fundType } = row.dataset;
+            const selector = fundType ? `.fund-group-row[data-fund-type="${fundType}"]`
+                : projectDept ? `.project-dept-row[data-project-dept="${projectDept}"]`
+                : `.dept-group-row[data-dept="${dept}"]`;
+            return { selector, top };
         }
-        if (!anchor) return null;
-        const kind = anchor.classList.contains('fund-group-row') ? 'fund'
-                   : anchor.classList.contains('project-dept-row') ? 'proj'
-                   : 'dept';
-        const key = kind === 'fund' ? anchor.dataset.fundType
-                  : kind === 'proj' ? anchor.dataset.projectDept
-                  : anchor.dataset.dept;
-        return { kind, key, offset: anchor.getBoundingClientRect().top };
+        return null;
     };
-    // Replay the refresh animation on the Net Change node so the user gets a
-    // soft cross-fade confirming the FY swap updated the headline.
-    const playNetRefresh = () => {
-        const tl = document.getElementById('compare-timeline');
-        if (!tl) return;
-        tl.classList.remove('net-refresh');
-        void tl.offsetWidth; // force reflow so re-adding the class restarts the animation
-        tl.classList.add('net-refresh');
-    };
+    const restoreFYAnchor = (anchor) => requestAnimationFrame(() => {
+        const row = anchor && comparePage.querySelector(anchor.selector);
+        if (row) window.scrollBy(0, row.getBoundingClientRect().top - anchor.top);
+    });
 
-    const restoreFYAnchor = (a) => {
-        if (!a) return;
-        requestAnimationFrame(() => {
-            const sel = a.kind === 'fund' ? `.fund-group-row[data-fund-type="${a.key}"]`
-                      : a.kind === 'proj' ? `.project-dept-row[data-project-dept="${a.key}"]`
-                      :                     `.dept-group-row[data-dept="${a.key}"]`;
-            const el = document.querySelector(sel);
-            if (!el) return;
-            const newTop = el.getBoundingClientRect().top;
-            window.scrollBy(0, newTop - a.offset);
-        });
+    const yearButtons = [26, 27].map(y => document.getElementById(`fy-btn-${y}`)).filter(Boolean);
+    const syncYearButtons = () => {
+        for (const btn of yearButtons) {
+            const on = activeData === (btn.dataset.fy === '27' ? draftComparisonDataFY27 : draftComparisonData);
+            btn.classList.toggle('active', on);
+            btn.setAttribute('aria-pressed', on);
+        }
     };
-
-    document.getElementById('fy-btn-26')?.addEventListener('click', () => {
-        if (!draftComparisonData) return;
-        if (activeData === draftComparisonData) return;
+    const setYear = (fy) => {
+        const next = fy === 27 ? draftComparisonDataFY27 : draftComparisonData;
+        if (!next || next === activeData) return;
         const anchor = captureFYAnchor();
-        captureFrozenOrder();
-        activeData = draftComparisonData;
-        activeProjects = projectsDataFY26;
-        document.getElementById('fy-btn-26').classList.add('active');
-        document.getElementById('fy-btn-27')?.classList.remove('active');
-        document.querySelector('.fy-seg-ctrl')?.setAttribute('data-active', '26');
-        updateSummaryCards();
-        playNetRefresh();
+        if (anchor) captureFrozenOrder(); else clearFrozenOrder();
+        activeData = next;
+        activeProjects = fy === 27 ? projectsDataFY27 : projectsDataFY26;
+        syncYearButtons();
+        updateStageStrip();
         render();
         restoreFYAnchor(anchor);
-    });
-    document.getElementById('fy-btn-27')?.addEventListener('click', () => {
-        if (!draftComparisonDataFY27) return;
-        if (activeData === draftComparisonDataFY27) return;
-        const anchor = captureFYAnchor();
-        captureFrozenOrder();
-        activeData = draftComparisonDataFY27;
-        activeProjects = projectsDataFY27;
-        document.getElementById('fy-btn-27').classList.add('active');
-        document.getElementById('fy-btn-26')?.classList.remove('active');
-        document.querySelector('.fy-seg-ctrl')?.setAttribute('data-active', '27');
-        updateSummaryCards();
-        playNetRefresh();
-        render();
-        restoreFYAnchor(anchor);
-    });
-    // Reflect URL-persisted FY in the segmented control on page load
-    if (_initState.fy === '27') {
-        document.getElementById('fy-btn-26')?.classList.remove('active');
-        document.getElementById('fy-btn-27')?.classList.add('active');
-        document.querySelector('.fy-seg-ctrl')?.setAttribute('data-active', '27');
-    }
-
-    // --- Compare timeline: Gov's Request / HD1 / SD1 / CD1 checkboxes ---
-    // Assigned by the scroll-hint setup further down; called on every stage
-    // toggle so the mobile edge-fades update when columns are added/removed
-    // (a ResizeObserver alone misses some of these transitions).
-    let refreshScrollHints = () => {};
-    const updateTimeline = () => {
-        govActive     = document.getElementById('tl-gov')?.checked     ?? true;
-        hd1Active     = document.getElementById('tl-hd1')?.checked     ?? true;
-        sd1Active     = document.getElementById('tl-sd1')?.checked     ?? true;
-        cd1Active     = document.getElementById('tl-cd1')?.checked     ?? true;
-        enactedActive = document.getElementById('tl-enacted')?.checked ?? true;
-
-        // Enforce minimum two active nodes: disable a checkbox if unchecking it
-        // would leave only one node active.
-        const activeCount = [govActive, hd1Active, sd1Active, cd1Active, enactedActive].filter(Boolean).length;
-        ['gov', 'hd1', 'sd1', 'cd1', 'enacted'].forEach(node => {
-            const cb = document.getElementById(`tl-${node}`);
-            if (!cb) return;
-            const nodeActive = cb.checked;
-            // Disable this checkbox if it's currently checked and is the only one keeping count ≥ 2
-            cb.disabled = nodeActive && activeCount <= 2;
-        });
-
-        // Reflect inactive state on the timeline container (keyed per-column);
-        // CSS drives the visual change by selecting cells that carry the matching
-        // data-col attribute.
-        const tl = document.getElementById('compare-timeline');
-        if (tl) {
-            ['gov', 'hd1', 'sd1', 'cd1', 'enacted'].forEach(node => {
-                const cb = document.getElementById(`tl-${node}`);
-                tl.classList.toggle(`col-${node}-inactive`, !(cb?.checked));
-            });
-        }
-
-        // Tint the dot-connector between ADJACENT active stages sage so the
-        // dot row shows which hand-offs are in the comparison. Gaps touching a
-        // muted stage stay gray — the connector-delta dimension line below
-        // carries the story of spans that skip over a muted stage. Each gap
-        // between dot i and dot i+1 is drawn by two segments: i's seg-after +
-        // (i+1)'s seg-before.
-        const segOrder = ['gov', 'hd1', 'sd1', 'cd1', 'enacted'];
-        const stageOn = n => !!document.getElementById(`tl-${n}`)?.checked;
-        const segOf = (n, side) =>
-            document.querySelector(`.tl-dot-row[data-col="${n}"] .tl-seg-${side}`);
-        segOrder.forEach((n, i) => {
-            const next = segOrder[i + 1];
-            const pairOn = !!next && stageOn(n) && stageOn(next);
-            segOf(n, 'after')?.classList.toggle('tl-seg-on', pairOn);
-            if (next) segOf(next, 'before')?.classList.toggle('tl-seg-on', pairOn);
-        });
-
-        // Mirror checkbox state onto the mobile stage-picker chips (active fill
-        // + disabled when toggling off would drop below the 2-stage minimum).
-        document.querySelectorAll('.tl-stage-chip').forEach(chip => {
-            const cb = document.getElementById(`tl-${chip.dataset.node}`);
-            const on = !!cb?.checked;
-            chip.classList.toggle('active', on);
-            chip.setAttribute('aria-pressed', on ? 'true' : 'false');
-            chip.disabled = !!cb?.disabled;
-        });
-
-        updateSummaryCards();
-        render();
-        // Recompute edge-fades after the columns reflow. setTimeout (not rAF)
-        // so it still fires if the tab is backgrounded.
-        setTimeout(refreshScrollHints, 0);
     };
-    document.querySelectorAll('.tl-cb').forEach(cb => cb.addEventListener('change', updateTimeline));
-    // Mobile stage chips proxy the hidden checkboxes — flip + dispatch change
-    // so the exact same path the desktop dots use drives everything downstream.
-    document.querySelectorAll('.tl-stage-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-            const cb = document.getElementById(`tl-${chip.dataset.node}`);
-            if (!cb || cb.disabled) return; // guard: keeps ≥2 stages active
-            cb.checked = !cb.checked;
-            cb.dispatchEvent(new Event('change', { bubbles: true }));
-        });
+    for (const btn of yearButtons) btn.addEventListener('click', () => setYear(Number(btn.dataset.fy)));
+    syncYearButtons();
+
+    // "Viewing" sits beside the page's lead sentence. Once it scrolls away, the
+    // table heads show a year switch of their own.
+    const scopeRow = comparePage.querySelector('.compare-scope-row');
+    document.getElementById('app-lead-slot').replaceChildren(scopeRow);
+    const scopeWatch = new IntersectionObserver(([entry]) =>
+        comparePage.classList.toggle('year-offscreen', !entry.isIntersecting));
+    scopeWatch.observe(scopeRow);
+    signal.addEventListener('abort', () => scopeWatch.disconnect());
+
+    // --- Stages ---
+
+    strip.addEventListener('click', (e) => {
+        const btn = e.target.closest('.stage');
+        if (!btn || btn.getAttribute('aria-disabled') === 'true') return;
+        stageOn[btn.dataset.node] = !stageOn[btn.dataset.node];
+        updateStageStrip();
+        render();
     });
-    // Reflect URL-persisted node state in checkboxes on page load
-    if (_initState.nodes !== 'gov,enacted') {
-        const ns = new Set(_initState.nodes.split(','));
-        ['gov', 'hd1', 'sd1', 'cd1', 'enacted'].forEach(n => {
-            const cb = document.getElementById(`tl-${n}`);
-            if (cb) cb.checked = ns.has(n);
-        });
-    }
-    // Always sync the timeline UI to current checkbox state so the
-    // col-*-inactive classes are applied even on first load (defaults
-    // include HD1/SD1 unchecked).
-    updateTimeline();
-
-    // Re-render the summary when the phone breakpoint flips so amounts
-    // switch between 1- and 2-decimal precision. The MQL must be retained
-    // (an unreferenced one can be GC'd and never fire), and a resize
-    // fallback covers environments where the change event doesn't dispatch.
-    const phoneMq = window.matchMedia('(max-width: 640px)');
-    let phoneMqWas = phoneMq.matches;
-    const onPhoneMqMaybeChanged = () => {
-        if (phoneMq.matches !== phoneMqWas) {
-            phoneMqWas = phoneMq.matches;
-            updateSummaryCards();
-        }
-    };
-    // The router has no teardown hook, so this init re-runs on every visit to
-    // the tab. Drop the previous visit's window/MQL listeners before adding
-    // fresh ones, or they pile up and every resize fires N stale handlers.
-    if (window._draftPhoneMqHandler) {
-        phoneMq.removeEventListener('change', window._draftPhoneMqHandler);
-        window.removeEventListener('resize', window._draftPhoneMqHandler);
-    }
-    window._draftPhoneMqHandler = onPhoneMqMaybeChanged;
-    phoneMq.addEventListener('change', onPhoneMqMaybeChanged);
-    window.addEventListener('resize', onPhoneMqMaybeChanged);
-
-    // Scroll-hint classes on the (mobile) horizontally scrolling card —
-    // CSS fades the clipped edge so it's obvious there's more content.
-    const hintBar = document.querySelector('.compare-controls-bar');
-    if (hintBar) {
-        const updateScrollHints = () => {
-            const maxScroll = hintBar.scrollWidth - hintBar.clientWidth;
-            hintBar.classList.toggle('scroll-right', maxScroll > 1 && hintBar.scrollLeft < maxScroll - 1);
-            hintBar.classList.toggle('scroll-left', hintBar.scrollLeft > 1);
-        };
-        hintBar.addEventListener('scroll', updateScrollHints, { passive: true });
-        // Watch the inner timeline too — toggling stage columns changes the
-        // content width without resizing the bar's own box.
-        const hintRo = new ResizeObserver(updateScrollHints);
-        hintRo.observe(hintBar);
-        const hintTl = hintBar.querySelector('.compare-timeline');
-        if (hintTl) hintRo.observe(hintTl);
-        refreshScrollHints = updateScrollHints; // let updateTimeline drive it too
-        updateScrollHints();
-    }
-
-    // Expand caret (left of Gov amount) — toggle Op/Cap breakdown
-    const expandBtn = document.getElementById('tl-expand-btn');
-    if (expandBtn) {
-        expandBtn.addEventListener('click', () => {
-            // Suppress CSS scroll anchoring during expand/collapse so the browser
-            // doesn't adjust scrollY (which makes the summary row appear to jump).
-            document.documentElement.style.overflowAnchor = 'none';
-            showBreakdown = !showBreakdown;
-            updateSummaryCards();
-            requestAnimationFrame(() => { document.documentElement.style.overflowAnchor = ''; });
-        });
-    }
-
-    // --- Reading guide toggle ---
-
-    const readingGuideToggle = document.getElementById('reading-guide-toggle');
-    const readingGuideContent = document.getElementById('reading-guide-content');
-    if (readingGuideToggle && readingGuideContent) {
-        readingGuideToggle.addEventListener('click', () => {
-            const isExpanded = readingGuideContent.style.display !== 'none';
-            readingGuideContent.style.display = isExpanded ? 'none' : 'block';
-            readingGuideToggle.textContent = isExpanded ? 'More' : 'Less';
-            readingGuideToggle.setAttribute('aria-expanded', !isExpanded);
-        });
-    }
+    document.getElementById('tl-expand-btn').addEventListener('click', () => {
+        showBreakdown = !showBreakdown;
+        updateStageStrip();
+    });
+    const waveWatch = new ResizeObserver(() => { if (painted) drawWave(painted); });
+    waveWatch.observe(stageWave);
 
     // --- Fund chip tooltip (JS-rendered, appended to body to escape table clipping) ---
     (() => {
@@ -5895,86 +4648,60 @@ window.initDraftComparePage = async function () {
     });
 
     // --- Initial render ---
-    updateSummaryCards();
+    updateStageStrip();
     render();
 
-    // Keep --compare-bar-h and per-table --compare-thead-h in sync with the
-    // sticky controls bar + table header heights. Open dept/fund rows stick
-    // directly below their thead, so we need both measurements — and there
-    // are MULTIPLE tables on this page (main comparison, capital projects,
-    // fund detail), each with its own thead height. Setting --compare-thead-h
-    // on each table scopes the CSS var to that table's open rows.
-    const comparePage = document.querySelector('.compare-page');
-    if (comparePage) {
-        // Controls bar is no longer sticky; only the search/filter row and
-        // table headers stick. Measure the search row to offset thead/open rows.
-        const searchRow = comparePage.querySelector(':scope > .search-row');
-        const syncBarHeight = () => {
-            if (searchRow) {
-                comparePage.style.setProperty('--compare-search-h', searchRow.offsetHeight + 'px');
-            }
-            comparePage.querySelectorAll('.data-table').forEach(table => {
-                const thead = table.querySelector('thead');
-                if (thead) {
-                    table.style.setProperty('--compare-thead-h', thead.offsetHeight + 'px');
-                }
-            });
-        };
+    // Keep --compare-search-h and each table's --compare-thead-h in sync with the
+    // sticky toolbar and table heads: open dept/fund rows stick directly below
+    // their thead, and the three tables' heads differ in height.
+    const searchRow = comparePage.querySelector(':scope > .search-row');
+    const syncBarHeight = () => {
+        comparePage.style.setProperty('--compare-search-h', searchRow.offsetHeight + 'px');
+        for (const table of comparePage.querySelectorAll('.data-table')) {
+            table.style.setProperty('--compare-thead-h', table.tHead.offsetHeight + 'px');
+        }
+    };
+    new ResizeObserver(syncBarHeight).observe(searchRow);
+
+    // Decide per render whether the main table needs its own scroll pane.
+    // Default (table fits the page): the pane has no overflow and the page is
+    // the only vertical scroller — no nested-scroll trap, and the thead pins
+    // below the sticky toolbar at page level. Only when the table is genuinely
+    // wider than the page (3–4 stages on) does .is-wide restore the contained
+    // pane with its own sticky context.
+    window.syncTableScrollMode = () => {
+        for (const pane of comparePage.querySelectorAll('.table-scroll')) {
+            pane.classList.toggle('is-wide', pane.firstElementChild.scrollWidth > pane.clientWidth + 4);
+        }
         syncBarHeight();
-        const ro = new ResizeObserver(syncBarHeight);
-        if (searchRow) ro.observe(searchRow);
-        comparePage.querySelectorAll('.data-table thead').forEach(t => ro.observe(t));
+    };
+    window.syncTableScrollMode();
+    window.addEventListener('resize', window.syncTableScrollMode, { signal });
 
-        // Decide per render whether the main table needs its own scroll pane.
-        // Default (table fits the card): the pane has no overflow and the page
-        // is the only vertical scroller — no nested-scroll trap, and the thead
-        // pins below the sticky search row at page level. Only when the table
-        // is genuinely wider than the card (3–4 stages on) does .is-wide
-        // restore the contained pane with its own sticky context.
-        window.syncTableScrollMode = () => {
-            comparePage.querySelectorAll('.table-scroll').forEach(pane => {
-                const t = pane.querySelector('table');
-                if (t) pane.classList.toggle('is-wide', t.scrollWidth > pane.clientWidth + 4);
-            });
-            syncBarHeight();
-        };
-        syncTableScrollMode();
-        // Same teardown guard as the phone-MQL listener above — replace the
-        // prior visit's resize handler rather than stacking another one.
-        if (window._draftScrollModeHandler) {
-            window.removeEventListener('resize', window._draftScrollModeHandler);
-        }
-        window._draftScrollModeHandler = () => syncTableScrollMode();
-        window.addEventListener('resize', window._draftScrollModeHandler);
-
-        // Floating back-to-top — the compare page is a single long scroll;
-        // give deep scrollers a one-tap way home. Created once, page-global.
-        if (!document.querySelector('.back-to-top')) {
-            const topBtn = document.createElement('button');
-            topBtn.className = 'back-to-top';
-            topBtn.setAttribute('aria-label', 'Back to top');
-            topBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.75 6 4.25l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-            document.body.appendChild(topBtn);
-            topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-            const onTopBtnScroll = () => topBtn.classList.toggle('show', window.scrollY > window.innerHeight * 1.25);
-            window.addEventListener('scroll', onTopBtnScroll, { passive: true });
-            onTopBtnScroll();
-        }
-
-        // Cap the reading-guide panel to the space below its pill so it never
-        // extends past the fold; with overflow-y:auto it scrolls internally
-        // instead of forcing a page scroll. Delegated on the page wrapper
-        // because render() recreates the pill on every pass.
-        const capReadingGuide = (e) => {
-            const pill = e.target.closest?.('.reading-guide-pill');
-            const panel = pill?.querySelector('.reading-guide-panel');
-            if (!panel) return;
-            const below = window.innerHeight - pill.getBoundingClientRect().bottom - 24;
-            panel.style.maxHeight = Math.min(380, Math.max(200, below)) + 'px';
-        };
-        comparePage.addEventListener('mouseover', capReadingGuide);
-        comparePage.addEventListener('focusin', capReadingGuide);
+    // Floating back-to-top — the compare page is a single long scroll;
+    // give deep scrollers a one-tap way home. Created once, page-global.
+    if (!document.querySelector('.back-to-top')) {
+        const topBtn = document.createElement('button');
+        topBtn.className = 'back-to-top';
+        topBtn.setAttribute('aria-label', 'Back to top');
+        topBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.75 6 4.25l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        document.body.appendChild(topBtn);
+        topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        const onTopBtnScroll = () => topBtn.classList.toggle('show', window.scrollY > window.innerHeight * 1.25);
+        window.addEventListener('scroll', onTopBtnScroll, { passive: true });
+        onTopBtnScroll();
     }
+
+    // Cap the reading-guide panel to the space below its pill so it never
+    // extends past the fold; with overflow-y:auto it scrolls internally
+    // instead of forcing a page scroll.
+    const guide = document.getElementById('reading-guide-box');
+    const capReadingGuide = () => {
+        const below = window.innerHeight - guide.getBoundingClientRect().bottom - 24;
+        guide.querySelector('.reading-guide-panel').style.maxHeight = Math.min(380, Math.max(200, below)) + 'px';
+    };
+    guide.addEventListener('mouseenter', capReadingGuide);
+    guide.addEventListener('focusin', capReadingGuide);
 };
 
 // ---------------------------------------------------------------------------
@@ -5983,379 +4710,144 @@ window.initDraftComparePage = async function () {
 window.initHomePage = async function () {
     if (!departmentsData?.length) return;
 
-    // ── Multi-year "By Department" init ──────────────────────────────────────
-    // Selected fiscal year. FY2016–2025 show department totals from the
-    // historical series; FY2026–27 show full program detail from the enacted
-    // supplemental (Act 175). Default = FY2026.
     let selectedFy = 2026;
-    let sortDir   = 'desc';
-    let histMode  = 'nominal';   // 'nominal' | 'real' — drives top history chart
+    let dollars = 'nominal';     // or 'real', for the history chart
+    const sort = { col: 'total', dir: 'desc' };
 
     const idByCode  = new Map(departmentsData.map(d => [d.code, d.id]));
     const deptTotal = (d) => (d.operating_budget || 0) + (d.capital_budget || 0) + (d.one_time_appropriations || 0);
+    const history   = new Map((historicalTrendsData?.by_department || []).map(d => [d.dept_code, d]));
 
     // Program-level detail dataset for a year (Act 175 for FY2026–27), or null
-    // when the year is totals-only (FY2016–2025).
+    // for FY2016–2025, which the historical series covers.
     const detailFor = (fy) => byDeptDatasets[String(fy)] || null;
 
-    // Human label for the selected year, e.g. "FY2026 · Act 175".
-    const yearLabel = () =>
-        (selectedFy === 2026 || selectedFy === 2027) ? `FY${selectedFy} · Act 175` : `FY${selectedFy}`;
+    // Label for the selected year, e.g. "FY2026 · Act 175".
+    const yearLabel = () => `FY${selectedFy}${detailFor(selectedFy) ? ' · Act 175' : ''}`;
 
-    // ---- Department grid -------------------------------------------------
-    // Full-detail selections show a per-dept operating/capital/positions
-    // breakdown from the SAME dataset as the card total (so they always
-    // reconcile). Totals-only years collapse to total + 12-yr sparkline.
-    const renderDeptCard = (r, sparkSvg) => {
-        const detailRows = r.hasDetail ? `
-            <div class="budget-row"><span>Operating</span><span>${fmt(r.op)}</span></div>
-            ${r.cap > 0 ? `<div class="budget-row"><span>Capital</span><span>${fmt(r.cap)}</span></div>` : ''}
-            ${r.ot > 0 ? `<div class="budget-row"><span>One-Time</span><span>${fmt(r.ot)}</span></div>` : ''}
-            ${r.pos ? `<div class="budget-row"><span>Positions</span><span>${r.pos.toLocaleString(undefined,{maximumFractionDigits:0})}</span></div>` : ''}
-        ` : '';
-        const id = r.id || idByCode.get(r.code) || (r.code || '').toLowerCase();
-        const totalDisplay = r.total != null ? fmt(r.total) : '—';
-        // Only the 24 state departments have drill-in pages. County grant
-        // pass-through codes (CCH/COH/COK/COM) appear for total accuracy but
-        // render as static (non-clickable) cards.
-        const hasPage = idByCode.has(r.code);
-        // First-sentence description on hover (empty for county pass-throughs and
-        // the few departments without a description — no tooltip in that case).
-        const summary = deptSummary((departmentsData.find(d => d.code === r.code) || {}).description);
-        const h3 = summary
-            ? `<h3 class="has-tooltip" data-tooltip="${_escAttr(summary)}">${r.name}</h3>`
-            : `<h3>${r.name}</h3>`;
-        const inner = `
-                ${h3}
-                <div class="card-content">
-                    <div class="budget-total">
-                        <span>Total Budget · ${yearLabel()}</span>
-                        <strong>${totalDisplay}</strong>
-                    </div>
-                    ${sparkSvg ? `<div class="dept-card-spark-wrap">${sparkSvg}</div>` : ''}
-                    ${detailRows ? `<div class="budget-breakdown">${detailRows}</div>` : ''}
-                </div>`;
-        return hasPage
-            ? `<a href="#/department/${id}" class="department-card">${inner}</a>`
-            : `<div class="department-card department-card-static" title="State grants to ${r.name} — no separate department page">${inner}</div>`;
-    };
-
-    const renderGrid = () => {
-        const grid = document.getElementById('dept-grid');
-        if (!grid) return;
-        const fy = selectedFy;
-        const detail = detailFor(fy);
-        const histByCode = new Map((historicalTrendsData?.by_department || []).map(d => [d.dept_code, d]));
-
-        let rows;
-        if (detail) {
-            rows = detail.map(d => ({
-                code: d.code, name: d.name, id: d.id,
-                total: deptTotal(d),
-                op: d.operating_budget || 0, cap: d.capital_budget || 0,
-                ot: d.one_time_appropriations || 0, pos: d.positions,
-                hasDetail: true,
-            }));
-        } else {
-            const fyTotals = deptTotalsForFy(fy); // Map<code,{nominal,real}>
-            rows = (historicalTrendsData?.by_department || []).map(d => {
-                const t = fyTotals.get(d.dept_code);
-                return t ? { code: d.dept_code, name: d.dept_name, total: t.nominal, hasDetail: false } : null;
+    // Every department with money in the selected year, in one shape for all years
+    const deptRows = () => {
+        const detail = detailFor(selectedFy);
+        const rows = detail
+            ? detail.map(d => ({
+                code: d.code, name: d.name, total: deptTotal(d), op: d.operating_budget || 0,
+                cap: d.capital_budget || 0, ot: d.one_time_appropriations || 0, pos: d.positions || 0,
+            }))
+            : [...history.values()].map(d => {
+                const s = d.series.find(e => e.fy === selectedFy);
+                return s && { code: d.dept_code, name: d.dept_name, total: s.nominal, op: s.operating_nominal, cap: s.capital_nominal, ot: 0, pos: 0 };
             }).filter(Boolean);
-        }
+        // Only state departments have pages. The county codes (CCH/COH/COK/COM)
+        // are grants passed through, listed so the total is right.
+        return rows.map(r => ({ ...r, name: placeName(r.name), href: idByCode.has(r.code) ? `#/department/${idByCode.get(r.code)}` : '' }));
+    };
 
-        rows.sort((a, b) => {
-            const tA = a.total ?? -Infinity, tB = b.total ?? -Infinity;
-            return sortDir === 'asc' ? tA - tB : tB - tA;
+    // ---- Totals, and the line under the blocks ---------------------------
+    const renderFigures = (rows) => {
+        const sum = (key) => rows.reduce((s, r) => s + r[key], 0);
+        const total = sum('total'), pos = sum('pos');
+        const share = (key) => total ? `${(sum(key) / total * 100).toFixed(0)}%` : '';
+        document.getElementById('hb300-summary-cards').innerHTML =
+            figure('Total Budget', rows.length ? fmtAmount(total) : '—', yearLabel())
+            + figure('Operating', rows.length ? fmtAmount(sum('op')) : '—', share('op'), 'operating')
+            + figure('Capital', rows.length ? fmtAmount(sum('cap')) : '—', share('cap'), 'capital')
+            + (pos ? figure('Total Positions', fmtCount(pos), yearLabel()) : '');
+        document.getElementById('hb300-fy-help').textContent = detailFor(selectedFy)
+            ? `FY${selectedFy} enacted supplemental — Act 175 (HB1800), SLH 2026. Full operating, capital, and program detail.`
+            : `FY${selectedFy} totals from the corresponding biennial appropriations act.`;
+    };
+
+    // ---- The blocks ------------------------------------------------------
+    const blockRows = () => {
+        const rows = deptRows(), total = rows.reduce((s, r) => s + r.total, 0);
+        return rows.map(r => ({ ...r, tip: [
+            r.name,
+            `${fmtAmount(r.total)} · ${(r.total / total * 100).toFixed(1)}% of total`,
+            [r.op && `Operating ${fmtAmount(r.op)}`, r.cap && `Capital ${fmtAmount(r.cap)}`].filter(Boolean).join(' · '),
+            ...(r.pos ? [`${fmtCount(r.pos)} positions`] : []),
+            ...(r.href || r.code === 'SUB' ? [] : [`State grants to ${r.name} — no separate department page`]),
+        ] }));
+    };
+    const drawAll = initBlocks(document.getElementById('budget-blocks'), blockRows);
+
+    // ---- Departments, one row each ---------------------------------------
+    // Twelve years of a department's total, with the selected year marked
+    const trendLine = (code) => {
+        const pts = history.get(code)?.series.filter(s => s.nominal != null) || [];
+        if (pts.length < 3) return '';
+        const W = 124, H = 34, pad = 5, [from, to] = historicalTrendsData.metadata.fy_range;
+        const values = pts.map(p => p.nominal), low = Math.min(...values), span = Math.max(...values) - low || 1;
+        const at = (p) => [pad + (p.fy - from) / (to - from) * (W - 2 * pad), H - pad - (p.nominal - low) / span * (H - 2 * pad)].map(n => n.toFixed(1));
+        const now = pts.find(p => p.fy === selectedFy);
+        return `<svg class="trend-line" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Funding trend FY${pts[0].fy}–FY${pts[pts.length - 1].fy}">
+            <polyline points="${pts.map(p => at(p).join()).join(' ')}"/>${now ? `<circle cx="${at(now)[0]}" cy="${at(now)[1]}" r="3.5"/>` : ''}</svg>`;
+    };
+    const renderTable = () => {
+        const rows = sortRows(deptRows(), sort);
+        const [from, to] = historicalTrendsData?.metadata.fy_range || [];
+        document.getElementById('dept-table').innerHTML = moneyTable(rows.map(r => {
+            // First sentence of the description on hover, where there is one
+            const summary = deptSummary((departmentsData.find(d => d.code === r.code) || {}).description);
+            const tip = summary ? ` class="has-tooltip" data-tooltip="${_escAttr(summary)}"` : '';
+            return {
+                ...r, extra: trendLine(r.code),
+                name: r.href ? `<a href="${r.href}"${tip}>${escapeHtml(r.name)}</a>`
+                    : `<span title="State grants to ${_escAttr(r.name)} — no separate department page">${escapeHtml(r.name)}</span>`,
+            };
+        }), {
+            first: 'Department', last: 'Total Budget', sort,
+            cols: [{ label: from ? `FY${from}–FY${to}` : '', cls: 'extra-cell', show: (r) => r.extra }, ...budgetCols(rows)],
         });
-
-        grid.innerHTML = rows.map(r => {
-            const hist = histByCode.get(r.code);
-            const points = hist ? hist.series.map(s => ({ fy: s.fy, value: s.nominal })) : [];
-            return renderDeptCard(r, deptHistorySparkline(points));
-        }).join('');
     };
+    onSortHead(document.getElementById('dept-table'), sort, renderTable);
 
-    // ---- Summary cards (state-wide totals for selected year) ------------
-    const renderSummaryCards = () => {
-        const wrap = document.getElementById('hb300-summary-cards');
-        if (!wrap) return;
-        const fy = selectedFy;
-        const detail = detailFor(fy);
-        let totalAmt, opAmt, capAmt, posAmt;
-        if (detail) {
-            // Sum the detail dataset so the summary reconciles with the grid.
-            totalAmt = detail.reduce((s, d) => s + deptTotal(d), 0);
-            opAmt    = detail.reduce((s, d) => s + (d.operating_budget || 0), 0);
-            capAmt   = detail.reduce((s, d) => s + (d.capital_budget || 0), 0);
-            const p  = detail.reduce((s, d) => s + (d.positions || 0), 0);
-            posAmt   = p || null;
-        } else {
-            const t  = stateTotalsForFy(fy);
-            totalAmt = t ? t.total_nominal : null;
-            opAmt    = t ? t.operating_nominal : null;
-            capAmt   = t ? t.capital_nominal : null;
-            posAmt   = null;
-        }
-        wrap.innerHTML = `
-            <div class="summary-card">
-                <div class="amount">${totalAmt != null ? fmtHtmlCard(totalAmt) : '—'}</div>
-                <div class="label">Total Budget</div>
-                <div class="label-sub">${yearLabel()}</div>
-            </div>
-            <div class="summary-card">
-                <div class="amount">${opAmt != null ? fmtHtmlCard(opAmt) : '—'}</div>
-                <div class="label">Operating</div>
-            </div>
-            <div class="summary-card">
-                <div class="amount">${capAmt != null ? fmtHtmlCard(capAmt) : '—'}</div>
-                <div class="label">Capital</div>
-            </div>
-            ${posAmt ? `<div class="summary-card">
-                <div class="amount">${posAmt.toLocaleString(undefined,{maximumFractionDigits:0})}</div>
-                <div class="label">Total Positions</div>
-                <div class="label-sub">${yearLabel()}</div>
-            </div>` : ''}`;
-
-        // Help line below the year selector — explains the current selection.
-        const help = document.getElementById('hb300-fy-help');
-        if (help) {
-            help.textContent = (fy === 2026 || fy === 2027)
-                ? `FY${fy} enacted supplemental — Act 175 (HB1800), SLH 2026. Full operating, capital, and program detail.`
-                : `Department totals only — FY${fy} is from the corresponding biennial appropriations act.`;
-        }
-    };
-
-    // ---- State-wide history chart (line) --------------------------------
+    // ---- Charts ----------------------------------------------------------
+    const billions = (v) => `$${(v / 1e9).toFixed(2)}B`, axis = (v) => `$${(v / 1e9).toFixed(0)}B`;
     let historyChart = null;
     const renderHistoryChart = () => {
         const canvas = document.getElementById('hb300-history-chart');
         if (!canvas || typeof Chart === 'undefined' || !historicalTrendsData) return;
-        if (historyChart) historyChart.destroy();
-
+        historyChart?.destroy();
         const totals = historicalTrendsData.totals_by_fy;
-        const baseFy = historicalTrendsData.metadata.base_fy;
-        const labels = totals.map(t => `FY${t.fy}`);
-        const opK    = histMode === 'real' ? 'operating_real' : 'operating_nominal';
-        const capK   = histMode === 'real' ? 'capital_real'   : 'capital_nominal';
-        const totK   = histMode === 'real' ? 'total_real'     : 'total_nominal';
-        const fmtB   = (v) => `$${(v / 1e9).toFixed(2)}B`;
-
-        // Highlight the currently-selected year by tinting the matching point.
-        const highlightIndex = totals.findIndex(t => t.fy === selectedFy);
-        const pointBg = totals.map((_t, i) => i === highlightIndex ? '#3d4a45' : '#88a194');
-        const pointRadii = totals.map((_t, i) => i === highlightIndex ? 7 : 4);
-
-        // Stacked area: operating fills from the x-axis, capital stacks on
-        // top.  The two filled areas always add up to the combined state
-        // budget, so the silhouette of the upper stack reads as the total
-        // line — no separate "Total" series needed.
-        historyChart = new Chart(canvas.getContext('2d'), {
-            type: 'line',
-            data: {
-                labels,
-                datasets: [
-                    {
-                        label: 'Operating',
-                        data: totals.map(t => t[opK]),
-                        borderColor: '#5a7b68',
-                        backgroundColor: 'rgba(90, 123, 104, 0.55)',
-                        tension: 0.25,
-                        fill: 'origin',
-                        borderWidth: 1.6,
-                        pointRadius: 3, pointHoverRadius: 5,
-                        pointBackgroundColor: '#5a7b68',
-                    },
-                    {
-                        label: 'Capital',
-                        data: totals.map(t => t[capK]),
-                        borderColor: '#a08e58',
-                        backgroundColor: 'rgba(160, 142, 88, 0.55)',
-                        tension: 0.25,
-                        fill: '-1',
-                        borderWidth: 1.6,
-                        // Highlight the currently-selected year on the top
-                        // (stacked-total) curve so it's clear which point
-                        // matches the dropdown.
-                        pointRadius: pointRadii,
-                        pointHoverRadius: 7,
-                        pointBackgroundColor: pointBg,
-                        pointBorderColor: pointBg,
-                    },
-                ],
-            },
-            options: {
-                maintainAspectRatio: false,
-                responsive: true,
-                interaction: { mode: 'index', intersect: false },
-                plugins: {
-                    legend: { display: true, position: 'top', labels: { boxWidth: 14 } },
-                    tooltip: {
-                        callbacks: {
-                            label: (ctx) => `${ctx.dataset.label}: ${fmtB(ctx.parsed.y)}`,
-                            // Add a "Total" footer so the user sees the
-                            // combined sum without a third dataset cluttering
-                            // the legend.
-                            footer: (items) => {
-                                const sum = items.reduce((s, it) => s + (it.parsed.y || 0), 0);
-                                return `Total: ${fmtB(sum)}`;
-                            },
-                        },
-                    },
-                    datalabels: { display: false },
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        stacked: true,
-                        ticks: { callback: (v) => `$${(v / 1e9).toFixed(0)}B` },
-                        title: { display: true, text: histMode === 'real' ? `Constant FY${baseFy} dollars` : 'Nominal dollars' },
-                    },
-                    x: { grid: { display: false } },
-                },
-                onClick: (_evt, els) => {
-                    if (!els?.length) return;
-                    const idx = els[0].index;
-                    const fy = totals[idx]?.fy;
-                    const sel = document.getElementById('hb300-fy-select');
-                    if (sel && fy != null) {
-                        sel.value = String(fy);
-                        sel.dispatchEvent(new Event('change'));
-                    }
-                },
-            },
+        // Clicking a year on the chart selects it
+        const pick = (i) => {
+            const select = document.getElementById('hb300-fy-select');
+            select.value = String(totals[i].fy);
+            select.dispatchEvent(new Event('change'));
+        };
+        historyChart = stackedYears(canvas, totals.map(t => `FY${t.fy}`), [
+            { label: 'Operating', data: totals.map(t => t[`operating_${dollars}`]), color: CHART_COLORS.operating },
+            { label: 'Capital',   data: totals.map(t => t[`capital_${dollars}`]),   color: CHART_COLORS.capital },
+        ], {
+            money: billions, axis, onPick: pick, marked: totals.findIndex(t => t.fy === selectedFy),
+            axisTitle: dollars === 'real' ? `Constant FY${historicalTrendsData.metadata.base_fy} dollars` : 'Nominal dollars',
         });
     };
 
-    // Obligated (fixed) costs stacked-area chart, FY2018–FY2027. Same four
-    // bands and palette as the primer's chart; Certificate of Participation
-    // folds into Debt Service. White dots mark each year on every band line.
-    let obligatedChart = null;
+    // Obligated (fixed) costs, FY2018–FY2027. Certificate of Participation folds
+    // into Debt Service.
     const renderObligatedChart = () => {
         const canvas = document.getElementById('obligated-chart');
         if (!canvas || typeof Chart === 'undefined' || !obligatedData) return;
-        if (obligatedChart) obligatedChart.destroy();
-        const series = obligatedData.series;
-        const years  = Object.keys(series).sort();
-        const labels = years.map(y => `FY${y.slice(2)}`);
-        const bands = [
-            { label: 'Retirement (ERS)',        keys: ['Retirement System'],                             color: '#2d6a4f' },
-            { label: 'Health Benefits (EUTF)',  keys: ['Health Fund'],                                   color: '#6b9080' },
-            { label: 'Medicaid & Entitlements', keys: ['Medicaid & Entitlements'],                       color: '#8ab19d' },
-            { label: 'Debt Service',            keys: ['Debt Service', 'Certificate of Participation'],  color: '#cce3de' },
-        ];
-        const fmtB = (v) => `$${(v / 1e9).toFixed(2)}B`;
-        const hexA = (hex, a) => {
-            const n = parseInt(hex.slice(1), 16);
-            return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
-        };
-        const datasets = bands.map((b, i) => ({
-            label: b.label,
-            data: years.map(y => b.keys.reduce((t, k) => t + (series[y][k] || 0), 0)),
-            borderColor: b.color,
-            backgroundColor: hexA(b.color, 0.78),
-            fill: i === 0 ? 'origin' : '-1',
-            tension: 0.25,
-            borderWidth: 1.4,
-            pointRadius: 3, pointHoverRadius: 5,
-            pointBackgroundColor: '#fff',
-            pointBorderColor: '#1b4332',
-            pointBorderWidth: 1,
-        }));
-        obligatedChart = new Chart(canvas.getContext('2d'), {
-            type: 'line',
-            data: { labels, datasets },
-            options: {
-                maintainAspectRatio: false,
-                responsive: true,
-                interaction: { mode: 'index', intersect: false },
-                plugins: {
-                    legend: { display: true, position: 'top', labels: { boxWidth: 14 } },
-                    tooltip: {
-                        callbacks: {
-                            label: (ctx) => `${ctx.dataset.label}: ${fmtB(ctx.parsed.y)}`,
-                            footer: (items) => `Total: ${fmtB(items.reduce((s, it) => s + (it.parsed.y || 0), 0))}`,
-                        },
-                    },
-                    datalabels: { display: false },
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true, stacked: true,
-                        ticks: { callback: (v) => `$${(v / 1e9).toFixed(0)}B` },
-                        title: { display: true, text: 'General funds (nominal $)' },
-                    },
-                    x: { grid: { display: false } },
-                },
-            },
-        });
+        const series = obligatedData.series, years = Object.keys(series).sort();
+        stackedYears(canvas, years.map(y => `FY${y}`), [
+            { label: 'Retirement (ERS)',        keys: ['Retirement System'],                            color: '#52796F' },
+            { label: 'Health Benefits (EUTF)',  keys: ['Health Fund'],                                  color: '#2F3E46' },
+            { label: 'Medicaid & Entitlements', keys: ['Medicaid & Entitlements'],                      color: '#BF8A30' },
+            { label: 'Debt Service',            keys: ['Debt Service', 'Certificate of Participation'], color: '#6A8CC4' },
+        ].map(b => ({ ...b, data: years.map(y => b.keys.reduce((t, k) => t + (series[y][k] || 0), 0)) })),
+        { money: billions, axis, axisTitle: 'General funds (nominal $)' });
     };
 
-    const renderAll = () => {
-        renderSummaryCards();
-        renderHistoryChart();
-        renderObligatedChart();
-        renderGrid();
-    };
-
-    // ---- Wire up controls ------------------------------------------------
-    const fySelect = document.getElementById('hb300-fy-select');
-    const fyPrev   = document.getElementById('hb300-fy-prev');
-    const fyNext   = document.getElementById('hb300-fy-next');
-
-    // Update the prev/next buttons' enabled state based on the current
-    // option position.  Options are listed newest-first, so "prev" moves
-    // to a newer year (smaller index) and "next" moves older (larger
-    // index).  The labels reflect that visually.
-    const syncStepperButtons = () => {
-        if (!fySelect) return;
-        const idx = fySelect.selectedIndex;
-        const last = fySelect.options.length - 1;
-        if (fyPrev) fyPrev.disabled = idx <= 0;
-        if (fyNext) fyNext.disabled = idx >= last;
-    };
-
-    fySelect?.addEventListener('change', (e) => {
-        const fy = parseInt(e.target.value, 10);
-        if (!Number.isFinite(fy)) return;
+    document.getElementById('app-lead-slot').replaceChildren(document.getElementById('hb300-fy-picker'));
+    initYearPicker('hb300-fy', (fy) => {
         selectedFy = fy;
-        syncStepperButtons();
-        renderAll();
+        renderFigures(deptRows());
+        drawAll();
+        renderHistoryChart();
+        renderTable();
     });
-
-    fyPrev?.addEventListener('click', () => {
-        if (!fySelect || fySelect.selectedIndex <= 0) return;
-        fySelect.selectedIndex -= 1;
-        fySelect.dispatchEvent(new Event('change'));
-    });
-    fyNext?.addEventListener('click', () => {
-        if (!fySelect || fySelect.selectedIndex >= fySelect.options.length - 1) return;
-        fySelect.selectedIndex += 1;
-        fySelect.dispatchEvent(new Event('change'));
-    });
-
-    // Initial button state sync
-    syncStepperButtons();
-
-    document.querySelectorAll('.sort-btn').forEach(btn => {
-        btn.addEventListener('click', function () {
-            sortDir = this.dataset.sort;
-            document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-            renderGrid();
-        });
-    });
-
-    document.querySelectorAll('.hist-toggle-btn').forEach(btn => {
-        btn.addEventListener('click', function () {
-            const m = this.dataset.mode;
-            if (m === histMode) return;
-            histMode = m;
-            document.querySelectorAll('.hist-toggle-btn').forEach(b =>
-                b.classList.toggle('active', b.dataset.mode === histMode));
-            renderHistoryChart();
-        });
-    });
+    initTextSwitch('dollar-switch', (mode) => { dollars = mode; renderHistoryChart(); });
 
     document.getElementById('export-depts')?.addEventListener('click', () => {
         const fy = selectedFy;
@@ -6383,8 +4875,10 @@ window.initHomePage = async function () {
         downloadCSV(rows, `departments_fy${fy}.csv`);
     });
 
-    // Initial render
-    renderAll();
+    renderFigures(deptRows());
+    renderHistoryChart();
+    renderObligatedChart();
+    renderTable();
 };
 
 // ===========================================================================
@@ -7003,14 +5497,6 @@ window.loadCountyBudgets = async function () {
     }
 };
 
-// Keep the State|Counties scope pill and body class in sync with the route.
-window.updateScopeToggle = function (path) {
-    const isCounty = path.startsWith('/counties');
-    document.body.classList.toggle('scope-county', isCounty);
-    document.querySelector('.scope-btn-state')?.classList.toggle('active', !isCounty);
-    document.querySelector('.scope-btn-county')?.classList.toggle('active', isCounty);
-};
-
 const COUNTY_ORDER = ['honolulu', 'maui', 'hawaii', 'kauai'];
 const countyShortName = (name) =>
     name.replace('City & County of ', '').replace('County of ', '');
@@ -7022,209 +5508,13 @@ const countyEntryFor = (fy, slug) =>
 const countyEverAvailable = (slug) =>
     countyFyList().some(fy => countyEntryFor(fy, slug)?.available);
 
-// Stacked single-row bar of fund categories with a legend underneath.
-const fundCategoryBar = (fundBreakdown, opts = {}) => {
-    if (!fundBreakdown) return '';
-    const palette = {
-        'General Fund': '#5a7b68',
-        'Special / Enterprise Funds': '#7da48d',
-        'Federal Funds': '#c9a87b',
-        'Bond / Debt Funds': '#a68c68',
-        'Trust & Other Funds': '#cdd3d8',
-    };
-    const entries = Object.entries(fundBreakdown).filter(([, v]) => v > 0);
-    const sum = entries.reduce((s, [, v]) => s + v, 0) || 1;
-    if (!entries.length) return '';
-    const segments = entries.map(([k, v]) =>
-        `<span class="fund-cat-seg" style="width:${(v / sum * 100).toFixed(2)}%;background:${palette[k] || '#cdd3d8'}" title="${escapeHtml(k)} — ${fmt(v)}"></span>`
-    ).join('');
-    const legend = entries.map(([k, v]) =>
-        `<span class="fund-cat-legend-item"><span class="legend-swatch" style="background:${palette[k] || '#cdd3d8'}"></span>${escapeHtml(k)} <span class="fund-cat-legend-amt">${fmt(v)}</span></span>`
-    ).join('');
-    return `<div class="fund-cat-bar-wrap">
-        ${opts.title ? `<div class="fund-cat-bar-title">${escapeHtml(opts.title)}</div>` : ''}
-        <div class="fund-cat-bar">${segments}</div>
-        <div class="fund-cat-legend">${legend}</div>
-    </div>`;
-};
-
-// ── County data-viz: shared palette, compact formatter, Chart.js mount/destroy ─
-const COUNTY_FUND_PALETTE = {
-    'General Fund': '#5a7b68',
-    'Special / Enterprise Funds': '#7da48d',
-    'Federal Funds': '#c9a87b',
-    'Bond / Debt Funds': '#a68c68',
-    'Trust & Other Funds': '#cdd3d8',
-};
-const countyFundColor = (cat) => COUNTY_FUND_PALETTE[cat] || '#cdd3d8';
-const _dominantFund = (fb) => Object.entries(fb || {}).sort((a, b) => b[1] - a[1])[0]?.[0];
-
-// Compact plain-text money for chart centers / tile labels ($2.3B · $461M · $12K).
-const fmtCompact = (n) => {
-    if (n == null) return '$0';
-    const a = Math.abs(n), s = n < 0 ? '-' : '';
-    if (a >= 1e9) return `${s}$${(a / 1e9).toFixed(a >= 1e10 ? 0 : 1)}B`;
-    if (a >= 1e6) return `${s}$${(a / 1e6).toFixed(a >= 1e8 ? 0 : 1)}M`;
-    if (a >= 1e3) return `${s}$${Math.round(a / 1e3)}K`;
-    return `${s}$${Math.round(a)}`;
-};
-const _countyReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// Live Chart.js instances for the county view — destroyed before each full
-// re-render (FY toggle / county switch) so detached canvases never leak.
-let _countyCharts = [];
-function destroyCountyCharts() {
-    _countyCharts.forEach(ch => { try { ch.destroy(); } catch (e) { /* already gone */ } });
-    _countyCharts = [];
-}
-
-// Fund-category doughnut: canvas + a centered total + a labelled legend. The
-// Chart itself is created in mountCountyCharts once this markup is in the DOM.
-function fundDonutBlock(canvasId, fundBreakdown, opts = {}) {
-    const entries = Object.entries(fundBreakdown || {}).filter(([, v]) => v > 0)
-        .sort((a, b) => b[1] - a[1]);
-    if (!entries.length) return '';
-    const total = entries.reduce((s, [, v]) => s + v, 0);
-    const legend = entries.map(([k, v]) => `
-        <li class="cdonut-legend-row">
-            <span class="cdonut-swatch" style="background:${countyFundColor(k)}"></span>
-            <span class="cdonut-legend-name">${escapeHtml(k)}</span>
-            <span class="cdonut-legend-amt">${fmtCompact(v)}<em>${(v / total * 100).toFixed(0)}%</em></span>
-        </li>`).join('');
-    return `<div class="county-viz">
-        <div class="county-viz-title">${escapeHtml(opts.title || 'Where it comes from')}</div>
-        <div class="cdonut">
-            <div class="cdonut-chart">
-                <canvas id="${canvasId}" role="img" aria-label="${escapeHtml(opts.aria || 'Fund breakdown')}"></canvas>
-                <div class="cdonut-center"><span class="cdonut-center-amt">${fmtCompact(total)}</span><span class="cdonut-center-lbl">${escapeHtml(opts.centerLabel || '')}</span></div>
-            </div>
-            <ul class="cdonut-legend">${legend}</ul>
-        </div>
-    </div>`;
-}
-
-// Treemap canvas (departments / funds sized by budget, tinted by dominant fund).
-function treemapBlock(canvasId, title, aria) {
-    return `<div class="county-viz county-viz-treemap">
-        <div class="county-viz-title">${escapeHtml(title)}</div>
-        <div class="ctreemap"><canvas id="${canvasId}" role="img" aria-label="${escapeHtml(aria)}"></canvas></div>
-    </div>`;
-}
-
-function _mountDonut(canvasId, fundBreakdown) {
-    const canvas = document.getElementById(canvasId);
-    if (!canvas || typeof Chart === 'undefined') return;
-    const entries = Object.entries(fundBreakdown || {}).filter(([, v]) => v > 0)
-        .sort((a, b) => b[1] - a[1]);
-    if (!entries.length) return;
-    const total = entries.reduce((s, [, v]) => s + v, 0);
-    _countyCharts.push(new Chart(canvas.getContext('2d'), {
-        type: 'doughnut',
-        data: {
-            labels: entries.map(([k]) => k),
-            datasets: [{
-                data: entries.map(([, v]) => v),
-                backgroundColor: entries.map(([k]) => countyFundColor(k)),
-                borderColor: '#fff', borderWidth: 2, hoverOffset: 6,
-            }],
-        },
-        options: {
-            cutout: '64%', maintainAspectRatio: false, responsive: true,
-            animation: _countyReducedMotion() ? false : { duration: 500 },
-            plugins: {
-                legend: { display: false },
-                datalabels: { display: false },
-                tooltip: { callbacks: {
-                    label: (ctx) => `${ctx.label}: ${fmtCompact(ctx.parsed)} (${(ctx.parsed / total * 100).toFixed(0)}%)`,
-                } },
-            },
-        },
-    }));
-}
-
-function _mountTreemap(canvasId, rows, rowLabel) {
-    const canvas = document.getElementById(canvasId);
-    if (!canvas || typeof Chart === 'undefined' || !rows?.length) return;
-    // Top tiles + an aggregated "Other" so tiny slivers don't clutter the map.
-    const sorted = [...rows].sort((a, b) => b.total_budget - a.total_budget);
-    const TOP = 14;
-    let tree = sorted.slice(0, TOP).map(d => ({
-        name: d.name, value: d.total_budget, color: countyFundColor(_dominantFund(d.fund_breakdown)),
-    }));
-    const rest = sorted.slice(TOP);
-    if (rest.length) tree.push({ name: `Other (${rest.length})`,
-        value: rest.reduce((s, d) => s + d.total_budget, 0), color: '#b9c4bd' });
-    tree = tree.filter(t => t.value > 0);
-    if (!tree.length) return;
-    const grand = tree.reduce((s, t) => s + t.value, 0) || 1;
-    _countyCharts.push(new Chart(canvas.getContext('2d'), {
-        type: 'treemap',
-        data: { datasets: [{
-            tree, key: 'value', borderWidth: 1, borderColor: '#fff', spacing: 1,
-            backgroundColor: (ctx) => ctx?.raw?._data?.color || '#ccc',
-            labels: {
-                display: true, color: '#fff', font: { size: 11, weight: '600' },
-                align: 'center', position: 'middle',
-                formatter: (ctx) => { const d = ctx?.raw?._data; return d ? [d.name, fmtCompact(d.value)] : ''; },
-            },
-        }] },
-        options: {
-            maintainAspectRatio: false, responsive: true,
-            animation: _countyReducedMotion() ? false : { duration: 500 },
-            plugins: {
-                legend: { display: false }, datalabels: { display: false },
-                tooltip: { callbacks: {
-                    title: (items) => items[0]?.raw?._data?.name || '',
-                    label: (ctx) => { const d = ctx?.raw?._data; return d ? `${fmtCompact(d.value)} (${(d.value / grand * 100).toFixed(1)}%)` : ''; },
-                } },
-            },
-        },
-    }));
-}
-
-// Create every chart for the current county entry (called after a full render).
-function mountCountyCharts(c) {
-    destroyCountyCharts();
-    if (!c || !c.available) return;
-    if (c.operating && c.operating.total > 0) {
-        _mountDonut('cdonut-op', c.operating.fund_breakdown);
-        _mountTreemap('ctreemap-op', c.operating.departments, c.operating.row_label);
-    }
-    if (c.cip) _mountDonut('cdonut-cip', c.cip.fund_breakdown);
-}
-
-// "Budget at a glance" hero — total + an Operating/Capital proportion bar.
-function renderCountyHero(c, fy) {
-    const op = c.operating_budget || 0, cap = c.capital_budget || 0, tot = c.total_budget || 0;
-    const opPct = tot ? op / tot * 100 : 0, capPct = tot ? cap / tot * 100 : 0;
-    const seg = (cls, pct) => pct > 0 ? `<span class="chero-seg ${cls}" style="width:${pct.toFixed(1)}%"></span>` : '';
-    const fig = (label, val, pct, cls, note) => `
-        <div class="chero-fig ${cls}">
-            <span class="chero-fig-dot"></span>
-            <div class="chero-fig-body">
-                <div class="chero-fig-amt">${val > 0 ? fmtHtmlCard(val) : '<span class="chero-dash">—</span>'}</div>
-                <div class="chero-fig-lbl">${escapeHtml(label)}${val > 0 ? ` · ${pct.toFixed(0)}%` : (note ? ` · ${escapeHtml(note)}` : '')}</div>
-            </div>
-        </div>`;
-    return `<div class="county-hero">
-        <div class="chero-total">
-            <div class="chero-total-amt">${fmtHtmlCard(tot)}</div>
-            <div class="chero-total-lbl">Total budget <span class="chero-fy">FY${fy}</span></div>
-        </div>
-        <div class="chero-split">
-            <div class="chero-bar">${seg('chero-seg-op', opPct)}${seg('chero-seg-cap', capPct)}</div>
-            <div class="chero-figs">
-                ${fig('Operating', op, opPct, 'is-op', 'not yet parsed')}
-                ${fig('Capital (CIP)', cap, capPct, 'is-cap', c.capital_note || 'not included')}
-            </div>
-        </div>
-    </div>`;
-}
+// The fund that pays for most of something: its color stands for the whole
+const mainFund = (breakdown) => Object.entries(breakdown || {}).sort((a, b) => b[1] - a[1])[0]?.[0];
 
 window.countiesPage = async function (params) {
     if (!countyBudgetsData || !countyBudgetsData.years) {
         return `
-            <section class="compare-page">
+            <section class="county-page">
                 <h2>County Budgets</h2>
                 <div class="empty-state">
                     <p>No county budget data available yet.</p>
@@ -7253,271 +5543,161 @@ python scripts/process_county_budgets.py --county all</pre>
         // Use any year's entry for the display name.
         const c = years.map(y => countyEntryFor(y, slug)).find(Boolean);
         if (!c) return '';
-        const label = escapeHtml(countyShortName(c.name));
-        if (!countyEverAvailable(slug)) {
-            return `<span class="county-tab county-tab-disabled" title="${escapeHtml(c.name)} — coming soon">${label}<span class="county-tab-soon">soon</span></span>`;
-        }
-        return `<a href="#/counties/${slug}" class="county-tab ${slug === selected ? 'active' : ''}" title="${escapeHtml(c.name)}">${label}</a>`;
+        const label = escapeHtml(countyShortName(c.name)), name = escapeHtml(c.name);
+        if (!countyEverAvailable(slug)) return `<span class="hist-toggle-btn is-soon" title="${name} — coming soon">${label} (soon)</span>`;
+        return `<a href="#/counties/${slug}" class="hist-toggle-btn${slug === selected ? ' active' : ''}"${slug === selected ? ' aria-current="page"' : ''} title="${name}">${label}</a>`;
     }).join('');
 
-    const yearBtns = years.map(y =>
-        `<button type="button" class="county-year-btn ${y === fy ? 'active' : ''}" data-fy="${y}">FY${y}</button>`
-    ).join('');
-
-    const name = countyEntryFor(fy, selected)?.name
-        || years.map(y => countyEntryFor(y, selected)).find(Boolean)?.name || '';
-
     return `
-        <section class="compare-page counties-page">
-            <div class="county-toolbar">
-                <nav class="county-tabs" aria-label="County">${tabs}</nav>
-                <div class="county-year-toggle" role="group" aria-label="Fiscal year">
-                    <span class="county-year-label">Fiscal year</span>
-                    ${yearBtns}
+        <section class="county-page">
+            <div class="page-top">
+                <nav class="hist-toggle" aria-label="County">${tabs}</nav>
+                <div class="county-years">
+                    <span class="compare-scope-label">Fiscal year</span>
+                    ${textSwitch('county-fy', 'Fiscal year', years.map(y => [y, `FY${y}`]), fy)}
                 </div>
             </div>
-            <h2 class="county-title" id="county-title">${escapeHtml(name)}</h2>
+            <h2 id="county-title"></h2>
             <div id="county-body"></div>
         </section>`;
 };
 
-// Render the operating department table (expandable to program → fund detail).
-function renderCountyOperating(op, expanded) {
-    if (!op || !op.departments?.length) return '';
-    const rowLabel = op.row_label || 'Department';
-    const lc = rowLabel.toLowerCase();
-    return `
-        <div class="county-section county-operating-section">
-            <div class="county-section-head">
-                <h3 class="county-section-title">Operating budget</h3>
-                <span class="county-section-total">${fmt(op.total)}</span>
+const fundParts = (breakdown) => Object.entries(breakdown || {}).map(([fund, amount]) => ({ name: fund, fund, amount }));
+
+const countyOperatingHTML = (op) => `
+    <section class="programs-section">
+        <h3>Operating budget <span class="programs-count">${fmtAmount(op.total)}</span></h3>
+        <div class="county-overview has-blocks">
+            <div>
+                <h4>Where it comes from · by fund</h4>
+                ${barList(fundParts(op.fund_breakdown), op.total)}
             </div>
-            <div class="county-overview">
-                ${fundDonutBlock('cdonut-op', op.fund_breakdown,
-                    { title: 'Where it comes from · by fund', centerLabel: 'operating',
-                      aria: 'Operating budget by fund category' })}
-                ${treemapBlock('ctreemap-op', `Where it goes · by ${lc}`,
-                    `Operating budget by ${lc}`)}
-            </div>
-            <div class="county-op-table-wrap">${countyOpTableHTML(op, expanded)}</div>
-        </div>`;
-}
-
-// The operating department/fund table — re-rendered on its own when a row is
-// expanded, so the charts above it aren't torn down and rebuilt each click.
-function countyOpTableHTML(op, expanded) {
-    const rowLabel = op.row_label || 'Department';
-    const rowLabelPlural = rowLabel === 'Fund' ? 'funds' : 'departments';
-    const maxBudget = Math.max(...op.departments.map(d => d.total_budget), 1);
-    let body = '<tbody>';
-    for (const d of op.departments) {
-        const pct = op.total ? (d.total_budget / op.total * 100) : 0;
-        const barColor = countyFundColor(_dominantFund(d.fund_breakdown));
-        // A single synthetic "(department-wide)" program means there's no real
-        // program detail to drill into (Maui dept-level, Hawaiʻi fund-level).
-        const hasDetail = !(d.num_programs <= 1
-            && d.programs?.[0]?.program_name === '(department-wide)');
-        const isOpen = hasDetail && expanded.has('op:' + d.code);
-        body += `<tr class="county-dept-row ${hasDetail ? '' : 'county-dept-flat'} ${isOpen ? 'open' : ''}" ${hasDetail ? `data-key="op:${escapeHtml(d.code)}"` : ''}>
-            <td>${hasDetail ? `<span class="county-row-chevron" aria-hidden="true">${isOpen ? '▾' : '▸'}</span>` : ''}${escapeHtml(d.name)}${hasDetail ? `<span class="county-prog-count">${d.num_programs} program${d.num_programs === 1 ? '' : 's'}</span>` : ''}</td>
-            <td class="amount-cell"><span class="figure-chip">${fmtHtml(d.total_budget)}</span></td>
-            <td class="county-share-cell">
-                <span class="county-share-bar"><span class="county-share-fill" style="width:${(d.total_budget / maxBudget * 100).toFixed(1)}%;background:${barColor}"></span></span>
-                <span class="county-share-pct">${pct >= 1 ? pct.toFixed(0) + '%' : '<1%'}</span>
-            </td>
-        </tr>`;
-        if (isOpen) {
-            body += d.programs.map(p => {
-                const funds = p.funds || [];
-                const fundDetail = funds.length === 1
-                    ? `<span class="county-prog-fund">${escapeHtml(funds[0].fund_name)}</span>`
-                    : `<span class="county-prog-funds">${funds.map(f =>
-                        `<span class="county-fund-chip">${escapeHtml(f.fund_name)} ${fmtHtml(f.amount)}</span>`).join('')}</span>`;
-                return `<tr class="county-prog-row">
-                    <td class="county-prog-name">${escapeHtml(p.program_name)}${fundDetail}</td>
-                    <td class="amount-cell"><span class="figure-chip">${fmtHtml(p.total_budget)}</span></td>
-                    <td></td>
-                </tr>`;
-            }).join('');
-        }
-    }
-    body += '</tbody>';
-    return `<table class="data-table county-table">
-        <thead><tr>
-            <th>${escapeHtml(rowLabel)}</th>
-            <th class="amount-cell">Budget</th>
-            <th>Share</th>
-        </tr></thead>
-        ${body}
-        <tbody class="totals-block"><tr class="totals-row">
-            <td>Total <span class="totals-meta">${op.num_departments} ${rowLabelPlural}</span></td>
-            <td class="amount-cell"><span class="figure-chip">${fmtHtml(op.total)}</span></td>
-            <td></td>
-        </tr></tbody>
-    </table>`;
-}
-
-// Render the CIP block: fund donut + by-function bars, then a searchable,
-// sortable project list (the list re-renders on its own — see cipResultsHTML).
-function renderCountyCip(cip, ui) {
-    if (!cip) return '';
-    const maxFn = Math.max(...cip.functions.map(f => f.total_budget), 1);
-    const fnBars = cip.functions.slice().sort((a, b) => b.total_budget - a.total_budget).map(f => `
-        <li class="cfn-row">
-            <span class="cfn-name">${escapeHtml(f.name)}</span>
-            <span class="cfn-bar"><span class="cfn-fill" style="width:${(f.total_budget / maxFn * 100).toFixed(1)}%;background:${countyFundColor(_dominantFund(f.fund_breakdown))}"></span></span>
-            <span class="cfn-amt">${fmtCompact(f.total_budget)}</span>
-        </li>`).join('');
-    return `
-        <div class="county-section county-cip-section">
-            <div class="county-section-head">
-                <h3 class="county-section-title">Capital improvement program <span class="county-section-tag">CIP</span></h3>
-                <span class="county-section-total">${fmt(cip.total)}</span>
-            </div>
-            <div class="county-overview">
-                ${fundDonutBlock('cdonut-cip', cip.fund_breakdown,
-                    { title: 'How it’s financed · by fund', centerLabel: 'capital',
-                      aria: 'Capital program by fund category' })}
-                <div class="county-viz county-viz-fns">
-                    <div class="county-viz-title">Where it goes · by function</div>
-                    <ul class="cfn-list">${fnBars}</ul>
-                </div>
-            </div>
-            <div class="cip-results-wrap">${cipResultsHTML(cip, ui)}</div>
-        </div>`;
-}
-
-// Toolbar + filtered/sorted project table — swapped in place on search/sort so
-// the donut and function bars above are never rebuilt.
-function cipResultsHTML(cip, ui) {
-    const q = (ui.cipQuery || '').trim().toLowerCase();
-    let projects = cip.projects.filter(p =>
-        !q || p.project_name.toLowerCase().includes(q) || p.function.toLowerCase().includes(q)
-        || (p.primary_fund || '').toLowerCase().includes(q));
-    projects.sort((a, b) => ui.cipSort === 'name'
-        ? a.project_name.localeCompare(b.project_name)
-        : b.total_budget - a.total_budget);
-
-    const rows = projects.map(p => {
-        const funds = p.funds || [];
-        const fundCell = funds.length <= 1
-            ? escapeHtml(p.primary_fund || '—')
-            : `${escapeHtml(p.primary_fund)} <span class="cip-fund-more">+${funds.length - 1}</span>`;
-        return `<tr class="cip-project-row" title="${escapeHtml(funds.map(f => f.fund_name + ' ' + fmt(f.amount)).join(' · '))}">
-            <td class="cip-proj-name"><span class="cip-fund-dot" style="background:${countyFundColor(p.fund_category)}"></span>${highlight(p.project_name, q)}<span class="cip-proj-func">${escapeHtml(p.function)}</span></td>
-            <td class="cip-proj-fund">${fundCell}</td>
-            <td class="amount-cell"><span class="figure-chip">${fmtHtml(p.total_budget)}</span></td>
-        </tr>`;
-    }).join('') || `<tr><td colspan="3" class="cip-empty">No projects match “${escapeHtml(ui.cipQuery)}”.</td></tr>`;
-
-    return `
-        <div class="cip-toolbar">
-            <input type="search" id="cip-search" class="cip-search" placeholder="Search ${cip.num_projects} projects…" value="${escapeHtml(ui.cipQuery || '')}" aria-label="Search CIP projects">
-            <div class="cip-sort" role="group" aria-label="Sort">
-                <button type="button" class="cip-sort-btn ${ui.cipSort !== 'name' ? 'active' : ''}" data-sort="amount">Largest</button>
-                <button type="button" class="cip-sort-btn ${ui.cipSort === 'name' ? 'active' : ''}" data-sort="name">A–Z</button>
+            <div>
+                <h4>Where it goes · by ${(op.row_label || 'Department').toLowerCase()}</h4>
+                <div class="blocks-area"><div class="blocks" id="county-blocks"></div><div class="block-tip" hidden></div></div>
             </div>
         </div>
-        <table class="data-table cip-table">
-            <thead><tr>
-                <th>Project</th>
-                <th>Funding source</th>
-                <th class="amount-cell">Amount</th>
-            </tr></thead>
-            <tbody>${rows}</tbody>
-        </table>
-        <p class="cip-note">${cip.num_projects} projects across ${cip.num_functions} budget functions${q ? ` · ${projects.length} shown` : ''}. Capital figures are parsed from the budget ordinance PDF and reconcile to the published total within ~0.3%.</p>`;
-}
+        <div id="county-table"></div>
+    </section>`;
 
-function renderCountyBody() {
-    const bodyEl = document.getElementById('county-body');
-    const titleEl = document.getElementById('county-title');
-    if (!bodyEl) return;
-    const { county, fy } = countyState;
-    const c = countyEntryFor(fy, county);
-    if (titleEl) {
-        const name = c?.name || countyFyList().map(y => countyEntryFor(y, county)).find(Boolean)?.name || '';
-        titleEl.textContent = name;
-    }
-    if (!c || !c.available) {
-        destroyCountyCharts();
-        const ever = countyEverAvailable(county);
-        bodyEl.innerHTML = `<div class="empty-state">
-            <p>${ever
-                ? `No budget published for <strong>FY${fy}</strong> yet.`
-                : `${escapeHtml(c?.name || 'This county')} budget data is coming soon.`}</p>
-            <p>${ever
-                ? 'Pick another fiscal year above.'
-                : 'The county publishes its budget as ordinance PDFs; a parser for it is planned.'}</p>
-        </div>`;
-        return;
-    }
+// Departments (or funds), each opening to its programs and their funds
+const countyTableHTML = (op, open) => {
+    const largest = Math.max(...op.departments.map(d => d.total_budget), 1), byFund = op.row_label === 'Fund';
+    const rows = op.departments.flatMap(d => {
+        // A single "(department-wide)" program means the county publishes no
+        // program detail (Maui's departments, Hawaiʻi's funds)
+        const detail = !(d.num_programs <= 1 && d.programs?.[0]?.program_name === '(department-wide)');
+        const isOpen = detail && open.has(d.code), name = escapeHtml(d.name);
+        return [{
+            name: detail ? `<button type="button" class="row-toggle" aria-expanded="${isOpen}"><span class="dept-arrow${isOpen ? ' open' : ''}" aria-hidden="true">▶</span><span>${name}</span></button>` : name,
+            code: detail ? `${d.num_programs} program${d.num_programs === 1 ? '' : 's'}` : '',
+            extra: shareBar([['fund', d.total_budget]], largest) + `<span class="share-note">${sharePct(d.total_budget, op.total)}</span>`,
+            total: d.total_budget,
+            attrs: ` data-fund-cat="${escapeHtml(mainFund(d.fund_breakdown))}"${detail ? ` class="county-dept" data-dept="${escapeHtml(d.code)}"` : ''}`,
+        }, ...(isOpen ? d.programs.map(p => ({
+            name: escapeHtml(p.program_name), total: p.total_budget, extra: '', attrs: ' class="county-prog"',
+            code: (p.funds || []).map(f => `${escapeHtml(f.fund_name)}${p.funds.length > 1 ? ` ${fmtAmount(f.amount)}` : ''}`).join(' · '),
+        })) : [])];
+    });
+    return moneyTable(rows, {
+        first: byFund ? 'Fund' : 'Department', last: 'Budget',
+        cols: [{ label: 'Share', cls: 'extra-cell', show: (r) => r.extra }],
+        foot: { name: `Total <span class="totals-meta">${op.num_departments} ${byFund ? 'funds' : 'departments'}</span>`, extra: '', total: op.total },
+    });
+};
 
-    const ui = countyState.ui || (countyState.ui = { expanded: new Set(), cipQuery: '', cipSort: 'amount' });
-    bodyEl.innerHTML = `
-        ${renderCountyHero(c, fy)}
-        ${c.coverage_note ? `<p class="county-caveat">${escapeHtml(c.coverage_note)}</p>` : ''}
-        ${renderCountyOperating(c.operating, ui.expanded)}
-        ${renderCountyCip(c.cip, ui)}
-        <p class="county-source">Source: <a href="${escapeHtml(c.source.url)}" target="_blank" rel="noopener">${escapeHtml(c.source.label)}</a> · FY${fy}</p>`;
-
-    // Charts are created after their canvases land in the DOM; this also
-    // destroys the previous render's instances so detached canvases never leak.
-    mountCountyCharts(c);
-}
+const countyCapitalHTML = (cip, ui) => `
+    <section class="programs-section">
+        <h3>Capital improvement program (CIP) <span class="programs-count">${fmtAmount(cip.total)}</span></h3>
+        <div class="county-overview">
+            <div>
+                <h4>How it’s financed · by fund</h4>
+                ${barList(fundParts(cip.fund_breakdown), cip.total)}
+            </div>
+            <div>
+                <h4>Where it goes · by function</h4>
+                ${barList(cip.functions.map(f => ({ name: f.name, fund: mainFund(f.fund_breakdown), amount: f.total_budget })), cip.total)}
+            </div>
+        </div>
+        <div class="tool-row">
+            <input type="search" id="cip-search" class="search-inline" placeholder="Search ${cip.num_projects} projects…" value="${escapeHtml(ui.query)}" aria-label="Search CIP projects">
+            ${textSwitch('cip-sort', 'Sort', [['total', 'Largest'], ['name', 'A–Z']], ui.sort)}
+        </div>
+        <div id="cip-table"></div>
+        <p class="page-note" id="cip-note"></p>
+    </section>`;
 
 window.initCountiesPage = function () {
     if (!countyBudgetsData?.years) return;
-    countyState.ui = { expanded: new Set(), cipQuery: '', cipSort: 'amount' };
-    renderCountyBody();
+    const { county } = countyState, body = document.getElementById('county-body');
+    const ui = { open: new Set(), query: '', sort: 'total' };
 
-    // Year toggle — re-render the body in place (county tabs are real links).
-    document.querySelector('.county-year-toggle')?.addEventListener('click', (e) => {
-        const btn = e.target.closest('.county-year-btn');
-        if (!btn) return;
-        countyState.fy = btn.getAttribute('data-fy');
-        document.querySelectorAll('.county-year-btn').forEach(b =>
-            b.classList.toggle('active', b === btn));
-        renderCountyBody();
-    });
+    const drawProjects = (cip) => {
+        const q = searchable(ui.query.trim());
+        const found = cip.projects.filter(p => !q || [p.project_name, p.function, p.primary_fund].some(text => searchable(text).includes(q)))
+            .sort((a, b) => ui.sort === 'name' ? a.project_name.localeCompare(b.project_name) : b.total_budget - a.total_budget);
+        document.getElementById('cip-table').innerHTML = !found.length
+            ? `<p class="empty-state">No projects match “${escapeHtml(ui.query)}”.</p>`
+            : moneyTable(found.map(p => {
+                const funds = p.funds || [];
+                return {
+                    name: highlight(p.project_name, q), code: highlight(p.function, q), total: p.total_budget,
+                    fund: `<span class="fund-chip" data-fund-cat="${escapeHtml(p.fund_category)}">${highlight(p.primary_fund || '—', q)}</span>${funds.length > 1 ? ` +${funds.length - 1}` : ''}`,
+                    attrs: ` title="${escapeHtml(funds.map(f => `${f.fund_name} ${fmtAmount(f.amount)}`).join(' · '))}"`,
+                };
+            }), { first: 'Project', cols: [textCol('fund', 'Funding source')], last: 'Amount' });
+        document.getElementById('cip-note').textContent = `${cip.num_projects} projects across ${cip.num_functions} budget functions${q ? ` · ${found.length} shown` : ''}. Capital figures are parsed from the budget ordinance PDF and reconcile to the published total within ~0.3%.`;
+    };
 
-    // Body interactions. Expand / sort / search re-render only their own table
-    // region — never the whole body — so the Chart.js charts above survive.
-    const bodyEl = document.getElementById('county-body');
-    const curEntry = () => countyEntryFor(countyState.fy, countyState.county);
-
-    bodyEl?.addEventListener('click', (e) => {
-        const deptRow = e.target.closest('tr.county-dept-row');
-        if (deptRow) {
-            const key = deptRow.getAttribute('data-key');
-            if (!key) return;                 // flat rows (no program detail)
-            const ex = countyState.ui.expanded;
-            ex.has(key) ? ex.delete(key) : ex.add(key);
-            const c = curEntry();
-            const wrap = document.querySelector('.county-op-table-wrap');
-            if (wrap && c?.operating) wrap.innerHTML = countyOpTableHTML(c.operating, ex);
+    const draw = () => {
+        const { fy } = countyState, c = countyEntryFor(fy, county);
+        document.getElementById('county-title').textContent = c?.name
+            || countyFyList().map(y => countyEntryFor(y, county)).find(Boolean)?.name || '';
+        if (!c?.available) {
+            const ever = countyEverAvailable(county);
+            body.innerHTML = `<div class="empty-state">
+                <p>${ever ? `No budget published for <strong>FY${fy}</strong> yet.` : `${escapeHtml(c?.name || 'This county')} budget data is coming soon.`}</p>
+                <p>${ever ? 'Pick another fiscal year above.' : 'The county publishes its budget as ordinance PDFs; a parser for it is planned.'}</p>
+            </div>`;
             return;
         }
-        const sortBtn = e.target.closest('.cip-sort-btn');
-        if (sortBtn) {
-            countyState.ui.cipSort = sortBtn.getAttribute('data-sort');
-            const c = curEntry();
-            const wrap = document.querySelector('.cip-results-wrap');
-            if (wrap && c?.cip) wrap.innerHTML = cipResultsHTML(c.cip, countyState.ui);
+
+        const { operating: op, cip, total_budget: total = 0 } = c;
+        const part = (name, amount, missing, key) => figure(name, amount > 0 ? fmtAmount(amount) : '—',
+            amount > 0 ? `${(amount / total * 100).toFixed(0)}%` : missing, key);
+        body.innerHTML = `
+            <div class="summary-cards-grid">
+                ${figure('Total budget', fmtAmount(total), `FY${fy}`)}
+                ${part('Operating', c.operating_budget, 'not yet parsed', 'operating')}
+                ${part('Capital (CIP)', c.capital_budget, escapeHtml(c.capital_note || 'not included'), 'capital')}
+            </div>
+            ${c.coverage_note ? `<p class="page-note">${escapeHtml(c.coverage_note)}</p>` : ''}
+            ${op?.departments?.length ? countyOperatingHTML(op) : ''}
+            ${cip ? countyCapitalHTML(cip, ui) : ''}
+            <p class="page-note">Source: <a href="${escapeHtml(c.source.url)}" target="_blank" rel="noopener">${escapeHtml(c.source.label)}</a> · FY${fy}</p>`;
+
+        if (op?.departments?.length) {
+            const table = document.getElementById('county-table');
+            const drawTable = () => { table.innerHTML = countyTableHTML(op, ui.open); };
+            drawTable();
+            table.addEventListener('click', (e) => {
+                const key = e.target.closest('.county-dept')?.dataset.dept;
+                if (!key) return;
+                ui.open.has(key) ? ui.open.delete(key) : ui.open.add(key);
+                drawTable();
+                table.querySelector(`[data-dept="${key}"] button`).focus({ preventScroll: true });
+            });
+            initBlocks(document.getElementById('county-blocks'), () => op.departments.map(d => ({
+                code: d.code, name: d.name, label: d.name, total: d.total_budget, cap: 0,
+                tip: [d.name, `${fmtAmount(d.total_budget)}, ${sharePct(d.total_budget, op.total)}`],
+            })), 330);
         }
-    });
-    bodyEl?.addEventListener('input', (e) => {
-        const search = e.target.closest('#cip-search');
-        if (!search) return;
-        countyState.ui.cipQuery = search.value;
-        // Re-render only the CIP results so the donut/function bars and the
-        // input's focus/caret are preserved.
-        const c = curEntry();
-        const wrap = document.querySelector('.cip-results-wrap');
-        if (wrap && c?.cip) {
-            wrap.innerHTML = cipResultsHTML(c.cip, countyState.ui);
-            const input = document.getElementById('cip-search');
-            if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
+        if (cip) {
+            drawProjects(cip);
+            document.getElementById('cip-search').addEventListener('input', (e) => { ui.query = e.target.value; drawProjects(cip); });
+            initTextSwitch('cip-sort', (sort) => { ui.sort = sort; drawProjects(cip); });
         }
-    });
+    };
+    initTextSwitch('county-fy', (fy) => { countyState.fy = fy; draw(); });
+    draw();
 };

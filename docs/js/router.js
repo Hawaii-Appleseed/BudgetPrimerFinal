@@ -133,6 +133,10 @@ class Router {
         
         if (route) {
             try {
+                // The slot beside the lead sentence belongs to the page being
+                // left; the next page's init fills it again if it needs to.
+                document.getElementById('app-lead-slot')?.replaceChildren();
+
                 // Show loading state
                 this.rootElement.innerHTML = `
                     <div class="loading">
@@ -149,9 +153,8 @@ class Router {
                     await route.init();
                 }
                 
-                // Update active nav link, scope pill, and header text
+                // Update active nav link and header text
                 this.updateActiveLink(path);
-                if (window.updateScopeToggle) window.updateScopeToggle(path);
                 this.updateHeaderText(path);
 
                 // Notify parent if in iframe
@@ -188,11 +191,11 @@ class Router {
                 docTitle: 'Actual Spending · Hawaiʻi Budget Tracker'
             },
             '/school-food-service': {
-                subtitle: 'School Food Service revenues vs. expenditures · cash basis, FY2021–FY2025 · HIDOE.',
+                subtitle: '',
                 docTitle: 'School Food Service · Hawaiʻi Budget Tracker'
             },
             '/about': {
-                subtitle: 'About this tracker.',
+                subtitle: '',
                 docTitle: 'About · Hawaiʻi Budget Tracker'
             }
         };
@@ -201,6 +204,9 @@ class Router {
             subtitle: 'FY2026–27 · Compare the Governor, House, and Senate drafts.',
             docTitle: 'Hawaiʻi Budget Tracker · HB1800'
         };
+        // Pages that open with their own heading show no lead sentence. The
+        // default one describes HB1800 and would be wrong anywhere else.
+        const isHb1800 = path === '/' || path === '/drafts';
 
         // County routes are parameterized (/counties/honolulu …) so they're
         // matched by prefix rather than the exact-path config table.
@@ -213,7 +219,10 @@ class Router {
             : (configs[path] || defaults);
 
         const subtitleEl = document.querySelector('.app-header-subtitle');
-        if (subtitleEl) subtitleEl.textContent = cfg.subtitle;
+        if (subtitleEl) {
+            subtitleEl.textContent = cfg.subtitle;
+            subtitleEl.hidden = !cfg.subtitle || (cfg === defaults && !isHb1800);
+        }
         document.title = cfg.docTitle;
 
         // Page-specific footer source line. The School Food Service page draws
@@ -239,6 +248,8 @@ class Router {
                 ? currentPath === '/'
                 : linkPath !== '' && currentPath.startsWith(linkPath);
             link.classList.toggle('active', isActive);
+            if (isActive) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
         });
     }
     

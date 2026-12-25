@@ -8,8 +8,8 @@
     <title>Hawaiʻi’s Budget Changes: 2026 Tracker</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=20261224183212">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=20261225121535">
     <!-- Chart.js for visualizations — self-hosted so the app never depends on a
          third-party CDN being reachable. A blocked or slow cdn.jsdelivr.net was
          a render-blocking single point of failure that could hang the page on
@@ -47,50 +47,22 @@
 <body>
     <div class="app-container">
         <header class="app-header">
-            <a id="open-fullpage-btn" class="open-fullpage-btn" href="#" target="_blank" rel="noopener" hidden>Open ↗</a>
-            <div class="app-header-inner">
-                <!-- Three stacked ocean swells. Faintest at the back, strongest
-                     at the front — reads as the Pacific without leaning on a
-                     specific landmark. The repeating Q→T pattern produces
-                     gentle, alternating crests and troughs across the mark. -->
-                <svg class="app-header-mark" viewBox="0 0 96 28" fill="none" aria-hidden="true">
-                    <path d="M0,6 Q12,2 24,6 T48,6 T72,6 T96,6"
-                          stroke="rgba(255,255,255,0.32)"
-                          stroke-width="1.4"
-                          stroke-linecap="round"
-                          fill="none"/>
-                    <path d="M0,14 Q12,10 24,14 T48,14 T72,14 T96,14"
-                          stroke="rgba(255,255,255,0.58)"
-                          stroke-width="1.4"
-                          stroke-linecap="round"
-                          fill="none"/>
-                    <path d="M0,22 Q12,18 24,22 T48,22 T72,22 T96,22"
-                          stroke="rgba(255,255,255,0.90)"
-                          stroke-width="1.6"
-                          stroke-linecap="round"
-                          fill="none"/>
-                </svg>
-                <h1>
-                    <span class="app-header-place">Hawaiʻi</span> Budget
-                    <span class="app-header-tag">Tracker</span>
-                </h1>
-                <p class="app-header-subtitle">FY2026–27 · Compare the Governor, House, and Senate drafts.</p>
-                <nav class="main-nav">
-                    <a href="#/" class="nav-link nav-link-stacked" title="HB1800 — 2026 budget bill">HB1800<span class="nav-sub">2026 budget bill</span></a>
-                    <a href="#/tax-calculator" class="nav-link nav-link-calc" data-dev-only="true" hidden title="Where Do My Taxes Go? — Tax calculator">Where Do My Taxes Go?<span class="nav-sub">Tax calculator</span></a>
-                    <a href="#/fy2028-29" class="nav-link nav-link-stacked" title="FY2028–29 — the Governor's budget request">FY28–29<span class="nav-sub">Governor’s request</span></a>
-                    <a href="#/enacted" class="nav-link nav-link-hb300" title="By Department — enacted budgets by department, FY2016–2027">By Department<span class="nav-sub">Enacted by dept · FY16–27</span></a>
-                    <a href="#/actuals" class="nav-link nav-link-actuals" title="Actuals — FY2025 spending">Actuals<span class="nav-sub">FY2025 spending</span></a>
-                    <a href="#/about" class="nav-link">About</a>
-                </nav>
-            </div>
-            <!-- Soft curved bottom edge — replaces the hard rectangle. SVG sits
-                 flush against the bottom of the sage band and curves up into a
-                 shallow arc so the content area peeks through. -->
-            <svg class="app-header-curve" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0,48 L0,18 Q300,0 600,12 T1200,18 L1200,48 Z" fill="#ffffff"/>
-            </svg>
+            <h1>Hawaiʻi Budget Tracker</h1>
+            <nav class="main-nav" aria-label="Budget views">
+                <a href="#/" class="nav-link" title="HB1800 — 2026 budget bill">HB1800<span class="nav-sub">2026 budget bill</span></a>
+                <a href="#/tax-calculator" class="nav-link" data-dev-only="true" hidden title="Where Do My Taxes Go? — Tax calculator">Where Do My Taxes Go?<span class="nav-sub">Tax calculator</span></a>
+                <a href="#/fy2028-29" class="nav-link" title="FY2028–29 — the Governor's budget request">FY28–29<span class="nav-sub">Governor’s request</span></a>
+                <a href="#/enacted" class="nav-link" title="By Department — enacted budgets by department, FY2016–2027">By Department<span class="nav-sub">Enacted by dept · FY16–27</span></a>
+                <a href="#/actuals" class="nav-link" title="Actuals — FY2025 spending">Actuals<span class="nav-sub">FY2025 spending</span></a>
+                <a href="#/about" class="nav-link">About</a>
+                <a id="open-fullpage-btn" class="open-fullpage-btn" href="#" target="_blank" rel="noopener" hidden>Open ↗</a>
+            </nav>
         </header>
+
+        <div class="app-lead">
+            <p class="app-header-subtitle">FY2026–27 · Compare the Governor, House, and Senate drafts.</p>
+            <div class="app-lead-slot" id="app-lead-slot"></div>
+        </div>
 
         <main id="app">
             <!-- Content will be loaded here -->
@@ -108,10 +80,9 @@
     </div>
 
     <!-- Load app and router scripts -->
-    <script src="js/app.js?v=20261224081914"></script>
-    <script src="js/exec-request.js?v=20261225165136"></script>
-    <script src="js/router.js?v=20261224081914"></script>
-    <script src="js/header-ocean.js?v=1" defer></script>
+    <script src="js/app.js?v=20261225121535"></script>
+    <script src="js/exec-request.js?v=20261225121535"></script>
+    <script src="js/router.js?v=20261225121535"></script>
     
     <script>
         // Show "Open ↗" button only when this page is embedded inside an
