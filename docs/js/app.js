@@ -513,6 +513,25 @@ const figure = (name, amount, sub = '', key = '') => `<div class="summary-card">
         ${sub ? `<div class="label-sub">${sub}</div>` : ''}
     </div>`;
 
+// The green top of By Department and of each department's page: a line with the
+// year picker, the name beside the total, then the total's parts. fillBand() puts
+// in the figures for the year picked; the page's blocks follow the band.
+const band = (line, picker, title, long = false) => `<div class="band">
+        <div class="page-top">${line}${picker}</div>
+        <div class="band-head${long ? ' is-long' : ''}">
+            <h2>${title}</h2>
+            <div id="band-total"></div>
+        </div>
+        <div class="summary-cards-grid" id="band-parts"></div>
+    </div>`;
+function fillBand(year, { total, op, cap, pos }, of = '') {
+    const money = (v) => v ? fmtAmount(v) : '—', share = (v) => total && v ? `${(v / total * 100).toFixed(0)}%` : '';
+    document.getElementById('band-total').innerHTML = figure(of ? `Total ${of}` : 'Total', money(total), year);
+    document.getElementById('band-parts').innerHTML = figure('Operating', money(op), share(op), 'operating')
+        + figure('Capital', money(cap), share(cap), 'capital')
+        + (pos ? figure(of ? 'Total Positions' : 'Positions', fmtCount(pos)) : '');
+}
+
 // Columns for moneyTable: `show` fills the cell, `line` says the same thing in
 // the line a phone puts under the row's name
 const moneyCol = (key, label, show = fmtAmount) => ({
@@ -620,14 +639,35 @@ function squarify(rows, width, height) {
     return out;
 }
 
+// A shade for each program inside a block, largest first, over the block's own
+// green: darker on operating, lighter on capital. One drawing holds them all, so
+// they stretch with the block as it slides.
+const SHADES = [0, 0.2, 0.09, 0.28, 0.14, 0.05, 0.24, 0.17];
+function programShades(cells, w, h) {
+    if (cells.length < 2) return '';
+    const shapes = SHADES.map(() => '');
+    let lines = '';
+    cells.forEach(([, x, y, cw, ch], i) => {
+        const [left, top, right, bottom] = [x, y, x + cw, y + ch].map(n => n.toFixed(1));
+        shapes[i % SHADES.length] += `M${left} ${top}H${right}V${bottom}H${left}z`;
+        if (x > 0.5) lines += `M${left} ${top}V${bottom}`;
+        if (y > 0.5) lines += `M${left} ${top}H${right}`;
+    });
+    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${shapes.map((d, i) =>
+        d && SHADES[i] ? `<path d="${d}" fill-opacity="${SHADES[i]}"/>` : '').join('')}<path class="lines" d="${lines}"/></svg>`;
+}
+
 // Draws (or redraws, sliding the blocks to their new places) `rows` in `box`.
-// Labels step down from name and amount to the code alone to nothing as blocks
-// get smaller; the table on the page has every row.
-// rows: [{ code, name, label, total, cap, href, pick, tip }]; a small block shows
-// `label`, or the code if there is none. A block with `href` is a link; one with
-// `pick` is a button that the page listens to, and keeps its name before its code.
-function drawBlocks(box, rows, tall) {
-    const GAP = 3, width = box.clientWidth, phone = width < 600, height = phone ? 470 : tall;
+// Each block's name and amount are set as large as the block can hold them. Small
+// blocks step down to the name, then the code, then nothing; the table on the page
+// has every row.
+// rows: [{ code, name, label, total, cap, href, pick, tip, programs }]; a small
+// block shows `label`, or the code if there is none. A block with `href` is a link,
+// and one with `pick` is a button that the page listens to.
+// size: the height on a wide page and on a phone, and the largest type, in pixels.
+function drawBlocks(box, rows, { tall, phoneTall, type }) {
+    const GAP = 3, SMALL = 15, width = box.clientWidth, phone = width < 600, height = phone ? phoneTall : tall;
+    const ON_CAPITAL = 19.2; // dark type on the lighter green needs this size to read well
     const old = new Map([...box.children].map(el => [el.dataset.code, el]));
     box.style.height = `${height}px`;
     for (const [r, x, y, w, h] of squarify(rows, width, height)) {
@@ -637,40 +677,50 @@ function drawBlocks(box, rows, tall) {
             el = document.createElement(r.href ? 'a' : r.pick ? 'button' : 'div');
             el.className = 'block';
             el.dataset.code = r.code;
-            el.innerHTML = '<span class="block-label"></span><i></i>';
+            el.innerHTML = '<i></i><i></i><span class="block-label"></span>';
             if (r.href) el.href = r.href;
             else if (r.pick) el.type = 'button';
             else el.setAttribute('role', 'img');
             box.append(el);
         }
         // The gap comes out of the block, but a sliver keeps at least a pixel
-        const [label, cap] = el.children, wide = Math.max(1, w - GAP), inner = Math.max(1, h - GAP);
-        const capHeight = Math.round(inner * r.cap / r.total), opHeight = inner - capHeight;
+        const wide = Math.max(1, w - GAP), inner = Math.max(1, h - GAP);
         Object.assign(el.style, { left: `${x + (w - wide) / 2}px`, top: `${y + (h - inner) / 2}px`, width: `${wide}px`, height: `${inner}px` });
-        cap.style.height = `${capHeight}px`;
-        cap.className = capHeight && capHeight < inner - 1 ? 'split' : '';
         el.setAttribute('aria-label', r.tip.join(', '));
         el.tip = r.tip;
-        el.classList.toggle('at-edge', x < 1 && w > (phone ? 150 : 200));
+        el.classList.toggle('at-edge', x < 1 && w > 150);
 
-        // The largest label that fits the operating part; if none does, one in
-        // dark type on the capital part
-        const short = r.name.replace(/^(Department of (the )?|Office of the )/, '');
-        const tiny = r.label || r.code;
-        const big = w * h > (phone ? 9000 : 26000), middling = w > (phone ? 86 : 104) && h > (phone ? 50 : 56), some = w > 46 && h > 28;
-        const large = big && ['large', opHeight], medium = middling && ['medium', opHeight], small = some && ['small', opHeight];
-        const onCapital = (big || middling) && ['medium on-capital', capHeight];
-        const labels = r.pick
-            ? [[large, short], [medium, short], [onCapital, short], [small, short], [medium, tiny], [onCapital, tiny], [small, tiny]]
-            : [[large, short], [large, tiny], [medium, short], [medium, tiny], [opHeight >= capHeight && small, tiny],
-                [onCapital, short], [onCapital, tiny], [small, tiny]];
-        label.style.width = `${wide - 4}px`; // so no word runs right up to the edge
-        const fits = labels.some(([size, name]) => {
-            if (!size) return false;
-            label.className = `block-label ${size[0]}`;
-            label.innerHTML = `<span>${escapeHtml(name)}</span>${size === small ? '' : `<strong>${fmtAmount(r.total)}</strong>`}`;
-            label.style.top = size === onCapital ? `${opHeight}px` : '';
-            return label.scrollWidth <= label.clientWidth && label.offsetHeight <= size[1];
+        // Operating over capital, each with its programs if there are several
+        const [op, cap, label] = el.children, capHeight = Math.round(inner * r.cap / r.total), opHeight = inner - capHeight;
+        const programs = r.programs?.length > 1 ? r.programs : [];
+        el.programs = [];
+        for (const [part, key, title, top, partHeight] of [[op, 'op', 'Operating', 0, opHeight], [cap, 'cap', 'Capital', opHeight, capHeight]]) {
+            const cells = partHeight < GAP ? [] : squarify(programs.map(p => ({ name: p.name, total: p[key] })), wide, partHeight);
+            part.style.height = `${partHeight}px`;
+            part.innerHTML = programShades(cells, wide, partHeight);
+            el.programs.push(...cells.map(([p, left, down, ...sides]) => [`${displayName(p.name)} · ${title} ${fmtAmount(p.total)}`, left, top + down, ...sides]));
+        }
+        cap.className = capHeight && capHeight < inner - 1 ? 'split' : '';
+
+        const name = r.name.replace(/^(Department of (the )?|Office of the )/, ''), tiny = r.label || r.code, sizes = [];
+        for (let size = Math.min(Math.sqrt(wide * inner) * 0.12, phone ? type * 0.65 : type); size > SMALL; size *= 0.95) sizes.push(size);
+        const large = sizes.filter(size => size >= ON_CAPITAL), onCapital = capHeight > opHeight;
+        const labels = [
+            ...large.map(size => [name, size, true]),
+            ...onCapital ? [...large, ON_CAPITAL].map(size => [name, size, true, true]) : [],
+            ...sizes.slice(large.length).map(size => [name, size, true]), [name, SMALL, true],
+            ...onCapital ? [[tiny, ON_CAPITAL, true, true]] : [],
+            [name, SMALL], [tiny, SMALL, true], [tiny, SMALL],
+            ...onCapital ? [[tiny, ON_CAPITAL, false, true]] : [],
+        ];
+        const fits = labels.some(([text, size, amount, low]) => {
+            label.className = `block-label${low ? ' on-capital' : ''}`;
+            // A dash stays with the word before it, so no line starts with one
+            label.innerHTML = `<span>${escapeHtml(text).replaceAll(' - ', '&nbsp;- ')}</span>${amount ? `<strong>${fmtAmount(r.total)}</strong>` : ''}`;
+            // Short of the right edge, and no more than three lines of large type
+            Object.assign(label.style, { fontSize: `${size}px`, top: `${low ? opHeight : 0}px`, width: `${wide - (size > SMALL ? size * 0.4 : 4)}px` });
+            return label.scrollWidth <= label.clientWidth && label.offsetHeight <= (low ? capHeight : opHeight)
+                && (size <= ON_CAPITAL || label.firstChild.offsetHeight < size * 4);
         });
         if (!fits) label.innerHTML = '';
     }
@@ -678,20 +728,22 @@ function drawBlocks(box, rows, tall) {
 }
 
 // Draws the blocks and keeps them fitted to the page; `rows` is called at every
-// redraw. A tooltip names each block, small ones included.
-function initBlocks(box, rows, tall = 436) {
+// redraw. A tooltip names each block, small ones included, and the program under
+// the pointer.
+function initBlocks(box, rows, size = { tall: 330, phoneTall: 470, type: 34 }) {
     let width = 0;
     const draw = () => {
         width = box.clientWidth;
-        if (width) drawBlocks(box, rows(), tall); // none while the page hides them
+        if (width) drawBlocks(box, rows(), size); // none while the page hides them
     };
     draw();
     document.fonts?.ready.then(draw);
     new ResizeObserver(() => { if (box.clientWidth && box.clientWidth !== width) draw(); }).observe(box);
 
     const tip = box.nextElementSibling, area = box.parentElement;
-    const show = (el, x, y) => {
-        tip.innerHTML = el.tip.map((line, i) => i ? `<span>${escapeHtml(line)}</span>` : `<strong>${escapeHtml(line)}</strong>`).join('');
+    const show = (el, x, y, program = '') => {
+        tip.innerHTML = el.tip.map((line, i) => i ? `<span>${escapeHtml(line)}</span>` : `<strong>${escapeHtml(line)}</strong>`).join('')
+            + (program && `<span class="tip-program">${escapeHtml(program)}</span>`);
         tip.hidden = false;
         tip.style.left = 0; // so its text wraps as if it had the whole width
         const right = area.clientWidth - tip.offsetWidth - 8, below = y + 18 + tip.offsetHeight < box.clientHeight + 60;
@@ -700,9 +752,11 @@ function initBlocks(box, rows, tall = 436) {
     };
     const hide = () => { tip.hidden = true; };
     box.addEventListener('pointermove', (e) => {
-        const el = e.target.closest('.block'), at = area.getBoundingClientRect();
-        if (el && e.pointerType !== 'touch') show(el, e.clientX - at.left, e.clientY - at.top);
-        else hide();
+        const el = e.target.closest('.block');
+        if (!el || e.pointerType === 'touch') { hide(); return; }
+        const at = area.getBoundingClientRect(), x = e.clientX - at.left, y = e.clientY - at.top;
+        const [inX, inY] = [x - el.offsetLeft, y - el.offsetTop];
+        show(el, x, y, el.programs.find(([, left, top, w, h]) => inX >= left && inX < left + w && inY >= top && inY < top + h)?.[0]);
     });
     box.addEventListener('pointerleave', hide);
     box.addEventListener('focusin', (e) => {
@@ -971,9 +1025,8 @@ window.homePage = async function () {
 
     return `
         <section class="home-page">
-            ${yearPicker('hb300-fy', years)}
-
-            <div class="summary-cards-grid" id="hb300-summary-cards"></div>
+            ${band('<p>Pick a year; FY2026–27 reflect the enacted supplemental (Act 175).</p>', yearPicker('hb300-fy', years),
+                `<span class="name-pre">FY${fyMin}–FY${fyMax}</span> Enacted appropriations by department`)}
             <div class="blocks-area">
                 <div class="blocks" id="budget-blocks"></div>
                 <div class="block-tip" hidden></div>
@@ -1018,18 +1071,22 @@ window.homePage = async function () {
 // Department Detail Page (with program drill-down)
 // ---------------------------------------------------------------------------
 
+// A department's programs, largest first. The data has a line for each program's
+// operating or capital money from each fund.
+const programTotals = (d) => [...groupBy(d.programs || [], p => p.program_id)].map(([id, rows]) => {
+    const sum = (section) => rows.reduce((s, r) => s + (!section || r.section === section ? r.amount : 0), 0);
+    return {
+        id, name: rows[0].program_name, total: sum(), op: sum('Operating'), cap: sum('Capital Improvement'),
+        pos: rows.reduce((s, r) => s + (r.positions || 0), 0),
+    };
+}).sort((a, b) => b.total - a.total);
+
 // The parts of a department's page that follow the year picker: its programs, the
 // funds behind them, and a note on programs that belong to other departments.
 // `d` is a department from departments.json or an Act 175 dataset.
 function deptDetail(d) {
     const total = (d.operating_budget || 0) + (d.capital_budget || 0) + (d.one_time_appropriations || 0);
-    const programs = [...groupBy(d.programs || [], p => p.program_id)].map(([id, rows]) => {
-        const sum = (section) => rows.reduce((s, r) => s + (!section || r.section === section ? r.amount : 0), 0);
-        return {
-            id, name: rows[0].program_name, total: sum(), op: sum('Operating'), cap: sum('Capital Improvement'),
-            pos: rows.reduce((s, r) => s + (r.positions || 0), 0),
-        };
-    }).sort((a, b) => b.total - a.total);
+    const programs = programTotals(d);
 
     // The budget bill sometimes prints a DIFFERENT department as the one
     // spending a program's dollars than the department the program itself
@@ -1072,17 +1129,9 @@ window.departmentDetailPage = async function (params) {
     const [first, rest] = cutFirst(dept.description || '');
     return `
         <section class="department-detail">
-            <div class="dept-band">
-                <div class="page-top">
-                    <a href="#/enacted" class="back-button">← Back to By Department</a>
-                    ${series ? yearPicker('dept-fy', series.map(s => s.fy).sort((a, b) => b - a)) : ''}
-                </div>
-                <div class="dept-head${dept.name.length > 38 ? ' is-long' : ''}">
-                    <h2>${officeName(placeName(dept.name))} <span class="dept-code">(${dept.code})</span></h2>
-                    <div id="dept-total"></div>
-                </div>
-                <div class="summary-cards-grid" id="dept-summary-cards"></div>
-            </div>
+            ${band('<a href="#/enacted" class="back-button">← Back to By Department</a>',
+                series ? yearPicker('dept-fy', series.map(s => s.fy).sort((a, b) => b - a)) : '',
+                `${officeName(placeName(dept.name))} <span class="dept-code">(${dept.code})</span>`, dept.name.length > 38)}
             <div class="blocks-area" id="dept-blocks-area" hidden>
                 <div class="blocks" id="dept-blocks"></div>
                 <div class="block-tip" hidden></div>
@@ -1147,7 +1196,7 @@ window.initDepartmentDetailPage = async function () {
     const area = document.getElementById('dept-blocks-area'), table = document.getElementById('dept-programs');
     const ownName = `${placeName(dept.name)}, `; // starts most of the University's program names
     let blockRows = [];
-    const drawPrograms = initBlocks(document.getElementById('dept-blocks'), () => blockRows, 330);
+    const drawPrograms = initBlocks(document.getElementById('dept-blocks'), () => blockRows);
     const showBlocks = (detail) => {
         blockRows = !detail || detail.programs.length < 2 ? [] : detail.programs.map(p => {
             const name = displayName(p.name);
@@ -1178,11 +1227,7 @@ window.initDepartmentDetailPage = async function () {
         const row = now ? { total: deptDetail(now).total, op: now.operating_budget, cap: now.capital_budget, pos: now.positions }
             : past ? { total: past.nominal, op: past.operating_nominal, cap: past.capital_nominal }
             : { total: deptDetail(dept).total, op: dept.operating_budget, cap: dept.capital_budget, pos: dept.positions };
-        const share = (v) => row.total && v ? `${(v / row.total * 100).toFixed(0)}%` : '';
-        set('dept-total', figure('Total', fmtAmount(row.total || 0), now ? `FY${fy} · Act 175` : `FY${fy}`), 'innerHTML');
-        set('dept-summary-cards', figure('Operating', row.op ? fmtAmount(row.op) : '—', share(row.op), 'operating')
-            + figure('Capital', row.cap ? fmtAmount(row.cap) : '—', share(row.cap), 'capital')
-            + (row.pos ? figure('Positions', fmtCount(row.pos)) : ''), 'innerHTML');
+        fillBand(now ? `FY${fy} · Act 175` : `FY${fy}`, row);
         set('dept-fy-help', now || !past ? ''
             : `FY${fy} totals from the corresponding biennial appropriations act. Program and fund detail below reflect ${base}.`);
 
@@ -4794,9 +4839,6 @@ window.initHomePage = async function () {
     // for FY2016–2025, which the historical series covers.
     const detailFor = (fy) => byDeptDatasets[String(fy)] || null;
 
-    // Label for the selected year, e.g. "FY2026 · Act 175".
-    const yearLabel = () => `FY${selectedFy}${detailFor(selectedFy) ? ' · Act 175' : ''}`;
-
     // Every department with money in the selected year, in one shape for all years
     const deptRows = () => {
         const detail = detailFor(selectedFy);
@@ -4804,6 +4846,7 @@ window.initHomePage = async function () {
             ? detail.map(d => ({
                 code: d.code, name: d.name, total: deptTotal(d), op: d.operating_budget || 0,
                 cap: d.capital_budget || 0, ot: d.one_time_appropriations || 0, pos: d.positions || 0,
+                programs: programTotals(d),
             }))
             : [...history.values()].map(d => {
                 const s = d.series.find(e => e.fy === selectedFy);
@@ -4817,15 +4860,9 @@ window.initHomePage = async function () {
     // ---- Totals, and the line under the blocks ---------------------------
     const renderFigures = (rows) => {
         const sum = (key) => rows.reduce((s, r) => s + r[key], 0);
-        const total = sum('total'), pos = sum('pos');
-        const share = (key) => total ? `${(sum(key) / total * 100).toFixed(0)}%` : '';
-        document.getElementById('hb300-summary-cards').innerHTML =
-            figure('Total Budget', rows.length ? fmtAmount(total) : '—', yearLabel())
-            + figure('Operating', rows.length ? fmtAmount(sum('op')) : '—', share('op'), 'operating')
-            + figure('Capital', rows.length ? fmtAmount(sum('cap')) : '—', share('cap'), 'capital')
-            + (pos ? figure('Total Positions', fmtCount(pos), yearLabel()) : '');
+        fillBand(`FY${selectedFy}${detailFor(selectedFy) ? ' · Act 175' : ''}`, { total: sum('total'), op: sum('op'), cap: sum('cap'), pos: sum('pos') }, 'Budget');
         document.getElementById('hb300-fy-help').textContent = detailFor(selectedFy)
-            ? `FY${selectedFy} enacted supplemental — Act 175 (HB1800), SLH 2026. Full operating, capital, and program detail.`
+            ? `FY${selectedFy} enacted supplemental — Act 175 (HB1800), SLH 2026. Full operating, capital, and program detail. The shades inside a block are its programs.`
             : `FY${selectedFy} totals from the corresponding biennial appropriations act.`;
     };
 
@@ -4840,7 +4877,7 @@ window.initHomePage = async function () {
             ...(r.href || r.code === 'SUB' ? [] : [`State grants to ${r.name} — no separate department page`]),
         ] }));
     };
-    const drawAll = initBlocks(document.getElementById('budget-blocks'), blockRows);
+    const drawAll = initBlocks(document.getElementById('budget-blocks'), blockRows, { tall: 540, phoneTall: 600, type: 42 });
 
     // ---- Departments, one row each ---------------------------------------
     // Twelve years of a department's total, with the selected year marked
@@ -4911,7 +4948,6 @@ window.initHomePage = async function () {
         { money: billions, axis, axisTitle: 'General funds (nominal $)' });
     };
 
-    document.getElementById('app-lead-slot').replaceChildren(document.getElementById('hb300-fy-picker'));
     initYearPicker('hb300-fy', (fy) => {
         selectedFy = fy;
         renderFigures(deptRows());
@@ -5762,7 +5798,7 @@ window.initCountiesPage = function () {
             initBlocks(document.getElementById('county-blocks'), () => op.departments.map(d => ({
                 code: d.code, name: d.name, label: d.name, total: d.total_budget, cap: 0,
                 tip: [d.name, `${fmtAmount(d.total_budget)}, ${sharePct(d.total_budget, op.total)}`],
-            })), 330);
+            })));
         }
         if (cip) {
             drawProjects(cip);

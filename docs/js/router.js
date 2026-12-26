@@ -9,7 +9,9 @@ class Router {
 
     async init() {
         // The first page may not be HB1800, whose opening line is in the HTML
-        this.updateHeaderText((window.location.hash.slice(1) || '/').split('?')[0]);
+        const path = (window.location.hash.slice(1) || '/').split('?')[0];
+        this.updateHeaderText(path);
+        this.updateActiveLink(path);
 
         // Set initial loading state
         this.rootElement.innerHTML = `
@@ -150,15 +152,14 @@ class Router {
                 // Load and render the component
                 const html = await route.component(params);
                 this.rootElement.innerHTML = html;
+                // With the page: the open tab takes the page's color
+                this.updateActiveLink(path);
+                this.updateHeaderText(path);
                 
                 // Initialize any component-specific logic
                 if (route.init) {
                     await route.init();
                 }
-                
-                // Update active nav link and header text
-                this.updateActiveLink(path);
-                this.updateHeaderText(path);
 
                 // Notify parent if in iframe
                 this.notifyParentHeight();
@@ -183,13 +184,9 @@ class Router {
                 docTitle: 'Governor’s FY2028–29 Request · Hawaiʻi Budget Tracker'
             },
             '/enacted': {
-                lead: 'Enacted appropriations by department · FY2016–FY2027.',
-                subtitle: 'Pick a year; FY2026–27 reflect the enacted supplemental (Act 175).',
                 docTitle: 'Hawaiʻi Budget Tracker · By Department'
             },
             '/history': {
-                lead: 'Enacted appropriations by department · FY2016–FY2027.',
-                subtitle: 'Pick a year; FY2026–27 reflect the enacted supplemental (Act 175).',
                 docTitle: 'Hawaiʻi Budget Tracker · By Department'
             },
             '/actuals': {
@@ -249,14 +246,14 @@ class Router {
         }
     }
 
-    updateActiveLink(currentPath) {
+    updateActiveLink(path) {
+        // A page without a tab of its own sits under the tab that leads to it
+        const tab = /^\/(department\/|search|compare|school-food-service)/.test(path) ? '/enacted'
+            : path === '/drafts' ? '/' : path;
         document.querySelectorAll('.nav-link').forEach(link => {
-            const linkPath = link.getAttribute('href').replace('#', '');
-            const isActive = linkPath === '/'
-                ? currentPath === '/'
-                : linkPath !== '' && currentPath.startsWith(linkPath);
-            link.classList.toggle('active', isActive);
-            if (isActive) link.setAttribute('aria-current', 'page');
+            const linkPath = link.getAttribute('href').slice(1);
+            link.classList.toggle('active', linkPath === tab);
+            if (linkPath === tab) link.setAttribute('aria-current', linkPath === path ? 'page' : 'true');
             else link.removeAttribute('aria-current');
         });
     }

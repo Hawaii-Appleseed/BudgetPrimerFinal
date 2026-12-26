@@ -101,22 +101,23 @@ button, input, select, textarea { font-family: inherit; }
 h2 .name-pre { display: block; color: inherit; font: 600 1.3rem/1.25 var(--font-display); letter-spacing: -0.01em; }
 
 /* === Header ===
-   One slim Charcoal bar on every tab: the title at the left, the tabs at the
-   right with a Teal line under the open one. The bar is a wrapping flex row, so
-   when the two no longer fit side by side the tabs drop to a line of their own.
-   The lead sentence and any page-wide control sit below it, in .app-lead. */
+   A Charcoal bar on every tab: the title at the left, the tabs at the right. The
+   open tab is a block of the page's own color that runs into the page below it:
+   white, or Deep Teal where the page opens with a .band. Under 1200px the tabs take
+   a line of their own, and on a phone About moves up beside the title. */
 .app-header {
+    --tab-x: 1.05rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     column-gap: 2rem;
-    padding: 0 var(--page-x);
+    min-height: 5.6rem;
+    padding-left: var(--page-x);
     background: var(--charcoal);
     color: #fff;
 }
 .app-header h1 {
     align-self: center;
-    padding: 1.1rem 0 1rem;
     font-size: 1.75rem;
     font-weight: 800;
     letter-spacing: -0.02em;
@@ -124,59 +125,52 @@ h2 .name-pre { display: block; color: inherit; font: 600 1.3rem/1.25 var(--font-
     white-space: nowrap;
 }
 
-.main-nav {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 1.5rem;
-    /* The open tab's line sits on the bar's own bottom edge. */
-    align-self: flex-end;
-}
+.main-nav { display: flex; flex-wrap: wrap; }
 .nav-link {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 1.15rem 0 0.9rem;
-    border-bottom: 4px solid transparent;
+    margin-top: 0.7rem;   /* a strip of the bar shows over the open tab */
+    padding: 0 var(--tab-x) 0.55rem;
     color: #fff;
-    font-family: var(--font-display);
-    font-size: 1.03rem;
-    font-weight: 700;
-    line-height: 1.3;
+    font: 800 1.16rem/1.25 var(--font-display);
+    letter-spacing: -0.01em;
     text-decoration: none;
     white-space: nowrap;
-    transition: border-color 0.18s ease;
 }
+/* The last name ends on the page's margin, with a strip of the bar beside its tab */
+html:not(.embed-auto) .nav-link[href="#/about"] { margin-right: calc(var(--page-x) - var(--tab-x)); }
 .nav-sub {
-    font-family: var(--font-body);
-    font-size: 0.92rem;
-    font-weight: 400;
-    line-height: 1.35;
+    font: 400 0.92rem/1.35 var(--font-body);
+    letter-spacing: 0;
     color: rgba(255, 255, 255, 0.76);
 }
-.nav-link:hover { border-bottom-color: rgba(255, 255, 255, 0.4); }
-.nav-link.active { border-bottom-color: var(--teal); }
+.nav-short { display: none; }
+.nav-link:not(.active):hover { background: rgba(255, 255, 255, 0.1); }
+.nav-link.active { background: #fff; color: var(--charcoal); }
+.nav-link.active .nav-sub { color: var(--text-muted); }
+.app-container:has(.band) .nav-link.active { background: var(--deep-teal); }
+.app-container:has(.band) .nav-link.active,
+.app-container:has(.band) .nav-link.active .nav-sub { color: #fff; }
 
 /* "Open ↗": only shown when the page is embedded in an iframe. Opens the
-   tracker as a full page of its own. The tabs sit a little closer there, so the
-   bar stays on one line in the website's 1200px frame. */
-html.embed-auto .app-header { column-gap: 1.5rem; }
-html.embed-auto .main-nav { column-gap: 1.25rem; }
+   tracker as a full page of its own. The tabs sit closer there, so the bar stays
+   on one line in the website's 1200px frame. */
+html.embed-auto .app-header { --tab-x: 0.58rem; column-gap: 1rem; }
 .open-fullpage-btn {
     align-self: center;
-    margin-left: auto;
+    margin: 0.7rem var(--page-x) 0.55rem 0.9rem;
     color: var(--ash);
     font-weight: 500;
+    line-height: 1.5;
     text-decoration: none;
     white-space: nowrap;
 }
 .open-fullpage-btn:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 .open-fullpage-btn[hidden] { display: none; }
 
-.app-header a:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
-    border-radius: 2px;
-}
+.app-header a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+.app-header .nav-link:focus-visible { outline-offset: -4px; border-radius: 0; }
 
 /* The page's opening line, large, and the rest of it small. The slot at the right
    is for a control that applies to the whole page (HB1800's year switch). */
@@ -204,17 +198,44 @@ html.embed-auto .main-nav { column-gap: 1.25rem; }
 .app-lead-slot:empty,
 .app-lead:has(> [hidden] + :empty) { display: none; }
 
-@media (max-width: 790px) {
+@media (max-width: 1199px) {
+    .app-header,
+    html.embed-auto .app-header { --tab-x: 1.05rem; display: block; position: relative; min-height: 0; }
+    .app-header h1 { padding: 1.35rem 0 0.95rem; font-size: 1.9rem; }
+    .main-nav { margin-left: calc(-1 * var(--tab-x)); }   /* the first name lines up with the title */
+    .nav-link { margin-top: 0; padding-block: 0.6rem 0.75rem; }
+    .open-fullpage-btn { position: absolute; top: 1.35rem; right: var(--page-x); margin: 0; }
+}
+@media (max-width: 850px) {
     .nav-sub { display: none; }
 }
 @media (max-width: 768px) {
-    .app-header h1 { padding: 1.2rem 0 0.3rem; font-size: 1.68rem; }
-    .main-nav { flex-basis: 100%; column-gap: 1.35rem; padding-bottom: 0.35rem; }
-    .nav-link { padding: 0.5rem 0 0.25rem; border-bottom-width: 3px; }
+    .app-header,
+    html.embed-auto .app-header { padding: 0; }
+    .app-header h1 { padding: 1.15rem var(--page-x) 0.75rem; font-size: clamp(1.25rem, 6.4vw, 1.6rem); }
+    /* Four tabs share the line, the first and last names on the page's margins with
+       a strip of the bar beside them */
+    .main-nav { max-width: 30rem; margin: 0; }
+    .nav-link { flex: 2 1 auto; align-items: center; padding: 0.6rem 0.25rem 0.65rem; font-size: 1rem; font-weight: 700; }
+    .nav-link:first-child { flex-grow: 1; align-items: flex-start; padding-left: calc(var(--page-x) - 0.6rem); border-left: 0.6rem solid var(--charcoal); }
+    .nav-link[href="#/actuals"] { flex-grow: 1; align-items: flex-end; padding-right: calc(var(--page-x) - 0.6rem); border-right: 0.6rem solid var(--charcoal); }
+    html .app-header .nav-link[href="#/about"] { position: absolute; top: 0.95rem; right: var(--page-x); margin: 0; padding: 0.3rem 0; background: none; color: #fff; }
+    .nav-link.active[href="#/about"] { box-shadow: 0 3px var(--teal); }
+    .app-header .nav-link[href="#/about"]:focus-visible { outline-offset: 3px; }
+    /* In the website's narrow frame the title takes two lines, with About and
+       "Open ↗" beside them */
+    html.embed-auto h1 { font-size: clamp(1.4rem, 8vw, 1.7rem); line-height: 1.12; }
+    html.embed-auto h1 span { display: block; }
+    html.embed-auto .open-fullpage-btn { top: 2.85rem; }
+
     .app-lead { padding-top: 1.1rem; }
     .app-header-subtitle { font-size: 1rem; }
     .app-header-subtitle strong { font-size: 1.35rem; }
     h3 { font-size: 1.35rem; }
+}
+@media (max-width: 374px) {
+    .nav-long { display: none; }
+    .nav-short { display: inline; }
 }
 
 /* Main Content */
@@ -1249,7 +1270,7 @@ ul.page-note { padding-left: 1.2rem; }
 
 /* --- The budget in blocks --- drawn by drawBlocks(), 1.5px inside each edge */
 .blocks-area { position: relative; margin: 1.4rem -1.5px 0; }
-.blocks { position: relative; height: 436px; }
+.blocks { position: relative; }
 .block {
     position: absolute;
     overflow: hidden;
@@ -1260,19 +1281,25 @@ ul.page-note { padding-left: 1.2rem; }
 }
 button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 :is(a, button).block:is(:hover, :focus-visible) { z-index: 1; outline: 3px solid var(--charcoal); outline-offset: 0; border-radius: 0; }
-.block i { position: absolute; inset: auto 0 0; background: var(--teal); transition: height 0.45s; }
+/* Operating, and capital under it: each holds the shades of its programs */
+.block i { position: absolute; inset: 0 0 auto; transition: height 0.45s; }
+.block i + i { inset: auto 0 0; background: var(--teal); }
 .block i.split { border-top: 1px solid #fff; }
-.block-label { position: absolute; top: 0; left: 0; z-index: 1; font: 700 0.94rem/1.25 var(--font-display); }
-.block-label > * { display: block; }
-.block-label strong { font-weight: 800; letter-spacing: -0.02em; }
-.block-label.small { padding: 6px 6px 2px; }
-.block-label.medium { padding: 9px 11px 3px; }
-.block-label.medium strong { font-size: 1.15rem; }
-/* Charcoal needs this size to read well on the lighter green */
-.block-label.on-capital,
-.block-label.on-capital strong { color: var(--charcoal); font-size: 1.2rem; }
-.block-label.large { padding: 11px 14px 4px; font-size: 1.25rem; }
-.block-label.large strong { font-size: 2.1rem; line-height: 1.2; }
+.block svg { display: block; width: 100%; height: 100%; fill: var(--charcoal); shape-rendering: crispEdges; }
+.block i + i svg { fill: #fff; }
+.block .lines { fill: none; stroke: rgba(255, 255, 255, 0.1); vector-effect: non-scaling-stroke; }
+.block i + i .lines { stroke: rgba(255, 255, 255, 0.28); }
+/* Type sized to the block by drawBlocks() */
+.block-label {
+    position: absolute;
+    left: 0;
+    padding: min(0.5em, 14px) 0 2px min(0.5em, 16px);
+    font: 700 15px/1.12 var(--font-display);
+    letter-spacing: -0.025em;
+}
+.block-label > * { display: block; text-wrap: balance; }
+.block-label strong { font-size: calc(1.45em - 6.5px); font-weight: 800; letter-spacing: -0.035em; }
+.block-label.on-capital { color: var(--charcoal); }
 .block-tip {
     position: absolute;
     z-index: 5;
@@ -1289,6 +1316,7 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 .block-tip[hidden] { display: none; }
 .block-tip > * { display: block; }
 .block-tip strong { font-weight: 600; }
+.block-tip .tip-program { margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px solid rgba(255, 255, 255, 0.3); }
 .blocks-note { margin-top: 0.7rem; }
 
 /* --- Rows of money, drawn by moneyTable() --- */
@@ -1336,40 +1364,43 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 .bar-list .share-bar { height: 12px; margin-top: 0.3rem; }
 .share-note { font-size: 0.92rem; line-height: 1.25rem; color: var(--text-muted); }
 
-/* ===== A department's page =====
-   Its block from By Department, opened: the name, the total and its parts on Deep
-   Teal from the header down, then its programs in blocks of their own. */
-.dept-band {
+/* ===== The green top =====
+   By Department and each department's page open on Deep Teal that runs down from
+   their tab: the name and the total large, then the total's parts. The blocks that
+   follow run to both edges of the page, 3px below the green. */
+.band {
     margin: calc(-1 * var(--page-top)) calc(-1 * var(--page-x)) 0;
     padding: 1.4rem var(--page-x) 1.6rem;
     background: var(--deep-teal);
     color: #fff;
 }
-.dept-band :is(h2, .name-pre, .back-button, .year-step, .compare-scope-label, .label-sub) { color: #fff; }
-.dept-band .tool-select { border-bottom-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23fff'/%3E%3C/svg%3E"); }
-.dept-band .year-step:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
-.dept-band .year-step:disabled { color: var(--teal); }
-.dept-band :is(:focus-visible, .tool-select:focus-within) { outline-color: #fff; }
-.dept-band .label i { border: 1.5px solid #fff; }
+.band :is(h2, .name-pre, .back-button, .year-step, .compare-scope-label, .label-sub) { color: #fff; }
+.band .tool-select { border-bottom-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23fff'/%3E%3C/svg%3E"); }
+.band .year-step:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+.band .year-step:disabled { color: var(--teal); }
+.band :is(:focus-visible, .tool-select:focus-within) { outline-color: #fff; }
+.band .label i { border: 1.5px solid #fff; }
+.band .amount { font-variant-numeric: normal; }   /* figures this large look gappy at even widths */
+.band .summary-cards-grid { margin-top: 1.7rem; }
+.band + .blocks-area { margin: 1.5px calc(-1 * var(--page-x) - 1.5px) 0; }
+.band + .blocks-area .at-edge > .block-label { padding-left: var(--page-x); }
 /* The name and the total: a small line, then both at the same size (--big) */
-.dept-head {
+.band-head {
     --big: clamp(2.75rem, 5.3vw, 4rem);
     display: flex;
     justify-content: space-between;
     gap: 3rem;
     margin-top: 1.9rem;
 }
-.dept-head.is-long { --big: clamp(2.2rem, 4.2vw, 3.1rem); }
-.dept-head :is(h2, .amount) { font-size: var(--big); letter-spacing: -0.04em; line-height: 1; }
-.dept-head :is(.name-pre, .label) { margin-bottom: 0.3rem; font: 600 1.5rem/1.2 var(--font-display); letter-spacing: -0.01em; }
-.dept-head h2:not(:has(.name-pre)) { padding-top: 2.1rem; }   /* the University has no small line */
+.band-head.is-long { --big: clamp(2.2rem, 4.2vw, 3.1rem); }
+.band-head :is(h2, .amount) { font-size: var(--big); letter-spacing: -0.04em; line-height: 1; }
+.band-head :is(.name-pre, .label) { margin-bottom: 0.3rem; font: 600 1.5rem/1.2 var(--font-display); letter-spacing: -0.01em; }
+.band-head h2:not(:has(.name-pre)) { padding-top: 2.1rem; }   /* the University has no small line */
+.home-page .band-head h2 { max-width: 13.2em; font-size: clamp(2rem, 4vw, 2.9rem); letter-spacing: -0.035em; line-height: 1.12; }
 .dept-code { font-size: 0.42em; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
-#dept-total { flex: none; text-align: right; }
-#dept-total .amount { margin-right: 0.03em; }   /* the tight letters run past their own box */
-#dept-total .label-sub { margin-top: 0.35rem; }
-/* The blocks run to both edges of the page, 3px below the green */
-.department-detail .blocks-area { margin: 1.5px calc(-1 * var(--page-x) - 1.5px) 0; }
-.department-detail .at-edge > .block-label { padding-left: var(--page-x); }
+#band-total { flex: none; text-align: right; }
+#band-total .amount { margin-right: 0.03em; }   /* the tight letters run past their own box */
+#band-total .label-sub { margin-top: 0.35rem; }
 /* The row a block led to */
 .money-table { --found: rgba(224, 191, 133, 0.35); }
 .money-table tbody tr.is-target > td { background: var(--found); }
@@ -1387,7 +1418,6 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 .page-link { margin-top: 1rem; color: var(--text-muted); }
 .page-link a { display: block; font: 700 1rem/1.5 var(--font-display); text-decoration: none; }
 .page-link a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.department-detail .summary-cards-grid { margin-top: 1.7rem; }
 .programs-section { margin-top: 3rem; }
 .programs-section .page-note { margin-top: 0.4rem; }
 .programs-count { margin-left: 0.3rem; font-weight: 500; color: var(--text-muted); }
@@ -1412,17 +1442,21 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
     .about-page section { margin-top: 1.8rem; padding-top: 1.2rem; }
     .opening-first { font-size: 1.22rem; }
 
-    .dept-band { padding: 1rem var(--page-x) 1.3rem; }
-    .dept-head { --big: clamp(1.9rem, 9.6vw, 2.75rem); display: block; margin-top: 1.5rem; }
-    .dept-head.is-long { --big: clamp(1.8rem, 9vw, 2.2rem); }
-    .dept-head .name-pre { font-size: 1.2rem; }
-    .dept-head h2:not(:has(.name-pre)) { padding-top: 0; font-size: clamp(1.6rem, 8.2vw, 2.75rem); }
-    #dept-total { margin-top: 1.1rem; text-align: left; }
-    #dept-total .label { margin: 0; font: 700 1.06rem/1.4 var(--font-display); letter-spacing: 0; }
-    #dept-total .amount { font-size: 2.1rem; line-height: 1.2; }
-    #dept-total .label-sub { margin-top: 0; }
-    .dept-band .summary-cards-grid { display: flex; gap: 0.8rem clamp(0.4rem, 30vw - 5.6rem, 1.7rem); margin-top: 1rem; }
-    .dept-band .summary-cards-grid .amount { font-size: clamp(1.06rem, 5.6vw, 1.5rem); }
+    .band { padding: 1rem var(--page-x) 1.3rem; }
+    .band-head { --big: clamp(1.9rem, 9.6vw, 2.75rem); display: block; margin-top: 1.5rem; }
+    .band-head.is-long { --big: clamp(1.8rem, 9vw, 2.2rem); }
+    .band-head .name-pre { font-size: 1.2rem; }
+    .band-head h2:not(:has(.name-pre)) { padding-top: 0; font-size: clamp(1.6rem, 8.2vw, 2.75rem); }
+    .home-page .band-head h2 { font-size: 1.75rem; }
+    #band-total { margin-top: 1.1rem; text-align: left; }
+    #band-total .label { margin: 0; font: 700 1.06rem/1.4 var(--font-display); letter-spacing: 0; }
+    #band-total .amount { font-size: 2.1rem; line-height: 1.2; }
+    .home-page #band-total .amount { font-size: 2.9rem; line-height: 1.1; }
+    #band-total .label-sub { margin-top: 0; }
+    .band .summary-cards-grid { display: flex; gap: 0.8rem clamp(0.4rem, 30vw - 5.6rem, 1.7rem); margin-top: 1rem; }
+    .band .summary-cards-grid .amount { font-size: clamp(1.06rem, 5.6vw, 1.5rem); }
+    .home-page .band .summary-cards-grid { column-gap: clamp(0.4rem, 10vw - 1.25rem, 1.7rem); }
+    .home-page .band .summary-cards-grid .label { font-size: clamp(0.92rem, 4.4vw, 1rem); }
 
     .summary-cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
     .chart-pair { margin-top: 2.4rem; }
@@ -1431,10 +1465,6 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
     .tool-row .search-inline { flex: 1 1 100%; }
     .tool-row > button:last-child { margin-left: 0; }
     .chart-box > .hist-toggle { right: auto; left: 0; }
-    .block-label.medium:not(.on-capital) { font-size: 0.88rem; }
-    .block-label.medium:not(.on-capital) strong { font-size: 1.06rem; }
-    .block-label.large { padding: 9px 11px 3px; font-size: 1.03rem; }
-    .block-label.large strong { font-size: 1.44rem; }
 
     /* Name on the left; the total, and the line or bar under it, on the right;
        then the parts of the total across the whole width */
