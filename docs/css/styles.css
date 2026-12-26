@@ -44,6 +44,7 @@
     --font-body: OkinaPoppins, Poppins, Arial, sans-serif;
     /* Side margin of the page: header, lead line, content and footer share it. */
     --page-x: 2.25rem;
+    --page-top: 1.5rem;
 
     --primary-color: var(--deep-teal);
     --primary-dark: var(--slate);
@@ -68,6 +69,9 @@ body {
     /* Clamp page width to the viewport so nothing creates a horizontal scroll.
        Wide tables scroll inside their own panes, so this is safe. */
     overflow-x: hidden;
+    /* On paper too, or the white text on green and the bars would be lost */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
 }
 
 .app-container {
@@ -82,8 +86,9 @@ body {
 }
 
 h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
-h2 { font-size: clamp(1.5rem, 3.2vw, 2rem); font-weight: 800; line-height: 1.2; }
-h3 { font-size: 1.25rem; font-weight: 800; line-height: 1.35; }
+h2 { color: var(--deep-teal); font-size: clamp(2rem, 4.2vw, 2.9rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; }
+h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+h2, h3, .app-header-subtitle strong { text-wrap: balance; }
 a { color: var(--primary-color); }
 button, input, select, textarea { font-family: inherit; }
 :focus-visible {
@@ -91,6 +96,9 @@ button, input, select, textarea { font-family: inherit; }
     outline-offset: 3px;
     border-radius: 3px;
 }
+
+/* "Department of", "City and County of": a small line over the name in a heading */
+h2 .name-pre { display: block; color: inherit; font: 600 1.3rem/1.25 var(--font-display); letter-spacing: -0.01em; }
 
 /* === Header ===
    One slim Charcoal bar on every tab: the title at the left, the tabs at the
@@ -170,8 +178,8 @@ html.embed-auto .main-nav { column-gap: 1.25rem; }
     border-radius: 2px;
 }
 
-/* The page's one-line introduction, with a slot at the right for a control that
-   applies to the whole page (HB1800 puts its year switch there). */
+/* The page's opening line, large, and the rest of it small. The slot at the right
+   is for a control that applies to the whole page (HB1800's year switch). */
 .app-lead {
     display: flex;
     flex-wrap: wrap;
@@ -181,10 +189,17 @@ html.embed-auto .main-nav { column-gap: 1.25rem; }
     padding: 1.6rem var(--page-x) 0;
 }
 .app-header-subtitle {
-    max-width: 50rem;
+    max-width: 64rem;
     font-size: 1.06rem;
     line-height: 1.5;
 }
+.app-header-subtitle strong {
+    display: block;
+    margin-bottom: 0.4rem;
+    font: 700 1.75rem/1.25 var(--font-display);
+    letter-spacing: -0.022em;
+}
+.app-header-subtitle strong:last-child { margin-bottom: 0; }
 .app-header-subtitle[hidden],
 .app-lead-slot:empty,
 .app-lead:has(> [hidden] + :empty) { display: none; }
@@ -198,12 +213,14 @@ html.embed-auto .main-nav { column-gap: 1.25rem; }
     .nav-link { padding: 0.5rem 0 0.25rem; border-bottom-width: 3px; }
     .app-lead { padding-top: 1.1rem; }
     .app-header-subtitle { font-size: 1rem; }
+    .app-header-subtitle strong { font-size: 1.35rem; }
+    h3 { font-size: 1.35rem; }
 }
 
 /* Main Content */
 #app {
     flex: 1;
-    padding: 1.5rem var(--page-x) 2.5rem;
+    padding: var(--page-top) var(--page-x) 2.5rem;
     position: relative;
     min-height: 400px;
 }
@@ -265,9 +282,7 @@ html.embed-auto .main-nav { column-gap: 1.25rem; }
 
 /* Responsive Design */
 @media (max-width: 768px) {
-    :root { --page-x: 1.25rem; }
-
-    #app { padding-top: 1.1rem; }
+    :root { --page-x: 1.25rem; --page-top: 1.1rem; }
 }
 
 /* ===== Controls ===== */
@@ -373,9 +388,9 @@ button.action-link:hover,
 .totals-block .totals-row > td:first-child { font-weight: 600; }
 .totals-meta {
     margin-left: 0.5em;
-    font-size: 0.92rem;
-    font-weight: 400;
     color: var(--text-muted);
+    font: 400 0.92rem var(--font-body);
+    letter-spacing: 0;
 }
 
 /* Sortable column heads. HB1800's hold a real button; other tabs' heads are
@@ -770,16 +785,16 @@ mark {
 .reading-guide-panel :is(.pair-chip, .data-note),
 .section-desc .section-chip-link { pointer-events: none; }
 
-/* ===== About ===== */
-.about-page { max-width: 46rem; }
-.about-page p { margin-top: 0.9rem; }
+/* ===== About ===== a heading at the left, its text at the right */
+.about-page :is(.opening, section) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 0.6rem 3.5rem; }
+.about-page section { margin-top: 2.2rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.about-page p:not(:first-child) { margin-top: 0.9rem; }
 .about-page p a { text-underline-offset: 3px; }
-.about-page section { margin-top: 2.4rem; }
 .about-page h4 { margin-top: 1.6rem; font-size: 1.06rem; font-weight: 700; }
-.about-page :is(h3, h4) + p { margin-top: 0.3rem; }
-.about-page ul { margin-top: 0.5rem; padding-left: 1.2rem; }
-.about-page li { padding-top: 0.3rem; }
-.about-page .about-summary {
+.about-page h4 + p:not(:first-child) { margin-top: 0.3rem; }
+.about-page ul { padding-left: 1.2rem; }
+.about-page li + li { padding-top: 0.3rem; }
+.about-page .about-summary:not(:first-child) {
     margin-top: 1.8rem;
     padding: 0.9rem 1.2rem;
     border-left: 4px solid var(--deep-teal);
@@ -1243,11 +1258,11 @@ ul.page-note { padding-left: 1.2rem; }
     text-decoration: none;
     transition: left 0.45s, top 0.45s, width 0.45s, height 0.45s;
 }
-a.block:hover,
-a.block:focus-visible { z-index: 1; outline: 3px solid var(--charcoal); outline-offset: 0; border-radius: 0; }
+button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
+:is(a, button).block:is(:hover, :focus-visible) { z-index: 1; outline: 3px solid var(--charcoal); outline-offset: 0; border-radius: 0; }
 .block i { position: absolute; inset: auto 0 0; background: var(--teal); transition: height 0.45s; }
 .block i.split { border-top: 1px solid #fff; }
-.block-label { position: absolute; z-index: 1; font: 700 0.94rem/1.25 var(--font-display); }
+.block-label { position: absolute; top: 0; left: 0; z-index: 1; font: 700 0.94rem/1.25 var(--font-display); }
 .block-label > * { display: block; }
 .block-label strong { font-weight: 800; letter-spacing: -0.02em; }
 .block-label.small { padding: 6px 6px 2px; }
@@ -1283,7 +1298,7 @@ a.block:focus-visible { z-index: 1; outline: 3px solid var(--charcoal); outline-
 .money-table:has(.extra-cell) td { vertical-align: middle; }
 .money-table .row-name a { color: inherit; text-decoration: none; }
 .money-table .row-name a:hover { color: var(--deep-teal); text-decoration: underline; text-underline-offset: 4px; }
-.money-table .row-name strong { font-weight: 600; }
+.money-table .row-name a:hover .name-pre { color: inherit; }
 .money-table .row-part { display: none; }
 .money-table .part-cell { font-weight: 500; }
 .money-table .extra-cell { width: 190px; }
@@ -1303,7 +1318,6 @@ a.block:focus-visible { z-index: 1; outline: 3px solid var(--charcoal); outline-
     border: 0;
     background: none;
     color: inherit;
-    font: 500 1rem/1.5rem var(--font-body);
     text-align: left;
     cursor: pointer;
 }
@@ -1322,15 +1336,58 @@ a.block:focus-visible { z-index: 1; outline: 3px solid var(--charcoal); outline-
 .bar-list .share-bar { height: 12px; margin-top: 0.3rem; }
 .share-note { font-size: 0.92rem; line-height: 1.25rem; color: var(--text-muted); }
 
-/* ===== A department's page ===== */
+/* ===== A department's page =====
+   Its block from By Department, opened: the name, the total and its parts on Deep
+   Teal from the header down, then its programs in blocks of their own. */
+.dept-band {
+    margin: calc(-1 * var(--page-top)) calc(-1 * var(--page-x)) 0;
+    padding: 1.4rem var(--page-x) 1.6rem;
+    background: var(--deep-teal);
+    color: #fff;
+}
+.dept-band :is(h2, .name-pre, .back-button, .year-step, .compare-scope-label, .label-sub) { color: #fff; }
+.dept-band .tool-select { border-bottom-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23fff'/%3E%3C/svg%3E"); }
+.dept-band .year-step:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+.dept-band .year-step:disabled { color: var(--teal); }
+.dept-band :is(:focus-visible, .tool-select:focus-within) { outline-color: #fff; }
+.dept-band .label i { border: 1.5px solid #fff; }
+/* The name and the total: a small line, then both at the same size (--big) */
+.dept-head {
+    --big: clamp(2.75rem, 5.3vw, 4rem);
+    display: flex;
+    justify-content: space-between;
+    gap: 3rem;
+    margin-top: 1.9rem;
+}
+.dept-head.is-long { --big: clamp(2.2rem, 4.2vw, 3.1rem); }
+.dept-head :is(h2, .amount) { font-size: var(--big); letter-spacing: -0.04em; line-height: 1; }
+.dept-head :is(.name-pre, .label) { margin-bottom: 0.3rem; font: 600 1.5rem/1.2 var(--font-display); letter-spacing: -0.01em; }
+.dept-head h2:not(:has(.name-pre)) { padding-top: 2.1rem; }   /* the University has no small line */
+.dept-code { font-size: 0.42em; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
+#dept-total { flex: none; text-align: right; }
+#dept-total .amount { margin-right: 0.03em; }   /* the tight letters run past their own box */
+#dept-total .label-sub { margin-top: 0.35rem; }
+/* The blocks run to both edges of the page, 3px below the green */
+.department-detail .blocks-area { margin: 1.5px calc(-1 * var(--page-x) - 1.5px) 0; }
+.department-detail .at-edge > .block-label { padding-left: var(--page-x); }
+/* The row a block led to */
+.money-table { --found: rgba(224, 191, 133, 0.35); }
+.money-table tbody tr.is-target > td { background: var(--found); }
+.money-table .is-target > td:first-child { box-shadow: -0.75rem 0 var(--found); }
+.money-table .is-target > td:last-child { box-shadow: 0.75rem 0 var(--found); }
+.money-table .is-target { outline: none; }
 .page-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; margin-bottom: 1.2rem; }
 .back-button { font: 700 1rem/1.3 var(--font-display); text-decoration: none; }
 .back-button:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* A first sentence set large, with the rest of the text beside it */
+.opening { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1rem 3.5rem; margin-top: 2rem; }
+.opening-first { font: 600 1.45rem/1.42 var(--font-display); letter-spacing: -0.012em; text-wrap: pretty; }
+.opening-rest { line-height: 1.65; }
 .dept-desc { max-width: 50rem; margin-top: 0.5rem; }
 .page-link { margin-top: 1rem; color: var(--text-muted); }
 .page-link a { display: block; font: 700 1rem/1.5 var(--font-display); text-decoration: none; }
 .page-link a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.department-detail .summary-cards-grid { margin-top: 1.8rem; }
+.department-detail .summary-cards-grid { margin-top: 1.7rem; }
 .programs-section { margin-top: 3rem; }
 .programs-section .page-note { margin-top: 0.4rem; }
 .programs-count { margin-left: 0.3rem; font-weight: 500; color: var(--text-muted); }
@@ -1350,6 +1407,23 @@ a.block:focus-visible { z-index: 1; outline: 3px solid var(--charcoal); outline-
     .chart-section + .chart-section { margin-top: 2.4rem; }
 }
 @media (max-width: 768px) {
+    .opening,
+    .about-page :is(.opening, section) { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; margin-top: 1.4rem; }
+    .about-page section { margin-top: 1.8rem; padding-top: 1.2rem; }
+    .opening-first { font-size: 1.22rem; }
+
+    .dept-band { padding: 1rem var(--page-x) 1.3rem; }
+    .dept-head { --big: clamp(1.9rem, 9.6vw, 2.75rem); display: block; margin-top: 1.5rem; }
+    .dept-head.is-long { --big: clamp(1.8rem, 9vw, 2.2rem); }
+    .dept-head .name-pre { font-size: 1.2rem; }
+    .dept-head h2:not(:has(.name-pre)) { padding-top: 0; font-size: clamp(1.6rem, 8.2vw, 2.75rem); }
+    #dept-total { margin-top: 1.1rem; text-align: left; }
+    #dept-total .label { margin: 0; font: 700 1.06rem/1.4 var(--font-display); letter-spacing: 0; }
+    #dept-total .amount { font-size: 2.1rem; line-height: 1.2; }
+    #dept-total .label-sub { margin-top: 0; }
+    .dept-band .summary-cards-grid { display: flex; gap: 0.8rem clamp(0.4rem, 30vw - 5.6rem, 1.7rem); margin-top: 1rem; }
+    .dept-band .summary-cards-grid .amount { font-size: clamp(1.06rem, 5.6vw, 1.5rem); }
+
     .summary-cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
     .chart-pair { margin-top: 2.4rem; }
     .chart-box { height: 270px; }
@@ -1375,6 +1449,8 @@ a.block:focus-visible { z-index: 1; outline: 3px solid var(--charcoal); outline-
     }
     .money-table thead tr { padding: 0 0 0.45rem; border-bottom: 2px solid var(--charcoal); }
     .money-table :is(th, td) { padding: 0; border: 0; }
+    .money-table .is-target { margin-inline: calc(-1 * var(--page-x)); padding-inline: var(--page-x); background: var(--found); }
+    .money-table tbody tr.is-target > td:nth-child(n) { background: none; box-shadow: none; }
     .money-table thead th { position: static; }
     .money-table tbody tr:hover > td { background: none; }
     .money-table :is(.part-cell, .text-cell, th.extra-cell),
@@ -1624,6 +1700,13 @@ a.block:focus-visible { z-index: 1; outline: 3px solid var(--charcoal); outline-
 
 /* Every table on the page: a name with a small line under it, amounts, change */
 .row-name { font-weight: 500; line-height: 1.4375rem; }
+/* What a list is of (departments, funds, programs) stands out; the rows under
+   each one stay plain, and so do the words most names share */
+.money-table .row-name,
+:is(.dept-group-row, .fund-group-row, .totals-row) .row-name,
+.row-toggle,
+.xr-table .xr-total > td:first-child { font: 700 1.08rem/1.5rem var(--font-display); letter-spacing: -0.01em; }
+.name-pre { color: var(--text-muted); font: 400 0.92em/1 var(--font-body); letter-spacing: 0; }
 .row-meta,
 :is(.section-indent, .fund-indent) > .row-name {
     display: flex;
@@ -1773,12 +1856,9 @@ a.block:focus-visible { z-index: 1; outline: 3px solid var(--charcoal); outline-
 /* --- Capital Projects and Fund Detail --- */
 .projects-section,
 #fund-detail-section { margin-top: 3rem; }
-.projects-section h3,
-.fund-detail-heading { font-size: 1.4rem; font-weight: 800; line-height: 1.3; }
 .section-desc { max-width: 46rem; margin: 0.35rem 0 1rem; }
 .fund-detail-heading { margin-bottom: 0.6rem; cursor: help; }
 .fund-detail-heading .has-tooltip::after { width: 360px; white-space: pre-line; }
-.project-table .row-name,
 .project-table .project-name { font-weight: 500; }
 .project-program-cell { width: 170px; }
 .project-prog-name,
@@ -1792,7 +1872,7 @@ a.block:focus-visible { z-index: 1; outline: 3px solid var(--charcoal); outline-
 
 /* --- Widths: a full page, a narrow window, a phone --- */
 @media (min-width: 1141px) {
-    .bar-table[data-cols="2"] th.th-program-col { width: 404px; }
+    .bar-table[data-cols="2"] th.th-program-col { width: 416px; }
     .bar-table[data-cols="2"] th.amount-cell { width: 188px; }
     .bar-table[data-cols="3"] th.th-program-col { width: 330px; }
     .bar-table[data-cols="3"] th.amount-cell { width: 150px; }
@@ -2258,7 +2338,7 @@ a.block:focus-visible { z-index: 1; outline: 3px solid var(--charcoal); outline-
 .county-dept .row-meta { padding-left: 1.3rem; }
 .data-table .county-prog > td { background: var(--tint); }
 .county-prog > td:first-child { padding-left: 1.3rem; }
-.county-prog .row-name { font-weight: 400; }
+.county-prog .row-name { font: 400 1rem/1.5rem var(--font-body); letter-spacing: 0; }
 #cip-table { margin-top: 0.6rem; }
 @media (max-width: 900px) {
     .county-overview,
@@ -2300,7 +2380,8 @@ html.embed-auto .compare-page .table-scroll.is-wide { max-height: none; }
 
 /* The summary, with twelve years of budgets and the request beside it */
 .xr-story { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 2.6rem 4rem; margin-top: 3rem; }
-.xr-summary p:not(.xr-fine) { margin-top: 0.8rem; line-height: 1.65; }
+.xr-summary p:not([class]) { margin-top: 0.8rem; line-height: 1.65; }
+.xr-first { margin-top: 0.6rem; font: 600 1.35rem/1.42 var(--font-display); letter-spacing: -0.012em; text-wrap: pretty; }
 .xr-key { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; margin-top: 0.8rem; }
 .xr-key i { display: inline-block; width: 13px; height: 13px; margin: 0 0.45rem -1px 0; border-radius: 3px; }
 .xr-key .is-past { background: var(--ash); }
@@ -2315,12 +2396,12 @@ html.embed-auto .compare-page .table-scroll.is-wide { max-height: none; }
 /* What stands out: a line each, opening to the explanation */
 .xr-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3.5rem; align-items: start; margin-top: 0.8rem; border-bottom: 1px solid var(--rule); }
 .xr-note { border-top: 1px solid var(--rule); }
-.xr-note summary { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.62rem 0; font-weight: 500; list-style: none; cursor: pointer; }
+.xr-note summary { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.62rem 0; font: 700 1.1rem/1.5 var(--font-display); letter-spacing: -0.01em; list-style: none; cursor: pointer; }
 .xr-note summary::-webkit-details-marker { display: none; }
 .xr-note summary::before { content: '▶'; color: var(--deep-teal); font-size: 0.72rem; line-height: 1; transition: transform 0.18s ease; }
 .xr-note[open] summary::before { transform: rotate(90deg); }
 .xr-note summary:hover span { text-decoration: underline; text-underline-offset: 4px; }
-.xr-note summary strong { margin-left: auto; font: 700 1.06rem/1.5 var(--font-display); text-align: right; }
+.xr-note summary strong { margin-left: auto; font-size: 1.06rem; text-align: right; }
 .xr-note p { padding: 0 0 0.7rem 1.35rem; }
 .xr-note .xr-src { font-size: 0.95rem; }
 
@@ -2346,6 +2427,7 @@ html.embed-auto .compare-page .table-scroll.is-wide { max-height: none; }
 .xr-table :is(.xr-about, .xr-prog, .xr-detail) > td:last-child { box-shadow: 0.75rem 0 var(--tint); }
 .xr-table .xr-about > td { padding: 0.8rem 1.1rem 0.8rem 1.3rem; }
 .xr-table .xr-prog > td:first-child { padding-left: 1.3rem; }
+.xr-prog .row-toggle { font: 500 1rem/1.5rem var(--font-body); letter-spacing: 0; }
 .xr-table .xr-prog.is-open > td { border-bottom: 0; }
 .xr-table .xr-prog.is-target > td { background: rgba(224, 191, 133, 0.35); }
 .xr-table .xr-prog.is-target > td:last-child { box-shadow: 0.75rem 0 rgba(224, 191, 133, 0.35); }

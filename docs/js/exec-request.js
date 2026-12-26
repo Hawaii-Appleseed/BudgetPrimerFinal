@@ -3,7 +3,7 @@
 // each program does, what each request pays for, capital projects, positions):
 // exec_biennium_details_fy2829.json, built by scripts/build_executive_details.py.
 // Uses the shared helpers in app.js (fmtHtml, fmtPct, posChip, escapeHtml,
-// textSwitch, toolSelect, CHART_COLORS, downloadCSV, historicalTrendsData).
+// officeName, textSwitch, toolSelect, CHART_COLORS, downloadCSV, historicalTrendsData).
 (function () {
     const BRIEF = 'https://budget.hawaii.gov/wp-content/uploads/2026/12/FB-27-29-BIB-rev.-12.21.26-v.4.6.pdf';
     const brief = (p) => `<a href="${BRIEF}#page=${p}" target="_blank" rel="noopener">Budget in Brief, p. ${p}</a>`;
@@ -28,7 +28,8 @@
     // real, so it can be shared: #/fy2028-29?program=HMS234 (&type=C = capital).
     const row = (id, label, type) => `<a class="xr-jump" href="#/fy2028-29?program=${id}${type ? `&type=${type}` : ''}">${label}</a>`;
     const summary = () => `
-        <p>The Governor’s request would raise the state’s operating budget from $20.3 billion in FY27 to $21.7 billion in FY28 and $22.2 billion in FY29. The actual growth is smaller, since the FY27 total covers only the budget act and leaves out money approved in other laws. The largest increase on paper, $573 million for the ${row('BUF101', 'Mass Transit Special Fund')}, is less than the $600 million that a separate 2026 law already allows from that fund in FY27. Nearly 40 percent of the remaining FY28 growth pays for debt, retirement and health benefits. Debt service, which is split among programs for the ${row('BUF721', 'state')}, ${row('BUF725', 'public schools')} and ${row('BUF728', 'the University of Hawaiʻi')}, would cost $310 million more in FY29 than in FY27.</p>
+        <p class="xr-first">The Governor’s request would raise the state’s operating budget from $20.3 billion in FY27 to $21.7 billion in FY28 and $22.2 billion in FY29.</p>
+        <p>The actual growth is smaller, since the FY27 total covers only the budget act and leaves out money approved in other laws. The largest increase on paper, $573 million for the ${row('BUF101', 'Mass Transit Special Fund')}, is less than the $600 million that a separate 2026 law already allows from that fund in FY27. Nearly 40 percent of the remaining FY28 growth pays for debt, retirement and health benefits. Debt service, which is split among programs for the ${row('BUF721', 'state')}, ${row('BUF725', 'public schools')} and ${row('BUF728', 'the University of Hawaiʻi')}, would cost $310 million more in FY29 than in FY27.</p>
         <p>Several programs that serve low-income residents would also grow. The ${row('HMS777', 'statewide homelessness office')} would receive $39 million in FY28, compared to about $31 million in FY27 when a separate 2025 law that funds kauhale and ʻOhana Zones is counted. General fund subsidies for ${row('HTH212', 'public hospitals')} would rise by about 9 percent in FY28. The Department of Hawaiian Home Lands would receive $50 million a year in bonds for ${row('HHL602', 'homestead lots', 'C')}. In comparison, the ${row('HMS305', 'child care subsidy')} budget would fall by $38 million, all of it federal spending authority that went almost entirely unused in FY26.</p>
         <p>For nonprofit providers, the request includes $13.3 million a year in contract funding for ${row('HMS903', 'self-sufficiency services')} and $12 million a year for ${row('HTH420', 'adult mental health')} services. We found no cost-of-living adjustment for provider wages in the documents we reviewed.</p>
         <p>The request also sets aside $189 million over two years for a new ${row('HMS234', 'state share of SNAP benefits')}. Since the farm bill signed in December delays that cost until October 2029, lawmakers could use the money for other needs. They will be deciding this while the state’s general fund balance is projected to fall from $2.24 billion at the end of FY26 to $672 million at the end of FY31.</p>`;
@@ -183,7 +184,7 @@
         const body = list.map(d => {
             const open = searching || ui.open.has(d.code);
             const head = `<tr class="xr-dept">
-                <td><button type="button" class="row-toggle" data-dept="${d.code}" aria-expanded="${open}"><span class="dept-arrow${open ? ' open' : ''}" aria-hidden="true">▶</span><span>${escapeHtml(d.name)}</span></button></td>
+                <td><button type="button" class="row-toggle" data-dept="${d.code}" aria-expanded="${open}"><span class="dept-arrow${open ? ' open' : ''}" aria-hidden="true">▶</span><span>${officeName(d.name)}</span></button></td>
                 ${d.v.map((n, i) => cell(n, i)).join('')}${changeCell(d.v)}</tr>`;
             const about = info.departments[d.code];
             return head + (open ? `<tr class="xr-about"><td colspan="5">${about}${d.code === 'SUB' ? '' : ` <a href="#/department/${d.code.toLowerCase()}">See its FY27 budget</a>`}</td></tr>`

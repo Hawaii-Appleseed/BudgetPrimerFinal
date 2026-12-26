@@ -8,6 +8,9 @@ class Router {
     }
 
     async init() {
+        // The first page may not be HB1800, whose opening line is in the HTML
+        this.updateHeaderText((window.location.hash.slice(1) || '/').split('?')[0]);
+
         // Set initial loading state
         this.rootElement.innerHTML = `
             <div class="loading">
@@ -173,21 +176,25 @@ class Router {
     }
     
     updateHeaderText(path) {
+        // `lead` opens the page in large type, `subtitle` goes under it in small
         const configs = {
             '/fy2028-29': {
                 subtitle: 'FY2028–29 · What the Governor is asking for, next to what was enacted for FY2027.',
                 docTitle: 'Governor’s FY2028–29 Request · Hawaiʻi Budget Tracker'
             },
             '/enacted': {
-                subtitle: 'Enacted appropriations by department · FY2016–FY2027. Pick a year; FY2026–27 reflect the enacted supplemental (Act 175).',
+                lead: 'Enacted appropriations by department · FY2016–FY2027.',
+                subtitle: 'Pick a year; FY2026–27 reflect the enacted supplemental (Act 175).',
                 docTitle: 'Hawaiʻi Budget Tracker · By Department'
             },
             '/history': {
-                subtitle: 'Enacted appropriations by department · FY2016–FY2027. Pick a year; FY2026–27 reflect the enacted supplemental (Act 175).',
+                lead: 'Enacted appropriations by department · FY2016–FY2027.',
+                subtitle: 'Pick a year; FY2026–27 reflect the enacted supplemental (Act 175).',
                 docTitle: 'Hawaiʻi Budget Tracker · By Department'
             },
             '/actuals': {
-                subtitle: 'What was actually spent in FY2025 vs the budget, by department · budgetary basis, appropriated funds. A completed year — separate from the FY2026–27 bills.',
+                lead: 'What was actually spent in FY2025 vs the budget, by department.',
+                subtitle: 'Budgetary basis, appropriated funds. A completed year — separate from the FY2026–27 bills.',
                 docTitle: 'Actual Spending · Hawaiʻi Budget Tracker'
             },
             '/school-food-service': {
@@ -201,7 +208,7 @@ class Router {
         };
 
         const defaults = {
-            subtitle: 'FY2026–27 · Compare the Governor, House, and Senate drafts.',
+            lead: 'FY2026–27 · Compare the Governor, House, and Senate drafts.',
             docTitle: 'Hawaiʻi Budget Tracker · HB1800'
         };
         // Pages that open with their own heading show no lead sentence. The
@@ -220,8 +227,9 @@ class Router {
 
         const subtitleEl = document.querySelector('.app-header-subtitle');
         if (subtitleEl) {
-            subtitleEl.textContent = cfg.subtitle;
-            subtitleEl.hidden = !cfg.subtitle || (cfg === defaults && !isHb1800);
+            const { lead = '', subtitle = '' } = cfg;
+            subtitleEl.innerHTML = `${lead && `<strong>${lead}</strong> `}${subtitle}`;
+            subtitleEl.hidden = !(lead || subtitle) || (cfg === defaults && !isHb1800);
         }
         document.title = cfg.docTitle;
 

@@ -372,17 +372,41 @@ const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c =>
 // Search ignores case, ʻokina, apostrophes and macrons: "hawaii", "Hawaiʻi" and
 // "HAWAII" are the same word. `query` is already in this form.
 const searchable = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f\u02bb‘’'`]/g, '').toLowerCase();
-const highlight = (text, query) => {
+// `from` and `to` pick out a part of the text; a match may start or end outside it.
+const highlight = (text, query, from = 0, to = String(text ?? '').length) => {
     const raw = String(text ?? '');
-    if (!query) return escapeHtml(raw);
+    if (!query) return escapeHtml(raw.slice(from, to));
     const vowels = { a: '[aā]', e: '[eē]', i: '[iī]', o: '[oō]', u: '[uū]' };
     const re = new RegExp([...query].map(c => vowels[c] || c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join("[\u02bb‘’'`]?"), 'gi');
-    let html = '', at = 0;
+    let html = '', at = from;
     for (const m of raw.matchAll(re)) {
-        html += `${escapeHtml(raw.slice(at, m.index))}<mark>${escapeHtml(m[0])}</mark>`;
-        at = m.index + m[0].length;
+        const start = Math.max(m.index, from), end = Math.min(m.index + m[0].length, to);
+        if (start >= end) continue;
+        html += `${escapeHtml(raw.slice(at, start))}<mark>${escapeHtml(raw.slice(start, end))}</mark>`;
+        at = end;
     }
-    return html + escapeHtml(raw.slice(at));
+    return html + escapeHtml(raw.slice(at, to));
+};
+
+// "Department of Human Services": the words most names share go in a lighter
+// span, so the name itself stands out
+const officeName = (name, query = '') => {
+    const cut = name.match(/^(?:(?:Department|Office) of (?:the )?|(?:City (?:and|&) )?County of )?/)[0].length;
+    return (cut ? `<span class="name-pre">${highlight(name, query, 0, cut - 1)}</span> ` : '') + highlight(name, query, cut);
+};
+
+// A page's opening: its first sentence set large, with the rest beside it
+const opening = (first, rest = '') => `<div class="opening">
+        <p class="opening-first">${first}</p>
+        ${rest && `<div class="opening-rest">${rest}</div>`}
+    </div>`;
+// A text cut after its first sentence. One too long to set large is cut at its
+// colon instead.
+const cutFirst = (text) => {
+    let at = text.search(/[.!?]\s+(?=[A-ZʻŌ])/);
+    const colon = text.search(/:\s/);
+    if (colon > 0 && (at < 0 ? text.length : at) > 240) at = colon;
+    return at < 0 ? [text, ''] : [text.slice(0, at + 1), text.slice(at + 1).trim()];
 };
 
 const groupBy = (rows, keyOf) => {
@@ -530,7 +554,7 @@ const shareBar = (parts, max) => `<span class="share-bar">${parts.filter(([, v])
     `<i class="${cls}" style="width:${(v / max * 100).toFixed(2)}%"></i>`).join('')}</span>`;
 const sharePct = (amount, total) => {
     const pct = total ? amount / total * 100 : 0;
-    return pct > 0 && pct < 0.05 ? '&lt;0.1%' : `${pct.toFixed(1)}%`;
+    return pct > 0 && pct < 0.05 ? '<0.1%' : `${pct.toFixed(1)}%`;
 };
 // The parts of a total, largest first, each with a bar in its fund's color.
 // parts: [{ name, fund, amount }]
@@ -538,7 +562,7 @@ const barList = (parts, total) => {
     const rows = parts.filter(p => p.amount > 0).sort((a, b) => b.amount - a.amount);
     return `<table class="data-table bar-list"><tbody>${rows.map(p => `<tr data-fund-cat="${escapeHtml(p.fund)}">
         <td>${escapeHtml(p.name)}${shareBar([['fund', p.amount]], rows[0].amount)}</td>
-        <td class="amount-cell">${fmtAmount(p.amount)}<span class="change-pct">${sharePct(p.amount, total)}</span></td>
+        <td class="amount-cell">${fmtAmount(p.amount)}<span class="change-pct">${escapeHtml(sharePct(p.amount, total))}</span></td>
     </tr>`).join('')}</tbody></table>`;
 };
 
@@ -599,8 +623,9 @@ function squarify(rows, width, height) {
 // Draws (or redraws, sliding the blocks to their new places) `rows` in `box`.
 // Labels step down from name and amount to the code alone to nothing as blocks
 // get smaller; the table on the page has every row.
-// rows: [{ code, name, label, total, cap, href, tip }]; a small block shows
-// `label`, or the code if there is none
+// rows: [{ code, name, label, total, cap, href, pick, tip }]; a small block shows
+// `label`, or the code if there is none. A block with `href` is a link; one with
+// `pick` is a button that the page listens to, and keeps its name before its code.
 function drawBlocks(box, rows, tall) {
     const GAP = 3, width = box.clientWidth, phone = width < 600, height = phone ? 470 : tall;
     const old = new Map([...box.children].map(el => [el.dataset.code, el]));
@@ -609,11 +634,12 @@ function drawBlocks(box, rows, tall) {
         let el = old.get(r.code);
         old.delete(r.code);
         if (!el) {
-            el = document.createElement(r.href ? 'a' : 'div');
+            el = document.createElement(r.href ? 'a' : r.pick ? 'button' : 'div');
             el.className = 'block';
             el.dataset.code = r.code;
             el.innerHTML = '<span class="block-label"></span><i></i>';
             if (r.href) el.href = r.href;
+            else if (r.pick) el.type = 'button';
             else el.setAttribute('role', 'img');
             box.append(el);
         }
@@ -625,26 +651,27 @@ function drawBlocks(box, rows, tall) {
         cap.className = capHeight && capHeight < inner - 1 ? 'split' : '';
         el.setAttribute('aria-label', r.tip.join(', '));
         el.tip = r.tip;
+        el.classList.toggle('at-edge', x < 1 && w > (phone ? 150 : 200));
 
         // The largest label that fits the operating part; if none does, one in
         // dark type on the capital part
         const short = r.name.replace(/^(Department of (the )?|Office of the )/, '');
         const tiny = r.label || r.code;
-        const big = w * h > (phone ? 9000 : 26000), middling = w > (phone ? 86 : 104) && h > (phone ? 50 : 56);
-        const sizes = [
-            big && ['large', [short, tiny], opHeight],
-            middling && ['medium', [short, tiny], opHeight],
-            w > 46 && h > 28 && opHeight >= capHeight && ['small', [tiny], opHeight],
-            (big || middling) && ['medium on-capital', [short, tiny], capHeight],
-            w > 46 && h > 28 && ['small', [tiny], opHeight],
-        ].filter(Boolean);
+        const big = w * h > (phone ? 9000 : 26000), middling = w > (phone ? 86 : 104) && h > (phone ? 50 : 56), some = w > 46 && h > 28;
+        const large = big && ['large', opHeight], medium = middling && ['medium', opHeight], small = some && ['small', opHeight];
+        const onCapital = (big || middling) && ['medium on-capital', capHeight];
+        const labels = r.pick
+            ? [[large, short], [medium, short], [onCapital, short], [small, short], [medium, tiny], [onCapital, tiny], [small, tiny]]
+            : [[large, short], [large, tiny], [medium, short], [medium, tiny], [opHeight >= capHeight && small, tiny],
+                [onCapital, short], [onCapital, tiny], [small, tiny]];
         label.style.width = `${wide - 4}px`; // so no word runs right up to the edge
-        const fits = sizes.some(([size, names, room]) => names.some(name => {
-            label.className = `block-label ${size}`;
-            label.innerHTML = `<span>${escapeHtml(name)}</span>${size === 'small' ? '' : `<strong>${fmtAmount(r.total)}</strong>`}`;
-            label.style.top = size.endsWith('capital') ? `${opHeight}px` : '';
-            return label.scrollWidth <= label.clientWidth && label.offsetHeight <= room;
-        }));
+        const fits = labels.some(([size, name]) => {
+            if (!size) return false;
+            label.className = `block-label ${size[0]}`;
+            label.innerHTML = `<span>${escapeHtml(name)}</span>${size === small ? '' : `<strong>${fmtAmount(r.total)}</strong>`}`;
+            label.style.top = size === onCapital ? `${opHeight}px` : '';
+            return label.scrollWidth <= label.clientWidth && label.offsetHeight <= size[1];
+        });
         if (!fits) label.innerHTML = '';
     }
     old.forEach(el => el.remove());
@@ -654,7 +681,10 @@ function drawBlocks(box, rows, tall) {
 // redraw. A tooltip names each block, small ones included.
 function initBlocks(box, rows, tall = 436) {
     let width = 0;
-    const draw = () => { width = box.clientWidth; drawBlocks(box, rows(), tall); };
+    const draw = () => {
+        width = box.clientWidth;
+        if (width) drawBlocks(box, rows(), tall); // none while the page hides them
+    };
     draw();
     document.fonts?.ready.then(draw);
     new ResizeObserver(() => { if (box.clientWidth && box.clientWidth !== width) draw(); }).observe(box);
@@ -663,7 +693,8 @@ function initBlocks(box, rows, tall = 436) {
     const show = (el, x, y) => {
         tip.innerHTML = el.tip.map((line, i) => i ? `<span>${escapeHtml(line)}</span>` : `<strong>${escapeHtml(line)}</strong>`).join('');
         tip.hidden = false;
-        const right = area.clientWidth - tip.offsetWidth, below = y + 18 + tip.offsetHeight < box.clientHeight + 60;
+        tip.style.left = 0; // so its text wraps as if it had the whole width
+        const right = area.clientWidth - tip.offsetWidth - 8, below = y + 18 + tip.offsetHeight < box.clientHeight + 60;
         tip.style.left = `${Math.max(0, Math.min(x + 14, right))}px`;
         tip.style.top = `${below ? y + 18 : y - tip.offsetHeight - 12}px`;
     };
@@ -1018,8 +1049,8 @@ function deptDetail(d) {
     return {
         total, programs, funds, note,
         programTable: moneyTable(programs.map(p => ({
-            ...p, name: `<strong>${p.id}</strong> ${escapeHtml(displayName(p.name))}`,
-            extra: shareBar([['operating', p.op], ['capital', p.cap]], programs[0].total) + `<span class="share-note">${sharePct(p.total, total)} of dept</span>`,
+            ...p, name: escapeHtml(displayName(p.name)), code: p.id, attrs: ` data-program="${p.id}" tabindex="-1"`,
+            extra: shareBar([['operating', p.op], ['capital', p.cap]], programs[0].total) + `<span class="share-note">${escapeHtml(sharePct(p.total, total))} of dept</span>`,
         })), { first: 'Program', last: 'Total', cols: [{ label: '', cls: 'extra-cell', show: (r) => r.extra }, ...budgetCols(programs)] }),
         fundTable: barList(funds, total),
     };
@@ -1036,21 +1067,32 @@ window.departmentDetailPage = async function (params) {
     // to pick, and the page shows FY2026 alone.
     const series = (historicalTrendsData?.by_department || []).find(d => d.dept_code === dept.code)?.series;
 
+    // The department's block from By Department, opened: its name and figures on
+    // the green, then its programs drawn to scale
+    const [first, rest] = cutFirst(dept.description || '');
     return `
         <section class="department-detail">
-            <div class="page-top">
-                <a href="#/enacted" class="back-button">← Back to By Department</a>
-                ${series ? yearPicker('dept-fy', series.map(s => s.fy).sort((a, b) => b - a)) : ''}
+            <div class="dept-band">
+                <div class="page-top">
+                    <a href="#/enacted" class="back-button">← Back to By Department</a>
+                    ${series ? yearPicker('dept-fy', series.map(s => s.fy).sort((a, b) => b - a)) : ''}
+                </div>
+                <div class="dept-head${dept.name.length > 38 ? ' is-long' : ''}">
+                    <h2>${officeName(placeName(dept.name))} <span class="dept-code">(${dept.code})</span></h2>
+                    <div id="dept-total"></div>
+                </div>
+                <div class="summary-cards-grid" id="dept-summary-cards"></div>
             </div>
-            <h2>${placeName(dept.name)} (${dept.code})</h2>
-            ${dept.description ? `<p class="dept-desc">${dept.description}</p>` : ''}
+            <div class="blocks-area" id="dept-blocks-area" hidden>
+                <div class="blocks" id="dept-blocks"></div>
+                <div class="block-tip" hidden></div>
+            </div>
+            <p class="blocks-note" id="dept-fy-help"></p>
 
+            ${first && opening(first, rest && `<p>${rest}</p>`)}
             ${dept.code === 'EDN' ? `
             <p class="page-link"><a href="#/school-food-service">School Food Service — Revenues vs. Expenditures →</a>
                 Cash-basis revenues, expenditures &amp; net by fund, FY2021–FY2025</p>` : ''}
-
-            <div class="summary-cards-grid" id="dept-summary-cards"></div>
-            <p class="blocks-note" id="dept-fy-help"></p>
 
             <div class="chart-pair">
                 ${series ? `
@@ -1099,6 +1141,34 @@ window.initDepartmentDetailPage = async function () {
         downloadCSV(rows, `${deptId}_programs_fy2026.csv`);
     });
 
+    // ---- Programs in blocks ------------------------------------------------
+    // Only for years with program detail, and more than one program to compare.
+    // A block goes to its program's row in the table.
+    const area = document.getElementById('dept-blocks-area'), table = document.getElementById('dept-programs');
+    const ownName = `${placeName(dept.name)}, `; // starts most of the University's program names
+    let blockRows = [];
+    const drawPrograms = initBlocks(document.getElementById('dept-blocks'), () => blockRows, 330);
+    const showBlocks = (detail) => {
+        blockRows = !detail || detail.programs.length < 2 ? [] : detail.programs.map(p => {
+            const name = displayName(p.name);
+            return { code: p.id, name: name.replace(ownName, ''), total: p.total, cap: p.cap, pick: true, tip: [
+                name, `${fmtAmount(p.total)} · ${sharePct(p.total, detail.total)} of dept`,
+                [p.op && `Operating ${fmtAmount(p.op)}`, p.cap && `Capital ${fmtAmount(p.cap)}`].filter(Boolean).join(' · '),
+                ...(p.pos ? [`${fmtCount(p.pos)} positions`] : []),
+            ] };
+        });
+        area.hidden = !blockRows.length;
+        drawPrograms();
+    };
+    area.addEventListener('click', (e) => {
+        const row = table.querySelector(`[data-program="${e.target.closest('.block')?.dataset.code}"]`);
+        if (!row) return;
+        table.querySelector('.is-target')?.classList.remove('is-target');
+        row.classList.add('is-target');
+        row.focus({ preventScroll: true });
+        row.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+
     const set = (id, text, prop = 'textContent') => { document.getElementById(id)[prop] = text; };
     const render = (fy) => {
         const now = enacted(fy), past = series.find(s => s.fy === fy);
@@ -1109,8 +1179,8 @@ window.initDepartmentDetailPage = async function () {
             : past ? { total: past.nominal, op: past.operating_nominal, cap: past.capital_nominal }
             : { total: deptDetail(dept).total, op: dept.operating_budget, cap: dept.capital_budget, pos: dept.positions };
         const share = (v) => row.total && v ? `${(v / row.total * 100).toFixed(0)}%` : '';
-        set('dept-summary-cards', figure('Total', fmtAmount(row.total || 0), now ? `FY${fy} · Act 175` : `FY${fy}`)
-            + figure('Operating', row.op ? fmtAmount(row.op) : '—', share(row.op), 'operating')
+        set('dept-total', figure('Total', fmtAmount(row.total || 0), now ? `FY${fy} · Act 175` : `FY${fy}`), 'innerHTML');
+        set('dept-summary-cards', figure('Operating', row.op ? fmtAmount(row.op) : '—', share(row.op), 'operating')
             + figure('Capital', row.cap ? fmtAmount(row.cap) : '—', share(row.cap), 'capital')
             + (row.pos ? figure('Positions', fmtCount(row.pos)) : ''), 'innerHTML');
         set('dept-fy-help', now || !past ? ''
@@ -1118,6 +1188,7 @@ window.initDepartmentDetailPage = async function () {
 
         // Funds and programs
         const detail = deptDetail(now || enacted(2026) || dept), n = detail.funds.length;
+        showBlocks(now && detail);
         set('dept-fund-sub', `Where ${dept.code}'s ${now ? `FY${fy} · Act 175` : base} budget comes from. ${n} fund type${n === 1 ? '' : 's'}.`);
         set('dept-funds', detail.fundTable, 'innerHTML');
         set('dept-programs-count', detail.programs.length);
@@ -1721,13 +1792,14 @@ window.aboutPage = async function () {
     return `
         <section class="about-page">
             <h2>About This Tracker</h2>
-            <p>This dashboard tracks <strong>HB1800</strong>, Hawaiʻi's supplemental appropriations bill for the FY 2026–2027 biennium. It follows the bill from the Governor's request through the House Draft (HD1), Senate Draft (SD1), and Conference Draft (CD1) to show how proposed spending changed through the legislative process. On June 26, 2026 the Governor signed the bill into law as <strong>Act 175</strong> with no line-item vetoes, so the Enacted budget matches CD1.</p>
+            ${opening(`This dashboard tracks <strong>HB1800</strong>, Hawaiʻi's supplemental appropriations bill for the FY 2026–2027 biennium.`, `
+            <p>It follows the bill from the Governor's request through the House Draft (HD1), Senate Draft (SD1), and Conference Draft (CD1) to show how proposed spending changed through the legislative process. On June 26, 2026 the Governor signed the bill into law as <strong>Act 175</strong> with no line-item vetoes, so the Enacted budget matches CD1.</p>
             <p>The <strong>By Department</strong> tab shows enacted appropriations by department across fiscal years 2016–2027. A year picker steps through each year's enacted budget; FY2026–27 reflect the enacted supplemental (<strong>Act 175</strong>, SLH 2026 — the same figures the HB1800 tab tracks), with full program-level detail. It provides the multi-year context for what HB1800 changed.</p>
-            <p>The <strong>FY28–29</strong> tab shows the Governor's request for the next two fiscal years, released in December 2026, next to the enacted FY2027 budget. It is a proposal: the Legislature takes it up in the 2027 session.</p>
+            <p>The <strong>FY28–29</strong> tab shows the Governor's request for the next two fiscal years, released in December 2026, next to the enacted FY2027 budget. It is a proposal: the Legislature takes it up in the 2027 session.</p>`)}
 
             <section>
                 <h3>What are HD1, CD1, and Enacted?</h3>
-                <p><strong>HD1</strong> is the bill as amended by the House. <strong>SD1</strong> is the Senate's version. <strong>CD1</strong> is the Conference Committee's final version, passed by both chambers. <strong>Enacted</strong> is the bill as signed into law (Act 175, June 26, 2026) — the Governor signed CD1 without any line-item vetoes, so the enacted figures are identical to CD1. Comparing the stages reveals which programs gained or lost funding along the way.</p>
+                <div><p><strong>HD1</strong> is the bill as amended by the House. <strong>SD1</strong> is the Senate's version. <strong>CD1</strong> is the Conference Committee's final version, passed by both chambers. <strong>Enacted</strong> is the bill as signed into law (Act 175, June 26, 2026) — the Governor signed CD1 without any line-item vetoes, so the enacted figures are identical to CD1. Comparing the stages reveals which programs gained or lost funding along the way.</p></div>
             </section>
 
             <section>
@@ -1743,7 +1815,7 @@ window.aboutPage = async function () {
 
             <section>
                 <h3>Hawaiʻi's Budget Process</h3>
-                <p>Hawaiʻi's budget bill is a <strong><a href="https://lrb.hawaii.gov/par/overview-of-the-legislative-process/the-budget-process/" target="_blank" rel="noopener">biennial process</a></strong>: the governor prepares a two-year executive budget, the Legislature reviews and amends it, and then it must pass both chambers and be signed into law. In odd-numbered years the governor submits the main budget for the next two fiscal years, and in even-numbered years a supplemental budget can adjust the current biennium.</p>
+                <div><p>Hawaiʻi's budget bill is a <strong><a href="https://lrb.hawaii.gov/par/overview-of-the-legislative-process/the-budget-process/" target="_blank" rel="noopener">biennial process</a></strong>: the governor prepares a two-year executive budget, the Legislature reviews and amends it, and then it must pass both chambers and be signed into law. In odd-numbered years the governor submits the main budget for the next two fiscal years, and in even-numbered years a supplemental budget can adjust the current biennium.</p>
 
                 <h4>How it starts</h4>
                 <p>The process begins inside the executive branch, where state departments <a href="https://budget.hawaii.gov/budget/about-budget/general-budget-process-and-timetable/" target="_blank" rel="noopener">submit spending requests and the Department of Budget and Finance helps shape recommendations before the governor finalizes the proposal</a>. The governor is required to consider the Council on Revenues' forecasts when preparing the budget, because those forecasts help determine how much money the state expects to have.</p>
@@ -1757,7 +1829,7 @@ window.aboutPage = async function () {
                 <h4>Final step</h4>
                 <p>After the Legislature passes the bill, it goes to the governor for approval. If the governor signs it, it becomes law; if the governor vetoes it, the Legislature may try to override or revise it under the state's constitutional process.</p>
 
-                <p class="about-summary"><strong>Departments request → the governor proposes → lawmakers revise → the governor signs or vetoes</strong></p>
+                <p class="about-summary"><strong>Departments request → the governor proposes → lawmakers revise → the governor signs or vetoes</strong></p></div>
             </section>
 
             <a href="#/" class="back-button">← Back to Home</a>
@@ -3708,7 +3780,7 @@ window.initDraftComparePage = async function () {
 
             bodyHtml += `<tbody class="dept-block" data-dept-block="${dept.code}">
             <tr class="dept-group-row${isOpen ? ' open' : ''}" data-dept="${dept.code}">
-                ${nameCell('', highlight(dept.name, q), arrowBtn(isOpen, `Programs in ${dept.name}`)
+                ${nameCell('', officeName(dept.name, q), arrowBtn(isOpen, `Programs in ${dept.name}`)
                     + `<span>${highlight(dept.code, q)} · ${programs.length} program${programs.length === 1 ? '' : 's'}${movedGross ? ` · ${fmtAmount(movedGross)} moved` : ''}</span>`)}
                 ${amountCells(dept, positionsUnder(dept))}
                 ${changeCell({ real: dept.delta - movedNet, moved: movedNet },
@@ -4250,7 +4322,7 @@ window.initDraftComparePage = async function () {
             })();
 
             bodyRows += `<tr class="dept-group-row project-dept-row${isOpen ? ' open' : ''}" data-project-dept="${dept.code}">
-                <td colspan="4"><div class="row-name">${highlight(dept.name, q)}</div>
+                <td colspan="4"><div class="row-name">${officeName(dept.name, q)}</div>
                     <div class="row-meta">${arrowBtn(isOpen, `Projects in ${dept.name}`)}<span>${highlight(dept.code, q)} · ${filteredProjects.length} project${filteredProjects.length === 1 ? '' : 's'}</span></div></td>
                 <td class="amount-cell">${fmtHtml(d1Total)}</td>
                 ${showProjHD1 ? `<td class="amount-cell">${fmtHtml(hd1Total)}</td>` : ''}
@@ -4791,8 +4863,8 @@ window.initHomePage = async function () {
             const tip = summary ? ` class="has-tooltip" data-tooltip="${_escAttr(summary)}"` : '';
             return {
                 ...r, extra: trendLine(r.code),
-                name: r.href ? `<a href="${r.href}"${tip}>${escapeHtml(r.name)}</a>`
-                    : `<span title="State grants to ${_escAttr(r.name)} — no separate department page">${escapeHtml(r.name)}</span>`,
+                name: r.href ? `<a href="${r.href}"${tip}>${officeName(r.name)}</a>`
+                    : `<span title="State grants to ${_escAttr(r.name)} — no separate department page">${officeName(r.name)}</span>`,
             };
         }), {
             first: 'Department', last: 'Total Budget', sort,
@@ -5591,7 +5663,7 @@ const countyTableHTML = (op, open) => {
         return [{
             name: detail ? `<button type="button" class="row-toggle" aria-expanded="${isOpen}"><span class="dept-arrow${isOpen ? ' open' : ''}" aria-hidden="true">▶</span><span>${name}</span></button>` : name,
             code: detail ? `${d.num_programs} program${d.num_programs === 1 ? '' : 's'}` : '',
-            extra: shareBar([['fund', d.total_budget]], largest) + `<span class="share-note">${sharePct(d.total_budget, op.total)}</span>`,
+            extra: shareBar([['fund', d.total_budget]], largest) + `<span class="share-note">${escapeHtml(sharePct(d.total_budget, op.total))}</span>`,
             total: d.total_budget,
             attrs: ` data-fund-cat="${escapeHtml(mainFund(d.fund_breakdown))}"${detail ? ` class="county-dept" data-dept="${escapeHtml(d.code)}"` : ''}`,
         }, ...(isOpen ? d.programs.map(p => ({
@@ -5651,8 +5723,8 @@ window.initCountiesPage = function () {
 
     const draw = () => {
         const { fy } = countyState, c = countyEntryFor(fy, county);
-        document.getElementById('county-title').textContent = c?.name
-            || countyFyList().map(y => countyEntryFor(y, county)).find(Boolean)?.name || '';
+        document.getElementById('county-title').innerHTML = officeName(c?.name
+            || countyFyList().map(y => countyEntryFor(y, county)).find(Boolean)?.name || '');
         if (!c?.available) {
             const ever = countyEverAvailable(county);
             body.innerHTML = `<div class="empty-state">
