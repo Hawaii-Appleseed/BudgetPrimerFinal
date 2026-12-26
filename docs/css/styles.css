@@ -38,6 +38,11 @@
     --cut-ink: #6E4524;          /* brown dark enough for text */
     --ochre: #BF8A30;
     --harbor: #6A8CC4;
+    /* Operating is slate and capital a light steel blue, wherever the two are drawn.
+       Coral only marks where you are: the open tab and the year picked. */
+    --operating: var(--slate);
+    --capital: #9DB9CA; /* brand-check: allow, a paler and grayer Harbor blue */
+    --coral: #E29886; /* brand-check: allow, a lighter Clay */
     /* The Okina faces hold only the ʻokina, which neither family has, so they
        come first in each stack. */
     --font-display: OkinaManrope, Manrope, Arial, sans-serif;
@@ -147,9 +152,9 @@ html:not(.embed-auto) .nav-link[href="#/about"] { margin-right: calc(var(--page-
 }
 .nav-short { display: none; }
 .nav-link:not(.active):hover { background: rgba(255, 255, 255, 0.1); }
-.nav-link.active { background: #fff; color: var(--charcoal); }
+.nav-link.active { --page: #fff; background: linear-gradient(var(--coral) 4px, var(--page) 4px); color: var(--charcoal); }
 .nav-link.active .nav-sub { color: var(--text-muted); }
-.app-container:has(.band) .nav-link.active { background: var(--deep-teal); }
+.app-container:has(.band) .nav-link.active { --page: var(--deep-teal); }
 .app-container:has(.band) .nav-link.active,
 .app-container:has(.band) .nav-link.active .nav-sub { color: #fff; }
 
@@ -220,7 +225,7 @@ html.embed-auto .app-header { --tab-x: 0.58rem; column-gap: 1rem; }
     .nav-link:first-child { flex-grow: 1; align-items: flex-start; padding-left: calc(var(--page-x) - 0.6rem); border-left: 0.6rem solid var(--charcoal); }
     .nav-link[href="#/actuals"] { flex-grow: 1; align-items: flex-end; padding-right: calc(var(--page-x) - 0.6rem); border-right: 0.6rem solid var(--charcoal); }
     html .app-header .nav-link[href="#/about"] { position: absolute; top: 0.95rem; right: var(--page-x); margin: 0; padding: 0.3rem 0; background: none; color: #fff; }
-    .nav-link.active[href="#/about"] { box-shadow: 0 3px var(--teal); }
+    .nav-link.active[href="#/about"] { box-shadow: 0 3px var(--coral); }
     .app-header .nav-link[href="#/about"]:focus-visible { outline-offset: 3px; }
     /* In the website's narrow frame the title takes two lines, with About and
        "Open ↗" beside them */
@@ -1190,23 +1195,6 @@ mark.search-highlight {
 
 /* ===== Pieces shared by the pages after HB1800 ===== */
 
-/* "Fiscal year ‹ FY2026 ›" */
-.year-picker { display: flex; align-items: center; gap: 0.55rem; }
-.year-picker .compare-scope-label { margin-right: 0.45rem; }
-.year-picker .tool-select { padding-block: 0.15rem; border-bottom: 3px solid var(--deep-teal); }
-.year-step {
-    display: inline-flex;
-    padding: 0.4rem;
-    border: 0;
-    border-radius: 50%;
-    background: none;
-    color: var(--deep-teal);
-    cursor: pointer;
-}
-.year-step:hover:not(:disabled) { background: var(--ash-light); }
-.year-step:disabled { color: var(--ash); cursor: default; }
-.year-step path { fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
-
 /* Search, menus, and a button at the end */
 .tool-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.7rem; margin-top: 1.1rem; }
 .tool-row .search-inline { flex: 0 1 320px; }
@@ -1232,9 +1220,8 @@ mark.search-highlight {
     margin: 0 0.45rem -1px 0;
     border-radius: 3px;
 }
-/* Operating and capital, wherever the two are drawn */
-.operating { background: var(--deep-teal); }
-.capital { background: var(--teal); }
+.operating { background: var(--operating); }
+.capital { background: var(--capital); }
 
 .page-note,
 .blocks-note { font-size: 0.95rem; color: var(--text-muted); }
@@ -1274,19 +1261,27 @@ ul.page-note { padding-left: 1.2rem; }
 .block {
     position: absolute;
     overflow: hidden;
-    background: var(--deep-teal);
+    background: var(--tone);
     color: #fff;
     text-decoration: none;
     transition: left 0.45s, top 0.45s, width 0.45s, height 0.45s;
 }
+/* The five tones, each with the lighter end its parts step toward. White type
+   reads at 4.8:1 or better on all of them. */
+.block.slate { --tone: var(--slate); --shade: #42605F; } /* brand-check: allow, a step of Slate */
+.block.steel { --tone: #466579; --shade: #527789; } /* brand-check: allow, a darker and grayer Harbor blue */
+.block.pine { --tone: #3F5F57; --shade: #4B7066; } /* brand-check: allow, Teal Ink and a step of it */
+.block.teal { --tone: #3E6269; --shade: #4B757B; } /* brand-check: allow, between Teal Ink and the steel */
+.block.deep { --tone: #2F4149; --shade: #3D545C; } /* brand-check: allow, Charcoal and a step of it */
 button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
+/* A dark line in the gap around a block and a white one inside it: one or the other shows on any tone */
 :is(a, button).block:is(:hover, :focus-visible) { z-index: 1; outline: 3px solid var(--charcoal); outline-offset: 0; border-radius: 0; }
-/* Operating, and capital under it: each holds the shades of its programs */
+:is(a, button).block:is(:hover, :focus-visible)::after { content: ''; position: absolute; inset: 0; border: 3px solid #fff; }
+/* Operating, and capital under it: each holds the shades of its parts */
 .block i { position: absolute; inset: 0 0 auto; transition: height 0.45s; }
-.block i + i { inset: auto 0 0; background: var(--teal); }
+.block i + i { --shade: #C3D5E0; inset: auto 0 0; background: var(--capital); } /* brand-check: allow, a paler step of --capital */
 .block i.split { border-top: 1px solid #fff; }
-.block svg { display: block; width: 100%; height: 100%; fill: var(--charcoal); shape-rendering: crispEdges; }
-.block i + i svg { fill: #fff; }
+.block svg { display: block; width: 100%; height: 100%; fill: var(--shade); shape-rendering: crispEdges; }
 .block .lines { fill: none; stroke: rgba(255, 255, 255, 0.1); vector-effect: non-scaling-stroke; }
 .block i + i .lines { stroke: rgba(255, 255, 255, 0.28); }
 /* Type sized to the block by drawBlocks() */
@@ -1299,11 +1294,21 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 }
 .block-label > * { display: block; text-wrap: balance; }
 .block-label strong { font-size: calc(1.45em - 6.5px); font-weight: 800; letter-spacing: -0.035em; }
-.block-label.on-capital { color: var(--charcoal); }
+.part-name {
+    position: absolute;
+    width: max-content;
+    font: 600 15px/1.16 var(--font-display);
+    letter-spacing: -0.015em;
+    pointer-events: none;
+}
+.part-name > * { display: block; }
+.part-name strong { font-weight: 800; }
+.part-name [hidden] { display: none; }
+.block .on-capital { color: var(--charcoal); }
 .block-tip {
     position: absolute;
     z-index: 5;
-    max-width: 24rem;
+    max-width: min(24rem, 100% - 16px);
     padding: 0.6rem 0.85rem;
     border-radius: 6px;
     background: var(--charcoal);
@@ -1316,14 +1321,14 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 .block-tip[hidden] { display: none; }
 .block-tip > * { display: block; }
 .block-tip strong { font-weight: 600; }
-.block-tip .tip-program { margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px solid rgba(255, 255, 255, 0.3); }
+.block-tip .tip-part { margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px solid rgba(255, 255, 255, 0.3); }
 .blocks-note { margin-top: 0.7rem; }
 
 /* --- Rows of money, drawn by moneyTable() --- */
 .home-page .controls-bar { margin-top: 3rem; }
 .controls-bar + div .data-table { margin-top: 0.6rem; }
 .page-note + div > .data-table { margin-top: 1.6rem; }
-.money-table:has(.extra-cell) td { vertical-align: middle; }
+.money-table.has-extra td { vertical-align: middle; }
 .money-table .row-name a { color: inherit; text-decoration: none; }
 .money-table .row-name a:hover { color: var(--deep-teal); text-decoration: underline; text-underline-offset: 4px; }
 .money-table .row-name a:hover .name-pre { color: inherit; }
@@ -1366,23 +1371,26 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 
 /* ===== The green top =====
    By Department and each department's page open on Deep Teal that runs down from
-   their tab: the name and the total large, then the total's parts. The blocks that
-   follow run to both edges of the page, 3px below the green. */
+   their tab: the name and the total large, then the total's parts beside its years.
+   The blocks that follow run to both edges of the page, a white strip below the green. */
 .band {
     margin: calc(-1 * var(--page-top)) calc(-1 * var(--page-x)) 0;
     padding: 1.4rem var(--page-x) 1.6rem;
     background: var(--deep-teal);
     color: #fff;
 }
-.band :is(h2, .name-pre, .back-button, .year-step, .compare-scope-label, .label-sub) { color: #fff; }
-.band .tool-select { border-bottom-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23fff'/%3E%3C/svg%3E"); }
-.band .year-step:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
-.band .year-step:disabled { color: var(--teal); }
-.band :is(:focus-visible, .tool-select:focus-within) { outline-color: #fff; }
-.band .label i { border: 1.5px solid #fff; }
-.band .amount { font-variant-numeric: normal; }   /* figures this large look gappy at even widths */
-.band .summary-cards-grid { margin-top: 1.7rem; }
-.band + .blocks-area { margin: 1.5px calc(-1 * var(--page-x) - 1.5px) 0; }
+.band :is(h2, .name-pre, .back-button, .label-sub) { color: #fff; }
+.band :focus-visible { outline-color: #fff; }
+:is(.band, .spent-bars) .amount { font-variant-numeric: normal; }   /* figures this large look gappy at even widths */
+.band-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: end; gap: 1.3rem 4rem; margin-top: 1.5rem; }
+.band .share-bar { gap: 0; height: 18px; }
+.band .share-bar i { border-radius: 0; }
+.band .share-bar i + i { border-left: 2px solid #fff; }
+#band-parts { container-type: inline-size; }
+.band .summary-cards-grid { justify-content: space-between; column-gap: 1rem; margin-top: 0.8rem; }
+.band .summary-cards-grid .amount { font-size: clamp(1.4rem, 7.1cqi, 2.1rem); }
+.band .summary-card:last-child { min-width: 22cqi; }   /* the same place for Capital in years without positions */
+.band + .blocks-area { margin: 10.5px calc(-1 * var(--page-x) - 1.5px) 0; }
 .band + .blocks-area .at-edge > .block-label { padding-left: var(--page-x); }
 /* The name and the total: a small line, then both at the same size (--big) */
 .band-head {
@@ -1401,6 +1409,25 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 #band-total { flex: none; text-align: right; }
 #band-total .amount { margin-right: 0.03em; }   /* the tight letters run past their own box */
 #band-total .label-sub { margin-top: 0.35rem; }
+/* The years as bars, drawn by yearBars(). Each year is a radio button laid over the
+   whole of its column, gap and all. */
+.year-bars { --bars: 140px; container-type: inline-size; position: relative; display: flex; margin-inline: -3.5px; }
+.year-bars.is-tall { --bars: 112px; }
+#year-bars-name { position: absolute; top: 0; left: 3.5px; font: 700 1.06rem/1.4 var(--font-display); }
+.year-bars label { position: relative; flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; height: 172px; padding: 0 3.5px; cursor: pointer; }
+.year-bars input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.year-bar { display: block; height: calc(var(--share) * var(--bars)); border-top: 2px solid #fff; }
+.year-bar i { display: block; }
+.year-name { margin-top: 3px; font-size: 0.92rem; line-height: 1.6; text-align: center; }
+.year-bars label:hover .year-bar { border-top: 0; box-shadow: 0 0 0 2px #fff; }
+.year-bars input:checked ~ .year-bar { border-top: 0; box-shadow: 0 0 0 3px var(--coral); }
+.year-bars input:checked ~ .year-name { margin-inline: -3px; background: var(--coral); color: var(--charcoal); font: 800 0.92rem/1.6 var(--font-display); }
+.year-bars input:focus-visible ~ .year-name { outline: 2px solid #fff; outline-offset: 2px; }
+.year-bars input:disabled { cursor: default; }
+.year-bars input:disabled ~ .year-name { opacity: 0.7; }
+@container (max-width: 520px) {
+    .year-name span { display: none; }
+}
 /* The row a block led to */
 .money-table { --found: rgba(224, 191, 133, 0.35); }
 .money-table tbody tr.is-target > td { background: var(--found); }
@@ -1422,6 +1449,17 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 .programs-section .page-note { margin-top: 0.4rem; }
 .programs-count { margin-left: 0.3rem; font-weight: 500; color: var(--text-muted); }
 
+/* ===== Actuals =====
+   The budget and what was spent of it: each figure beside a bar drawn to scale */
+.spent-bars { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.3rem 2.2rem; }
+.spent-bars .share-bar { gap: 0; height: 60px; }
+.spent-bars .share-bar i { border-radius: 0; }
+.budgeted { background: var(--ash); }
+.spent { background: var(--deep-teal); }
+.unspent { border: 2px dashed var(--teal); border-left: 0; }
+.spent-bars .summary-card:last-child { grid-column: 2; margin-top: -0.6rem; text-align: right; }
+.spent-bars .summary-card:last-child .amount { font-size: 1.5rem; }
+
 /* ===== School food ===== */
 .food-page .page-note { margin-top: 0.6rem; }
 .food-page .summary-cards-grid { margin-top: 1.8rem; }
@@ -1433,6 +1471,7 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 .food-page ul.page-note { margin-top: 1.8rem; }
 
 @media (max-width: 900px) {
+    .band-row { grid-template-columns: minmax(0, 1fr); }
     .chart-pair { grid-template-columns: minmax(0, 1fr); }
     .chart-section + .chart-section { margin-top: 2.4rem; }
 }
@@ -1453,12 +1492,20 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
     #band-total .amount { font-size: 2.1rem; line-height: 1.2; }
     .home-page #band-total .amount { font-size: 2.9rem; line-height: 1.1; }
     #band-total .label-sub { margin-top: 0; }
-    .band .summary-cards-grid { display: flex; gap: 0.8rem clamp(0.4rem, 30vw - 5.6rem, 1.7rem); margin-top: 1rem; }
+    .band-row { margin-top: 1rem; }
+    .band .share-bar { height: 14px; }
+    .band .summary-cards-grid { display: flex; column-gap: 0.4rem; margin-top: 0.5rem; }
     .band .summary-cards-grid .amount { font-size: clamp(1.06rem, 5.6vw, 1.5rem); }
-    .home-page .band .summary-cards-grid { column-gap: clamp(0.4rem, 10vw - 1.25rem, 1.7rem); }
-    .home-page .band .summary-cards-grid .label { font-size: clamp(0.92rem, 4.4vw, 1rem); }
+    .band .summary-cards-grid .label { font-size: clamp(0.92rem, 4.4vw, 1rem); }
+    .year-bars { --bars: 118px; margin-inline: -2px; }
+    .year-bars.is-tall { --bars: 90px; }
+    #year-bars-name { left: 2px; }
+    .year-bars label { height: 150px; padding-inline: 2px; }
 
     .summary-cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
+    .spent-bars { display: block; }
+    .spent-bars .share-bar { height: 34px; margin: 0.4rem 0 1rem; }
+    .spent-bars .summary-card:last-child { margin-top: -0.4rem; }
     .chart-pair { margin-top: 2.4rem; }
     .chart-box { height: 270px; }
     .chart-box:has(> .hist-toggle) { height: 310px; padding-top: 2.4rem; }

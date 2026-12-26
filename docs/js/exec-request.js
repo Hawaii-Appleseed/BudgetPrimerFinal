@@ -242,7 +242,7 @@
                 labels: v.map(([y]) => `FY${String(y).slice(2)}`),
                 datasets: [{
                     data: v.map(([, n]) => n),
-                    backgroundColor: v.map(([y]) => (y > 2027 ? CHART_COLORS.operating : '#CAD2C5')),
+                    backgroundColor: v.map(([y]) => (y > 2027 ? CHART_COLORS.main : '#CAD2C5')),
                     maxBarThickness: 40,
                 }],
             },
