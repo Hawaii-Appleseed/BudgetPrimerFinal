@@ -38,9 +38,9 @@
     --cut-ink: #6E4524;          /* brown dark enough for text */
     --ochre: #BF8A30;
     --harbor: #6A8CC4;
-    /* Operating is slate and capital a light steel blue, wherever the two are drawn.
-       Coral only marks where you are: the open tab and the year picked. */
-    --operating: var(--slate);
+    /* The money is drawn in blue: operating dark and capital light, wherever the two
+       appear. Coral only marks where you are: the open tab and the year picked. */
+    --operating: #233E58; /* brand-check: allow, a dark and gray Harbor blue */
     --capital: #9DB9CA; /* brand-check: allow, a paler and grayer Harbor blue */
     --coral: #E29886; /* brand-check: allow, a lighter Clay */
     /* The Okina faces hold only the ʻokina, which neither family has, so they
@@ -1266,13 +1266,15 @@ ul.page-note { padding-left: 1.2rem; }
     text-decoration: none;
     transition: left 0.45s, top 0.45s, width 0.45s, height 0.45s;
 }
-/* The five tones, each with the lighter end its parts step toward. White type
-   reads at 4.8:1 or better on all of them. */
-.block.slate { --tone: var(--slate); --shade: #42605F; } /* brand-check: allow, a step of Slate */
-.block.steel { --tone: #466579; --shade: #527789; } /* brand-check: allow, a darker and grayer Harbor blue */
-.block.pine { --tone: #3F5F57; --shade: #4B7066; } /* brand-check: allow, Teal Ink and a step of it */
-.block.teal { --tone: #3E6269; --shade: #4B757B; } /* brand-check: allow, between Teal Ink and the steel */
-.block.deep { --tone: #2F4149; --shade: #3D545C; } /* brand-check: allow, Charcoal and a step of it */
+/* Six blues, dark to light, each with the end its parts step toward: lighter for the
+   dark three and darker for the light three, so that neighbors stay apart and white
+   type reads at 4.8:1 or better on all of them. */
+.block.blue-1 { --tone: #1A2F46; --shade: #273D54; } /* brand-check: allow, blocks are blue */
+.block.blue-2 { --tone: var(--operating); --shade: #304D67; } /* brand-check: allow, blocks are blue */
+.block.blue-3 { --tone: #2D4B67; --shade: #3A5A76; } /* brand-check: allow, blocks are blue */
+.block.blue-4 { --tone: #3A5976; --shade: #2D4B67; } /* brand-check: allow, blocks are blue */
+.block.blue-5 { --tone: #456581; --shade: #385772; } /* brand-check: allow, blocks are blue */
+.block.blue-6 { --tone: #527692; --shade: #446682; } /* brand-check: allow, blocks are blue */
 button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 /* A dark line in the gap around a block and a white one inside it: one or the other shows on any tone */
 :is(a, button).block:is(:hover, :focus-visible) { z-index: 1; outline: 3px solid var(--charcoal); outline-offset: 0; border-radius: 0; }

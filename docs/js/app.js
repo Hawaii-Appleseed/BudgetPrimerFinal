@@ -603,15 +603,14 @@ function onSortHead(table, sort, draw) {
 // light blue base
 // ---------------------------------------------------------------------------
 
-// Five dark tones tell one block from the next and mean nothing more. A department
-// keeps one through the years; programs, and a county's departments, are dealt
-// theirs by size, largest first.
-const TONES = ['slate', 'steel', 'pine', 'teal', 'deep'];
-const DEPT_TONES = {
-    HMS: 'slate', BUF: 'steel', EDN: 'pine', TRN: 'teal', HTH: 'steel', UOH: 'deep', BED: 'pine',
-    LBR: 'steel', AGS: 'slate', LNR: 'pine', PSD: 'teal', DEF: 'slate', ATG: 'deep', HHL: 'steel',
-    CCA: 'pine', AGR: 'teal', LAW: 'steel', TAX: 'slate', HRD: 'deep', GOV: 'pine', LTG: 'steel',
-    SUB: 'slate', CCH: 'teal', COH: 'slate', COK: 'steel', COM: 'pine',
+// Six blues, 1 the darkest, tell one block from the next and mean nothing more. A
+// department keeps its own through the years: the six largest all differ, and the rest
+// are picked to stand apart from the blocks they touch. Programs, and a county's
+// departments, are dealt theirs by size, largest first.
+const BLUES = [3, 6, 1, 4, 5, 2];
+const DEPT_BLUES = {
+    HMS: 3, BUF: 5, EDN: 6, TRN: 1, HTH: 2, UOH: 4, BED: 5, LBR: 3, AGS: 6, LNR: 1, PSD: 2, DEF: 6, ATG: 5,
+    HHL: 4, CCA: 1, AGR: 2, LAW: 3, TAX: 6, HRD: 5, GOV: 6, LTG: 4, SUB: 1, CCH: 1, COH: 2, COK: 3, COM: 1,
 };
 
 // Squarified treemap (Bruls, Huizing and van Wijk): lays the rows out in strips,
@@ -650,8 +649,8 @@ function squarify(rows, width, height) {
 }
 
 // A shade for each part inside a block (a department's programs, a program's funds),
-// largest first: how far it steps from the block's own tone toward the lighter end
-// of it. One drawing holds them all, so they stretch with the block as it slides.
+// largest first: how far it steps from the block's own blue toward the other end of
+// its range. One drawing holds them all, so they stretch with the block as it slides.
 const SHADES = [0, 0.8, 0.35, 1, 0.55, 0.2, 0.9, 0.7];
 function partShades(cells, w, h) {
     if (cells.length < 2) return '';
@@ -706,22 +705,22 @@ function nameParts(el, label, big) {
 // Each block's name and amount are set as large as the block can hold them. Small
 // blocks step down to the name, then the code, then nothing; the table on the page
 // has every row.
-// rows: [{ code, name, label, total, cap, href, pick, tip, tone, parts }]; a small
+// rows: [{ code, name, label, total, cap, href, pick, tip, blue, parts }]; a small
 // block shows `label`, or the code if there is none. A block with `href` is a link,
 // and one with `pick` is a button that the page listens to.
 // size: the height on a wide page and on a phone, and the largest type, in pixels.
 function drawBlocks(box, rows, { tall, phoneTall, type }) {
     const GAP = 3, SMALL = 15, LARGE = 19.2, width = box.clientWidth, phone = width < 600, height = phone ? phoneTall : tall;
     const old = new Map([...box.children].map(el => [el.dataset.code, el]));
-    const tones = box.tones ||= new Map(); // the ones dealt so far, kept from year to year
+    const blues = box.blues ||= new Map(); // the ones dealt so far, kept from year to year
     box.style.height = `${height}px`;
     for (const [r, x, y, w, h] of squarify(rows, width, height)) {
         let el = old.get(r.code);
         old.delete(r.code);
         if (!el) {
-            if (!tones.has(r.code)) tones.set(r.code, r.tone || TONES[tones.size % TONES.length]);
+            if (!blues.has(r.code)) blues.set(r.code, r.blue || BLUES[blues.size % BLUES.length]);
             el = document.createElement(r.href ? 'a' : r.pick ? 'button' : 'div');
-            el.className = `block ${tones.get(r.code)}`;
+            el.className = `block blue-${blues.get(r.code)}`;
             el.dataset.code = r.code;
             el.innerHTML = '<i></i><i></i><span class="block-label"></span>';
             if (r.href) el.href = r.href;
@@ -818,7 +817,7 @@ function initBlocks(box, rows, size = { tall: 360, phoneTall: 470, type: 34 }) {
 // ---------------------------------------------------------------------------
 // Chart.js in the page's fonts and colors
 // ---------------------------------------------------------------------------
-const CHART_COLORS = { main: '#52796F', operating: '#354F52', capital: '#9DB9CA', ink: '#2F3E46', muted: 'rgba(47, 62, 70, 0.78)', rule: 'rgba(53, 79, 82, 0.14)' }; // brand-check: allow, the light blue of capital
+const CHART_COLORS = { main: '#52796F', operating: '#233E58', capital: '#9DB9CA', ink: '#2F3E46', muted: 'rgba(47, 62, 70, 0.78)', rule: 'rgba(53, 79, 82, 0.14)' }; // brand-check: allow, the blues of operating and capital
 if (typeof Chart !== 'undefined') {
     const d = Chart.defaults;
     Object.assign(d.font, { family: 'OkinaPoppins, Poppins, Arial, sans-serif', size: 13 });
@@ -4912,7 +4911,7 @@ window.initHomePage = async function () {
     // ---- The blocks ------------------------------------------------------
     const blockRows = () => {
         const rows = deptRows(), total = rows.reduce((s, r) => s + r.total, 0);
-        return rows.map(r => ({ ...r, tone: DEPT_TONES[r.code], tip: [
+        return rows.map(r => ({ ...r, blue: DEPT_BLUES[r.code], tip: [
             r.name,
             `${fmtAmount(r.total)} · ${(r.total / total * 100).toFixed(1)}% of total`,
             [r.op && `Operating ${fmtAmount(r.op)}`, r.cap && `Capital ${fmtAmount(r.cap)}`].filter(Boolean).join(' · '),
