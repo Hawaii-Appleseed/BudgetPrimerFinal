@@ -2737,13 +2737,14 @@ function initDeptBreakdownCardHandlers() {
 // Draft Comparison Page
 // ---------------------------------------------------------------------------
 
-// The five stages of the bill, in order. `tip` explains each one on hover.
+// The five stages of the bill, in order. `who` says whose draft it is in a word
+// or two, and `tip` explains it on hover.
 const BILL_STAGES = [
-    { id: 'gov', label: 'Gov.', tip: 'The original budget proposed by the Governor' },
-    { id: 'hd1', label: 'HD1', tip: 'The House version of the budget bill' },
-    { id: 'sd1', label: 'SD1', tip: 'The Senate version of the budget bill' },
-    { id: 'cd1', label: 'CD1', tip: 'The budget agreed on by the House and Senate.' },
-    { id: 'enacted', label: 'Enacted', tip: 'Signed into law by the Governor as Act 175 on June 26, 2026 — identical to CD1 (no line-item vetoes).' },
+    { id: 'gov', label: 'Gov.', who: 'Request', tip: 'The original budget proposed by the Governor' },
+    { id: 'hd1', label: 'HD1', who: 'House', tip: 'The House version of the budget bill' },
+    { id: 'sd1', label: 'SD1', who: 'Senate', tip: 'The Senate version of the budget bill' },
+    { id: 'cd1', label: 'CD1', who: 'Agreed', tip: 'The budget agreed on by the House and Senate.' },
+    { id: 'enacted', label: 'Enacted', who: 'Act 175', tip: 'Signed into law by the Governor as Act 175 on June 26, 2026 — identical to CD1 (no line-item vetoes).' },
 ];
 
 window.draftComparePage = async function () {
@@ -2781,9 +2782,11 @@ python scripts/compare_drafts.py --draft1 HD1 --draft2 SD1 --fy 2027 --output do
             <!-- The bill's stages. Each one is a switch: the stages that are on
                  are the ones the table compares, first to last. The wave shows
                  each total against the Governor's request. -->
-            <div class="stage-strip" id="stage-strip" role="group" aria-label="Choose which budget stages to compare">
+            <div class="stage-strip" id="stage-strip" role="group" aria-labelledby="stage-lead">
+                <p class="stage-lead" id="stage-lead">Choose which budget stages to compare</p>
                 ${BILL_STAGES.map(s => `<button type="button" class="stage has-tooltip" data-node="${s.id}" data-col="${s.id}" data-tooltip="${s.tip}">
-                    <span class="stage-name">${s.label}</span>
+                    <span class="stage-name"><i class="stage-box"></i>${s.label}</span>
+                    <span class="stage-who">${s.who}</span>
                     <span class="stage-amt" id="tl-amt-${s.id}"></span>
                     <span class="stage-sub" id="tl-sub-${s.id}"></span>
                 </button>`).join('')}
@@ -2794,6 +2797,7 @@ python scripts/compare_drafts.py --draft1 HD1 --draft2 SD1 --fy 2027 --output do
                     <span class="stage-sub" id="tl-sub-net"></span>
                 </div>
                 <svg class="stage-wave" id="stage-wave" aria-hidden="true"></svg>
+                <p class="stage-wave-note">Each total against the Governor&rsquo;s request</p>
                 <div class="stage-bd-label"><span class="has-tooltip" data-tooltip="The operating budget pays for the state&rsquo;s ongoing, day-to-day services like salaries, programs, and utilities each year.">Operating <span id="tl-bd-share-op"></span></span></div>
                 ${cells('tl-bd-op')}
                 <div class="stage-bd-label"><span class="has-tooltip" data-tooltip="The capital budget pays for building and fixing long-term physical projects like schools, roads, and other facilities.">Capital <span id="tl-bd-share-cap"></span></span></div>
