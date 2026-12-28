@@ -1618,41 +1618,25 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 .stage-net-name {
     font: 700 1.06rem/1.3 var(--font-display);
 }
+/* The five names make one band of steps, each pointing at the next: --tip is
+   how far a step points, and how deep the notch in the next one is */
 .stage-name {
-    display: inline-flex;
+    --tip: 13px;
+    --notch: var(--tip);
+    display: flex;
     align-items: center;
     gap: 0.45rem;
-    margin-left: -2px;
-    padding: 0.28rem 0.95rem 0.32rem 0.8rem;
-    border: 1.5px solid var(--deep-teal);
-    border-radius: 99px;
+    margin: 0 calc(6px - var(--tip)) 0.45rem -2px;
+    padding: 0.5rem 0.6rem 0.54rem 1.6rem;
     background: var(--deep-teal);
     color: #fff;
-    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%, var(--notch) 50%);
+    transition: background-color 0.15s, color 0.15s;
 }
-.stage.is-off .stage-name { border-color: var(--teal); background: #fff; color: var(--charcoal); }
-.stage.is-off:hover .stage-name { border-color: var(--deep-teal); background: var(--ash-light); }
-/* Name, then a thin arrow to the next stage */
-.stage-top { display: flex; align-items: center; margin-bottom: 0.35rem; }
-.stage-next {
-    position: relative;
-    flex: 1;
-    height: 1.5px;
-    margin: 0 0.8rem 0 0.7rem;
-    background: var(--deep-teal);
-}
-.stage-next::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    right: 0;
-    width: 0.42rem;
-    height: 0.42rem;
-    border: solid var(--deep-teal);
-    border-width: 1.5px 1.5px 0 0;
-    transform: translateY(-50%) rotate(45deg);
-}
-.stage[data-node="enacted"] .stage-next { display: none; }
+.stage[data-node="gov"] .stage-name { --notch: 0px; padding-left: 0.9rem; }
+.stage[data-node="enacted"] .stage-name { margin-right: 1rem; }
+.stage.is-off .stage-name { background: var(--ash); color: var(--charcoal); }
+.stage.is-off:hover .stage-name { background: #B4C9B6; }
 .stage-box {
     display: grid;
     place-items: center;
@@ -1730,11 +1714,12 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 
 /* Small laptops: keep "Enacted" clear of the rule beside it */
 @media (max-width: 960px) {
-    .stage-strip { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.2fr) 216px; }
+    .stage-strip { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.45fr) 212px; }
     .stage-net { padding-left: 1.1rem; }
     .stage-bd[data-col="net"] { padding-left: calc(1.1rem + 1px); }
-    .stage-name { gap: 0.35rem; padding-inline: 0.55rem 0.65rem; }
-    .stage-next { margin: 0 0.5rem 0 0.35rem; }
+    .stage-name { gap: 0.35rem; padding-left: 1.3rem; }
+    .stage[data-node="gov"] .stage-name { padding-left: 0.6rem; }
+    .stage[data-node="enacted"] .stage-name { margin-right: 0.6rem; }
 }
 
 /* What the wave measures, on a line of its own: the fill can reach either edge */
@@ -2045,16 +2030,14 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 
 @media (max-width: 768px) {
     /* The five stages and the wave, then the net change on a line of its own */
-    .stage-strip { grid-template-columns: repeat(5, auto); justify-content: space-between; padding-top: 1.1rem; }
+    .stage-strip { grid-template-columns: repeat(5, auto); padding-top: 1.1rem; }
     .stage-strip .has-tooltip::after { display: none; }
     .stage-lead { margin-bottom: 0.7rem; font-size: clamp(0.94rem, 4.4vw, 1.06rem); }
     /* Five boxes do not fit beside five names here: the fill alone says "on" */
     .stage-box { display: none; }
-    /* Between the pills there is room for the arrow's head only */
-    .stage-next { margin: 0; background: none; }
-    .stage-next::after { right: calc(50% - 1.4px); width: 0.42rem; height: 0.42rem; border-width: 2px 2px 0 0; }
-    .stage-top { margin-bottom: 0.25rem; }
-    .stage-name { padding: 0.1rem 0.5rem 0.14rem; font-size: 1rem; }
+    .stage-name { --tip: 8px; margin: 0 -3.5px 0.3rem -2px; padding: 0.32rem 0.55rem 0.36rem 0.85rem; font-size: 1rem; }
+    .stage[data-node="gov"] .stage-name { padding-left: 0.5rem; }
+    .stage[data-node="enacted"] .stage-name { margin-right: 0; }
     .stage-who { font-size: clamp(0.84rem, 3.77vw, 1rem); }
     .stage-wave-note { margin-bottom: 0.4rem; font-size: 0.92rem; letter-spacing: -0.01em; }
     .stage-amt { font-size: clamp(0.82rem, 3.72vw, 1.2rem); font-weight: 700; letter-spacing: -0.04em; }
@@ -2186,18 +2169,13 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
     .project-num { margin-right: 0.8rem; }
 }
 @media (max-width: 345px) {
-    .stage-name { padding-inline: 0.36rem; font-size: 0.92rem; }
+    .stage-name { --tip: 7px; margin-right: -2.5px; padding-inline: 0.62rem 0.2rem; font-size: 0.92rem; letter-spacing: -0.02em; }
+    .stage[data-node="gov"] .stage-name { padding-left: 0.4rem; }
     .stage-amt,
     .stage-bd { font-size: 0.76rem; letter-spacing: -0.05em; }
     .stage-sub,
     .stage-who { font-size: 0.76rem; letter-spacing: -0.05em; }
     .stage-net { column-gap: 0.5rem; }
-}
-@media (max-width: 330px) {
-    .stage-next::after { width: 0.28rem; height: 0.28rem; border-width: 1.5px 1.5px 0 0; }
-}
-@media (max-width: 300px) {
-    .stage-next { display: none; }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
