@@ -2785,7 +2785,7 @@ python scripts/compare_drafts.py --draft1 HD1 --draft2 SD1 --fy 2027 --output do
             <div class="stage-strip" id="stage-strip" role="group" aria-labelledby="stage-lead">
                 <p class="stage-lead" id="stage-lead">Choose which budget stages to compare</p>
                 ${BILL_STAGES.map(s => `<button type="button" class="stage has-tooltip" data-node="${s.id}" data-col="${s.id}" data-tooltip="${s.tip}">
-                    <span class="stage-name"><i class="stage-box"></i>${s.label}</span>
+                    <span class="stage-top"><span class="stage-name"><i class="stage-box"></i>${s.label}</span><i class="stage-next"></i></span>
                     <span class="stage-who">${s.who}</span>
                     <span class="stage-amt" id="tl-amt-${s.id}"></span>
                     <span class="stage-sub" id="tl-sub-${s.id}"></span>
