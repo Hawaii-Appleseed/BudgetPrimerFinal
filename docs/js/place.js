@@ -80,4 +80,60 @@
         openBtn?.addEventListener(type, () => { openBtn.href = window.location.href; });
     }
 
+    if (!embedded) return;
+
+    // --- Headings in a frame ---
+    // The frame is as tall as the page and never scrolls, so `position: sticky` has
+    // nothing to stick to. The website says which part is in view, and once scrolling
+    // stops the headings are moved there. Moving them during the scroll would shake:
+    // the message always arrives a frame late.
+    let pinned = [];
+    const unpin = () => {
+        for (const el of pinned) { el.style.transform = ''; el.classList.remove('is-pinned'); }
+        pinned = [];
+    };
+    const pin = () => {
+        const wasPinned = new Set(pinned);
+        unpin();
+        const move = (el, top, end) => {
+            const box = el.getBoundingClientRect();
+            const by = Math.min(host.top + top - box.top, end - box.bottom);
+            if (by <= 0) return;
+            el.style.transform = `translateY(${by}px)`;
+            el.classList.add('is-pinned');
+            if (wasPinned.has(el)) el.style.animation = 'none'; else el.style.animation = '';
+            pinned.push(el);
+        };
+        const cssTop = (el) => parseFloat(getComputedStyle(el).top) || 0;
+        const bar = document.querySelector('.compare-page > .search-row');
+        if (bar) move(bar, cssTop(bar), bar.parentElement.getBoundingClientRect().bottom);
+        for (const table of document.querySelectorAll('#app .data-table')) {
+            const box = table.getBoundingClientRect();
+            if (!table.tHead || box.bottom < host.top || box.top > host.top) continue;
+            for (const th of table.tHead.querySelectorAll('th')) {
+                if (getComputedStyle(th).position !== 'sticky') continue;
+                // In a pane of its own a head's `top` leaves out the toolbar
+                const top = bar && table.closest('.is-wide') ? bar.offsetHeight : cssTop(th);
+                move(th, top, box.bottom);
+            }
+        }
+    };
+    let idle = 0;
+    window.addEventListener('message', (e) => {
+        if (e.source !== window.parent || !HOSTS.test(e.origin) || e.data?.type !== 'hostView') return;
+        const { top, height, page } = e.data;
+        if (!Number.isFinite(top) || !Number.isFinite(height)) return;
+        const moved = !host || host.top !== top || host.height !== height;
+        host = { origin: e.origin, top, height, page: String(page || '').startsWith(`${e.origin}/`) ? page : '' };
+        if (!moved) return;
+        saveSoon();
+        clearTimeout(idle);
+        // Someone typing in the pinned search box should not see it blink
+        if (pinned.some(el => el.contains(document.activeElement))) { pin(); return; }
+        unpin();
+        idle = setTimeout(pin, 120);
+    });
+    window.Place.repin = () => { if (host && !routing) pin(); };
+    window.Place.host = () => host;
+    window.parent.postMessage({ type: 'trackerReady' }, '*');
 })();

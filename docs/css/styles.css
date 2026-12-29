@@ -1888,6 +1888,10 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 .band .copy-link { color: #fff; }
 .compare-scope-row .copy-link { margin-left: 0.6rem; }
 
+/* Headings moved into view inside a frame (place.js) */
+.is-pinned { animation: pin-in 0.16s ease-out; }
+@keyframes pin-in { from { opacity: 0; } }
+
 /* --- Tables --- */
 
 /* Every table on the page: a name with a small line under it, amounts, change */

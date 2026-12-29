@@ -1,0 +1,54 @@
+<div style="margin:0; padding:0; border:none;">
+  <iframe id="hibudget-frame" src="https://hawaii-appleseed.github.io/BudgetPrimerFinal/" title="Hawaiʻi Budget Tracker" allow="clipboard-write" width="100%" height="800" scrolling="no" style="border:none; margin:0; padding:0; display:block;">
+  </iframe>
+</div>
+<script>
+(function () {
+  var SITE = 'https://hawaii-appleseed.github.io';
+  var frame = document.getElementById('hibudget-frame');
+  if (!frame) return;
+
+  // A copied link opens the tracker at the same view: /hibudget?view=/department/edn?fy=27
+  var view = new URLSearchParams(location.search).get('view');
+  if (view && view.charAt(0) === '/') frame.src = SITE + '/BudgetPrimerFinal/#' + view;
+
+  // The site's own header, if it stays at the top while scrolling
+  function covered() {
+    var head = document.querySelector('#header, header');
+    if (!head || !/fixed|sticky/.test(getComputedStyle(head).position)) return 0;
+    var box = head.getBoundingClientRect();
+    return box.top <= 0 && box.bottom > 0 ? box.bottom : 0;
+  }
+  // Tell the tracker which part of it is on screen, so its headings can stay in view
+  function tell() {
+    var top = covered();
+    frame.contentWindow.postMessage({
+      type: 'hostView',
+      top: Math.round(top - frame.getBoundingClientRect().top),
+      height: innerHeight - top,
+      page: location.origin + location.pathname
+    }, SITE);
+  }
+  var waiting = false;
+  function soon() {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(function () { waiting = false; tell(); });
+  }
+  addEventListener('scroll', soon, { passive: true });
+  addEventListener('resize', soon);
+
+  addEventListener('message', function (e) {
+    if (e.origin !== SITE || e.source !== frame.contentWindow || !e.data) return;
+    var d = e.data;
+    if (d.type === 'setHeight' && d.height > 0) {
+      frame.style.height = Math.max(Math.ceil(d.height), 400) + 'px';
+      soon();
+    }
+    if (d.type === 'trackerReady') tell();
+    if (d.type === 'scrollTo' && isFinite(d.top)) {
+      scrollTo({ top: Math.max(0, frame.getBoundingClientRect().top + scrollY + d.top - covered()), behavior: 'instant' });
+    }
+  });
+})();
+</script>
