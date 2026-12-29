@@ -102,32 +102,32 @@
     {
       "fy": 2016,
       "operating_nominal": 12908168047.0,
-      "operating_real": 12908168047.0,
+      "operating_real": 17475077902.0,
       "capital_nominal": 1647131000.0,
-      "capital_real": 1647131000.0,
+      "capital_real": 2229885948.0,
       "total_nominal": 14555299047.0,
-      "total_real": 14555299047.0,
-      "deflator": 1.0
+      "total_real": 19704963850.0,
+      "deflator": 1.3538
     },
     {
       "fy": 2017,
       "operating_nominal": 13623635756.0,
-      "operating_real": 13623635756.0,
+      "operating_real": 18037693741.0,
       "capital_nominal": 2675758000.0,
-      "capital_real": 2675758000.0,
+      "capital_real": 3542703592.0,
       "total_nominal": 16299393756.0,
-      "total_real": 16299393756.0,
-      "deflator": 1.0
+      "total_real": 21580397333.0,
+      "deflator": 1.324
     },
     {
       "fy": 2018,
       "operating_nominal": 14103622414.0,
-      "operating_real": 18197904001.0,
+      "operating_real": 18275473924.0,
       "capital_nominal": 2289745000.0,
-      "capital_real": 2954457974.0,
+      "capital_real": 2967051571.0,
       "total_nominal": 16393367414.0,
-      "total_real": 21152361974.0,
-      "deflator": 1.2903
+      "total_real": 21242525495.0,
+      "deflator": 1.2958
     },
     {
       "fy": 2019,
@@ -228,29 +228,29 @@
         {
           "fy": 2016,
           "nominal": 3037386609.0,
-          "real": 3037386609.0,
+          "real": 4112013991.0,
           "operating_nominal": 3032298609.0,
-          "operating_real": 3032298609.0,
+          "operating_real": 4105125857.0,
           "capital_nominal": 5088000.0,
-          "capital_real": 5088000.0
+          "capital_real": 6888134.0
         },
         {
           "fy": 2017,
           "nominal": 3295914640.0,
-          "real": 3295914640.0,
+          "real": 4363790983.0,
           "operating_nominal": 3260204640.0,
-          "operating_real": 3260204640.0,
+          "operating_real": 4316510943.0,
           "capital_nominal": 35710000.0,
-          "capital_real": 35710000.0
+          "capital_real": 47280040.0
         },
         {
           "fy": 2018,
           "nominal": 3480406944.0,
-          "real": 4490769080.0,
+          "real": 4509911318.0,
           "operating_nominal": 3459410944.0,
-          "operating_real": 4463677941.0,
+          "operating_real": 4482704701.0,
           "capital_nominal": 20996000.0,
-          "capital_real": 27091139.0
+          "capital_real": 27206617.0
         },
         {
           "fy": 2019,
@@ -342,29 +342,29 @@
         {
           "fy": 2016,
           "nominal": 1811388537.0,
-          "real": 1811388537.0,
+          "real": 2452257801.0,
           "operating_nominal": 865949537.0,
-          "operating_real": 865949537.0,
+          "operating_real": 1172322483.0,
           "capital_nominal": 945439000.0,
-          "capital_real": 945439000.0
+          "capital_real": 1279935318.0
         },
         {
           "fy": 2017,
           "nominal": 2308831250.0,
-          "real": 2308831250.0,
+          "real": 3056892575.0,
           "operating_nominal": 970496250.0,
-          "operating_real": 970496250.0,
+          "operating_real": 1284937035.0,
           "capital_nominal": 1338335000.0,
-          "capital_real": 1338335000.0
+          "capital_real": 1771955540.0
         },
         {
           "fy": 2018,
           "nominal": 2203719991.0,
-          "real": 2843459904.0,
+          "real": 2855580364.0,
           "operating_nominal": 1004052991.0,
-          "operating_real": 1295529574.0,
+          "operating_real": 1301051866.0,
           "capital_nominal": 1199667000.0,
-          "capital_real": 1547930330.0
+          "capital_real": 1554528499.0
         },
         {
           "fy": 2019,
@@ -456,27 +456,27 @@
         {
           "fy": 2016,
           "nominal": 2354696663.0,
-          "real": 2354696663.0,
+          "real": 3187788342.0,
           "operating_nominal": 2316583663.0,
-          "operating_real": 2316583663.0,
+          "operating_real": 3136190963.0,
           "capital_nominal": 38113000.0,
-          "capital_real": 38113000.0
+          "capital_real": 51597379.0
         },
         {
           "fy": 2017,
           "nominal": 2619248478.0,
-          "real": 2619248478.0,
+          "real": 3467884985.0,
           "operating_nominal": 2619248478.0,
-          "operating_real": 2619248478.0,
+          "operating_real": 3467884985.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
         {
           "fy": 2018,
           "nominal": 2636310187.0,
-          "real": 3401631034.0,
+          "real": 3416130740.0,
           "operating_nominal": 2636310187.0,
-          "operating_real": 3401631034.0,
+          "operating_real": 3416130740.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
@@ -570,29 +570,29 @@
         {
           "fy": 2016,
           "nominal": 2345080010.0,
-          "real": 2345080010.0,
+          "real": 3174769318.0,
           "operating_nominal": 2055637010.0,
-          "operating_real": 2055637010.0,
+          "operating_real": 2782921384.0,
           "capital_nominal": 289443000.0,
-          "capital_real": 289443000.0
+          "capital_real": 391847933.0
         },
         {
           "fy": 2017,
           "nominal": 2388896247.0,
-          "real": 2388896247.0,
+          "real": 3162898631.0,
           "operating_nominal": 2051272247.0,
-          "operating_real": 2051272247.0,
+          "operating_real": 2715884455.0,
           "capital_nominal": 337624000.0,
-          "capital_real": 337624000.0
+          "capital_real": 447014176.0
         },
         {
           "fy": 2018,
           "nominal": 2569313016.0,
-          "real": 3315184585.0,
+          "real": 3329315806.0,
           "operating_nominal": 2112999016.0,
-          "operating_real": 2726402630.0,
+          "operating_real": 2738024125.0,
           "capital_nominal": 456314000.0,
-          "capital_real": 588781954.0
+          "capital_real": 591291681.0
         },
         {
           "fy": 2019,
@@ -684,29 +684,29 @@
         {
           "fy": 2016,
           "nominal": 1698089924.0,
-          "real": 1698089924.0,
+          "real": 2298874139.0,
           "operating_nominal": 1651444924.0,
-          "operating_real": 1651444924.0,
+          "operating_real": 2235726138.0,
           "capital_nominal": 46645000.0,
-          "capital_real": 46645000.0
+          "capital_real": 63148001.0
         },
         {
           "fy": 2017,
           "nominal": 1744973056.0,
-          "real": 1744973056.0,
+          "real": 2310344326.0,
           "operating_nominal": 1698830056.0,
-          "operating_real": 1698830056.0,
+          "operating_real": 2249250994.0,
           "capital_nominal": 46143000.0,
-          "capital_real": 46143000.0
+          "capital_real": 61093332.0
         },
         {
           "fy": 2018,
           "nominal": 1884678210.0,
-          "real": 2431800294.0,
+          "real": 2442166025.0,
           "operating_nominal": 1829008210.0,
-          "operating_real": 2359969293.0,
+          "operating_real": 2370028839.0,
           "capital_nominal": 55670000.0,
-          "capital_real": 71831001.0
+          "capital_real": 72137186.0
         },
         {
           "fy": 2019,
@@ -798,29 +798,29 @@
         {
           "fy": 2016,
           "nominal": 1209852803.0,
-          "real": 1209852803.0,
+          "real": 1637898725.0,
           "operating_nominal": 1116968803.0,
-          "operating_real": 1116968803.0,
+          "operating_real": 1512152366.0,
           "capital_nominal": 92884000.0,
-          "capital_real": 92884000.0
+          "capital_real": 125746359.0
         },
         {
           "fy": 2017,
           "nominal": 1271558394.0,
-          "real": 1271558394.0,
+          "real": 1683543314.0,
           "operating_nominal": 1123058394.0,
-          "operating_real": 1123058394.0,
+          "operating_real": 1486929314.0,
           "capital_nominal": 148500000.0,
-          "capital_real": 148500000.0
+          "capital_real": 196614000.0
         },
         {
           "fy": 2018,
           "nominal": 1319545862.0,
-          "real": 1702610026.0,
+          "real": 1709867528.0,
           "operating_nominal": 1170775862.0,
-          "operating_real": 1510652095.0,
+          "operating_real": 1517091362.0,
           "capital_nominal": 148770000.0,
-          "capital_real": 191957931.0
+          "capital_real": 192776166.0
         },
         {
           "fy": 2019,
@@ -912,29 +912,29 @@
         {
           "fy": 2016,
           "nominal": 402226599.0,
-          "real": 402226599.0,
+          "real": 544534370.0,
           "operating_nominal": 354171599.0,
-          "operating_real": 354171599.0,
+          "operating_real": 479477511.0,
           "capital_nominal": 48055000.0,
-          "capital_real": 48055000.0
+          "capital_real": 65056859.0
         },
         {
           "fy": 2017,
           "nominal": 469140259.0,
-          "real": 469140259.0,
+          "real": 621141703.0,
           "operating_nominal": 344855259.0,
-          "operating_real": 344855259.0,
+          "operating_real": 456588363.0,
           "capital_nominal": 124285000.0,
-          "capital_real": 124285000.0
+          "capital_real": 164553340.0
         },
         {
           "fy": 2018,
           "nominal": 333114827.0,
-          "real": 429818061.0,
+          "real": 431650193.0,
           "operating_nominal": 274414827.0,
-          "operating_real": 354077451.0,
+          "operating_real": 355586733.0,
           "capital_nominal": 58700000.0,
-          "capital_real": 75740610.0
+          "capital_real": 76063460.0
         },
         {
           "fy": 2019,
@@ -1026,29 +1026,29 @@
         {
           "fy": 2016,
           "nominal": 165202584.0,
-          "real": 165202584.0,
+          "real": 223651258.0,
           "operating_nominal": 123514584.0,
-          "operating_real": 123514584.0,
+          "operating_real": 167214044.0,
           "capital_nominal": 41688000.0,
-          "capital_real": 41688000.0
+          "capital_real": 56437214.0
         },
         {
           "fy": 2017,
           "nominal": 193426600.0,
-          "real": 193426600.0,
+          "real": 256096818.0,
           "operating_nominal": 128655600.0,
-          "operating_real": 128655600.0,
+          "operating_real": 170340014.0,
           "capital_nominal": 64771000.0,
-          "capital_real": 64771000.0
+          "capital_real": 85756804.0
         },
         {
           "fy": 2018,
           "nominal": 215338887.0,
-          "real": 277851766.0,
+          "real": 279036130.0,
           "operating_nominal": 163761887.0,
-          "operating_real": 211301963.0,
+          "operating_real": 212202653.0,
           "capital_nominal": 51577000.0,
-          "capital_real": 66549803.0
+          "capital_real": 66833477.0
         },
         {
           "fy": 2019,
@@ -1140,29 +1140,29 @@
         {
           "fy": 2016,
           "nominal": 477201854.0,
-          "real": 477201854.0,
+          "real": 646035870.0,
           "operating_nominal": 468111854.0,
-          "operating_real": 468111854.0,
+          "operating_real": 633729828.0,
           "capital_nominal": 9090000.0,
-          "capital_real": 9090000.0
+          "capital_real": 12306042.0
         },
         {
           "fy": 2017,
           "nominal": 479260929.0,
-          "real": 479260929.0,
+          "real": 634541470.0,
           "operating_nominal": 472627929.0,
-          "operating_real": 472627929.0,
+          "operating_real": 625759378.0,
           "capital_nominal": 6633000.0,
-          "capital_real": 6633000.0
+          "capital_real": 8782092.0
         },
         {
           "fy": 2018,
           "nominal": 476371927.0,
-          "real": 614662697.0,
+          "real": 617282743.0,
           "operating_nominal": 472713927.0,
-          "operating_real": 609942780.0,
+          "operating_real": 612542707.0,
           "capital_nominal": 3658000.0,
-          "capital_real": 4719917.0
+          "capital_real": 4740036.0
         },
         {
           "fy": 2019,
@@ -1254,29 +1254,29 @@
         {
           "fy": 2016,
           "nominal": 285890628.0,
-          "real": 285890628.0,
+          "real": 387038732.0,
           "operating_nominal": 215782628.0,
-          "operating_real": 215782628.0,
+          "operating_real": 292126522.0,
           "capital_nominal": 70108000.0,
-          "capital_real": 70108000.0
+          "capital_real": 94912210.0
         },
         {
           "fy": 2017,
           "nominal": 528460960.0,
-          "real": 528460960.0,
+          "real": 699682311.0,
           "operating_nominal": 206302960.0,
-          "operating_real": 206302960.0,
+          "operating_real": 273145119.0,
           "capital_nominal": 322158000.0,
-          "capital_real": 322158000.0
+          "capital_real": 426537192.0
         },
         {
           "fy": 2018,
           "nominal": 373191434.0,
-          "real": 481528907.0,
+          "real": 483581460.0,
           "operating_nominal": 211291434.0,
-          "operating_real": 272629337.0,
+          "operating_real": 273791440.0,
           "capital_nominal": 161900000.0,
-          "capital_real": 208899570.0
+          "capital_real": 209790020.0
         },
         {
           "fy": 2019,
@@ -1368,29 +1368,29 @@
         {
           "fy": 2016,
           "nominal": 265482731.0,
-          "real": 265482731.0,
+          "real": 359410521.0,
           "operating_nominal": 265482731.0,
-          "operating_real": 265482731.0,
+          "operating_real": 359410521.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
         {
           "fy": 2017,
           "nominal": 292472804.0,
-          "real": 292472804.0,
+          "real": 387233992.0,
           "operating_nominal": 269972804.0,
-          "operating_real": 269972804.0,
+          "operating_real": 357443992.0,
           "capital_nominal": 22500000.0,
-          "capital_real": 22500000.0
+          "capital_real": 29790000.0
         },
         {
           "fy": 2018,
           "nominal": 280967035.0,
-          "real": 362531765.0,
+          "real": 364077084.0,
           "operating_nominal": 280617035.0,
-          "operating_real": 362080160.0,
+          "operating_real": 363623554.0,
           "capital_nominal": 350000.0,
-          "capital_real": 451605.0
+          "capital_real": 453530.0
         },
         {
           "fy": 2019,
@@ -1482,29 +1482,29 @@
         {
           "fy": 2016,
           "nominal": 63341767.0,
-          "real": 63341767.0,
+          "real": 85752084.0,
           "operating_nominal": 49641767.0,
-          "operating_real": 49641767.0,
+          "operating_real": 67205024.0,
           "capital_nominal": 13700000.0,
-          "capital_real": 13700000.0
+          "capital_real": 18547060.0
         },
         {
           "fy": 2017,
           "nominal": 120243696.0,
-          "real": 120243696.0,
+          "real": 159202654.0,
           "operating_nominal": 51593696.0,
-          "operating_real": 51593696.0,
+          "operating_real": 68310054.0,
           "capital_nominal": 68650000.0,
-          "capital_real": 68650000.0
+          "capital_real": 90892600.0
         },
         {
           "fy": 2018,
           "nominal": 103896832.0,
-          "real": 134058082.0,
+          "real": 134629515.0,
           "operating_nominal": 53986832.0,
-          "operating_real": 69659209.0,
+          "operating_real": 69956137.0,
           "capital_nominal": 49910000.0,
-          "capital_real": 64398873.0
+          "capital_real": 64673378.0
         },
         {
           "fy": 2019,
@@ -1596,29 +1596,29 @@
         {
           "fy": 2016,
           "nominal": 122900102.0,
-          "real": 122900102.0,
+          "real": 166382158.0,
           "operating_nominal": 114638102.0,
-          "operating_real": 114638102.0,
+          "operating_real": 155197062.0,
           "capital_nominal": 8262000.0,
-          "capital_real": 8262000.0
+          "capital_real": 11185096.0
         },
         {
           "fy": 2017,
           "nominal": 237613801.0,
-          "real": 237613801.0,
+          "real": 314600673.0,
           "operating_nominal": 131065801.0,
-          "operating_real": 131065801.0,
+          "operating_real": 173531121.0,
           "capital_nominal": 106548000.0,
-          "capital_real": 106548000.0
+          "capital_real": 141069552.0
         },
         {
           "fy": 2018,
           "nominal": 148756723.0,
-          "real": 191940800.0,
+          "real": 192758962.0,
           "operating_nominal": 132223723.0,
-          "operating_real": 170608270.0,
+          "operating_real": 171335500.0,
           "capital_nominal": 16533000.0,
-          "capital_real": 21332530.0
+          "capital_real": 21423461.0
         },
         {
           "fy": 2019,
@@ -1710,27 +1710,27 @@
         {
           "fy": 2016,
           "nominal": 80577375.0,
-          "real": 80577375.0,
+          "real": 109085650.0,
           "operating_nominal": 80577375.0,
-          "operating_real": 80577375.0,
+          "operating_real": 109085650.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
         {
           "fy": 2017,
           "nominal": 95922803.0,
-          "real": 95922803.0,
+          "real": 127001791.0,
           "operating_nominal": 95922803.0,
-          "operating_real": 95922803.0,
+          "operating_real": 127001791.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
         {
           "fy": 2018,
           "nominal": 103647780.0,
-          "real": 133736731.0,
+          "real": 134306793.0,
           "operating_nominal": 103647780.0,
-          "operating_real": 133736731.0,
+          "operating_real": 134306793.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
@@ -1824,29 +1824,29 @@
         {
           "fy": 2016,
           "nominal": 80069167.0,
-          "real": 80069167.0,
+          "real": 108397638.0,
           "operating_nominal": 57504167.0,
-          "operating_real": 57504167.0,
+          "operating_real": 77849141.0,
           "capital_nominal": 22565000.0,
-          "capital_real": 22565000.0
+          "capital_real": 30548497.0
         },
         {
           "fy": 2017,
           "nominal": 102152735.0,
-          "real": 102152735.0,
+          "real": 135250221.0,
           "operating_nominal": 61552735.0,
-          "operating_real": 61552735.0,
+          "operating_real": 81495821.0,
           "capital_nominal": 40600000.0,
-          "capital_real": 40600000.0
+          "capital_real": 53754400.0
         },
         {
           "fy": 2018,
           "nominal": 111204500.0,
-          "real": 143487166.0,
+          "real": 144098791.0,
           "operating_nominal": 57004500.0,
-          "operating_real": 73552906.0,
+          "operating_real": 73866431.0,
           "capital_nominal": 54200000.0,
-          "capital_real": 69934260.0
+          "capital_real": 70232360.0
         },
         {
           "fy": 2019,
@@ -1938,27 +1938,27 @@
         {
           "fy": 2016,
           "nominal": 78193107.0,
-          "real": 78193107.0,
+          "real": 105857828.0,
           "operating_nominal": 78193107.0,
-          "operating_real": 78193107.0,
+          "operating_real": 105857828.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
         {
           "fy": 2017,
           "nominal": 78584094.0,
-          "real": 78584094.0,
+          "real": 104045340.0,
           "operating_nominal": 78584094.0,
-          "operating_real": 78584094.0,
+          "operating_real": 104045340.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
         {
           "fy": 2018,
           "nominal": 82281351.0,
-          "real": 106167627.0,
+          "real": 106620175.0,
           "operating_nominal": 82281351.0,
-          "operating_real": 106167627.0,
+          "operating_real": 106620175.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
@@ -2094,29 +2094,29 @@
         {
           "fy": 2016,
           "nominal": 29686027.0,
-          "real": 29686027.0,
+          "real": 40188943.0,
           "operating_nominal": 29686027.0,
-          "operating_real": 29686027.0,
+          "operating_real": 40188943.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
         {
           "fy": 2017,
           "nominal": 28756116.0,
-          "real": 28756116.0,
+          "real": 38073098.0,
           "operating_nominal": 28756116.0,
-          "operating_real": 28756116.0,
+          "operating_real": 38073098.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
         {
           "fy": 2018,
           "nominal": 28865869.0,
-          "real": 37245631.0,
+          "real": 37404393.0,
           "operating_nominal": 28365869.0,
-          "operating_real": 36600481.0,
+          "operating_real": 36756493.0,
           "capital_nominal": 500000.0,
-          "capital_real": 645150.0
+          "capital_real": 647900.0
         },
         {
           "fy": 2019,
@@ -2208,27 +2208,27 @@
         {
           "fy": 2016,
           "nominal": 21834643.0,
-          "real": 21834643.0,
+          "real": 29559740.0,
           "operating_nominal": 21834643.0,
-          "operating_real": 21834643.0,
+          "operating_real": 29559740.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
         {
           "fy": 2017,
           "nominal": 23237486.0,
-          "real": 23237486.0,
+          "real": 30766431.0,
           "operating_nominal": 23237486.0,
-          "operating_real": 23237486.0,
+          "operating_real": 30766431.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
         {
           "fy": 2018,
           "nominal": 25289778.0,
-          "real": 32631401.0,
+          "real": 32770494.0,
           "operating_nominal": 25289778.0,
-          "operating_real": 32631401.0,
+          "operating_real": 32770494.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
@@ -2322,29 +2322,29 @@
         {
           "fy": 2016,
           "nominal": 11500000.0,
-          "real": 11500000.0,
+          "real": 15568700.0,
           "operating_nominal": 0.0,
           "operating_real": 0.0,
           "capital_nominal": 11500000.0,
-          "capital_real": 11500000.0
+          "capital_real": 15568700.0
         },
         {
           "fy": 2017,
           "nominal": 9450000.0,
-          "real": 9450000.0,
+          "real": 12511800.0,
           "operating_nominal": 0.0,
           "operating_real": 0.0,
           "capital_nominal": 9450000.0,
-          "capital_real": 9450000.0
+          "capital_real": 12511800.0
         },
         {
           "fy": 2018,
           "nominal": 3500000.0,
-          "real": 4516050.0,
+          "real": 4535300.0,
           "operating_nominal": 0.0,
           "operating_real": 0.0,
           "capital_nominal": 3500000.0,
-          "capital_real": 4516050.0
+          "capital_real": 4535300.0
         },
         {
           "fy": 2020,
@@ -2418,20 +2418,20 @@
         {
           "fy": 2017,
           "nominal": 2000000.0,
-          "real": 2000000.0,
+          "real": 2648000.0,
           "operating_nominal": 0.0,
           "operating_real": 0.0,
           "capital_nominal": 2000000.0,
-          "capital_real": 2000000.0
+          "capital_real": 2648000.0
         },
         {
           "fy": 2018,
           "nominal": 6000000.0,
-          "real": 7741800.0,
+          "real": 7774800.0,
           "operating_nominal": 0.0,
           "operating_real": 0.0,
           "capital_nominal": 6000000.0,
-          "capital_real": 7741800.0
+          "capital_real": 7774800.0
         },
         {
           "fy": 2019,
@@ -2505,11 +2505,11 @@
         {
           "fy": 2016,
           "nominal": 550000.0,
-          "real": 550000.0,
+          "real": 744590.0,
           "operating_nominal": 0.0,
           "operating_real": 0.0,
           "capital_nominal": 550000.0,
-          "capital_real": 550000.0
+          "capital_real": 744590.0
         },
         {
           "fy": 2020,
@@ -2583,27 +2583,27 @@
         {
           "fy": 2016,
           "nominal": 4061494.0,
-          "real": 4061494.0,
+          "real": 5498451.0,
           "operating_nominal": 4060494.0,
-          "operating_real": 4060494.0,
+          "operating_real": 5497097.0,
           "capital_nominal": 1000.0,
-          "capital_real": 1000.0
+          "capital_real": 1354.0
         },
         {
           "fy": 2017,
           "nominal": 3817705.0,
-          "real": 3817705.0,
+          "real": 5054641.0,
           "operating_nominal": 3816705.0,
-          "operating_real": 3816705.0,
+          "operating_real": 5053317.0,
           "capital_nominal": 1000.0,
-          "capital_real": 1000.0
+          "capital_real": 1324.0
         },
         {
           "fy": 2018,
           "nominal": 3462635.0,
-          "real": 4467838.0,
+          "real": 4486882.0,
           "operating_nominal": 3462635.0,
-          "operating_real": 4467838.0,
+          "operating_real": 4486882.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
@@ -2697,27 +2697,27 @@
         {
           "fy": 2016,
           "nominal": 4490244.0,
-          "real": 4490244.0,
+          "real": 6078892.0,
           "operating_nominal": 4490244.0,
-          "operating_real": 4490244.0,
+          "operating_real": 6078892.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
         {
           "fy": 2017,
           "nominal": 2500000.0,
-          "real": 2500000.0,
+          "real": 3310000.0,
           "operating_nominal": 2500000.0,
-          "operating_real": 2500000.0,
+          "operating_real": 3310000.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
         {
           "fy": 2018,
           "nominal": 942000.0,
-          "real": 1215463.0,
+          "real": 1220644.0,
           "operating_nominal": 942000.0,
-          "operating_real": 1215463.0,
+          "operating_real": 1220644.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
@@ -2766,29 +2766,29 @@
         {
           "fy": 2016,
           "nominal": 4000000.0,
-          "real": 4000000.0,
+          "real": 5415200.0,
           "operating_nominal": 0.0,
           "operating_real": 0.0,
           "capital_nominal": 4000000.0,
-          "capital_real": 4000000.0
+          "capital_real": 5415200.0
         },
         {
           "fy": 2017,
           "nominal": 1850000.0,
-          "real": 1850000.0,
+          "real": 2449400.0,
           "operating_nominal": 0.0,
           "operating_real": 0.0,
           "capital_nominal": 1850000.0,
-          "capital_real": 1850000.0
+          "capital_real": 2449400.0
         },
         {
           "fy": 2018,
           "nominal": 1500000.0,
-          "real": 1935450.0,
+          "real": 1943700.0,
           "operating_nominal": 0.0,
           "operating_real": 0.0,
           "capital_nominal": 1500000.0,
-          "capital_real": 1935450.0
+          "capital_real": 1943700.0
         },
         {
           "fy": 2020,
@@ -2844,27 +2844,27 @@
         {
           "fy": 2016,
           "nominal": 1596179.0,
-          "real": 1596179.0,
+          "real": 2160907.0,
           "operating_nominal": 1596179.0,
-          "operating_real": 1596179.0,
+          "operating_real": 2160907.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
         {
           "fy": 2017,
           "nominal": 1081703.0,
-          "real": 1081703.0,
+          "real": 1432175.0,
           "operating_nominal": 1081703.0,
-          "operating_real": 1081703.0,
+          "operating_real": 1432175.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
         {
           "fy": 2018,
           "nominal": 1061626.0,
-          "real": 1369816.0,
+          "real": 1375655.0,
           "operating_nominal": 1061626.0,
-          "operating_real": 1369816.0,
+          "operating_real": 1375655.0,
           "capital_nominal": 0.0,
           "capital_real": 0.0
         },
@@ -2959,17 +2959,17 @@
         {
           "fy": 2016,
           "nominal": 6614005465.0,
-          "real": 6614005465.0
+          "real": 8954040599.0
         },
         {
           "fy": 2017,
           "nominal": 6972103204.0,
-          "real": 6972103204.0
+          "real": 9231064642.0
         },
         {
           "fy": 2018,
           "nominal": 7258932293.0,
-          "real": 9366200338.0
+          "real": 9406124465.0
         },
         {
           "fy": 2019,
@@ -3024,17 +3024,17 @@
         {
           "fy": 2016,
           "nominal": 2545984462.0,
-          "real": 2545984462.0
+          "real": 3446753765.0
         },
         {
           "fy": 2017,
           "nominal": 2948462506.0,
-          "real": 2948462506.0
+          "real": 3903764358.0
         },
         {
           "fy": 2018,
           "nominal": 3128844445.0,
-          "real": 4037147987.0
+          "real": 4054356632.0
         },
         {
           "fy": 2019,
@@ -3089,17 +3089,17 @@
         {
           "fy": 2016,
           "nominal": 3182086064.0,
-          "real": 3182086064.0
+          "real": 4307908113.0
         },
         {
           "fy": 2017,
           "nominal": 2881330974.0,
-          "real": 2881330974.0
+          "real": 3814882210.0
         },
         {
           "fy": 2018,
           "nominal": 2909278242.0,
-          "real": 3753841716.0
+          "real": 3769842746.0
         },
         {
           "fy": 2019,
@@ -3154,17 +3154,17 @@
         {
           "fy": 2016,
           "nominal": 659367000.0,
-          "real": 659367000.0
+          "real": 892651045.0
         },
         {
           "fy": 2017,
           "nominal": 1118437000.0,
-          "real": 1118437000.0
+          "real": 1480810588.0
         },
         {
           "fy": 2018,
           "nominal": 1027951000.0,
-          "real": 1326365175.0
+          "real": 1332018906.0
         },
         {
           "fy": 2019,
@@ -3219,17 +3219,17 @@
         {
           "fy": 2016,
           "nominal": 668016000.0,
-          "real": 668016000.0
+          "real": 904360061.0
         },
         {
           "fy": 2017,
           "nominal": 995188000.0,
-          "real": 995188000.0
+          "real": 1317628912.0
         },
         {
           "fy": 2018,
           "nominal": 794537000.0,
-          "real": 1025191091.0
+          "real": 1029561045.0
         },
         {
           "fy": 2019,
@@ -3284,17 +3284,17 @@
         {
           "fy": 2016,
           "nominal": 448516011.0,
-          "real": 448516011.0
+          "real": 607200976.0
         },
         {
           "fy": 2017,
           "nominal": 442052783.0,
-          "real": 442052783.0
+          "real": 585277885.0
         },
         {
           "fy": 2018,
           "nominal": 444667505.0,
-          "real": 573754482.0
+          "real": 576200153.0
         },
         {
           "fy": 2019,
@@ -3349,17 +3349,17 @@
         {
           "fy": 2016,
           "nominal": 192167781.0,
-          "real": 192167781.0
+          "real": 260156742.0
         },
         {
           "fy": 2017,
           "nominal": 273968703.0,
-          "real": 273968703.0
+          "real": 362734563.0
         },
         {
           "fy": 2018,
           "nominal": 249742738.0,
-          "real": 322243055.0
+          "real": 323616640.0
         },
         {
           "fy": 2019,
@@ -3414,17 +3414,17 @@
         {
           "fy": 2016,
           "nominal": 142040426.0,
-          "real": 142040426.0
+          "real": 192294329.0
         },
         {
           "fy": 2017,
           "nominal": 530716592.0,
-          "real": 530716592.0
+          "real": 702668768.0
         },
         {
           "fy": 2018,
           "nominal": 431780888.0,
-          "real": 557126880.0
+          "real": 559501675.0
         },
         {
           "fy": 2019,
@@ -3494,17 +3494,17 @@
         {
           "fy": 2016,
           "nominal": 87333736.0,
-          "real": 87333736.0
+          "real": 118232412.0
         },
         {
           "fy": 2017,
           "nominal": 97238957.0,
-          "real": 97238957.0
+          "real": 128744379.0
         },
         {
           "fy": 2018,
           "nominal": 102080623.0,
-          "real": 131714628.0
+          "real": 132276071.0
         },
         {
           "fy": 2019,
@@ -3559,17 +3559,17 @@
         {
           "fy": 2016,
           "nominal": 13139314.0,
-          "real": 13139314.0
+          "real": 17788003.0
         },
         {
           "fy": 2017,
           "nominal": 20543249.0,
-          "real": 20543249.0
+          "real": 27199262.0
         },
         {
           "fy": 2018,
           "nominal": 36604607.0,
-          "real": 47230924.0
+          "real": 47432250.0
         },
         {
           "fy": 2019,
@@ -3624,7 +3624,7 @@
         {
           "fy": 2017,
           "nominal": 6200000.0,
-          "real": 6200000.0
+          "real": 8208800.0
         },
         {
           "fy": 2019,
@@ -3664,17 +3664,17 @@
         {
           "fy": 2016,
           "nominal": 433067.0,
-          "real": 433067.0
+          "real": 586286.0
         },
         {
           "fy": 2017,
           "nominal": 6942067.0,
-          "real": 6942067.0
+          "real": 9191297.0
         },
         {
           "fy": 2018,
           "nominal": 5738352.0,
-          "real": 7404196.0
+          "real": 7435757.0
         },
         {
           "fy": 2019,
@@ -3729,17 +3729,17 @@
         {
           "fy": 2016,
           "nominal": 2209721.0,
-          "real": 2209721.0
+          "real": 2991520.0
         },
         {
           "fy": 2017,
           "nominal": 6209721.0,
-          "real": 6209721.0
+          "real": 8221671.0
         },
         {
           "fy": 2018,
           "nominal": 3209721.0,
-          "real": 4141503.0
+          "real": 4159156.0
         },
         {
           "fy": 2019,

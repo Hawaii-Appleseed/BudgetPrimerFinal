@@ -40,6 +40,10 @@ from budgetprimer.historical import fiscal_years_covered  # noqa: E402
 
 OUTPUT_PATH = PROJECT_ROOT / "data" / "processed" / "cpi_honolulu.json"
 SERIES_ID = "CUURS49FSA0"  # Urban Hawaii CPI-U, all items, NSA (bimonthly)
+# The bimonthly series starts in November 2017. The half-year averages of the same
+# index go back further, and stand in for every year through 2017.
+HALF_YEAR_SERIES_ID = "CUUSS49FSA0"
+LAST_HALF_YEAR = 2017
 BLS_API_URL = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
 DEFAULT_BASE_FY = 2026  # FY2027 needs CY2027 data, not yet available
 
@@ -185,6 +189,7 @@ def main() -> int:
     )
     try:
         observations = fetch_bls_series(SERIES_ID, args.start_year, args.end_year)
+        earlier = fetch_bls_series(HALF_YEAR_SERIES_ID, args.start_year, LAST_HALF_YEAR)
     except Exception as e:
         print(f"ERROR: BLS fetch failed: {e}")
         if args.output.exists():
@@ -195,6 +200,7 @@ def main() -> int:
 
     print(f"  Got {len(observations)} observations.")
     annual = calendar_year_average(observations)
+    annual.update(calendar_year_average(earlier))
     fy_index = fiscal_year_index(annual)
     deflators = build_deflators(fy_index, args.base_fy)
 
