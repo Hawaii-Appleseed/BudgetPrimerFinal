@@ -182,7 +182,10 @@ window.actualsPage = async function () {
 window.initActualsPage = function () {
     const table = document.getElementById('actuals-table');
     if (!table) return;
-    const m = actualsData.metadata, sort = { col: 'actual', dir: 'desc' };
+    const m = actualsData.metadata, asked = Place.query();
+    const sort = ['name', 'final', 'actual', 'total'].includes(asked.get('sort'))
+        ? { col: asked.get('sort'), dir: asked.get('dir') === 'asc' ? 'asc' : 'desc' } : { col: 'actual', dir: 'desc' };
+    const fy = m.fiscal_year % 100, pages = new Map(departmentsData.map(d => [d.code, d.id]));
     // What was left over, or overspent, against the final budget
     const row = (name, code, final, actual, variance, pct) => ({
         name, code, final, actual, total: variance, amount: fmtAmount(Math.abs(variance)),
@@ -193,11 +196,16 @@ window.initActualsPage = function () {
         row(escapeHtml(placeName(d.department_name)), d.department_code, d.final_budget, d.actual, d.variance || 0, d.pct_variance));
     const foot = row(`Total <span class="totals-meta">${rows.length} departments</span>`, '', m.total_final_budget, m.total_actual, m.total_variance || 0);
     const draw = () => {
-        table.innerHTML = moneyTable(sortRows(rows, sort), {
+        // The Judiciary, the Legislature's offices and a few others have no page to open
+        table.innerHTML = moneyTable(sortRows(rows, sort).map(r => pages.has(r.code)
+            ? { ...r, name: `<a href="#/department/${pages.get(r.code)}?fy=${fy}">${r.name}</a>` } : r), {
             first: 'Department', cols: [moneyCol('final', 'Final Budget'), moneyCol('actual', 'Actually Spent')], last: 'Variance', sort, foot,
         });
     };
-    onSortHead(table, sort, draw);
+    onSortHead(table, sort, () => {
+        draw();
+        Place.set(sort.col === 'actual' && sort.dir === 'desc' ? {} : { sort: sort.col, dir: sort.dir });
+    });
     draw();
 };
 
@@ -1015,8 +1023,10 @@ const prettyName = (name) => {
 };
 
 // Place names as Hawaiian spells them; the bill's data has none of the marks.
-const PLACES = { Hawaii: 'Hawaiʻi', Oahu: 'Oʻahu', Kauai: 'Kauaʻi', Molokai: 'Molokaʻi', Lanai: 'Lānaʻi', Kahoolawe: 'Kahoʻolawe', Manoa: 'Mānoa' };
-const placeName = (name) => String(name ?? '').replace(/\b(Hawaii|Oahu|Kauai|Molokai|Lanai|Kahoolawe|Manoa)\b/g, w => PLACES[w]);
+const PLACES = { Hawaii: 'Hawaiʻi', Oahu: 'Oʻahu', Kauai: 'Kauaʻi', Molokai: 'Molokaʻi', Lanai: 'Lānaʻi', Kahoolawe: 'Kahoʻolawe', Manoa: 'Mānoa',
+    Lihue: 'Līhuʻe', Halawa: 'Hālawa', Hana: 'Hāna', Keahole: 'Keāhole', Kulani: 'Kūlani', Nawiliwili: 'Nāwiliwili', Upolu: 'ʻUpolu' };
+const PLACE = new RegExp(`(?<![ʻ‘’'\\p{L}])(${Object.keys(PLACES).join('|')})(?![\\p{L}])`, 'gu');
+const placeName = (name) => String(name ?? '').replace(PLACE, w => PLACES[w]);
 const displayName = (name) => placeName(prettyName(name));
 
 function sortDepartments(direction = 'desc') {
@@ -1037,7 +1047,8 @@ function downloadCSV(rows, filename) {
         if (typeof v === 'string' && (v.includes(',') || v.includes('"'))) return `"${v.replace(/"/g, '""')}"`;
         return v;
     }).join(','))].join('\n');
-    const blob = new Blob([csv], { type: 'text/csv' });
+    // The mark at the start tells Excel the file is UTF-8; without it ʻokina and kahakō garble
+    const blob = new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = filename;
@@ -1195,6 +1206,9 @@ window.departmentDetailPage = async function (params) {
             ${dept.code === 'EDN' ? `
             <p class="page-link"><a href="#/school-food-service">School Food Service — Revenues vs. Expenditures →</a>
                 Cash-basis revenues, expenditures &amp; net by fund, FY2021–FY2025</p>` : ''}
+            ${/^(CCH|CO[HKM])$/.test(dept.code) ? '' : `
+            <p class="page-link"><a href="#/fy2028-29?dept=${dept.code}">The Governor’s FY2028–29 request for this department →</a>
+                <span id="dept-request">Operating budget</span></p>`}
 
             <div class="chart-pair">
                 ${series ? `
@@ -1232,15 +1246,16 @@ window.initDepartmentDetailPage = async function () {
     // stays at FY2026 for them.
     const enacted = (fy) => (byDeptDatasets[String(fy)] || []).find(d => d.code === dept.code) || null;
 
+    // The programs on screen: the year picked, or FY2026 for a year with totals only
     document.getElementById('export-programs')?.addEventListener('click', () => {
-        // Export the FY2026 enacted supplemental (Act 175) program detail.
-        const rows = ((enacted(2026) || dept).programs || []).map(p => ({
-            program_id: p.program_id, program_name: p.program_name,
+        const fy = enacted(selectedFy) ? selectedFy : 2026;
+        const rows = ((enacted(fy) || dept).programs || []).map(p => ({
+            fiscal_year: fy, program_id: p.program_id, program_name: p.program_name,
             section: p.section, fund_type: p.fund_type,
             fund_category: p.fund_category, amount: p.amount,
             positions: p.positions || '',
         }));
-        downloadCSV(rows, `${deptId}_programs_fy2026.csv`);
+        downloadCSV(rows, `${deptId}_programs_fy${fy}.csv`);
     });
 
     // ---- Programs in blocks ------------------------------------------------
@@ -1326,6 +1341,17 @@ window.initDepartmentDetailPage = async function () {
     render(selectedFy);
     renderChart();
     backLink();
+    // The Governor's request for the same department. Its file is large, so the page
+    // does not wait for it.
+    const request = document.getElementById('dept-request');
+    if (request) window.loadExecRequest().then(({ data: { rows, programs } }) => {
+        const own = rows.filter(([id, section]) => section === 'O' && programs[id].dept === dept.code);
+        const [fy27, fy28, fy29] = [3, 4, 5].map(i => own.reduce((s, r) => s + r[i], 0));
+        // The request moves a few programs between departments (BED, AGS); its FY2027
+        // would then disagree with the total on this page, so it is left out
+        const same = Math.abs(fy27 - (enacted(2027)?.operating_budget || 0)) < 5e5;
+        request.textContent = `Operating budget: ${fmtAmount(fy28)} in FY2028 and ${fmtAmount(fy29)} in FY2029${same ? `, next to ${fmtAmount(fy27)} enacted for FY2027` : ''}`;
+    }).catch(() => {});
     // A link to one program, from Search. Coming Back, the reader's own place wins.
     const program = Place.query().get('program');
     if (program && history.state?.y == null) setTimeout(() => goToProgram(program, 'auto'), 0);
@@ -5778,6 +5804,9 @@ const countyEverAvailable = (slug) =>
 // The fund that pays for most of something: its color stands for the whole
 const mainFund = (breakdown) => Object.entries(breakdown || {}).sort((a, b) => b[1] - a[1])[0]?.[0];
 
+// The year as the address carries it; the default year is left out
+const countyYear = (fy) => String(fy) === String(countyBudgetsData.default_fiscal_year) ? '' : `?fy=${fy % 100}`;
+
 window.countiesPage = async function (params) {
     if (!countyBudgetsData || !countyBudgetsData.years) {
         return `
@@ -5793,9 +5822,9 @@ python scripts/process_county_budgets.py --county all</pre>
     }
 
     const years = countyFyList();
-    // Resolve fiscal year: keep prior choice if valid, else the default.
-    let fy = countyState.fy && years.includes(String(countyState.fy))
-        ? String(countyState.fy) : String(countyBudgetsData.default_fiscal_year);
+    // The year in the address, else the default
+    const asked = `20${Place.query().get('fy')}`;
+    const fy = years.includes(asked) ? asked : String(countyBudgetsData.default_fiscal_year);
 
     // Resolve county: route param, else first county available in this year.
     let selected = params?.county;
@@ -5812,7 +5841,7 @@ python scripts/process_county_budgets.py --county all</pre>
         if (!c) return '';
         const label = escapeHtml(countyShortName(c.name)), name = escapeHtml(c.name);
         if (!countyEverAvailable(slug)) return `<span class="hist-toggle-btn is-soon" title="${name} — coming soon">${label} (soon)</span>`;
-        return `<a href="#/counties/${slug}" class="hist-toggle-btn${slug === selected ? ' active' : ''}"${slug === selected ? ' aria-current="page"' : ''} title="${name}">${label}</a>`;
+        return `<a href="#/counties/${slug}${countyYear(fy)}" data-county="${slug}" class="hist-toggle-btn${slug === selected ? ' active' : ''}"${slug === selected ? ' aria-current="page"' : ''} title="${name}">${label}</a>`;
     }).join('');
 
     return `
@@ -5822,6 +5851,7 @@ python scripts/process_county_budgets.py --county all</pre>
                 <div class="county-years">
                     <span class="compare-scope-label">Fiscal year</span>
                     ${textSwitch('county-fy', 'Fiscal year', years.map(y => [y, `FY${y}`]), fy)}
+                    ${Place.button}
                 </div>
             </div>
             <h2 id="county-title"></h2>
@@ -5897,7 +5927,13 @@ const countyCapitalHTML = (cip, ui) => `
 window.initCountiesPage = function () {
     if (!countyBudgetsData?.years) return;
     const { county } = countyState, body = document.getElementById('county-body');
-    const ui = { open: new Set(), query: '', sort: 'total' };
+    const asked = Place.query();
+    const ui = { open: new Set(Place.view().open), query: asked.get('q') || '', sort: asked.get('sort') === 'name' ? 'name' : 'total' };
+    const keepPlace = () => {
+        const year = countyYear(countyState.fy);
+        Place.set({ fy: year.slice(4), q: ui.query.trim(), sort: ui.sort === 'name' && 'name' }, { open: [...ui.open] });
+        document.querySelectorAll('[data-county]').forEach(a => { a.href = `#/counties/${a.dataset.county}${year}`; });
+    };
 
     const drawProjects = (cip) => {
         const q = searchable(ui.query.trim());
@@ -5952,6 +5988,7 @@ window.initCountiesPage = function () {
                 if (!key) return;
                 ui.open.has(key) ? ui.open.delete(key) : ui.open.add(key);
                 drawTable();
+                keepPlace();
                 table.querySelector(`[data-dept="${key}"] button`).focus({ preventScroll: true });
             });
             initBlocks(document.getElementById('county-blocks'), () => op.departments.map(d => ({
@@ -5961,10 +5998,10 @@ window.initCountiesPage = function () {
         }
         if (cip) {
             drawProjects(cip);
-            document.getElementById('cip-search').addEventListener('input', (e) => { ui.query = e.target.value; drawProjects(cip); });
-            initTextSwitch('cip-sort', (sort) => { ui.sort = sort; drawProjects(cip); });
+            document.getElementById('cip-search').addEventListener('input', (e) => { ui.query = e.target.value; drawProjects(cip); keepPlace(); });
+            initTextSwitch('cip-sort', (sort) => { ui.sort = sort; drawProjects(cip); keepPlace(); });
         }
     };
-    initTextSwitch('county-fy', (fy) => { countyState.fy = fy; draw(); });
+    initTextSwitch('county-fy', (fy) => { countyState.fy = fy; draw(); keepPlace(); });
     draw();
 };

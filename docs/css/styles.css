@@ -2162,7 +2162,9 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
     }
     .stack-table tr :is(th, td) { padding: 0; border: 0; }
     .stack-table thead tr { gap: 0.2rem 1.1rem; padding: 0 0 0.45rem; border-bottom: 2px solid var(--charcoal); }
-    .stack-table[data-cols="2"] thead tr { justify-content: space-between; column-gap: 0.6rem; }
+    .stack-table[data-cols="2"] thead tr { justify-content: space-between; column-gap: 0.5rem; }
+    .bar-table[data-cols="2"] thead tr { flex-wrap: nowrap; }
+    .bar-table[data-cols="2"] thead th { font-size: clamp(0.76rem, 3.7vw, 0.92rem); white-space: nowrap; }
     .stack-table:is([data-cols="3"], [data-cols="4"]) thead tr { column-gap: 0.65rem; }
     .stack-table:is([data-cols="3"], [data-cols="4"]) thead th:first-child { flex: 0 0 100%; }
     .stack-table thead th { position: static; font-size: 0.92rem; }
@@ -2650,7 +2652,7 @@ html.embed-auto .compare-page .table-scroll.is-wide { max-height: none; }
 .xr-table .xr-prog.is-target > td:last-child { box-shadow: 0.75rem 0 rgba(224, 191, 133, 0.35); }
 .xr-table .xr-detail > td { padding: 0 1.1rem 1.3rem 2.6rem; }
 .xr-table .xr-total > td { border-top: 2px solid var(--charcoal); border-bottom: 0; font-weight: 600; }
-.xr-prog { scroll-margin-top: 60px; outline: none; }
+.xr-dept, .xr-prog { scroll-margin-top: 60px; outline: none; }
 .xr-page .pos-sub > span { display: block; }
 .xr-page .pos-sub .pos-sep { display: none; }
 .xr-change small { display: block; font: 400 0.92rem/1.25rem var(--font-body); color: var(--text-muted); }

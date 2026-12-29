@@ -416,6 +416,15 @@
         // After the router has finished its own work on the page.
         const asked = window._routeQueryString;
         if (Place.query().has('program') && history.state?.y == null) setTimeout(() => jump(asked), 0);
+        // From a department's page: that department, open
+        else if (data.departments[Place.query().get('dept')] && history.state?.y == null) setTimeout(() => {
+            const dept = Place.query().get('dept');
+            ui.open.add(dept);
+            draw();
+            const button = table.querySelector(`[data-dept="${dept}"]`);
+            button.focus({ preventScroll: true });
+            button.closest('tr').scrollIntoView({ block: 'start' });
+        }, 0);
         // A linked search opens what it found, as typing it does
         else if (ui.query && !ui.progs.size) { openFound(); draw(); }
     };
