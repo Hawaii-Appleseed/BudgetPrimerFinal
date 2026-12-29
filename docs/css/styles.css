@@ -42,7 +42,7 @@
        appear. Coral only marks where you are: the open tab and the year picked. */
     --operating: #233E58; /* brand-check: allow, a dark and gray Harbor blue */
     --capital: #9DB9CA; /* brand-check: allow, a paler and grayer Harbor blue */
-    --coral: #E29886; /* brand-check: allow, a lighter Clay */
+    --teal-bright: #B0C8B4;
     /* The Okina faces hold only the ʻokina, which neither family has, so they
        come first in each stack. */
     --font-display: OkinaManrope, Manrope, Arial, sans-serif;
@@ -1425,8 +1425,8 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 .year-bar i { display: block; }
 .year-name { margin-top: 3px; font-size: 0.92rem; line-height: 1.6; text-align: center; }
 .year-bars label:hover .year-bar { border-top: 0; box-shadow: 0 0 0 2px #fff; }
-.year-bars input:checked ~ .year-bar { border-top: 0; box-shadow: 0 0 0 3px var(--coral); }
-.year-bars input:checked ~ .year-name { margin-inline: -3px; background: var(--coral); color: var(--charcoal); font: 800 0.92rem/1.6 var(--font-display); }
+.year-bars input:checked ~ .year-bar { border-top: 0; box-shadow: 0 0 0 3px var(--teal-bright); }
+.year-bars input:checked ~ .year-name { margin-inline: -3px; background: var(--teal-bright); color: var(--charcoal); font: 800 0.92rem/1.6 var(--font-display); }
 .year-bars input:focus-visible ~ .year-name { outline: 2px solid #fff; outline-offset: 2px; }
 .year-bars input:disabled { cursor: default; }
 .year-bars input:disabled ~ .year-name { opacity: 0.7; }
