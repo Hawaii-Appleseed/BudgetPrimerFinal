@@ -148,11 +148,19 @@
       "meeting_date": "2026-09-03",
       "title": "Attachment 3"
     },
-    "https://files.hawaii.gov/tax/useful/cor/2026gf12-22.pdf": {
-      "doc_type": "other",
-      "first_seen": "2026-12-08",
+    "https://files.hawaii.gov/tax/useful/cor/2026gf12-22-workshop-draft.pdf": {
+      "doc_type": "gf_forecast",
+      "first_seen": "2026-12-29",
       "meeting_date": "2026-12-22",
-      "title": "Tuesday, December 22, 2026 at 2:00 P.M."
+      "pdf": "data/raw/cor/pdfs/2026gf12-22-workshop-draft.pdf",
+      "text": "data/raw/cor/extracted/2026gf12-22-workshop-draft.txt",
+      "title": "General Fund Forecast Workshop \u2013 December 22, 20206"
+    },
+    "https://files.hawaii.gov/tax/useful/cor/2026gf12_22-DOTAX-Presentation.pdf": {
+      "doc_type": "presentation",
+      "first_seen": "2026-12-29",
+      "meeting_date": "2026-12-22",
+      "title": "DOTAX Presentation"
     },
     "https://files.hawaii.gov/tax/useful/cor/2026tpi07-30RptGov.pdf": {
       "doc_type": "tpi_forecast",
@@ -228,6 +236,12 @@
       "meeting_date": "2026-05-21",
       "title": "May 21, 2026 VIDEO"
     },
+    "https://youtu.be/5Is7jGlexQc": {
+      "doc_type": "video",
+      "first_seen": "2026-12-29",
+      "meeting_date": "2026-12-22",
+      "title": "December 22, 2026 VIDEO"
+    },
     "https://youtu.be/RbY4TnMtfKI?si=0VGEKnGe8n8YEggo": {
       "doc_type": "video",
       "first_seen": "2026-09-14",
@@ -241,12 +255,12 @@
       "title": "October 29, 2026 VIDEO"
     }
   },
-  "generated": "2026-12-21",
+  "generated": "2026-12-29",
   "next_meeting": {
-    "date": "2026-12-22",
-    "title": "Tuesday, December 22, 2026 at 2:00 P.M.",
-    "url": "https://files.hawaii.gov/tax/useful/cor/2026gf12-22.pdf"
+    "date": "2027-01-06",
+    "title": "Wednesday, January 6, 2027 at 2:00 P.M.",
+    "url": "https://files.hawaii.gov/tax/useful/cor/2027gf01-06.pdf"
   },
-  "page_last_updated": "December 7, 2026",
+  "page_last_updated": "December 28, 2026",
   "source": "https://tax.hawaii.gov/useful/a9_1cor/"
 }
