@@ -4935,6 +4935,8 @@ window.initDraftComparePage = async function () {
     const searchRow = comparePage.querySelector(':scope > .search-row');
     const syncBarHeight = () => {
         comparePage.style.setProperty('--compare-search-h', searchRow.offsetHeight + 'px');
+        // On a phone the lines above the search box slide away and the box stays
+        comparePage.style.setProperty('--compare-tuck', Math.max(0, draftSearchEl.offsetTop - 10) + 'px');
         for (const table of comparePage.querySelectorAll('.data-table')) {
             table.style.setProperty('--compare-thead-h', table.tHead.offsetHeight + 'px');
         }
