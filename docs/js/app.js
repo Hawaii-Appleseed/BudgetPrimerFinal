@@ -379,7 +379,8 @@ const highlight = (text, query, from = 0, to = String(text ?? '').length) => {
     const raw = String(text ?? '');
     if (!query) return escapeHtml(raw.slice(from, to));
     const vowels = { a: '[aā]', e: '[eē]', i: '[iī]', o: '[oō]', u: '[uū]' };
-    const re = new RegExp([...query].map(c => vowels[c] || c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join("[\u02bb‘’'`]?"), 'gi');
+    const re = new RegExp([...query].map(c => vowels[c] || c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join("[\u02bb‘’'`]?")
+        .replace(/^.*$/s, (words) => isAcronym(query) ? `(?<![a-z0-9])${words}(?![a-z0-9])` : words), 'gi');
     let html = '', at = from;
     for (const m of raw.matchAll(re)) {
         const start = Math.max(m.index, from), end = Math.min(m.index + m[0].length, to);
@@ -469,6 +470,12 @@ const yearBars = (series, selected = 2026) => {
     </div>`;
 };
 const initYearBars = (onPick) => document.querySelector('.year-bars')?.addEventListener('change', (e) => onPick(Number(e.target.value)));
+// The year a link asks for, if this budget has money in it
+const linkedYear = (series) => {
+    const fy = 2000 + Number(Place.query().get('fy'));
+    return (series || []).some(s => s.fy === fy && s.operating_nominal + s.capital_nominal > 0) ? fy : 2026;
+};
+const linkedDollars = () => Place.query().get('dollars') === 'real' ? 'real' : 'nominal';
 const pickYear = (fy) => document.querySelector(`.year-bars input[value="${fy}"]`).click();
 
 // A menu that reads as bold text with a small triangle. options: [[value, text]]
@@ -509,7 +516,7 @@ const figure = (name, amount, sub = '', key = '') => `<div class="summary-card">
 // The green top of By Department and of each department's page: a line, the name
 // beside the total, then the total's parts beside its years. fillBand() puts in the
 // figures for the year picked; the page's blocks follow the band.
-const band = (line, title, series, long = false) => `<div class="band">
+const band = (line, title, series, long = false, fy = 2026) => `<div class="band">
         <div class="page-top">${line}</div>
         <div class="band-head${long ? ' is-long' : ''}">
             <h2>${title}</h2>
@@ -517,7 +524,7 @@ const band = (line, title, series, long = false) => `<div class="band">
         </div>
         <div class="band-row">
             <div id="band-parts"></div>
-            ${series ? yearBars(series) : ''}
+            ${series ? yearBars(series, fy) : ''}
         </div>
     </div>`;
 function fillBand(year, { total, op, cap, pos }, of = '') {
@@ -900,7 +907,7 @@ function stackedYears(canvas, labels, layers, { money, axis, axisTitle, marked =
 }
 
 // The switch above a history chart
-const dollarSwitch = (baseFy) => textSwitch('dollar-switch', 'Display mode', [['nominal', 'Nominal $'], ['real', `Real (FY${baseFy} $)`]]);
+const dollarSwitch = (baseFy) => textSwitch('dollar-switch', 'Display mode', [['nominal', 'Nominal $'], ['real', `Real (FY${baseFy} $)`]], linkedDollars());
 
 // Stacked horizontal bar showing top-N programs' share of a group total.
 // `segments` is an array of { label, value }. Renders up to 6 segments and
@@ -1071,8 +1078,8 @@ window.homePage = async function () {
 
     return `
         <section class="home-page">
-            ${band('<p>Pick a year; FY2026–27 reflect the enacted supplemental (Act 175).</p>',
-                `<span class="name-pre">FY${fyMin}–FY${fyMax}</span> Enacted appropriations by department`, historicalTrendsData?.totals_by_fy)}
+            ${band(`<p>Pick a year; FY2026–27 reflect the enacted supplemental (Act 175).</p>${Place.button}`,
+                `<span class="name-pre">FY${fyMin}–FY${fyMax}</span> Enacted appropriations by department`, historicalTrendsData?.totals_by_fy, false, linkedYear(historicalTrendsData?.totals_by_fy))}
             <div class="blocks-area">
                 <div class="blocks" id="budget-blocks"></div>
                 <div class="block-tip" hidden></div>
@@ -1096,7 +1103,7 @@ window.homePage = async function () {
 
             <div class="controls-bar">
                 <div class="action-links">
-                    <a href="#/search" class="action-link">Search Programs</a>
+                    <a href="#/find" class="action-link">Search Programs</a>
                     <a href="#/compare" class="action-link">FY Comparison</a>
                 </div>
                 <button class="action-link export-btn" id="export-depts">Export CSV</button>
@@ -1176,8 +1183,8 @@ window.departmentDetailPage = async function (params) {
     const [first, rest] = cutFirst(dept.description || '');
     return `
         <section class="department-detail">
-            ${band('<a href="#/enacted" class="back-button">← Back to By Department</a>',
-                `${officeName(placeName(dept.name))} <span class="dept-code">(${dept.code})</span>`, series, dept.name.length > 38)}
+            ${band(`<a href="#/enacted" class="back-button" id="dept-back">← Back to By Department</a>${Place.button}`,
+                `${officeName(placeName(dept.name))} <span class="dept-code">(${dept.code})</span>`, series, dept.name.length > 38, linkedYear(series))}
             <div class="blocks-area" id="dept-blocks-area" hidden>
                 <div class="blocks" id="dept-blocks"></div>
                 <div class="block-tip" hidden></div>
@@ -1215,7 +1222,7 @@ window.departmentDetailPage = async function (params) {
 };
 
 window.initDepartmentDetailPage = async function () {
-    const deptId = window.location.hash.split('/').pop();
+    const deptId = window.location.hash.split('?')[0].split('/').pop();
     const dept = departmentsData.find(d => d.id === deptId);
     if (!dept) return;
     const series = (historicalTrendsData?.by_department || []).find(d => d.dept_code === dept.code)?.series || [];
@@ -1256,13 +1263,17 @@ window.initDepartmentDetailPage = async function () {
         drawPrograms();
     };
     area.addEventListener('click', (e) => {
-        const row = table.querySelector(`[data-program="${e.target.closest('.block')?.dataset.code}"]`);
+        goToProgram(e.target.closest('.block')?.dataset.code,
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+    });
+    const goToProgram = (id, behavior) => {
+        const row = [...table.querySelectorAll('[data-program]')].find(r => r.dataset.program === id);
         if (!row) return;
         table.querySelector('.is-target')?.classList.remove('is-target');
         row.classList.add('is-target');
         row.focus({ preventScroll: true });
-        row.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    });
+        row.scrollIntoView({ block: 'center', behavior });
+    };
 
     const set = (id, text, prop = 'textContent') => { document.getElementById(id)[prop] = text; };
     const render = (fy) => {
@@ -1289,7 +1300,13 @@ window.initDepartmentDetailPage = async function () {
 
     // ---- Funding history ---------------------------------------------------
     const canvas = document.getElementById('dept-history-chart');
-    let chart = null, dollars = 'nominal', selectedFy = 2026;
+    let chart = null, dollars = linkedDollars(), selectedFy = linkedYear(series);
+    // The way back leads to the year being read
+    const backLink = () => { document.getElementById('dept-back').href = `#/enacted${selectedFy === 2026 ? '' : `?fy=${selectedFy % 100}`}`; };
+    const keepPlace = () => {
+        backLink();
+        Place.set({ fy: selectedFy !== 2026 && selectedFy % 100, dollars: dollars === 'real' && dollars });
+    };
     const renderChart = () => {
         if (!canvas || typeof Chart === 'undefined') return;
         chart?.destroy();
@@ -1304,10 +1321,14 @@ window.initDepartmentDetailPage = async function () {
             onPick: (i) => pickYear(series[i].fy),
         });
     };
-    initTextSwitch('dollar-switch', (mode) => { dollars = mode; renderChart(); });
-    initYearBars((fy) => { selectedFy = fy; render(fy); renderChart(); });
+    initTextSwitch('dollar-switch', (mode) => { dollars = mode; renderChart(); keepPlace(); });
+    initYearBars((fy) => { selectedFy = fy; render(fy); renderChart(); keepPlace(); });
     render(selectedFy);
     renderChart();
+    backLink();
+    // A link to one program, from Search. Coming Back, the reader's own place wins.
+    const program = Place.query().get('program');
+    if (program && history.state?.y == null) setTimeout(() => goToProgram(program, 'auto'), 0);
 };
 
 // ---------------------------------------------------------------------------
@@ -2873,6 +2894,7 @@ python scripts/compare_drafts.py --draft1 HD1 --draft2 SD1 --fy 2027 --output do
                     </div>
                 </span>
             </div>
+            <p class="search-note" id="draft-note" hidden></p>
             <div id="draft-results"></div>
 
             <div id="projects-section" class="projects-section">
@@ -2935,7 +2957,8 @@ window.initDraftComparePage = async function () {
     // --- URL state persistence ---
     // Key filter state is encoded into the hash query string so views can be shared.
     // Example: #/?fy=27&q=airport&mode=decreases&sort=change&dir=desc
-    // Uses history.replaceState (no popstate fired) so router never re-navigates.
+    // Fund and section choices and open departments go in the link too. Rows open
+    // further in are kept for the Back button only (Place, in place.js).
     const defaultDir = (col) => col === 'change' ? 'abs' : 'asc';
     const readUrlState = () => {
         const qs = (typeof window._routeQueryString !== 'undefined')
@@ -2950,6 +2973,9 @@ window.initDraftComparePage = async function () {
             sort,
             dir:   p.get('dir')   || defaultDir(sort),
             nodes: p.get('nodes') || 'gov,enacted',
+            sec:   p.get('sec'),
+            fund:  p.get('fund'),
+            open:  p.get('open'),
         };
     };
     const draftFilterEl = document.getElementById('draft-filter');
@@ -2957,15 +2983,26 @@ window.initDraftComparePage = async function () {
     const syncUrlState = () => {
         const fy = activeData === draftComparisonDataFY27 ? '27' : '26';
         const nodes = activeStages().join(',');
-        const p = new URLSearchParams();
-        if (fy !== '26')                      p.set('fy',    fy);
-        if (draftSearchEl.value)              p.set('q',     draftSearchEl.value);
-        if (draftFilterEl.value !== 'all')    p.set('mode',  draftFilterEl.value);
-        if (sortCol !== 'change')             p.set('sort',  sortCol);
-        if (sortDir !== defaultDir(sortCol))  p.set('dir',   sortDir);
-        if (nodes !== 'gov,enacted')          p.set('nodes', nodes);
-        const qs = p.toString();
-        history.replaceState(null, '', '#/' + (qs ? '?' + qs : ''));
+        // The shorter list: the ones ticked, or "not" and the ones left out
+        const chosen = (set, all) => {
+            if (!set) return '';
+            const off = all.filter(v => !set.has(v));
+            return !set.size ? 'none' : off.length < set.size ? ['not', ...off].join('|') : [...set].join('|');
+        };
+        Place.set({
+            fy:    fy !== '26' && fy,
+            q:     draftSearchEl.value,
+            mode:  draftFilterEl.value !== 'all' && draftFilterEl.value,
+            sort:  sortCol !== 'change' && sortCol,
+            dir:   sortDir !== defaultDir(sortCol) && sortDir,
+            nodes: nodes !== 'gov,enacted' && nodes,
+            sec:   chosen(checkedSections, getAllSections()),
+            fund:  chosen(checkedFunds, getAllFunds()),
+            open:  [...expandedDepts].join(),
+        }, {
+            programs: [...expandedPrograms], funds: [...expandedFunds], fundTypes: [...expandedFundTypes],
+            projects: [...expandedProjectPrograms], projSort: [projSortCol, projSortDir], breakdown: showBreakdown,
+        });
     };
     // Apply what the link carries before the first render
     const _initState = readUrlState();
@@ -2981,6 +3018,25 @@ window.initDraftComparePage = async function () {
     {
         const nodes = _initState.nodes.split(',').filter(id => id in stageOn);
         if (nodes.length >= 2) for (const id in stageOn) stageOn[id] = nodes.includes(id);
+
+        // A choice the data does not have is dropped; none left means all
+        const chosen = (text, key) => {
+            if (!text) return null;
+            if (text === 'none') return new Set();
+            const known = [...new Set(activeData.comparisons.map(r => r[key]))].filter(Boolean), listed = text.split('|');
+            const on = known.filter(v => listed.includes(v) !== (listed[0] === 'not'));
+            return on.length && on.length < known.length ? new Set(on) : null;
+        };
+        checkedSections = chosen(_initState.sec, 'section');
+        checkedFunds = chosen(_initState.fund, 'fund_category');
+        if (_initState.open) expandedDepts = new Set(_initState.open.split(','));
+        const was = Place.view();
+        expandedPrograms = new Set(was.programs);
+        expandedFunds = new Set(was.funds);
+        expandedFundTypes = new Set(was.fundTypes);
+        expandedProjectPrograms = new Set(was.projects);
+        if (was.projSort) [projSortCol, projSortDir] = was.projSort;
+        showBreakdown = !!was.breakdown;
     }
 
     // Build baseline lookup from governorRequestData.
@@ -3450,12 +3506,26 @@ window.initDraftComparePage = async function () {
 
     // --- Main render ---
 
+    const programTitle = (id) => displayName(activeData.comparisons.find(r => r.program_id === id)?.program_name || '');
+    // Why the table is empty, and the way out of it
+    const emptyText = (find, filtered) => {
+        const has = (rows) => (word) => {
+            const m = findMatcher(word);
+            return rows.some(r => m.row(r.department_code, r.program_id, r.program_name, r.program_id, r.department_name));
+        };
+        const clear = '<button type="button" class="meant" data-clear-filters>Clear the filters</button>';
+        if (!find.q) return `No programs match these filters. ${clear}`;
+        const quoted = `“${escapeHtml(find.raw)}”`;
+        if (has(activeData.comparisons)(find.raw)) return `No programs match ${quoted} with these filters. ${clear}`;
+        return `No programs match ${quoted}.${meantButton(didYouMean(find.raw, has(filtered)))}`;
+    };
+
     const render = () => {
         const meta = activeData.metadata;
         const d1Key = getD1Key(), d2Key = getD2Key();
         const hd1Key = 'amount_' + meta.draft1.toLowerCase(); // always 'amount_hd1'
         const mode = draftFilterEl.value;
-        const q = searchable(draftSearchEl.value);
+        const find = findMatcher(draftSearchEl.value), q = find.q;
 
         // Section and Fund menus (null = all), then the change filter
         let data = activeData.comparisons.filter(r =>
@@ -3465,8 +3535,8 @@ window.initDraftComparePage = async function () {
 
         // Search comes last so the count can read "12 of 704"
         const totalBeforeSearch = data.length;
-        if (q) data = data.filter(r =>
-            [r.program_name, r.program_id, r.department_name].some(s => searchable(s).includes(q)));
+        const filtered = data;
+        if (q) data = data.filter(r => find.row(r.department_code, r.program_id, r.program_name, r.program_id, r.department_name));
 
         document.getElementById('draft-count').innerHTML =
             `<strong>${data.length}</strong>${q ? ` of ${totalBeforeSearch}` : ''} program${data.length === 1 && !q ? '' : 's'}`;
@@ -3897,7 +3967,7 @@ window.initDraftComparePage = async function () {
             </tbody>`;
         }
         if (!depts.length) {
-            bodyHtml = `<tbody><tr><td class="empty-row" colspan="${amountCols().length + 2}">No programs match the current filter.</td></tr></tbody>`;
+            bodyHtml = `<tbody><tr><td class="empty-row" colspan="${amountCols().length + 2}">${emptyText(find, filtered)}</td></tr></tbody>`;
         } else {
             // Positions add up across departments; null where none has any
             const sum = (key) => depts.reduce((s, d) => d[key] == null ? s : (s || 0) + d[key], null);
@@ -4008,6 +4078,11 @@ window.initDraftComparePage = async function () {
             </table>
             </div>
             <div class="table-export-row"><button class="action-link export-btn" id="export-fund-detail">Export CSV</button></div>`;
+
+        const note = !q ? '' : [depts.length && aliasNote(find, c => deptName(c), programTitle), everyTab(find.raw)].filter(Boolean).join(' ');
+        const noteEl = document.getElementById('draft-note');
+        noteEl.innerHTML = note;
+        noteEl.hidden = !note;
 
         window._lastDraftResults = data;
         window._lastDraftMeta = meta;
@@ -4341,7 +4416,7 @@ window.initDraftComparePage = async function () {
         });
 
         // Filter by current search query
-        const q = searchable(draftSearchEl.value);
+        const find = findMatcher(draftSearchEl.value), q = find.q;
 
         let bodyRows = '';
         let visibleCount = 0;
@@ -4356,7 +4431,7 @@ window.initDraftComparePage = async function () {
             // Apply search filter per project
             const filteredProjects = q
                 ? dept.projects.filter(pr =>
-                    [dept.code, dept.name, pr.program_id, pr.program_name, pr.project_name].some(s => searchable(s).includes(q)))
+                    find.row(dept.code, pr.program_id, dept.code, dept.name, pr.program_id, pr.program_name, pr.project_name))
                 : [...dept.projects];
 
             if (filteredProjects.length === 0) continue;
@@ -4540,7 +4615,14 @@ window.initDraftComparePage = async function () {
     }
     document.addEventListener('click', (e) => { if (!e.target.closest('.tool-menu')) openMenu(null); }, { signal });
     draftFilterEl.addEventListener('change', () => render());
-    draftSearchEl.addEventListener('input', () => render());
+    draftSearchEl.addEventListener('input', () => {
+        render();
+        // Typing from further down the page: the first match goes right under the search box
+        const bar = draftSearchEl.closest('.search-row').getBoundingClientRect().bottom;
+        const first = resultsEl.getBoundingClientRect().top;
+        if (first < bar - 4) Place.scrollTo(Place.scrollTop() + first - bar);
+        Place.repin?.();
+    });
 
     // --- Clicks and hovers inside the tables ---
 
@@ -4575,6 +4657,19 @@ window.initDraftComparePage = async function () {
 
     comparePage.addEventListener('click', (e) => {
         const hit = (selector) => e.target.closest(selector);
+
+        const meant = hit('[data-meant]');
+        if (meant) {
+            draftSearchEl.value = meant.dataset.meant;
+            render();
+            return draftSearchEl.focus();
+        }
+        if (hit('[data-clear-filters]')) {
+            checkedSections = checkedFunds = null;
+            draftFilterEl.value = 'all';
+            render();
+            return draftSearchEl.focus();
+        }
 
         // Year switch inside a table head
         const year = hit('[data-fy-inline]');
@@ -4627,6 +4722,8 @@ window.initDraftComparePage = async function () {
         else if (row.matches('.dept-group-row')) toggleRow(row, expandedDepts, dept);
         else if (row.matches('.prog-fund-group')) toggleRow(row, expandedFunds, fundKey);
         else if (row.matches('.prog-group-row')) toggleRow(row, expandedPrograms, prog);
+        else return;
+        syncUrlState();
     });
 
     // Hovering a paired-department chip lights up every row for that program
@@ -4733,6 +4830,7 @@ window.initDraftComparePage = async function () {
     // table heads show a year switch of their own.
     const scopeRow = comparePage.querySelector('.compare-scope-row');
     document.getElementById('app-lead-slot').replaceChildren(scopeRow);
+    scopeRow.insertAdjacentHTML('beforeend', Place.button);
     const scopeWatch = new IntersectionObserver(([entry]) =>
         comparePage.classList.toggle('year-offscreen', !entry.isIntersecting));
     scopeWatch.observe(scopeRow);
@@ -4750,6 +4848,7 @@ window.initDraftComparePage = async function () {
     document.getElementById('tl-expand-btn').addEventListener('click', () => {
         showBreakdown = !showBreakdown;
         updateStageStrip();
+        syncUrlState();
     });
     const waveWatch = new ResizeObserver(() => { if (painted) drawWave(painted); });
     waveWatch.observe(stageWave);
@@ -4889,9 +4988,10 @@ window.initDraftComparePage = async function () {
 window.initHomePage = async function () {
     if (!departmentsData?.length) return;
 
-    let selectedFy = 2026;
-    let dollars = 'nominal';     // or 'real', for the history chart
-    const sort = { col: 'total', dir: 'desc' };
+    let selectedFy = linkedYear(historicalTrendsData?.totals_by_fy);
+    let dollars = linkedDollars();     // 'nominal' or 'real', for the history chart
+    const sort = { col: 'total', dir: 'desc', ...Place.view().sort };
+    const keepPlace = () => Place.set({ fy: selectedFy !== 2026 && selectedFy % 100, dollars: dollars === 'real' && dollars }, { sort: { ...sort } });
 
     const idByCode  = new Map(departmentsData.map(d => [d.code, d.id]));
     const deptTotal = (d) => (d.operating_budget || 0) + (d.capital_budget || 0) + (d.one_time_appropriations || 0);
@@ -4916,7 +5016,7 @@ window.initHomePage = async function () {
             }).filter(Boolean);
         // Only state departments have pages. The county codes (CCH/COH/COK/COM)
         // are grants passed through, listed so the total is right.
-        return rows.map(r => ({ ...r, name: placeName(r.name), href: idByCode.has(r.code) ? `#/department/${idByCode.get(r.code)}` : '' }));
+        return rows.map(r => ({ ...r, name: placeName(r.name), href: idByCode.has(r.code) ? `#/department/${idByCode.get(r.code)}${selectedFy === 2026 ? '' : `?fy=${selectedFy % 100}`}` : '' }));
     };
 
     // ---- Totals, and the line under the blocks ---------------------------
@@ -4970,7 +5070,7 @@ window.initHomePage = async function () {
             cols: [{ label: from ? `FY${from}–FY${to}` : '', cls: 'extra-cell', show: (r) => r.extra }, ...budgetCols(rows)],
         });
     };
-    onSortHead(document.getElementById('dept-table'), sort, renderTable);
+    onSortHead(document.getElementById('dept-table'), sort, () => { renderTable(); keepPlace(); });
 
     // ---- Charts ----------------------------------------------------------
     const billions = (v) => `$${(v / 1e9).toFixed(2)}B`, axis = (v) => `$${(v / 1e9).toFixed(0)}B`;
@@ -5010,8 +5110,9 @@ window.initHomePage = async function () {
         drawAll();
         renderHistoryChart();
         renderTable();
+        keepPlace();
     });
-    initTextSwitch('dollar-switch', (mode) => { dollars = mode; renderHistoryChart(); });
+    initTextSwitch('dollar-switch', (mode) => { dollars = mode; renderHistoryChart(); keepPlace(); });
 
     document.getElementById('export-depts')?.addEventListener('click', () => {
         const fy = selectedFy;

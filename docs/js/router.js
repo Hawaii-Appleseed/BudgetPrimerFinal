@@ -76,8 +76,11 @@ class Router {
             document.addEventListener('click', (e) => {
                 const link = e.target.closest('a');
                 if (link && link.getAttribute('href')?.startsWith('#')) {
+                    // A new tab or window is the browser's to open
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                     e.preventDefault();
                     const path = link.getAttribute('href');
+                    Place.save();
                     window.history.pushState({}, '', path);
                     this.handleRoute();
                 }
@@ -101,6 +104,9 @@ class Router {
         const qIdx = fullHash.indexOf('?');
         const path = qIdx >= 0 ? fullHash.slice(0, qIdx) : fullHash;
         window._routeQueryString = qIdx >= 0 ? fullHash.slice(qIdx + 1) : '';
+        // Where the reader was on this page, if they are coming back to it
+        const y = history.state?.y;
+        Place.pause();
         
         // Find matching route (including parameterized routes)
         let route = this.routes.find(r => r.path === path);
@@ -163,6 +169,9 @@ class Router {
 
                 // Notify parent if in iframe
                 this.notifyParentHeight();
+                // The page's height settles once its fonts are in
+                if (y != null) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 800))]);
+                Place.arrived(y);
                 
             } catch (error) {
                 console.error('Error loading route:', error);
@@ -198,6 +207,10 @@ class Router {
                 subtitle: '',
                 docTitle: 'School Food Service · Hawaiʻi Budget Tracker'
             },
+            '/find': {
+                subtitle: '',
+                docTitle: 'Search · Hawaiʻi Budget Tracker'
+            },
             '/about': {
                 subtitle: '',
                 docTitle: 'About · Hawaiʻi Budget Tracker'
@@ -228,7 +241,9 @@ class Router {
             subtitleEl.innerHTML = `${lead && `<strong>${lead}</strong> `}${subtitle}`;
             subtitleEl.hidden = !(lead || subtitle) || (cfg === defaults && !isHb1800);
         }
-        document.title = cfg.docTitle;
+        const dept = path.startsWith('/department/') && departmentsData.find(d => d.id === path.split('/')[2]);
+        document.title = dept ? `${placeName(dept.name)} · Hawaiʻi Budget Tracker`
+            : cfg === defaults && !isHb1800 ? 'Hawaiʻi Budget Tracker' : cfg.docTitle;
 
         // Page-specific footer source line. The School Food Service page draws
         // from HIDOE rather than the HB1800 bill, so override the footnote there.

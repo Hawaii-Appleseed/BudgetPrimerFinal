@@ -74,12 +74,12 @@
             v.forEach((n, i) => { p.v[i] += n; });
             p.funds.push([data.funds[fund], v]);
         }
-        const q = query();
+        const q = query(), find = findMatcher(ui.query);
         const depts = new Map();
         for (const p of progs.values()) {
             const name = data.departments[p.dept];
-            const inItems = q && items(p.id).some(x => fold(x[0]).includes(q));
-            if (q && !inItems && !fold(`${p.id} ${p.name} ${data.programs[p.id].name} ${name} ${info.programs[p.id].does}`).includes(q)) continue;
+            const inItems = q && items(p.id).some(x => find.text(x[0]));
+            if (q && !inItems && !find.row(p.dept, p.id, `${p.id} ${p.name} ${data.programs[p.id].name} ${name} ${info.programs[p.id].does}`)) continue;
             p.found = inItems;
             if (!depts.has(p.dept)) depts.set(p.dept, { code: p.dept, name, v: [0, 0, 0], programs: [] });
             const d = depts.get(p.dept);
@@ -176,9 +176,18 @@
         return n ? `<button type="button" class="xr-other" data-section="${other}">See ${n} match${n > 1 ? 'es' : ''} in the ${other === 'O' ? 'operating' : 'capital'} budget</button>` : '';
     }
 
+    // The nearest word that finds something, when the search finds nothing
+    function meant() {
+        if (!query()) return '';
+        const typed = ui.query;
+        const word = didYouMean(typed, (w) => { ui.query = w; return build().length > 0; });
+        ui.query = typed;
+        return meantButton(word);
+    }
+
     function tableHTML() {
         const list = build();
-        if (!list.length) return `<p class="xr-empty">No programs in the ${ui.section === 'O' ? 'operating' : 'capital'} budget match. ${otherHalf() || 'Try a different search or fund.'}</p>`;
+        if (!list.length) return `<p class="xr-empty">No programs in the ${ui.section === 'O' ? 'operating' : 'capital'} budget match.${meant()} ${otherHalf() || (query() ? everyTab(ui.query.trim()) : 'Try a different search or fund.')}</p>`;
         const total = [0, 1, 2].map(i => list.reduce((s, d) => s + d.v[i], 0));
         const searching = !!query();
         const body = list.map(d => {
@@ -187,10 +196,11 @@
                 <td><button type="button" class="row-toggle" data-dept="${d.code}" aria-expanded="${open}"><span class="dept-arrow${open ? ' open' : ''}" aria-hidden="true">▶</span><span>${officeName(d.name)}</span></button></td>
                 ${d.v.map((n, i) => cell(n, i)).join('')}${changeCell(d.v)}</tr>`;
             const about = info.departments[d.code];
-            return head + (open ? `<tr class="xr-about"><td colspan="5">${about}${d.code === 'SUB' ? '' : ` <a href="#/department/${d.code.toLowerCase()}">See its FY27 budget</a>`}</td></tr>`
+            return head + (open ? `<tr class="xr-about"><td colspan="5">${about}${d.code === 'SUB' ? '' : ` <a href="#/department/${d.code.toLowerCase()}?fy=27">See its FY27 budget</a>`}</td></tr>`
                 + d.programs.map(p => programHTML(p)).join('') : '');
         }).join('');
-        return `${searching ? otherHalf() : ''}<table class="data-table xr-table">
+        const note = searching ? aliasNote(findMatcher(ui.query), d => data.departments[d] || d, id => info.programs[id]?.name || '') : '';
+        return `${searching ? `<p class="search-note">${note} ${everyTab(ui.query.trim())}</p>${otherHalf()}` : ''}<table class="data-table xr-table">
             <thead><tr><th>Department and program</th><th class="amount-cell">FY27 enacted</th><th class="amount-cell">FY28 request</th><th class="amount-cell">FY29 request</th><th class="amount-cell">Change, FY27 to FY28</th></tr></thead>
             <tbody>${body}<tr class="xr-total"><td>Total</td>${total.map((n, i) => cell(n, i)).join('')}${changeCell(total)}</tr></tbody></table>`;
     }
@@ -267,7 +277,8 @@
         });
     }
 
-    window.execRequestPage = async function () {
+    // Also used by Search, in find.js
+    window.loadExecRequest = async function () {
         if (!data) {
             const load = async (file) => {
                 const r = await fetch(`./js/${file}`);
@@ -276,7 +287,18 @@
             };
             [data, info] = await Promise.all([load('exec_biennium_fy2829.json?v=6'), load('exec_biennium_details_fy2829.json?v=2')]);
         }
-        Object.assign(ui, { section: 'O', fund: '', query: '', sort: 'size', open: new Set(), progs: new Set() });
+        return { data, info };
+    };
+
+    window.execRequestPage = async function () {
+        await window.loadExecRequest();
+        // The table as the link or the Back button describes it
+        const p = Place.query(), was = Place.view();
+        Object.assign(ui, {
+            section: p.get('type') === 'C' ? 'C' : 'O', fund: p.get('fund') in data.funds ? p.get('fund') : '', query: p.get('q') || '',
+            sort: ['up', 'down'].includes(p.get('sort')) ? p.get('sort') : 'size',
+            open: new Set(p.get('open')?.split(',')), progs: new Set(was.progs),
+        });
         const sum = (section, fund) => [3, 4, 5].map(i => data.rows.reduce((s, r) =>
             s + (r[1] === section && (!fund || r[2] === fund) ? r[i] : 0), 0));
         const card = (label, v) => `<div class="xr-card"><h3>${label}</h3><dl>${YEARS.map((y, i) =>
@@ -296,10 +318,11 @@
             <div class="xr-h xr-h-row"><h3>Every department and program</h3>${GUIDE}</div>
             <p class="xr-hint">Open a department to see what its programs do, then open a program to see what the new money would pay for.</p>
             <div class="tool-row">
-                ${textSwitch('xr-section', 'Budget type', [['O', 'Operating'], ['C', 'Capital']])}
-                <input id="xr-search" class="search-inline" type="search" placeholder="Search programs, requests and projects" aria-label="Search programs, requests and projects">
+                ${textSwitch('xr-section', 'Budget type', [['O', 'Operating'], ['C', 'Capital']], ui.section)}
+                <input id="xr-search" class="search-inline" type="search" placeholder="Search programs, requests and projects" aria-label="Search programs, requests and projects" value="${escapeHtml(ui.query)}">
                 ${toolSelect('xr-fund', 'Fund', [['', 'All funds'], ...funds.map(f => [f, data.funds[f]])])}
                 ${toolSelect('xr-sort', 'Sort', [['size', 'Largest request'], ['up', 'Largest increase'], ['down', 'Largest decrease']])}
+                ${Place.button}
                 <button type="button" class="action-link" id="xr-csv">Download CSV</button>
             </div>
             <div id="xr-table">${tableHTML()}</div>
@@ -309,7 +332,15 @@
 
     window.initExecRequestPage = function () {
         const table = document.getElementById('xr-table');
-        const draw = () => { table.innerHTML = tableHTML(); };
+        const keepPlace = () => Place.set({
+            type: ui.section === 'C' && 'C', q: ui.query, fund: ui.fund, sort: ui.sort !== 'size' && ui.sort, open: [...ui.open].join(),
+        }, { progs: [...ui.progs] });
+        const draw = () => { table.innerHTML = tableHTML(); keepPlace(); };
+        for (const [id, value] of [['xr-fund', ui.fund], ['xr-sort', ui.sort]]) {
+            const menu = document.getElementById(id);
+            menu.value = value;
+            menu.dispatchEvent(new Event('change', { bubbles: true })); // the menu's own label follows
+        }
         drawHistory();
         const pressSection = () => setTextSwitch('xr-section', ui.section);
         // A match inside a request or project opens that row, unless there are too many.
@@ -343,10 +374,20 @@
             e.preventDefault();
             e.stopPropagation(); // the router would re-render the whole page
             const href = link.getAttribute('href');
+            Place.save();
             window.history.pushState({}, '', href);
             jump(href.split('?')[1]);
         });
         table.addEventListener('click', (e) => {
+            const meant = e.target.closest('[data-meant]');
+            if (meant) {
+                const box = document.getElementById('xr-search');
+                box.value = ui.query = meant.dataset.meant;
+                openFound();
+                draw();
+                box.focus();
+                return;
+            }
             const other = e.target.closest('.xr-other');
             if (other) { ui.section = other.dataset.section; pressSection(); openFound(); draw(); return; }
             const { dept, prog } = e.target.closest('.row-toggle')?.dataset || {};
@@ -373,6 +414,9 @@
                 ? amt.map(([f, v]) => `${data.funds[f]}: FY28 ${v[0]}, FY29 ${v[1]}`).join('; ') : 'no amount listed'})`).join(' | '),
         }))), 'governor-request-fy2028-29.csv'));
         // After the router has finished its own work on the page.
-        if (window._routeQueryString) setTimeout(() => jump(window._routeQueryString), 0);
+        const asked = window._routeQueryString;
+        if (Place.query().has('program') && history.state?.y == null) setTimeout(() => jump(asked), 0);
+        // A linked search opens what it found, as typing it does
+        else if (ui.query && !ui.progs.size) { openFound(); draw(); }
     };
 })();

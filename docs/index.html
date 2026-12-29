@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=20261229013601">
+    <link rel="stylesheet" href="css/styles.css?v=20261229200000">
     <!-- Chart.js for visualizations — self-hosted so the app never depends on a
          third-party CDN being reachable. A blocked or slow cdn.jsdelivr.net was
          a render-blocking single point of failure that could hang the page on
@@ -55,6 +55,7 @@
                 <a href="#/enacted" class="nav-link" title="By Department — enacted budgets by department, FY2016–2027"><span>By <span class="nav-long">Department</span><span class="nav-short">Dept</span></span><span class="nav-sub">Enacted by dept · FY16–27</span></a>
                 <a href="#/actuals" class="nav-link" title="Actuals — FY2025 spending">Actuals<span class="nav-sub">FY2025 spending</span></a>
                 <a href="#/about" class="nav-link">About</a>
+                <a href="#/find" class="nav-link" title="Search every tab" aria-label="Search every tab"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m13.2 13.2 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a>
                 <a id="open-fullpage-btn" class="open-fullpage-btn" href="#" target="_blank" rel="noopener" hidden>Open ↗</a>
             </nav>
         </header>
@@ -80,9 +81,11 @@
     </div>
 
     <!-- Load app and router scripts -->
-    <script src="js/app.js?v=20261229013601"></script>
-    <script src="js/exec-request.js?v=20261229013601"></script>
-    <script src="js/router.js?v=20261229013601"></script>
+    <script src="js/app.js?v=20261229200000"></script>
+    <script src="js/exec-request.js?v=20261229200000"></script>
+    <script src="js/find.js?v=20261229200000"></script>
+    <script src="js/place.js?v=20261229200000"></script>
+    <script src="js/router.js?v=20261229200000"></script>
     
     <script>
         // Show "Open ↗" button only when this page is embedded inside an
@@ -210,6 +213,11 @@
                         window.location.replace('#/enacted');
                         return '';
                     }
+                },
+                {
+                    path: '/find',
+                    component: findPage,
+                    init: initFindPage
                 },
                 {
                     path: '/about',
