@@ -2795,6 +2795,11 @@ python scripts/compare_drafts.py --draft1 HD1 --draft2 SD1 --fy 2027 --output do
                     <button type="button" class="stage-more" id="tl-expand-btn" aria-expanded="false" aria-label="Operating and capital breakdown">Breakdown</button>
                     <span class="stage-amt" id="tl-amt-net"></span>
                     <span class="stage-sub" id="tl-sub-net"></span>
+                    <span class="net-split">${[['op', 'Operating'], ['cap', 'Capital']].map(([id, name]) => `
+                        <span>${name}</span>
+                        <span class="net-bar"><i id="net-bar-${id}"></i></span>
+                        <span class="net-amt" id="net-amt-${id}"></span>`).join('')}
+                    </span>
                 </div>
                 <svg class="stage-wave" id="stage-wave" aria-hidden="true"></svg>
                 <p class="stage-wave-note">Each total against the Governor&rsquo;s request</p>
@@ -3293,6 +3298,17 @@ window.initDraftComparePage = async function () {
         }
         set('tl-bd-op-net', fmtChange(change(op)));
         set('tl-bd-cap-net', fmtChange(change(cap)));
+
+        // What the net change is made of: a bar each, out from the middle, the
+        // larger of the two filling its side
+        const parts = { op: change(op), cap: change(cap) };
+        const widest = Math.max(...Object.values(parts).map(Math.abs), 1);
+        for (const [id, v] of Object.entries(parts)) {
+            set(`net-amt-${id}`, fmtChange(v));
+            const bar = document.getElementById(`net-bar-${id}`);
+            bar.className = v < 0 ? 'is-cut' : '';
+            bar.style.width = `${Math.abs(v) / widest * 50}%`;
+        }
 
         const net = change(all), pct = Math.abs(net / all[first]) * 100;
         set('tl-sub-net', `${net === 0 ? '0' : (net > 0 ? '+' : '−') + pct.toFixed(pct >= 0.01 ? 2 : 3)}%, `

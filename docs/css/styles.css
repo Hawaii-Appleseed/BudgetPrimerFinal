@@ -151,8 +151,8 @@ html:not(.embed-auto) .nav-link[href="#/about"] { margin-right: calc(var(--page-
     color: rgba(255, 255, 255, 0.76);
 }
 .nav-short { display: none; }
-.nav-link:not(.active):hover { background: rgba(255, 255, 255, 0.1); }
-.nav-link.active { --page: #fff; background: linear-gradient(var(--coral) 4px, var(--page) 4px); color: var(--charcoal); }
+.nav-link:not(.active):hover { border-radius: 10px 10px 0 0; background: rgba(255, 255, 255, 0.1); }
+.nav-link.active { --page: #fff; border-radius: 10px 10px 0 0; background: linear-gradient(var(--teal) 5px, var(--page) 5px); color: var(--charcoal); }
 .nav-link.active .nav-sub { color: var(--text-muted); }
 .app-container:has(.band) .nav-link.active { --page: var(--deep-teal); }
 .app-container:has(.band) .nav-link.active,
@@ -225,7 +225,10 @@ html.embed-auto .app-header { --tab-x: 0.58rem; column-gap: 1rem; }
     .nav-link:first-child { flex-grow: 1; align-items: flex-start; padding-left: calc(var(--page-x) - 0.6rem); border-left: 0.6rem solid var(--charcoal); }
     .nav-link[href="#/actuals"] { flex-grow: 1; align-items: flex-end; padding-right: calc(var(--page-x) - 0.6rem); border-right: 0.6rem solid var(--charcoal); }
     html .app-header .nav-link[href="#/about"] { position: absolute; top: 0.95rem; right: var(--page-x); margin: 0; padding: 0.3rem 0; background: none; color: #fff; }
-    .nav-link.active[href="#/about"] { box-shadow: 0 3px var(--coral); }
+    /* The bar-colored strip is a border, so these two corners start inside it */
+    .nav-link:first-child { border-top-left-radius: calc(0.6rem + 10px) 10px !important; }
+    .nav-link[href="#/actuals"] { border-top-right-radius: calc(0.6rem + 10px) 10px !important; }
+    .nav-link.active[href="#/about"] { border-bottom: 3px solid var(--teal); border-radius: 0; }
     .app-header .nav-link[href="#/about"]:focus-visible { outline-offset: 3px; }
     /* In the website's narrow frame the title takes two lines, with About and
        "Open ↗" beside them */
@@ -1594,13 +1597,14 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 .stage-strip {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr)) 236px;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) 300px;
+    --panel: #405B5A; /* a step lighter than the top bar */
     margin-inline: calc(-1 * var(--page-x));
     padding: 1.5rem var(--page-x) 0;
     background: var(--tint);
 }
 .stage-lead {
-    grid-column: 1 / -1;
+    grid-column: 1 / 6;
     margin: 0 0 0.9rem;
     font: 700 1.12rem/1.35 var(--font-display);
 }
@@ -1676,32 +1680,64 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 }
 .stage-net {
     display: grid;
-    grid-template-columns: auto auto;
-    align-content: start;
+    grid-row: 1 / span 4;
+    grid-column: 6;
+    grid-template-columns: 1fr auto;
+    align-content: center;
     align-items: baseline;
-    justify-content: space-between;
-    padding-left: 1.6rem;
-    border-left: 1px solid var(--rule-strong);
+    margin: -1.5rem calc(-1 * var(--page-x)) 0 0;
+    padding: 1.2rem var(--page-x) 1.2rem 1.6rem;
+    background: var(--panel);
+    color: #fff;
 }
-.stage-net-name { padding: 0.37rem 0 0.75rem; }
+.stage-net > .stage-amt { font-size: 2.3rem; line-height: 1.2; }
 .stage-net > .stage-amt,
-.stage-net > .stage-sub { grid-column: 1 / -1; }
+.stage-net > .stage-sub,
+.net-split { grid-column: 1 / -1; }
 .stage-more {
     padding: 0;
     border: 0;
     background: none;
-    color: var(--deep-teal);
+    color: var(--ash);
     font: 700 1rem/1.3 var(--font-display);
     cursor: pointer;
 }
+.stage-net :focus-visible { outline-color: #fff; }
+.net-split {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.35rem 0.7rem;
+    margin-top: 0.8rem;
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+.net-amt { font: 700 1rem/1.3 var(--font-display); font-variant-numeric: tabular-nums; text-align: right; }
+.net-bar { position: relative; height: 12px; }
+.net-bar::before {
+    content: '';
+    position: absolute;
+    inset: -4px auto -4px 50%;
+    width: 1.5px;
+    background: rgba(255, 255, 255, 0.6);
+}
+/* The table's green and brown, lightened to show on the panel */
+.net-bar i {
+    position: absolute;
+    inset: 0 auto 0 50%;
+    border-radius: 0 3px 3px 0;
+    background: #93B99B; /* brand-check: allow, Teal lightened for the panel */
+    transition: width 0.3s;
+}
+.net-bar i.is-cut { inset: 0 50% 0 auto; border-radius: 3px 0 0 3px; background: #D2BA92; /* brand-check: allow, the cut brown as a sand tone for the panel */ }
 .stage-more:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .stage-wave {
     display: block;
-    grid-column: 1 / -1;
-    width: calc(100% + 2 * var(--page-x));
+    grid-column: 1 / 6;
+    width: calc(100% + var(--page-x));
     height: 96px;
-    margin: 0.5rem calc(-1 * var(--page-x)) 0;
+    margin: 0.5rem 0 0 calc(-1 * var(--page-x));
     padding-bottom: 0;
 }
 .stage-wave path { fill: none; stroke: rgba(53, 79, 82, 0.42); stroke-width: 1.25; }
@@ -1712,19 +1748,28 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
 .stage-wave circle { fill: #fff; stroke: var(--charcoal); stroke-width: 2; }
 .stage-wave circle.on { fill: var(--charcoal); stroke: #fff; stroke-width: 2.5; }
 
-/* Small laptops: keep "Enacted" clear of the rule beside it */
-@media (max-width: 960px) {
-    .stage-strip { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.45fr) 212px; }
-    .stage-net { padding-left: 1.1rem; }
+/* Small laptops: keep "Enacted" clear of the panel beside it */
+@media (max-width: 1060px) {
+    .stage-strip { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.45fr) 250px; }
+    .stage-net { padding-inline: 1.1rem; }
+    .stage-net > .stage-amt { font-size: 1.9rem; }
+    .net-split { column-gap: 0.5rem; }
     .stage-bd[data-col="net"] { padding-left: calc(1.1rem + 1px); }
     .stage-name { gap: 0.35rem; padding-left: 1.3rem; }
     .stage[data-node="gov"] .stage-name { padding-left: 0.6rem; }
     .stage[data-node="enacted"] .stage-name { margin-right: 0.6rem; }
 }
 
+/* Narrow tablets: the fill alone says "on", as on a phone */
+@media (max-width: 860px) {
+    .stage-box { display: none; }
+    .stage-amt { font-size: 1.15rem; }
+    .stage-net > .stage-amt { font-size: 1.7rem; }
+}
+
 /* What the wave measures, on a line of its own: the fill can reach either edge */
 .stage-wave-note {
-    grid-column: 1 / -1;
+    grid-column: 1 / 6;
     margin: 0 0 0.9rem;
     font-size: 0.95rem;
     line-height: 1.4;
@@ -2048,17 +2093,22 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
     .fund-group-row .row-meta > :nth-child(2) { white-space: nowrap; }
     td:has(> .row-meta > .stacked-bar-wrap) { position: relative; }
     .stacked-bar-popover { right: 0; width: auto; max-width: none; }
+    .stage-lead,
+    .stage-wave,
+    .stage-wave-note { grid-column: 1 / -1; }
+    .stage-wave { width: calc(100% + 2 * var(--page-x)); margin-right: calc(-1 * var(--page-x)); }
     .stage-net {
         order: 1;
+        grid-row: auto;
         grid-column: 1 / -1;
         grid-template-columns: auto auto 1fr;
-        align-items: baseline;
         column-gap: 0.9rem;
-        padding: 0.2rem 0 0.8rem;
-        border-left: 0;
+        margin: 0.5rem calc(-1 * var(--page-x)) 0;
+        padding: 0.9rem var(--page-x) 1rem;
     }
+    .net-split { margin-top: 0.5rem; }
     .stage-net-name { padding: 0; }
-    .stage-net > .stage-amt { grid-column: auto; font-size: clamp(1.06rem, 5.2vw, 1.3rem); font-weight: 800; letter-spacing: -0.02em; text-align: right; }
+    .stage-net > .stage-amt { grid-column: auto; font-size: clamp(1.2rem, 6vw, 1.6rem); font-weight: 800; letter-spacing: -0.02em; text-align: right; }
     .stage-net > .stage-sub { display: none; }
     /* Breakdown: "Operating 85%" and its net on one line, the stages under it */
     .stage-bd { order: 3; font-size: clamp(0.82rem, 3.72vw, 1.2rem); letter-spacing: -0.04em; }
@@ -2176,6 +2226,10 @@ button.block { padding: 0; border: 0; text-align: left; cursor: pointer; }
     .stage-sub,
     .stage-who { font-size: 0.76rem; letter-spacing: -0.05em; }
     .stage-net { column-gap: 0.5rem; }
+}
+@media (max-width: 300px) {
+    .stage-net { justify-self: start; width: 100vw; }   /* the five names run a little past the margin here */
+    .stage-net > .stage-amt { grid-column: 1 / -1; text-align: left; }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
